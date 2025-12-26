@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/BGMobile.png?fileID=2800000&amp;guid=ba94f072cfe51764c8ef8fbaa6a451bb&amp;type=3#BGMobile" name="Backgroud" scale-mode="ScaleToFit" style="align-items: stretch; flex-direction: column; flex-grow: 1; width: 100%; height: 100%;">
+        <ui:VisualElement name="Header" style="flex-grow: 0; flex-direction: row; margin-top: 0%; margin-right: 17px; margin-bottom: 0%; margin-left: 17px; height: 10%; flex-shrink: 0;">
+            <ui:VisualElement style="flex-grow: 0; flex-direction: row; margin-left: 0; flex-shrink: 0; width: 50%; height: 100%;">
+                <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/CharacterName.svg?fileID=7388822144124034973&amp;guid=e4520e4b44dad00449b4fb1d3eff7a56&amp;type=3#CharacterName" name="Image" style="flex-shrink: 0; width: 100%; height: 100%; flex-direction: row;">
+                    <ui:VisualElement style="flex-grow: initial; flex-shrink: initial; transform-origin: center; width: 168px;">
+                        <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/6d33d624d2ccaa6620ececdfbb707f5c1b954254_hq.jpg?fileID=2800000&amp;guid=ca0800ec67aeb86409cdc49876288b18&amp;type=3#6d33d624d2ccaa6620ececdfbb707f5c1b954254_hq" scale-mode="ScaleAndCrop" uv="0.21,-0.03,0.55,1.66" style="flex-shrink: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 50px; border-top-right-radius: 50px; border-bottom-right-radius: 50px; border-bottom-left-radius: 50px; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0); flex-grow: 0; width: 100px; height: 100px; overflow: hidden; transform-origin: center; translate: 10px 46px; scale: 0.905 0.905;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="flex-grow: 1;">
+                        <ui:VisualElement style="flex-grow: initial; padding-top: 40px; margin-top: 0; flex-shrink: initial; width: 100%; height: 50%; padding-bottom: 4px; padding-left: 0;"/>
+                        <ui:VisualElement style="flex-grow: initial; flex-shrink: initial; height: 50%; margin-top: 0; padding-top: 5px; padding-bottom: 40px; padding-right: -18px; padding-left: 0;"/>
+                    </ui:VisualElement>
+                </ui:Image>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse;">
+                <ui:Button text="Button"/>
+                <ui:Button text="Button"/>
+                <ui:Button text="Button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="MainContainer" style="flex-grow: 0; flex-shrink: 0; height: 90%;">
+            <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Vector%201.svg?fileID=7388822144124034973&amp;guid=9c8134d516102724e8cd2ddd871b991e&amp;type=3#Vector 1" name="MainContainerPattern" style="flex-shrink: 0; width: 100%; height: 100%;"/>
+        </ui:VisualElement>
+    </ui:Image>
+</ui:UXML>
