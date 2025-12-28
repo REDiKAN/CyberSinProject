@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%;">
+        <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/UserMessage.svg?fileID=7388822144124034973&amp;guid=963bd91d48f2f1d4f8a21ec247d7e508&amp;type=3#UserMessage" style="width: 100%; height: 100%; display: flex;">
+            <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row; flex-basis: auto; flex-shrink: 0; height: 21%;">
+                <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-shrink: 1;"/>
+                <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-shrink: 0; height: auto; width: 28%; padding-left: 32px; margin-left: 0; padding-right: 4px; justify-content: center; align-items: flex-end; flex-direction: column; padding-bottom: 9px;">
+                    <ui:Label text="Игрок" style="-unity-text-align: lower-right; white-space: normal; text-overflow: ellipsis; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="VisualElement" style="flex-grow: 4; padding-top: 0; padding-left: 3px; padding-right: 3px; padding-bottom: 17px;">
+                <ui:Label text="Текст" name="Label" style="color: rgb(106, 32, 48);"/>
+            </ui:VisualElement>
+        </ui:Image>
+    </ui:VisualElement>
+</ui:UXML>
