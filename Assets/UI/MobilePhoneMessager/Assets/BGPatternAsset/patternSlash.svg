@@ -1,0 +1,10 @@
+<svg viewBox="0 0 21.5 16" xmlns="http://www.w3.org/2000/svg" width="21.5" height="16">
+	<defs>
+		<clipPath id="clipPath_0">
+			<rect width="15" height="14" x="0.3" y="1"/>
+		</clipPath>
+	</defs>
+	<g id="Group_1" clip-path="url(#clipPath_0)">
+		<line id="Line_1" x1="0" y1="0" x2="20.5" y2="0" stroke="#862C29" stroke-width="1" transform="translate(0.3, 1) rotate(43)"/>
+	</g>
+</svg>

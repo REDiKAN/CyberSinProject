@@ -1,18 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%;">
-        <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/IncomeMessage.svg?fileID=7388822144124034973&amp;guid=314be4e1ebd6b9f458ee32831f97ebed&amp;type=3#IncomeMessage" style="width: 100%; height: 100%; display: flex;">
-            <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row; flex-basis: auto; flex-shrink: 0; height: 21%;">
-                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 6%;">
-                    <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/RandomCatgirlForTests.jpg?fileID=2800000&amp;guid=ca0800ec67aeb86409cdc49876288b18&amp;type=3#RandomCatgirlForTests" scale-mode="ScaleAndCrop" uv="0.21,0.3,0.55,1" style="width: 100%; height: 100%; border-left-color: rgb(184, 73, 47); border-right-color: rgb(184, 73, 47); border-top-color: rgb(184, 73, 47); border-bottom-color: rgb(184, 73, 47); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-bottom-left-radius: 50%; overflow: hidden; display: flex; visibility: visible; margin-bottom: 3px; aspect-ratio: 1; margin-top: 0; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-shrink: 1;"/>
-                <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-shrink: 0; height: auto; width: 28%; padding-left: 32px; margin-left: 0; padding-right: 4px; justify-content: center; align-items: flex-end; flex-direction: column; padding-bottom: 9px;">
-                    <ui:Label text="Алиса&#10;" style="-unity-text-align: lower-right; white-space: normal; text-overflow: ellipsis; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="VisualElement" style="flex-grow: 4; padding-top: 0; padding-left: 3px; padding-right: 3px; padding-bottom: 17px;">
-                <ui:Label text="Label" name="Label" style="color: rgb(184, 73, 47);"/>
-            </ui:VisualElement>
-        </ui:Image>
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1; position: absolute; background-image: url(&quot;project://database/Assets/UI/MobilePhoneMessager/Assets/IncomeMessagePattern/IncomeMessage_TopLeft.svg?fileID=7388822144124034973&amp;guid=b39cf2b55ad462f458aba56c4a8d05f4&amp;type=3#IncomeMessage_TopLeft&quot;); width: 45px; height: 45px; top: 0; left: 0;"/>
     </ui:VisualElement>
 </ui:UXML>
