@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Avatar.uss?fileID=7433441132597879392&amp;guid=95342f8c7482c6d44af095985aae99a8&amp;type=3#Avatar"/>
+    <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/RandomCatgirlForTests.jpg?fileID=2800000&amp;guid=ca0800ec67aeb86409cdc49876288b18&amp;type=3#RandomCatgirlForTests" scale-mode="ScaleAndCrop" uv="0.21,-0.03,0.55,1.66" name="Avatar" class="AvatarStyle"/>
+</ui:UXML>

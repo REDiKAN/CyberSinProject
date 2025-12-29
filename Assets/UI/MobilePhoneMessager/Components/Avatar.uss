@@ -1,0 +1,57 @@
+:root {
+}
+
+.AvatarStyle {
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 100%;
+    border-top-right-radius: 100%;
+    border-bottom-right-radius: 100%;
+    border-bottom-left-radius: 100%;
+    border-left-color: rgb(134, 44, 41);
+    border-right-color: rgb(134, 44, 41);
+    border-top-color: rgb(134, 44, 41);
+    border-bottom-color: rgb(134, 44, 41);
+    width: auto;
+    height: 100%;
+    overflow: hidden;
+    background-color: rgb(134, 44, 41);
+    display: flex;
+    aspect-ratio: 1;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+}
+
+.message .AvatarStyle {
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(184, 73, 47);
+    border-right-color: rgb(184, 73, 47);
+    border-top-color: rgb(184, 73, 47);
+    border-bottom-color: rgb(184, 73, 47);
+    margin-top: 0;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 29px;
+    height: 29px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+

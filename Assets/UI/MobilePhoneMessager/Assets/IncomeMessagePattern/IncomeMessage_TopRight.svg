@@ -1,5 +1,15 @@
-<svg width="45" height="45" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg">
-	<rect x="0" y="0" width="45" height="45" fill="none"/>
-	<rect x="0" y="0" width="45" height="27" fill="#B8492F"/>
-	<path d="M0 34 L44 34 L44 45" stroke="#B8492F" stroke-width="2" fill="none"/>
+<svg width="167" height="45" viewBox="0 0 167 45" xmlns="http://www.w3.org/2000/svg">
+	<!-- Background frame -->
+	<rect x="0" y="0" width="167" height="45" fill="none"/>
+
+	<!-- Vector 24 - Bottom decorative line -->
+	<path d="M0 1 L7 1 L50.5 34 L166 34 L166 45"
+		  stroke="#B8492F"
+		  stroke-width="2"
+		  fill="none"/>
+
+	<!-- Vector 25 - Main filled shape -->
+	<path d="M167 0 L18 0 L53 27 L167 27 Z"
+		  fill="#B8492F"
+		  fill-rule="evenodd"/>
 </svg>

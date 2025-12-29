@@ -1,14 +1,15 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Avatar" src="project://database/Assets/UI/MobilePhoneMessager/Components/Avatar.uxml?fileID=9197481963319205126&amp;guid=f70e3a8084ffbd94b9d7096eb7ec5468&amp;type=3#Avatar"/>
     <ui:Template name="IncomeMessage_UXML" src="project://database/Assets/UI/MobilePhoneMessager/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML"/>
-    <ui:Template name="MobilePhoneBGPattern" src="project://database/Assets/UI/MobilePhoneMessager/MobilePhoneBGPattern.uxml?fileID=9197481963319205126&amp;guid=f6d0585d92354e9489549f2232801648&amp;type=3#MobilePhoneBGPattern"/>
-    <ui:Template name="OptionButton" src="project://database/Assets/UI/MobilePhoneMessager/OptionButton.uxml?fileID=9197481963319205126&amp;guid=1dbeaa513c43ff44591ba5498dcb1b1e&amp;type=3#OptionButton"/>
-    <ui:Template name="UserMessage_UXML" src="project://database/Assets/UI/MobilePhoneMessager/UserMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=f828ef024fae07f4593e7e23fd66f9a5&amp;type=3#UserMessage_UXML"/>
-    <Style src="project://database/Assets/UI/MobilePhoneMessager/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
-    <ui:Image name="Backgroud" source="project://database/Assets/UI/MobilePhoneMessager/Assets/BGMobile.png?fileID=2800000&amp;guid=ba94f072cfe51764c8ef8fbaa6a451bb&amp;type=3#BGMobile" scale-mode="StretchToFill" style="align-items: stretch; flex-direction: column; flex-grow: 0; width: 100%; height: 100%; flex-shrink: 0; aspect-ratio: auto; display: flex; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-        <ui:VisualElement name="ContenContainer" style="flex-grow: 1; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px;">
+    <ui:Template name="MobilePhoneBGPattern" src="project://database/Assets/UI/MobilePhoneMessager/Components/MobilePhoneBGPattern.uxml?fileID=9197481963319205126&amp;guid=f6d0585d92354e9489549f2232801648&amp;type=3#MobilePhoneBGPattern"/>
+    <ui:Template name="OptionButton" src="project://database/Assets/UI/MobilePhoneMessager/Components/OptionButton.uxml?fileID=9197481963319205126&amp;guid=1dbeaa513c43ff44591ba5498dcb1b1e&amp;type=3#OptionButton"/>
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
+    <ui:Image name="Backgroud" source="" scale-mode="ScaleAndCrop" uv="0,0,1,1" style="align-items: stretch; flex-direction: column; flex-grow: 0; width: 100%; height: 100%; flex-shrink: 0; aspect-ratio: auto; display: flex; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+        <ui:Image name="Image" source="project://database/Assets/UI/MobilePhoneMessager/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex" scale-mode="ScaleAndCrop" style="position: absolute; top: 0; left: 0; bottom: 0; right: 0; filter: blur(7.88);"/>
+        <ui:VisualElement name="ContenContainer" style="flex-grow: 1; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; background-color: rgba(0, 0, 0, 0.44);">
             <ui:VisualElement name="Header" style="flex-grow: 0; flex-direction: row; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; flex-shrink: 0; align-self: auto; justify-content: flex-start; padding-top: 0; padding-bottom: 16px; padding-right: 0; padding-left: 0;">
                 <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row; margin-left: 0; flex-shrink: 0; width: 385px; height: 90px; margin-top: 0; background-image: url(&quot;project://database/Assets/UI/MobilePhoneMessager/Assets/CharacterName.svg?fileID=7388822144124034973&amp;guid=e4520e4b44dad00449b4fb1d3eff7a56&amp;type=3#CharacterName&quot;); margin-bottom: 0; margin-right: 0; aspect-ratio: auto;">
-                    <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/RandomCatgirlForTests.jpg?fileID=2800000&amp;guid=ca0800ec67aeb86409cdc49876288b18&amp;type=3#RandomCatgirlForTests" scale-mode="ScaleAndCrop" uv="0.21,-0.03,0.55,1.66" name="Avatar" style="border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-top-left-radius: 100%; border-top-right-radius: 100%; border-bottom-right-radius: 100%; border-bottom-left-radius: 100%; border-left-color: rgb(134, 44, 41); border-right-color: rgb(134, 44, 41); border-top-color: rgb(134, 44, 41); border-bottom-color: rgb(134, 44, 41); width: auto; height: 100%; overflow: hidden; background-color: rgb(134, 44, 41); display: flex; aspect-ratio: 1; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px;"/>
+                    <ui:Instance template="Avatar" name="Avatar"/>
                     <ui:VisualElement name="ChapterAndNameHolder" style="flex-grow: 1; justify-content: flex-end;">
                         <ui:Label text="Глава 1.1" name="Label" style="white-space: nowrap; -unity-text-align: lower-right; color: rgb(134, 44, 41); font-size: 20%; flex-shrink: 0; width: 100%; height: auto; flex-direction: column; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 17px; padding-bottom: 3px; padding-left: 0;"/>
                         <ui:Label text="Сосочек" name="Label" style="white-space: nowrap; -unity-text-align: middle-right; color: rgb(134, 44, 41); font-size: 34px; height: initial; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0%; padding-right: 2%; padding-bottom: 2%; padding-left: 0%; width: 100%;"/>
@@ -32,69 +33,7 @@
                 <ui:Instance template="MobilePhoneBGPattern" style="position: absolute; top: 0; left: 0; bottom: 0; right: 0; display: flex; padding-bottom: 0; margin-bottom: 0; margin-right: 0; margin-left: 0; margin-top: 0;">
                     <ui:ScrollView class="ChatBoxContainer unity-scroll-view__content-container" style="flex-direction: column-reverse; scale: 1 -1; padding-bottom: 6px; margin-bottom: 0;">
                         <ui:VisualElement style="flex-grow: 1; scale: 1 -1; padding-bottom: 11px;">
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="VisualElement" style="flex-direction: row-reverse;">
-                                <ui:Instance template="UserMessage_UXML" class="UserMessage"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement style="flex-grow: 1;">
-                                <ui:Instance template="IncomeMessage_UXML" name="TemplateContainer" class="IncomeMessage" style="flex-direction: column;"/>
-                            </ui:VisualElement>
+                            <ui:Instance template="IncomeMessage_UXML"/>
                         </ui:VisualElement>
                     </ui:ScrollView>
                     <ui:VisualElement name="SeparatorLine" style="flex-grow: 0; flex-shrink: 0; height: 2px; background-image: none; padding-left: 0; padding-right: 0; background-color: rgb(134, 44, 41); margin-left: 70px; margin-right: 50px;"/>
