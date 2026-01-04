@@ -65,3 +65,7 @@
 .ButtonHandler > * {
     flex-basis: 50%;
 }
+
+.Messages > * {
+    margin-top: 20px;
+}

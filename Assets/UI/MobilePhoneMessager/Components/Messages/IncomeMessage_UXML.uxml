@@ -3,7 +3,7 @@
     <ui:Template name="IncomeMessage_BG" src="project://database/Assets/UI/MobilePhoneMessager/Components/IncomeMessage_BG.uxml?fileID=9197481963319205126&amp;guid=9b6b0244c9ddfd147ac2c90f867f2aef&amp;type=3#IncomeMessage_BG"/>
     <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Avatar.uss?fileID=7433441132597879392&amp;guid=95342f8c7482c6d44af095985aae99a8&amp;type=3#Avatar"/>
     <Style src="project://database/Assets/Message.uss?fileID=7433441132597879392&amp;guid=b28efd24ad5a98f458680fe4d2e4112e&amp;type=3#Message"/>
-    <ui:VisualElement name="VisualElement" style="flex-grow: 0; min-width: 546px; min-height: 80px; width: 70%; height: auto;">
+    <ui:VisualElement name="VisualElement" style="flex-grow: 0; min-width: 546px; min-height: 80px; width: 70%; height: auto; margin-top: 0;">
         <ui:Instance template="IncomeMessage_BG" name="IncomeMessage_BG" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"/>
         <ui:Instance template="Avatar" name="TemplateContainer" class="message"/>
         <ui:Label text="Сосалка" name="Name" style="position: absolute; top: 4px; right: 2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 112px; -unity-text-align: upper-right; white-space: nowrap; text-overflow: ellipsis; display: flex; overflow: hidden;"/>

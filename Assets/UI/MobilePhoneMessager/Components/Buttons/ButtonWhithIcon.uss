@@ -1,0 +1,33 @@
+:root {
+}
+
+.Icon {
+    width: 100%;
+    height: 100%;
+    padding-top: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
+    padding-left: 2px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+}
+
+.Button {
+    width: 64px;
+    height: 64px;
+    background-color: rgb(134, 44, 41);
+    border-left-color: rgb(134, 44, 41);
+    border-right-color: rgb(134, 44, 41);
+    border-top-color: rgb(134, 44, 41);
+    border-bottom-color: rgb(134, 44, 41);
+    border-top-left-radius: 5%;
+    border-top-right-radius: 5%;
+    border-bottom-right-radius: 5%;
+    border-bottom-left-radius: 5%;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
