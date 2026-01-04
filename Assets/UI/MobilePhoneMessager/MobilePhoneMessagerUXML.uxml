@@ -31,14 +31,14 @@
             </ui:VisualElement>
             <ui:VisualElement name="MainContainer" style="flex-grow: 1; flex-shrink: 0; display: flex; padding-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;">
                 <ui:Instance template="MobilePhoneBGPattern" style="position: absolute; top: 0; left: 0; bottom: 0; right: 0; display: flex; padding-bottom: 0; margin-bottom: 0; margin-right: 0; margin-left: 0; margin-top: 0;">
-                    <ui:ScrollView class="ChatBoxContainer unity-scroll-view__content-container" style="flex-direction: column-reverse; scale: 1 -1; padding-bottom: 6px; margin-bottom: 0;">
+                    <ui:ScrollView class="ChatBoxContainer unity-scroll-view__content-container" style="flex-direction: column-reverse; scale: 1 -1; padding-bottom: 6px; margin-bottom: 0; height: 78%;">
                         <ui:VisualElement style="flex-grow: 1; scale: 1 -1; padding-bottom: 11px;">
                             <ui:Instance template="IncomeMessage_UXML"/>
                         </ui:VisualElement>
                     </ui:ScrollView>
                     <ui:VisualElement name="SeparatorLine" style="flex-grow: 0; flex-shrink: 0; height: 2px; background-image: none; padding-left: 0; padding-right: 0; background-color: rgb(134, 44, 41); margin-left: 70px; margin-right: 50px;"/>
-                    <ui:VisualElement name="OptionContainer" style="flex-grow: 0; height: 15%; flex-shrink: 0; padding-top: 0; margin-left: 21px; margin-right: 19px; padding-left: 27px; padding-right: 30px; flex-direction: row; align-items: center; justify-content: space-between;">
-                        <ui:VisualElement style="flex-grow: 1; justify-content: center; align-self: center; align-items: center; flex-wrap: wrap; align-content: stretch; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 20px;">
+                    <ui:VisualElement name="OptionContainer" style="flex-grow: 1; height: auto; flex-shrink: 1; padding-top: 0; margin-left: 0; margin-right: 0; padding-left: 67px; padding-right: 49px; flex-direction: row; align-items: center; justify-content: space-between;">
+                        <ui:VisualElement class="ButtonHandler">
                             <ui:Instance template="OptionButton" name="OptionButton"/>
                             <ui:Instance template="OptionButton" name="OptionButton"/>
                             <ui:Instance template="OptionButton" name="OptionButton"/>

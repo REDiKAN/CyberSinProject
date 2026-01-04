@@ -43,3 +43,25 @@
     margin-top: 0;
     margin-bottom: 0;
 }
+
+.ButtonHandler {
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-self: flex-start;
+    align-items: stretch;
+    flex-wrap: wrap;
+    align-content: stretch;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 20px;
+    display: flex;
+    overflow: visible;
+    visibility: visible;
+    flex-direction: column;
+}
+
+.ButtonHandler > * {
+    flex-basis: 50%;
+}
