@@ -11,3 +11,24 @@
     padding-bottom: 8px;
     padding-top: 8px;
 }
+
+.AvatarCustomElement Image {
+    border-left-color: rgb(184, 73, 47);
+    border-right-color: rgb(184, 73, 47);
+    border-top-color: rgb(184, 73, 47);
+    border-bottom-color: rgb(184, 73, 47);
+    width: 32px;
+    height: auto;
+    margin-top: 1px;
+    margin-right: 1px;
+    margin-bottom: 1px;
+    margin-left: 1px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}

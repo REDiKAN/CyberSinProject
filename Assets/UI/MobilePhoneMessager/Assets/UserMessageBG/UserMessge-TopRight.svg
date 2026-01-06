@@ -1,0 +1,5 @@
+<svg viewBox="0 0 175 56" xmlns="http://www.w3.org/2000/svg" width="175" height="56" fill="none">
+	<rect id="UserMessge-TopRight-Background" width="175" height="56" x="0" y="0" />
+	<path id="UserMessge-TopRight-Contour" d="M0 1L14.5 1L53 30L174 30L174 56" stroke="#6A2030" stroke-width="2" />
+	<path id="UserMessge-TopRight-Fill" d="M175 0L23 0L54.6395 24L175 24L175 0Z" fill="#6A2030" />
+</svg>
