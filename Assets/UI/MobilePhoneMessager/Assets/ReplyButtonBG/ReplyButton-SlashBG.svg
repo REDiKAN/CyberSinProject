@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none">
+	<rect id="SlashBG" width="22" height="22" x="0" y="0"/>
+	<path id="Vector7" d="M4,2 L0,2 L0,22 L22,22 L22,11 L20,11 L4,2 Z" fill="#1D1D1D" fill-rule="evenodd"/>
+</svg>

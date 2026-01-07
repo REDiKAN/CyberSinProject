@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none">
+	<rect id="CornerTriangle" width="22" height="22" x="0" y="0" fill="none"/>
+	<path id="Vector4" d="M4,16.5 L4,4 L16,4 L4,16.5 Z" fill="#862C29" fill-rule="evenodd"/>
+	<path id="Vector5" d="M0,0 L0,22 L2,22 L2,2 L22,2 L22,0 L0,0 Z" fill="#862C29" fill-rule="evenodd"/>
+</svg>
