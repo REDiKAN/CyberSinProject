@@ -14,23 +14,13 @@
 }
 
 .ChatBoxContainer {
-    flex-grow: 0;
-    flex-shrink: 0;
-    height: 84.5%;
     padding-right: 54px;
     padding-left: 70px;
     padding-bottom: 19px;
     padding-top: 5px;
-    flex-direction: column-reverse;
 }
 
-.unity-scroll-view__content-viewport {
-    flex-direction: column-reverse;
-    padding-top: 5px;
-    padding-right: 5px;
-    padding-bottom: 5px;
-    padding-left: 5px;
-}
+
 
 .header-Buttons > * {
     margin-left: 16px;
@@ -63,4 +53,39 @@
 
 .ButtonHandler > * {
     flex-basis: 50%;
+}
+
+.OptionButton > * {
+    padding-top: 32px;
+}
+
+#BottomPart {
+    flex-basis: 49px;
+    flex-grow: 0;
+    transition-property: flex-basis;
+    transition-duration: 0.4s;
+    overflow: hidden;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+#BottomPart:hover {
+    flex-basis: 705px;
+    flex-grow: 0;
+}
+
+#BottomPart > #OptionContainer {
+    padding-top: 0;
+    margin-top: 32px;
+}
+
+#BottomPart:hover > #OptionContainer {
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
 }
