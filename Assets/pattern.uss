@@ -1,11 +1,6 @@
 :root {
 }
 
-.patternParams {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/BGPatternAsset/TopLeft.svg?fileID=7388822144124034973&guid=1eb99077ad398cb4dbc0fe878334767d&type=3#TopLeft");
-    width: 30px;
-    height: 122px;
-}
 
- > * {
-}
+
+

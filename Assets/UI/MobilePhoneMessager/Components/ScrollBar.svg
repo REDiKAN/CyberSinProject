@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24" height="230" viewBox="0 0 24 230" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <!-- Scroll Bar Track - Background -->
+    <path
+        id="ScrollBar_Track"
+        d="M0.5 228.924L23.5 210.383L23.5 0.924133L0.500004 15.9571L0.5 228.924Z"
+        fill="#1D1D1D"
+        fill-rule="evenodd"
+    />
+    
+    <!-- Scroll Bar Border/Highlight -->
+    <path
+        id="ScrollBar_Border"
+        d="M0.5 228.924L0.500004 15.9571L23.5 0.924133L23.5 210.383L0.5 228.924Z"
+        fill="none"
+        stroke="#862C29"
+        stroke-width="1"
+    />
+</svg>
