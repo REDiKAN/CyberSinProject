@@ -21,6 +21,7 @@ public class ChatUIController : MonoBehaviour
     private void OnMouseDown(MouseDownEvent evt)
     {
         _contentContainer.ToggleInClassList("UserMessageSelect");
+        Debug.Log("Клик");
     }
 
     private void OnDestroy()

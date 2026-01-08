@@ -275,6 +275,7 @@ GameObject:
   - component: {fileID: 1814901144}
   - component: {fileID: 1814901143}
   - component: {fileID: 1814901145}
+  - component: {fileID: 1814901146}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -337,6 +338,18 @@ MonoBehaviour:
   inertiaDrag: 5
   elasticityStrength: 15
   elasticityDrag: 5
+--- !u!114 &1814901146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814901142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
 --- !u!1 &2032274324
 GameObject:
   m_ObjectHideFlags: 0
