@@ -1,6 +1,4 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/ButtonWhithIcon.uss?fileID=7433441132597879392&amp;guid=cfcdcd275e0bc3941a5face89be9e6e6&amp;type=3#ButtonWhithIcon"/>
-    <ui:Button text="" class="Bytton Button">
-        <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoGearGray.svg?fileID=7388822144124034973&amp;guid=3965bb2c2175a6e4f87426d6a7f9c876&amp;type=3#IcoGearGray" name="ButtonImage" class="Icon"/>
-    </ui:Button>
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/OptionButton/ButtonWhithIcon.uss?fileID=7433441132597879392&amp;guid=cfcdcd275e0bc3941a5face89be9e6e6&amp;type=3#ButtonWhithIcon"/>
+    <ui:Button text="" class="icon-button Button"/>
 </ui:UXML>

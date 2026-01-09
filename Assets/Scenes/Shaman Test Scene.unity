@@ -350,6 +350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
+  maxMessages: 2
 --- !u!1 &2032274324
 GameObject:
   m_ObjectHideFlags: 0

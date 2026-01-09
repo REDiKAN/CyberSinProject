@@ -1,11 +1,11 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="ButtonWhithIcon" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ButtonWhithIcon.uxml?fileID=9197481963319205126&amp;guid=22f8780272186d84484292c8a946229a&amp;type=3#ButtonWhithIcon"/>
+    <ui:Template name="ButtonWhithIcon" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/OptionButton/ButtonWhithIcon.uxml?fileID=9197481963319205126&amp;guid=22f8780272186d84484292c8a946229a&amp;type=3#ButtonWhithIcon"/>
     <ui:Template name="MobilePhoneBGPattern" src="project://database/Assets/UI/MobilePhoneMessager/Components/MessagerUI/MobilePhoneBGPattern.uxml?fileID=9197481963319205126&amp;guid=f6d0585d92354e9489549f2232801648&amp;type=3#MobilePhoneBGPattern"/>
     <ui:Template name="OptionButton" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ReplyButton.uxml?fileID=9197481963319205126&amp;guid=1dbeaa513c43ff44591ba5498dcb1b1e&amp;type=3#ReplyButton"/>
     <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
     <ui:Image name="EmptyBackgroud" class="EmptyBackgroud">
         <ui:Image name="VideoBG" source="project://database/Assets/UI/MobilePhoneMessager/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="VideoBG"/>
-        <ui:VisualElement name="ContentContainer" class="UserMessageSelect ContentContainer">
+        <ui:VisualElement name="ContentContainer" class="ContentContainer" style="height: 100%;">
             <ui:VisualElement name="Header" class="Header">
                 <ui:VisualElement name="HeaderBar" class="HeaderBar">
                     <MobilePhoneMessager.Components.AvatarCustomElement name="AvatarCustomElement" uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Avatar/Avatar.uxml?fileID=9197481963319205126&amp;guid=f70e3a8084ffbd94b9d7096eb7ec5468&amp;type=3#Avatar" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar"/>
@@ -15,41 +15,29 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="Buttons" class="header-Buttons" style="flex-grow: 1; flex-direction: row-reverse; justify-content: flex-start; align-items: center; align-self: stretch;">
-                    <ui:Instance template="ButtonWhithIcon" name="ButtonWhithIcon"/>
+                    <ui:Instance template="ButtonWhithIcon" class="ButtonSettigs"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
-                    <ui:Instance template="ButtonWhithIcon" name="ButtonWhithIcon"/>
+                    <ui:Instance template="ButtonWhithIcon"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
-                    <ui:Instance template="ButtonWhithIcon" name="ButtonWhithIcon"/>
+                    <ui:Instance template="ButtonWhithIcon" class="ButtonStats"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="MainContainer">
-                <ui:Instance template="MobilePhoneBGPattern" name="BG" picking-mode="Ignore" enabled="true" class="BG"/>
-                <ui:VisualElement name="ChatUI" class="ChatBoxContainer">
+                <ui:Instance template="MobilePhoneBGPattern" name="BG" picking-mode="Position" enabled="true" class="BG"/>
+                <ui:VisualElement name="ChatUI" style="height: 100%;">
                     <ui:ScrollView name="ChatMessagesSrollView" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" mouse-wheel-scroll-size="-18" class="ChatMessagesSrollView">
                         <ui:VisualElement name="MessageHandler" class="Messages MessageHandler">
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
-                            <MessageCustomElement uxml-file="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessage_UXML.uxml?fileID=9197481963319205126&amp;guid=10e49d0426d388145b9f499865075dbd&amp;type=3#IncomeMessage_UXML" message-text="Привет" avatar-sprite="project://database/Assets/Resources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar" name="Сосочек" class="IncomeMessage"/>
+                            <UI.MobilePhoneMessager.Components.Messages.IncomeMessage/>
                         </ui:VisualElement>
                     </ui:ScrollView>
-                </ui:VisualElement>
-                <ui:VisualElement name="BottomPart">
-                    <ui:VisualElement name="SeparatorLine" class="SeparatorLine"/>
-                    <ui:VisualElement name="OptionContainer" class="OptionButton OptionContainer">
-                        <ui:Instance template="OptionButton" name="OptionButton"/>
-                        <ui:Instance template="OptionButton" name="OptionButton"/>
-                        <ui:Instance template="OptionButton" name="OptionButton"/>
-                        <ui:Instance template="OptionButton" name="OptionButton"/>
+                    <ui:VisualElement name="BottomPart">
+                        <ui:VisualElement name="SeparatorLine" class="SeparatorLine"/>
+                        <ui:VisualElement name="OptionContainer" class="OptionButton OptionContainer">
+                            <ui:Instance template="OptionButton" name="OptionButton"/>
+                            <ui:Instance template="OptionButton" name="OptionButton"/>
+                            <ui:Instance template="OptionButton" name="OptionButton"/>
+                            <ui:Instance template="OptionButton" name="OptionButton"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

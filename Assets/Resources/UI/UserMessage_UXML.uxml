@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="UserMessage_BG" src="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/UserMessage_BG.uxml?fileID=9197481963319205126&amp;guid=7af022e0b99c96c44bf563395da7c62f&amp;type=3#UserMessage_BG"/>
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Avatar/Avatar.uss?fileID=7433441132597879392&amp;guid=95342f8c7482c6d44af095985aae99a8&amp;type=3#Avatar"/>
+    <Style src="project://database/Assets/Message.uss?fileID=7433441132597879392&amp;guid=b28efd24ad5a98f458680fe4d2e4112e&amp;type=3#Message"/>
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
+    <ui:VisualElement name="VisualElement" class="IncomeMessage" style="flex-grow: 0; min-width: 546px; min-height: 80px; width: 70%; height: auto; margin-top: 0;">
+        <ui:Instance template="UserMessage_BG" name="TemplateContainer" style="width: 100%; height: 100%; position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
+        <ui:Label text="Игрок" name="Name" style="position: absolute; top: 4px; right: 4px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 112px; -unity-text-align: upper-right; white-space: nowrap; text-overflow: ellipsis; display: flex; overflow: hidden;"/>
+        <ui:Label text="Пенсил" name="MessageText" class="text" style="padding-top: 12px; padding-bottom: 8px; margin-bottom: 36px; overflow: visible; visibility: visible; padding-right: 18px; padding-left: 18px; -unity-text-align: upper-left; color: rgb(184, 73, 47); height: 28px; font-size: 16px;"/>
+    </ui:VisualElement>
+</ui:UXML>

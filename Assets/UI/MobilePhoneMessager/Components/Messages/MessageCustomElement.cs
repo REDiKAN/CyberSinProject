@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 [UxmlElement]
 public partial class MessageCustomElement : VisualElement
 {
+    protected virtual string MESSAGE_TEMPLATE_PATH { get; } = "UI/IncomeMessage_UXML";
     private Label _messageLabel;
     private Label _nameLabel;
     private AvatarCustomElement _avatarElement;
@@ -30,15 +31,13 @@ public partial class MessageCustomElement : VisualElement
             return _uxmlFile;
         }
     }
-    
-    public MessageCustomElement() { }
-    
-    public MessageCustomElement(VisualTreeAsset uxmlFile)
+
+    public MessageCustomElement()
     {
-        LoadTemplate(uxmlFile);
+        LoadTemplate(Resources.Load<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH));
     }
     
-    public void LoadTemplate(VisualTreeAsset uxmlFile)
+    public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
     {
         // Очищаем предыдущее содержимое перед новым клонированием
         if (_isTemplateLoaded)
@@ -75,6 +74,7 @@ public partial class MessageCustomElement : VisualElement
     {
         set 
         {
+            _messageText = value;
             if (_messageLabel == null) return;
             _messageLabel.text = value;
         }
@@ -84,6 +84,8 @@ public partial class MessageCustomElement : VisualElement
             return _messageLabel.text;
         }
     }
+    
+    private string _messageText;
     
     [UxmlAttribute]
     public string Name
