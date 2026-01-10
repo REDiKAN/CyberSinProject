@@ -1,0 +1,28 @@
+:root {
+}
+
+Button {
+    background-color: rgba(56, 56, 56, 0);
+    border-left-color: rgb(134, 44, 41);
+    border-right-color: rgb(134, 44, 41);
+    border-top-color: rgb(134, 44, 41);
+    border-bottom-color: rgb(134, 44, 41);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    width: 50%;
+    height: 10%;
+    color: rgb(134, 44, 41);
+    -unity-font-style: bold;
+    transition-property: background-color;
+    transition-duration: 0.4s;
+}
+
+Button:hover {
+    background-color: rgba(134, 44, 41, 0.13);
+}
