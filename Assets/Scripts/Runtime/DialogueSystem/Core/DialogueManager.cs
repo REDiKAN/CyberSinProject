@@ -1,13 +1,10 @@
-﻿// Assets/Scripts/DialogueManager.cs
-
-using UnityEngine;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine.UI;
+﻿using System.Collections.Generic;
 using UnityEngine.Events;
-using System;
 using System.Collections;
+using UnityEngine.UI;
 using DialogueSystem;
+using UnityEngine;
+using System.Linq;
 
 /// <summary>
 /// Управляет выполнением диалогов в реальном времени
@@ -17,10 +14,11 @@ public class DialogueManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private ChatPanel chatPanel;
     [SerializeField] private OptionPanel optionPanel;
-    [SerializeField] private Button _continueButton; // Кнопка продолжения диалога
+    [SerializeField] private Button _continueButton;
+    [SerializeField] private TimerDisplayController _timerDisplayController;
 
     [Header("Dialogue Settings")]
-    [SerializeField] private float messageDelay = 0.5f; // Задержка между сообщениями
+    [SerializeField] private float messageDelay = 0.5f;
     [SerializeField] private DialogueContainer currentDialogue;
 
     private object currentNode;
@@ -28,7 +26,6 @@ public class DialogueManager : MonoBehaviour
     private Dictionary<string, string> stringVariables = new Dictionary<string, string>();
     private List<object> visitedNodes = new List<object>();
     private readonly System.Random random = new System.Random();
-    [SerializeField] private TimerDisplayController _timerDisplayController;
 
     private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
 
@@ -41,6 +38,10 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
     private int currentChatIndex = 0;
 
+    [Header("Events")]
+    [SerializeField] private UnityEvent startDialogueEvent;
+    [SerializeField] private UnityEvent endDialogueEvent;
+
     [System.Serializable]
     public class ChatConfiguration
     {
@@ -48,6 +49,7 @@ public class DialogueManager : MonoBehaviour
     }
     private void Awake()
     {
+
         // Гарантируем создание CharacterManager при запуске
         if (CharacterManager.Instance == null)
         {
@@ -133,7 +135,6 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = dialogueContainer;
         ResetVariables();
         visitedNodes.Clear();
-
         // Сохраняем исходные состояния всех персонажей перед запуском диалога
         SaveOriginalCharacterStates();
 
@@ -146,8 +147,13 @@ public class DialogueManager : MonoBehaviour
         {
             stringVariables[prop.PropertyName] = prop.StringValue;
         }
+
         // Начинаем диалог с EntryNode
         currentNode = currentDialogue.EntryNodeData;
+
+        // ВЫЗОВ СОБЫТИЯ ЗАПУСКА ДИАЛОГА
+        startDialogueEvent?.Invoke();
+
         ProcessNextNode();
     }
     private void SwitchChat(int targetChatIndex)
@@ -185,9 +191,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         if (!newConfig.chatHandler.ValidateSetup())
-        {
             Debug.LogWarning($"ChatHandler at index {targetChatIndex} has invalid setup but will continue.");
-        }
 
         newConfig.chatHandler.SetActive(true);
 
@@ -213,34 +217,40 @@ public class DialogueManager : MonoBehaviour
         if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
         {
             var chatConfig = chatConfigurations[currentChatIndex];
+
             if (chatConfig != null && chatConfig.chatHandler != null)
             {
                 var chatHandler = chatConfig.chatHandler;
-                if (chatHandler.iconChatPanel != null)
-                {
-                    // Загружаем спрайт из Resources
-                    if (!string.IsNullOrEmpty(nodeData.IconSpritePath))
-                    {
-                        // Убираем возможные расширения в пути
-                        string cleanPath = nodeData.IconSpritePath;
-                        if (cleanPath.EndsWith(".sprite"))
-                            cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
 
-                        var sprite = Resources.Load<Sprite>(cleanPath);
-                        if (sprite != null)
+                // ПРОВЕРКА: Используется ли иконка в этом хандлере?
+                if (chatHandler.useIconPanel)
+                {
+                    if (chatHandler.iconChatPanel != null)
+                    {
+                        // Загружаем спрайт из Resources
+                        if (!string.IsNullOrEmpty(nodeData.IconSpritePath))
                         {
-                            chatHandler.iconChatPanel.sprite = sprite;
-                        }
-                        else
-                        {
-                            Debug.LogWarning($"Sprite not found in Resources for path: {cleanPath}. " +
-                                $"Make sure the sprite is in Assets/Resources folder with correct path.");
+                            // Убираем возможные расширения в пути
+                            string cleanPath = nodeData.IconSpritePath;
+                            if (cleanPath.EndsWith(".sprite"))
+                                cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+
+                            var sprite = Resources.Load<Sprite>(cleanPath);
+                            if (sprite != null)
+                            {
+                                chatHandler.iconChatPanel.sprite = sprite;
+                            }
+                            else
+                            {
+                                Debug.LogWarning($"Sprite not found in Resources for path: {cleanPath}. " +
+                                    $"Make sure the sprite is in Assets/Resources folder with correct path.");
+                            }
                         }
                     }
-                }
-                else
-                {
-                    Debug.LogWarning("iconChatPanel is null in active ChatHandler");
+                    else
+                    {
+                        Debug.LogWarning("Icon Chat Panel is not assigned, but 'Use Icon Panel' is enabled.", chatHandler);
+                    }
                 }
             }
             else
@@ -253,7 +263,7 @@ public class DialogueManager : MonoBehaviour
             Debug.LogWarning($"Invalid chat index: {currentChatIndex}");
         }
 
-        // Переходим к следующему узлу
+        // Всегда переходим к следующему узлу, даже если иконка не была обновлена
         GoToNextNode(nodeData.Guid);
     }
 
@@ -266,14 +276,19 @@ public class DialogueManager : MonoBehaviour
             if (chatConfig != null && chatConfig.chatHandler != null)
             {
                 var chatHandler = chatConfig.chatHandler;
-                if (chatHandler.nameChatPanel != null)
+
+                // ПРОВЕРКА: Используется ли название в этом хандлере?
+                if (chatHandler.useNamePanel)
                 {
-                    // Устанавливаем новое название
-                    chatHandler.nameChatPanel.text = nodeData.NewChatName;
-                }
-                else
-                {
-                    Debug.LogWarning("nameChatPanel is null in active ChatHandler");
+                    if (chatHandler.nameChatPanel != null)
+                    {
+                        // Устанавливаем новое название
+                        chatHandler.nameChatPanel.text = nodeData.NewChatName;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Name Chat Panel is not assigned, but 'Use Name Panel' is enabled.", chatHandler);
+                    }
                 }
             }
             else
@@ -286,7 +301,7 @@ public class DialogueManager : MonoBehaviour
             Debug.LogWarning($"Invalid chat index: {currentChatIndex}");
         }
 
-        // Переходим к следующему узлу
+        // Всегда переходим к следующему узлу, даже если название не было обновлено
         GoToNextNode(nodeData.Guid);
     }
 
@@ -651,7 +666,6 @@ public class DialogueManager : MonoBehaviour
         };
 
         chatPanel.AddMessage(message, MessageTypeDialogue.Speech);
-        chatPanel.ForceScrollToBottom();
 
         // Если персонаж требует нажатия кнопки для продолжения
         if (speaker != null && speaker.RequireButtonPressForMessages)
@@ -782,7 +796,6 @@ public class DialogueManager : MonoBehaviour
         };
 
         chatPanel.AddMessage(message, MessageTypeDialogue.Speech);
-        chatPanel.ForceScrollToBottom();
 
         // Если персонаж требует нажатия кнопки для продолжения
         if (speaker.RequireButtonPressForMessages)
@@ -906,7 +919,6 @@ public class DialogueManager : MonoBehaviour
         };
 
         chatPanel.AddMessage(message, MessageTypeDialogue.SpeechImage);
-        chatPanel.ForceScrollToBottom();
 
         // Если персонаж требует нажатия кнопки для продолжения
         if (speaker.RequireButtonPressForMessages)
@@ -1364,9 +1376,7 @@ public class DialogueManager : MonoBehaviour
             Type = SenderType.System,
             Text = "Диалог завершен"
         };
-
         chatPanel.AddMessage(message, MessageTypeDialogue.System);
-        chatPanel.ForceScrollToBottom();
 
         // Если указан следующий диалог, запускаем его
         if (!string.IsNullOrEmpty(endNode.NextDialogueName))
@@ -1379,14 +1389,21 @@ public class DialogueManager : MonoBehaviour
             else
             {
                 Debug.LogError($"Диалог {endNode.NextDialogueName} не найден в ресурсах");
+                // Явное завершение текущего диалога при ошибке
+                currentNode = null;
+                endDialogueEvent?.Invoke();
             }
         }
         else
         {
             // Завершаем текущий диалог
             currentNode = null;
+
+            // ВЫЗОВ СОБЫТИЯ ЗАВЕРШЕНИЯ ДИАЛОГА
+            endDialogueEvent?.Invoke();
         }
     }
+
 
     /// <summary>
     /// Обработка выбора опции игроком с задержкой перед следующим сообщением
@@ -1499,11 +1516,13 @@ public class DialogueManager : MonoBehaviour
     {
         // Восстанавливаем исходные состояния персонажей
         RestoreOriginalCharacterStates();
-
         currentDialogue = null;
         currentNode = null;
         visitedNodes.Clear();
         ResetVariables();
+
+        // ВЫЗОВ СОБЫТИЯ ЗАВЕРШЕНИЯ ДИАЛОГА ПРИ СБРОСЕ
+        endDialogueEvent?.Invoke();
     }
 
     private void RestoreOriginalCharacterStates()
@@ -1657,6 +1676,11 @@ public class DialogueManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        // Гарантируем вызов события завершения при уничтожении объекта
+        if (currentNode != null)
+        {
+            endDialogueEvent?.Invoke();
+        }
         RestoreOriginalCharacterStates();
     }
 }

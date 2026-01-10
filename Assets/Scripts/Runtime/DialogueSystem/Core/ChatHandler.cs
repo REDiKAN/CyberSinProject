@@ -1,6 +1,6 @@
-using TMPro;
-using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine;
+using TMPro;
 
 /// <summary>
 /// Центральный обработчик чата, объединяющий все компоненты интерфейса
@@ -12,8 +12,17 @@ public class ChatHandler : MonoBehaviour
     public OptionPanel optionPanel;
     public TimerDisplayController timerDisplayController;
 
+    [Header("Optional UI Elements Settings")]
+    [Tooltip("If disabled, the 'Change Chat Name' node will be ignored for this handler.")]
+    public bool useNamePanel = true;
+
+    [Tooltip("If disabled, the 'Change Chat Icon' node will be ignored for this handler.")]
+    public bool useIconPanel = true;
+
     [Header("Дополнительные настройки")]
     public bool isActiveByDefault = true;
+
+    [Range(0, 1)]
     public float fadeDuration = 0.2f;
 
     public TMP_Text nameChatPanel;
@@ -76,3 +85,4 @@ public class ChatHandler : MonoBehaviour
         return isValid;
     }
 }
+
