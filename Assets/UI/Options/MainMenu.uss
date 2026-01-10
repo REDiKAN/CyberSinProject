@@ -26,3 +26,11 @@ Button {
 Button:hover {
     background-color: rgba(134, 44, 41, 0.13);
 }
+
+#Line {
+    flex-grow: 1;
+    background-color: rgb(134, 44, 41);
+    flex-shrink: 1;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
