@@ -52,7 +52,7 @@ namespace UI.MobilePhoneMessager
         
         [Header("Default Message Settings")]
         [SerializeField] private string _defaultIncomeSenderName = "Отправитель";
-        [SerializeField] private string _defaultUserSenderName = "Вы";
+        [SerializeField] private string _defaultUserSenderName = "Пользователь";
         [SerializeField] private Sprite _defaultAvatar;
         
         // ================================
@@ -383,22 +383,17 @@ namespace UI.MobilePhoneMessager
         
         private IEnumerator ShowOptionsRoutine(string[] options)
         {
-            Debug.Log($"[Debug] ShowOptionsRoutine вызван, опций: {options.Length}");
-            Debug.Log($"[Debug] _optionContainer = {_optionContainer}");
-    
             // Создаём новые кнопки с перегрузкой, принимающей индекс
             for (int i = 0; i < options.Length; i++)
             {
                 int index = i;
-                Debug.Log($"[Debug] Создаём кнопку: {options[i]}");
                 CreateOptionButton(options[i], () =>
                 {
                     HideOptionsPanel();
                     OnOptionSelected?.Invoke(index, options[index]);
                 });
             }
-    
-            Debug.Log($"[Debug] Вызываем ShowOptionsPanel, _contentContainer = {_contentContainer}");
+            
             ShowOptionsPanel();
             OnOptionsShown?.Invoke();
     
@@ -487,7 +482,6 @@ namespace UI.MobilePhoneMessager
         /// </summary>
         private OptionButton CreateOptionButton(string buttonText, System.Action onClick)
         {
-            Debug.Log($"[Debug] CreateOptionButton: {buttonText}");
             var button = new OptionButton
             {
                 ButtonText = buttonText
@@ -495,8 +489,6 @@ namespace UI.MobilePhoneMessager
     
             button.OnClick += onClick;
             _optionContainer.Add(button);
-    
-            Debug.Log($"[Debug] Кнопка добавлена в контейнер, _optionContainer.childCount = {_optionContainer.childCount}");
     
             return button;
         }
