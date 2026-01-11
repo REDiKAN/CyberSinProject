@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Notify/Notyfy.uss?fileID=7433441132597879392&amp;guid=2256e30b4e093794fb43e8e49d4f4287&amp;type=3#Notyfy"/>
+    <ui:VisualElement style="flex-grow: 1; position: absolute; right: 0; bottom: 0;"/>
+</ui:UXML>
