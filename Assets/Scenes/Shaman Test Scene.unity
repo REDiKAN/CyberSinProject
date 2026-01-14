@@ -709,7 +709,8 @@ MonoBehaviour:
   currentDialogue: {fileID: 11400000, guid: e4bfcb4ebcb74a241841e8b323409001, type: 2}
   chatUIController: {fileID: 1814901146}
   defaultMessageDelay: 0.2
-  optionsDelay: 5
+  perCharacterMs: 50
+  optionsDelay: 3
   showWaitingAnimation: 1
   chatConfigurations:
   - chatHandler: {fileID: 294838450}

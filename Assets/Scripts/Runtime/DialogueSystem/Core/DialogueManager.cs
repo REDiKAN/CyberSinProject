@@ -23,13 +23,10 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private ChatUIController chatUIController;
 
     [Header("Дополнительные настройки")]
-    [SerializeField] private float defaultMessageDelay = 0.5f;
-
-    [Header("Настройки задержки опций")]
-    [Tooltip("Задержка перед показом вариантов выбора (в секундах)")]
-    [SerializeField] private float optionsDelay = 0.3f;
-    [Tooltip("Показывать анимацию ожидания перед появлением опций")]
-    [SerializeField] private bool showWaitingAnimation = true;
+    [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
+    [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
+    [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f; //Delay before displaying the selection options (in seconds)
+    [SerializeField] private bool showWaitingAnimation = true; // Show animation of waiting before options appear
 
     [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
 
@@ -161,6 +158,27 @@ public class DialogueManager : MonoBehaviour
         chatUIController.ClearAllMessages();
 
         ProcessNextNode();
+    }
+
+    /// <summary>
+    /// Рассчитывает задержку перед отправкой сообщения на основе количества символов
+    /// </summary>
+    /// <param name="messageText">Текст сообщения</param>
+    /// <returns>Задержка в секундах</returns>
+    private int CalculateMessageDelay(string messageText)
+    {
+        if (string.IsNullOrEmpty(messageText))
+            return (int)(defaultMessageDelay * 1000);
+
+        // 50 миллисекунд на символ
+        float charDelay = messageText.Length * 50f;
+
+        // Общая задержка в миллисекундах
+        float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
+
+        // Ограничение: максимум 5 секунд = 5000 миллисекунд
+        const float maxDelayMs = 5000f;
+        return (int)Mathf.Min(totalDelayMs, maxDelayMs);
     }
 
     /// <summary>
@@ -648,8 +666,12 @@ public class DialogueManager : MonoBehaviour
         string messageText = speechNode.DialogueText;
         Sprite avatar = speaker.Icon;
 
+        int daleyMs = 1000 + CalculateMessageDelay(messageText);
+
         // Отправляем сообщение через ChatUIController
-        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar);
+        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, daleyMs);
+
+        Debug.Log(daleyMs);
 
         ProcessOptionsAfterSpeechNode(speechNode);
     }

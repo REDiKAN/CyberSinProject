@@ -1,10 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UI.MobilePhoneMessager.Components.Buttons;
 using UI.MobilePhoneMessager.Components.Messages;
-using UnityEngine;
+using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine.UIElements;
+using System.Collections;
+using UnityEngine;
+using System;
 
 namespace UI.MobilePhoneMessager
 {
@@ -13,19 +12,8 @@ namespace UI.MobilePhoneMessager
     /// Предоставляет API для управления сообщениями, опциями и диалоговыми сценариями.
     /// </summary>
     public class ChatUIController : MonoBehaviour
-    {
-        // ================================
-        // Синглтон
-        // ================================
-        
-        /// <summary>
-        /// Единственный экземпляр контроллера для глобального доступа.
-        /// </summary>
-        public static ChatUIController Instance { get; private set; }
-        
-        // ================================
-        // Конфигурация задержек
-        // ================================
+    {        
+        public static ChatUIController Instance { get; private set; } 
         
         [Header("Задержки")]
         [Tooltip("Задержка между сообщениями в секундах.")]
@@ -42,23 +30,20 @@ namespace UI.MobilePhoneMessager
         
         [Tooltip("Задержка перед появлением сообщения пользователя.")]
         [SerializeField] private float _userMessageDelay = 0.3f;
-        
-        // ================================
-        // Настройки чата
-        // ================================
+
+        [Space(20)]
+        [Header("Настройки чата")]
         
         [Header("Chat Settings")]
         [SerializeField] private int _maxMessages = 50;
-        
+
         [Header("Default Message Settings")]
         [SerializeField] private string _defaultIncomeSenderName = "Отправитель";
         [SerializeField] private string _defaultUserSenderName = "Пользователь";
         [SerializeField] private Sprite _defaultAvatar;
-        
-        // ================================
-        // События
-        // ================================
-        
+
+        #region События
+
         /// <summary>
         /// Событие отправки входящего сообщения (от персонажа).
         /// Параметры: текст сообщения, имя отправителя.
@@ -96,11 +81,10 @@ namespace UI.MobilePhoneMessager
         /// Событие завершения демонстрационного сценария.
         /// </summary>
         public event Action OnDemoFinished;
-        
-        // ================================
-        // Публичные свойства
-        // ================================
-        
+        #endregion
+
+        #region Публичные свойства
+
         /// <summary>
         /// Задержка между сообщениями по умолчанию (в секундах).
         /// </summary>
@@ -136,22 +120,20 @@ namespace UI.MobilePhoneMessager
             get => _fixedTypingDelay;
             set => _fixedTypingDelay = value;
         }
-        
-        // ================================
-        // Приватные поля
-        // ================================
-        
+        #endregion
+
+        #region Приватные поля
+
         private VisualElement _messageHandler;
         private VisualElement _optionContainer;
         private VisualElement _contentContainer;
         private int _messageCount = 0;
         private bool _inputReceived = false;
         private Coroutine _demoCoroutine;
-        
-        // ================================
-        // Инициализация
-        // ================================
-        
+        #endregion
+
+        #region Инициализация
+
         private void Awake()
         {
             // Синглтон: уничтожаем дубликаты
@@ -202,11 +184,11 @@ namespace UI.MobilePhoneMessager
             // Запускаем демонстрационный сценарий
             //StartDemo();
         }
-        
-        // ================================
-        // Публичное API: Сообщения
-        // ================================
-        
+
+        #endregion
+
+        #region Публичное API: Сообщения
+
         /// <summary>
         /// Отправляет входящее сообщение от персонажа.
         /// </summary>
@@ -240,11 +222,22 @@ namespace UI.MobilePhoneMessager
         {
             StartCoroutine(SendIncomeMessageRoutine(text, null, null, (int)(delaySeconds * 1000)));
         }
-        
-        // ================================
-        // Публичное API: Опции
-        // ================================
-        
+
+        private void EnforceMessageLimit()
+        {
+            if (_maxMessages <= 0 || _messageHandler == null) return;
+
+            while (_messageCount > _maxMessages && _messageHandler.childCount > 0)
+            {
+                _messageHandler.RemoveAt(0);
+                _messageCount--;
+            }
+        }
+
+        #endregion
+
+        #region Публичное API: Опции
+
         /// <summary>
         /// Показывает панель опций с указанными вариантами выбора.
         /// </summary>
@@ -272,11 +265,9 @@ namespace UI.MobilePhoneMessager
         {
             _contentContainer?.RemoveFromClassList("UserMessageSelect");
         }
-        
-        // ================================
-        // Публичное API: Управление
-        // ================================
-        
+        #endregion
+
+        #region Публичное API: Управление
         /// <summary>
         /// Очищает все сообщения.
         /// </summary>
@@ -295,11 +286,9 @@ namespace UI.MobilePhoneMessager
             var path = $"Characters/{characterName}/Avatars/{avatarId}"; 
             return Resources.Load<Sprite>(path);
         }
-        
-        // ================================
-        // Публичное API: Демо
-        // ================================
-        
+        #endregion
+
+        #region Публичное API: Демо
         /// <summary>
         /// Запускает демонстрационный сценарий.
         /// </summary>
@@ -324,11 +313,11 @@ namespace UI.MobilePhoneMessager
                 OnDemoFinished?.Invoke();
             }
         }
-        
-        // ================================
-        // Корутины реализации
-        // ================================
-        
+
+        #endregion
+
+        #region Корутины реализации
+
         private IEnumerator SendIncomeMessageRoutine(
             string text, 
             string senderName, 
@@ -456,11 +445,11 @@ namespace UI.MobilePhoneMessager
             yield return new WaitForSeconds(milliseconds / 1000f);
             _contentContainer?.RemoveFromClassList("UserMessageSelect");
         }
-        
-        // ================================
-        // Вспомогательные методы
-        // ================================
-        
+
+        #endregion
+
+        #region Вспомогательные методы
+
         private float CalculateDelay(int? manualDelayMs, string text)
         {
             if (manualDelayMs.HasValue)
@@ -501,7 +490,7 @@ namespace UI.MobilePhoneMessager
             _messageHandler.Clear();
             _messageCount = 0;
         }
-        
+
         /// <summary>
         /// Обёртка для создания сообщений от персонажа.
         /// </summary>
@@ -511,9 +500,10 @@ namespace UI.MobilePhoneMessager
             ApplyPayloadToMessage(message, payload, _defaultIncomeSenderName);
             _messageHandler.Add(message);
             _messageCount++;
+            EnforceMessageLimit(); // Применение ограничения
             return message;
         }
-        
+
         /// <summary>
         /// Обёртка для создания сообщений от пользователя.
         /// </summary>
@@ -523,9 +513,10 @@ namespace UI.MobilePhoneMessager
             ApplyPayloadToMessage(message, payload, _defaultUserSenderName);
             _messageHandler.Add(message);
             _messageCount++;
+            EnforceMessageLimit(); // Применение ограничения
             return message;
         }
-        
+
         /// <summary>
         /// Применяет данные из пэйлоада к элементу сообщения.
         /// </summary>
@@ -560,46 +551,47 @@ namespace UI.MobilePhoneMessager
             _optionContainer?.Clear();
         }
     }
-    
-    // ================================
-    // Вспомогательные классы
-    // ================================
-    
-    /// <summary>
-    /// Yield instruction для ожидания ввода пользователя в чате.
-    /// </summary>
-    public class WaitForChatInput : CustomYieldInstruction
-    {
-        private readonly ChatUIController _controller;
-        private bool _inputReceived;
-        private Action<int, string> _handler;
-        
-        public WaitForChatInput(ChatUIController controller)
+
+    #endregion
+
+        #region Вспомогательные классы
+
+        /// <summary>
+        /// Yield instruction для ожидания ввода пользователя в чате.
+        /// </summary>
+        public class WaitForChatInput : CustomYieldInstruction
         {
-            _controller = controller;
-            _inputReceived = false;
-            
-            _handler = (index, text) =>
-            {
-                _inputReceived = true;
-                _controller.OnOptionSelected -= _handler;
-            };
-            
-            _controller.OnOptionSelected += _handler;
-        }
+            private readonly ChatUIController _controller;
+            private bool _inputReceived;
+            private Action<int, string> _handler;
         
-        public override bool keepWaiting => !_inputReceived;
-    }
+            public WaitForChatInput(ChatUIController controller)
+            {
+                _controller = controller;
+                _inputReceived = false;
+            
+                _handler = (index, text) =>
+                {
+                    _inputReceived = true;
+                    _controller.OnOptionSelected -= _handler;
+                };
+            
+                _controller.OnOptionSelected += _handler;
+            }
+        
+            public override bool keepWaiting => !_inputReceived;
+        }
     
-    /// <summary>
-    /// Конфигурация сообщения для публичного API.
-    /// </summary>
-    [Serializable]
-    public class ChatMessageConfig
-    {
-        public string Text;
-        public string SenderName;
-        public Sprite Avatar;
-        public int? DelayMs;
-    }
+        /// <summary>
+        /// Конфигурация сообщения для публичного API.
+        /// </summary>
+        [Serializable]
+        public class ChatMessageConfig
+        {
+            public string Text;
+            public string SenderName;
+            public Sprite Avatar;
+            public int? DelayMs;
+        }
+        #endregion
 }
