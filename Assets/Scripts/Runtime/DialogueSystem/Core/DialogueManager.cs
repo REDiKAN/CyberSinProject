@@ -662,18 +662,25 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker. Assign a CharacterData in the graph editor.");
             return;
         }
-
         string messageText = speechNode.DialogueText;
         Sprite avatar = speaker.Icon;
-
-        int daleyMs = 1000 + CalculateMessageDelay(messageText);
+        int delayMs = 1000 + CalculateMessageDelay(messageText);
 
         // Отправляем сообщение через ChatUIController
-        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, daleyMs);
+        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
+        Debug.Log(delayMs);
 
-        Debug.Log(daleyMs);
+        // ВМЕСТО ПРЯМОГО ВЫЗОВА ProcessOptionsAfterSpeechNode:
+        StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
+    }
 
-        ProcessOptionsAfterSpeechNode(speechNode);
+    private IEnumerator WaitForMessageDisplayThenProcessOptions(BaseNodeData node, int totalDelayMs)
+    {
+        // Ждем полного отображения сообщения (задержка + дополнительное время для анимации)
+        float waitTime = totalDelayMs / 1000f + 0.2f; // 0.2 секунды буфера на всякий случай
+        yield return new WaitForSeconds(waitTime);
+
+        ProcessOptionsAfterSpeechNode(node);
     }
 
     private void ProcessOptionsAfterSpeechNode(BaseNodeData node)
