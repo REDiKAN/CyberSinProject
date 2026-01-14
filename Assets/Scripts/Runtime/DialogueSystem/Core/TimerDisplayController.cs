@@ -7,7 +7,7 @@ using System;
 
 public class TimerDisplayController : MonoBehaviour
 {
-    [SerializeField] private TMP_Text _timerText;
+    //[SerializeField] private TMP_Text _timerText;
     [SerializeField] private Image _fillImage;
 
     private float _duration;
@@ -23,7 +23,7 @@ public class TimerDisplayController : MonoBehaviour
         float remaining = Mathf.Max(0f, _duration - _elapsed);
         float fill = remaining / _duration;
 
-        _timerText.text = $"{remaining:F2}";
+        //_timerText.text = $"{remaining:F2}";
         _fillImage.fillAmount = fill;
 
         if (remaining <= 0f)
@@ -39,7 +39,7 @@ public class TimerDisplayController : MonoBehaviour
         _elapsed = 0f;
         _onTimeout = onTimeout;
         _isRunning = true;
-        _timerText.text = $"{_duration:F2}";
+        //_timerText.text = $"{_duration:F2}";
         _fillImage.fillAmount = 1f;
         gameObject.SetActive(true);
     }

@@ -555,7 +555,7 @@ namespace UI.MobilePhoneMessager
         /// <summary>
         /// Удаляет все кнопки выбора из OptionContainer.
         /// </summary>
-        private void ClearAllOptions()
+        public void ClearAllOptions()
         {
             _optionContainer?.Clear();
         }
