@@ -129,7 +129,9 @@ namespace MobilePhoneMessager.Components
                 return;
             }
             
-            _avatarImage.sprite = _cachedSprite;
+            _avatarImage.style.backgroundImage = _cachedSprite != null 
+                ? new StyleBackground(_cachedSprite) 
+                : new StyleBackground(StyleKeyword.Null);
             _avatarImage.visible = _cachedSprite != null;
         }
     }
