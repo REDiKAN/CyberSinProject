@@ -16,7 +16,7 @@
     border-bottom-color: rgb(134, 44, 41);
     width: auto;
     height: 100%;
-    overflow: hidden;
+    overflow: visible;
     background-color: rgb(134, 44, 41);
     display: flex;
     aspect-ratio: 1;

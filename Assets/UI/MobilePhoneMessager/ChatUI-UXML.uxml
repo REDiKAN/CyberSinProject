@@ -15,7 +15,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="Buttons" class="header-Buttons" style="flex-grow: 1; flex-direction: row-reverse; justify-content: flex-start; align-items: center; align-self: stretch;">
-                    <ui:Instance template="ButtonWhithIcon" class="ButtonSettigs"/>
+                    <ui:Instance template="ButtonWhithIcon" name="MainMenuButton" class="ButtonSettigs"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
                     <ui:Instance template="ButtonWhithIcon"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
@@ -27,7 +27,7 @@
                 <ui:VisualElement name="ChatUI" style="height: 100%;">
                     <ui:ScrollView name="ChatMessagesSrollView" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" mouse-wheel-scroll-size="-18" class="ChatMessagesSrollView">
                         <ui:VisualElement name="MessageHandler" class="Messages MessageHandler">
-                            <UI.MobilePhoneMessager.Components.Messages.IncomeMessage/>
+                            <UI.MobilePhoneMessager.Components.Messages.IncomeMessage style="-unity-material: url(&quot;project://database/Assets/UI/Options/Prefabs/DpopShadowMaterial.mat?fileID=2100000&amp;guid=9147d7fc63918464b87857fa6323eb7a&amp;type=2#DpopShadowMaterial&quot;);"/>
                         </ui:VisualElement>
                     </ui:ScrollView>
                     <ui:VisualElement name="BottomPart">

@@ -149,8 +149,6 @@
     top: 50%;
 }
 
-
-
 #BottomPart > #OptionContainer {
     padding-top: 0;
     margin-top: 32px;
@@ -242,12 +240,6 @@
     margin-bottom: 0;
 }
 
-
-
-
-
-
-
 #MessageHandler {
     scale: 1 -1;
     width: 100%;
@@ -328,4 +320,19 @@
 
 .ButtonStats > Button:hover {
     background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoStatsGray.svg?fileID=7388822144124034973&guid=d97c14982deae534caff3d0c4b84b5a2&type=3#IcoStatsGray");
+}
+
+#UIMainMenuOverlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+}
+
+.UIMainMenuOverlay-Opened {
+}
+
+.blur10 {
+    filter: blur(10);
 }

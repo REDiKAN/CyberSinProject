@@ -28,9 +28,10 @@ Button:hover {
 }
 
 #Line {
-    flex-grow: 1;
     background-color: rgb(134, 44, 41);
-    flex-shrink: 1;
-    margin-bottom: 5px;
+    padding-top: 0;
+    padding-bottom: 0;
     margin-top: 5px;
+    margin-bottom: 5px;
+    height: 6px;
 }

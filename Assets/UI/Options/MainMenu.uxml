@@ -1,13 +1,16 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Options/MainMenu.uss?fileID=7433441132597879392&amp;guid=95aa8ff741a76134eb53c2cb9193c793&amp;type=3#MainMenu"/>
-    <ui:VisualElement style="flex-grow: 1;">
-        <ui:VisualElement name="Line"/>
-        <ui:VisualElement name="BG" style="flex-grow: 100; background-color: rgb(29, 29, 29); border-left-color: rgb(134, 44, 41); border-right-color: rgb(134, 44, 41); border-top-color: rgb(134, 44, 41); border-bottom-color: rgb(134, 44, 41); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; justify-content: space-evenly; align-self: auto; align-items: center;">
-            <ui:Button text="Продолжить"/>
-            <ui:Button text="Сохранение / Загрузка"/>
-            <ui:Button text="Настройки"/>
-            <ui:Button text="Выход"/>
+    <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%; align-self: auto; align-items: center; justify-content: center;">
+        <ui:VisualElement name="BG" style="flex-grow: 1; position: absolute; top: 0; right: 0; bottom: 0; left: 0; filter: blur(20); width: 100%; height: 100%;"/>
+        <ui:VisualElement style="flex-grow: 0; align-self: center; height: 80%; width: 50%; justify-content: center; align-items: stretch; align-content: flex-start; filter: filter();">
+            <ui:VisualElement name="Line"/>
+            <ui:VisualElement name="BG" style="flex-grow: 0; background-color: rgb(29, 29, 29); border-left-color: rgb(134, 44, 41); border-right-color: rgb(134, 44, 41); border-top-color: rgb(134, 44, 41); border-bottom-color: rgb(134, 44, 41); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; justify-content: space-evenly; align-self: auto; align-items: center; height: 100%; width: 100%;">
+                <ui:Button text="Продолжить" name="ContinueButton"/>
+                <ui:Button text="Сохранение / Загрузка" name="SaveLoadButton"/>
+                <ui:Button text="Настройки" name="SettingsButton"/>
+                <ui:Button text="Выход" name="ExitButton"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Line" class="Line"/>
         </ui:VisualElement>
-        <ui:VisualElement name="Line" class="Line"/>
     </ui:VisualElement>
 </ui:UXML>
