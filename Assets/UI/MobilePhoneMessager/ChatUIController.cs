@@ -200,7 +200,7 @@ namespace UI.MobilePhoneMessager
         private void Start()
         {
             // Запускаем демонстрационный сценарий
-            StartDemo();
+            //StartDemo();
         }
         
         // ================================
