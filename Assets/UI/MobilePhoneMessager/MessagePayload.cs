@@ -36,5 +36,6 @@ namespace UI.MobilePhoneMessager
             SenderName = senderName;
             Avatar = avatar;
         }
+
     }
 }

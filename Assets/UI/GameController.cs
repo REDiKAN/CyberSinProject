@@ -101,7 +101,6 @@ public class GameController : MonoBehaviour
             Debug.LogError("GameController: Невозможно инициализировать меню - _menuRoot равен null");
             return;
         }
-
         _isMenuInitialized = true;
         Debug.Log("GameController: Меню успешно инициализировано");
     }
@@ -184,6 +183,7 @@ public class GameController : MonoBehaviour
             return;
         }
 
+        Time.timeScale = 0;
         _menuRoot.style.display = DisplayStyle.Flex;
         _mainScreenRoot.Q("EmptyBackgroud").AddToClassList("blur10");
         IsMenuOpen = true;
@@ -200,7 +200,7 @@ public class GameController : MonoBehaviour
         {
             return;
         }
-
+        Time.timeScale = 1;
         _menuRoot.style.display = DisplayStyle.None;
         _mainScreenRoot.Q("EmptyBackgroud").RemoveFromClassList("blur10");
         IsMenuOpen = false;

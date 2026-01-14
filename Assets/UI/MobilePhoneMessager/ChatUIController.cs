@@ -181,6 +181,7 @@ namespace UI.MobilePhoneMessager
         
         private void Start()
         {
+            
             // Запускаем демонстрационный сценарий
             //StartDemo();
         }
@@ -400,6 +401,8 @@ namespace UI.MobilePhoneMessager
             
             // Сообщение 1: Привет от Алисы
             yield return SendIncomeMessageRoutine("Привет!", "Алиса", avatarAlise, 1000);
+            
+            yield return SendIncomeMessageImageRoutine(image1, "Алиса", avatarAlise, 1000);
             // Сообщение 2: Ответ пользователя
             yield return SendUserMessageRoutine("Ну дарова", 1000);
             
@@ -446,9 +449,9 @@ namespace UI.MobilePhoneMessager
             _contentContainer?.RemoveFromClassList("UserMessageSelect");
         }
 
-        #endregion
+#endregion
 
-        #region Вспомогательные методы
+#region Вспомогательные методы
 
         private float CalculateDelay(int? manualDelayMs, string text)
         {
@@ -551,8 +554,7 @@ namespace UI.MobilePhoneMessager
             _optionContainer?.Clear();
         }
     }
-
-    #endregion
+#endregion
 
         #region Вспомогательные классы
 

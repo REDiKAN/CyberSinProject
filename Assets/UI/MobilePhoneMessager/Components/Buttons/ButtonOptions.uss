@@ -330,9 +330,7 @@
     right: 0;
 }
 
-.UIMainMenuOverlay-Opened {
-}
-
 .blur10 {
     filter: blur(10);
+    display: flex;
 }

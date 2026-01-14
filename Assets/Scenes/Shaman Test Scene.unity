@@ -552,7 +552,7 @@ GameObject:
   - component: {fileID: 1167645561}
   - component: {fileID: 1167645562}
   m_Layer: 5
-  m_Name: Main Menu
+  m_Name: UIMainMenuOverlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -605,11 +605,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814901144}
-  - component: {fileID: 1814901143}
-  - component: {fileID: 1814901145}
+  - component: {fileID: 1814901148}
   - component: {fileID: 1814901146}
   - component: {fileID: 1814901147}
-  - component: {fileID: 1814901148}
+  - component: {fileID: 1814901145}
+  - component: {fileID: 1814901143}
   m_Layer: 5
   m_Name: Dialogue Manager
   m_TagString: Untagged

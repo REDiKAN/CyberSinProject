@@ -74,7 +74,7 @@ public partial class MessageCustomElement : VisualElement
     {
         set 
         {
-            _messageText = value;
+            _image = value;
             if (_messageLabel == null) return;
             _messageLabel.text = value;
         }
@@ -85,7 +85,7 @@ public partial class MessageCustomElement : VisualElement
         }
     }
     
-    private string _messageText;
+    private string _image;
     
     [UxmlAttribute]
     public string Name
