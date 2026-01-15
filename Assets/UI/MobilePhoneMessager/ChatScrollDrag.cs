@@ -40,18 +40,14 @@ public class ChatScrollDrag : MonoBehaviour
     private VisualElement _messageBox;
 
     private bool _isDragging;
-    private bool _isPointerDown;  // Флаг: кнопка мыши нажата
+    private bool _isPointerDown;
     private Vector2 _lastMousePosition;
     private float _lastDragVelocity;
     private Vector2 _dragStartPosition;
     private float _dragStartTime;
     private bool _isClickOnImage;
     private VisualElement _clickedImageElement;
-    
-    // Флаг: был ли movement больше порога во время drag
-    private bool _hasExceededMovementThreshold;
 
-    // Состояния: Idle -> Dragging -> Inertia -> Elasticity -> Idle
     private enum ScrollState { Idle, Dragging, Inertia, Elasticity }
     private ScrollState _currentState = ScrollState.Idle;
 
@@ -87,7 +83,6 @@ public class ChatScrollDrag : MonoBehaviour
 
         _messageBox = root.Q(MessageBoxName);
 
-        // Отключаем встроенную инерцию ScrollView
         _scrollView.scrollDecelerationRate = 0f;
         _scrollView.elasticAnimationIntervalMs = 0;
 
@@ -103,9 +98,6 @@ public class ChatScrollDrag : MonoBehaviour
         Debug.Log($"[ChatScrollDrag] Threshold settings - Time: {shortClickTimeThreshold}s, Movement: {clickMovementThreshold}px");
     }
 
-    /// <summary>
-    /// Проверяет, является ли элемент или его родители картинкой чата
-    /// </summary>
     private bool IsImageElement(VisualElement element)
     {
         if (element == null) return false;
@@ -123,14 +115,10 @@ public class ChatScrollDrag : MonoBehaviour
         return false;
     }
 
-    /// <summary>
-    /// Проверяет, является ли элемент частью скроллбара
-    /// </summary>
     private bool IsScrollerElement(VisualElement element)
     {
         if (element == null) return false;
 
-        // Проверяем сам элемент и всех его родителей
         var current = element;
         while (current != null)
         {
@@ -139,7 +127,6 @@ public class ChatScrollDrag : MonoBehaviour
             current = current.parent;
         }
 
-        // Также проверяем по классу
         return element.ClassListContains("unity-scroller") ||
                element.ClassListContains("unity-scroller__track") ||
                element.ClassListContains("unity-scroller__thumb");
@@ -147,99 +134,66 @@ public class ChatScrollDrag : MonoBehaviour
 
     private void OnPointerDown(PointerDownEvent evt)
     {
-        Debug.Log($"[DEBUG] OnPointerDown called - button: {evt.button}, target: {evt.target}");
-        
-        _isPointerDown = true;  // Устанавливаем флаг нажатия
-        
+        _isPointerDown = true;
+
         if (evt.button != 0) return;
 
         var targetElement = evt.target as VisualElement;
         bool isImage = IsImageElement(targetElement);
-        
-        Debug.Log($"[DEBUG] OnPointerDown - IsImageElement: {isImage}");
-        
-        // Проверяем, является ли цель клика картинкой
+
         if (isImage)
         {
             _isClickOnImage = true;
             _clickedImageElement = targetElement;
-            // Сохраняем начальную позицию для определения перемещения
             _dragStartPosition = evt.localPosition;
             _dragStartTime = Time.time;
-            Debug.Log($"[DEBUG] OnPointerDown - Set _isClickOnImage = true");
         }
         else
         {
             _isClickOnImage = false;
             _clickedImageElement = null;
-            Debug.Log("[DEBUG] OnPointerDown - Set _isClickOnImage = false");
         }
-        
-        // Сбрасываем флаг movement
-        _hasExceededMovementThreshold = false;
     }
 
     private void OnMouseDown(MouseDownEvent evt)
     {
-        Debug.Log($"[DEBUG] OnMouseDown called - button: {evt.button}, _isClickOnImage: {_isClickOnImage}");
-        
         if (evt.button != 0) return;
 
-        // Игнорируем если клик на скроллбаре
         if (IsScrollerElement(evt.target as VisualElement))
         {
-            Debug.Log("[DEBUG] OnMouseDown - skipped (scroller element)");
             return;
         }
 
-        // Если клик по картинке - не обрабатываем как скролл/новое сообщение
         if (_isClickOnImage)
         {
-            Debug.Log("[DEBUG] OnMouseDown - skipped (click on image)");
-            // Не вызываем StopPropagation(), чтобы событие дошло до обработчика картинки
             return;
         }
 
-        // НЕ начинаем drag сразу! Только запоминаем параметры
-        Debug.Log("[DEBUG] OnMouseDown - Just recording start position and time (NOT starting drag yet)");
-        
-        // Останавливаем любые анимации
         _currentState = ScrollState.Idle;
         _inertiaVelocity = 0;
         _elasticVelocity = 0;
 
-        _isDragging = false;  // Пока не drag
+        _isDragging = false;
         _lastMousePosition = evt.mousePosition;
         _dragStartPosition = evt.mousePosition;
         _dragStartTime = Time.time;
         _lastDragVelocity = 0;
-
-        // НЕ делаем CaptureMouse и НЕ вызываем StopPropagation!
-        // Оставляем возможность другим обработчикам получить событие
     }
 
     private void OnPointerUp(PointerUpEvent evt)
     {
-        Debug.Log($"[DEBUG] OnPointerUp called - button: {evt.button}, _isClickOnImage: {_isClickOnImage}");
-        
-        _isPointerDown = false;  // Сбрасываем флаг нажатия
-        
+        _isPointerDown = false;
+
         if (_isClickOnImage && _clickedImageElement != null)
         {
             float pressDuration = Time.time - _dragStartTime;
             float movementDistance = Vector2.Distance(_dragStartPosition, evt.localPosition);
-            
-            Debug.Log($"[DEBUG] OnPointerUp - Image click check: duration={pressDuration:F2}s, movement={movementDistance:F1}px");
 
-            // Если это короткий клик без значительного перемещения - зум
-            bool isShortClick = pressDuration < shortClickTimeThreshold && 
+            bool isShortClick = pressDuration < shortClickTimeThreshold &&
                                 movementDistance < clickMovementThreshold;
-            
-            Debug.Log($"[DEBUG] OnPointerUp - Is short click: {isShortClick}");
 
             if (isShortClick)
             {
-                Debug.Log("[DEBUG] OnPointerUp - Triggering ImageZoomRequested");
                 ImageZoomRequested?.Invoke(_clickedImageElement);
             }
 
@@ -250,16 +204,11 @@ public class ChatScrollDrag : MonoBehaviour
 
     private void OnMouseMove(MouseMoveEvent evt)
     {
-        // ИГНОРИРУЕМ если кнопка не нажата!
         if (!_isPointerDown)
         {
-            Debug.Log($"[DEBUG] OnMouseMove - ignored (button not pressed)");
             return;
         }
-        
-        Debug.Log($"[DEBUG] OnMouseMove - pointer is down, processing...");
-        
-        // Если уже в режиме drag - обрабатываем прокрутку
+
         if (_isDragging && _viewport.HasMouseCapture())
         {
             float deltaY = evt.mousePosition.y - _lastMousePosition.y;
@@ -267,10 +216,7 @@ public class ChatScrollDrag : MonoBehaviour
 
             if (Mathf.Abs(deltaY) < 0.1f) return;
 
-            // Запоминаем скорость для инерции
             _lastDragVelocity = deltaY * scrollSpeed;
-
-            // Применяем прокрутку
             float newScrollY = _scrollView.scrollOffset.y + _lastDragVelocity;
             _scrollView.scrollOffset = new Vector2(_scrollView.scrollOffset.x, newScrollY);
 
@@ -278,23 +224,11 @@ public class ChatScrollDrag : MonoBehaviour
             return;
         }
 
-        // Если ещё не в режиме drag - проверяем, нужно ли его начать
-        
-        // Проверяем, было ли превышено время зажатия
         float pressDuration = Time.time - _dragStartTime;
-        bool timeExceeded = pressDuration >= shortClickTimeThreshold;
-        
-        // Проверяем, было ли превышено движение
         float totalMovement = Vector2.Distance(_dragStartPosition, evt.mousePosition);
-        bool movementExceeded = totalMovement >= clickMovementThreshold;
-        
-        Debug.Log($"[DEBUG] OnMouseMove - pressDuration={pressDuration:F2}s, totalMovement={totalMovement:F1}px, timeExceeded={timeExceeded}, movementExceeded={movementExceeded}");
 
-        // Начинаем drag если превышено время ИЛИ движение
-        if (timeExceeded || movementExceeded)
+        if (pressDuration >= 1.0f && totalMovement >= clickMovementThreshold)
         {
-            Debug.Log("[DEBUG] OnMouseMove - STARTING DRAG (threshold exceeded)");
-            
             _isDragging = true;
             _lastMousePosition = evt.mousePosition;
             _lastDragVelocity = 0;
@@ -307,26 +241,18 @@ public class ChatScrollDrag : MonoBehaviour
 
     private void OnMouseUp(MouseUpEvent evt)
     {
-        Debug.Log($"[DEBUG] OnMouseUp called - button: {evt.button}, _isDragging: {_isDragging}");
-        
-        // Сбрасываем флаг нажатия (на случай если PointerUp не вызовется)
         _isPointerDown = false;
-        
+
         if (evt.button != 0) return;
 
         if (_isDragging)
         {
-            // Это был drag - обрабатываем инерцию
-            Debug.Log("[DEBUG] OnMouseUp - Was dragging, processing inertia");
-            
             _scrollView.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
             _isDragging = false;
             _viewport.ReleaseMouse();
             evt.StopPropagation();
 
             _currentState = ScrollState.Inertia;
-
-            // Проверяем границы сразу
             float currentScrollY = _scrollView.scrollOffset.y;
 
             if (currentScrollY < 0 || currentScrollY > MaxScrollY)
@@ -344,11 +270,6 @@ public class ChatScrollDrag : MonoBehaviour
         }
         else
         {
-            // Это был короткий клик - создаём сообщение
-            float pressDuration = Time.time - _dragStartTime;
-            Debug.Log($"[DEBUG] OnMouseUp - Short click detected! duration={pressDuration:F2}s");
-            Debug.Log("[DEBUG] OnMouseUp - Triggering NewMessageRequested");
-            
             NewMessageRequested?.Invoke();
         }
     }
@@ -384,17 +305,14 @@ public class ChatScrollDrag : MonoBehaviour
         float currentScrollY = _scrollView.scrollOffset.y;
         float newScrollY = currentScrollY + (_inertiaVelocity * Time.deltaTime);
 
-        // Проверяем границы
         if (newScrollY < 0 || newScrollY > MaxScrollY)
         {
             ApplyElasticity(newScrollY);
             return;
         }
 
-        // Замедляем инерцию
         _inertiaVelocity -= Mathf.Sign(_inertiaVelocity) * inertiaDrag * Time.deltaTime;
 
-        // Останавливаем если скорость слишком маленькая
         if (Mathf.Abs(_inertiaVelocity) < 0.5f)
         {
             _currentState = ScrollState.Idle;
