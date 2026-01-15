@@ -38,4 +38,28 @@ namespace UI.MobilePhoneMessager
         }
 
     }
+    
+    /// <summary>
+    /// Пэйлоад для сообщения с изображением.
+    /// </summary>
+    [System.Serializable]
+    public class ImageMessagePayload : MessagePayload
+    {
+        /// <summary>
+        /// Изображение для отображения в сообщении.
+        /// </summary>
+        public Sprite Image;
+        
+        /// <summary>
+        /// Конструктор для создания пэйлоада с изображением.
+        /// </summary>
+        /// <param name="senderName">Имя отправителя.</param>
+        /// <param name="avatar">Аватарка отправителя.</param>
+        /// <param name="image">Изображение для сообщения.</param>
+        public ImageMessagePayload(string senderName = null, Sprite avatar = null, Sprite image = null) 
+            : base(null, senderName, avatar)
+        {
+            Image = image;
+        }
+    }
 }

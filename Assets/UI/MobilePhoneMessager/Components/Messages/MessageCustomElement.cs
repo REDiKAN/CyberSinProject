@@ -39,6 +39,12 @@ public partial class MessageCustomElement : VisualElement
     
     public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
     {
+        if (uxmlFile == null)
+        {
+            Debug.LogWarning($"[MessageCustomElement] UXML template not found at path: {MESSAGE_TEMPLATE_PATH}");
+            return;
+        }
+        
         // Очищаем предыдущее содержимое перед новым клонированием
         if (_isTemplateLoaded)
         {
@@ -74,7 +80,6 @@ public partial class MessageCustomElement : VisualElement
     {
         set 
         {
-            _image = value;
             if (_messageLabel == null) return;
             _messageLabel.text = value;
         }
@@ -84,8 +89,6 @@ public partial class MessageCustomElement : VisualElement
             return _messageLabel.text;
         }
     }
-    
-    private string _image;
     
     [UxmlAttribute]
     public string Name

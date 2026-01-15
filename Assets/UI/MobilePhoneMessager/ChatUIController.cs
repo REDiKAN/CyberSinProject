@@ -41,9 +41,17 @@ namespace UI.MobilePhoneMessager
         [SerializeField] private string _defaultIncomeSenderName = "Отправитель";
         [SerializeField] private string _defaultUserSenderName = "Пользователь";
         [SerializeField] private Sprite _defaultAvatar;
+        
+        [SerializeField] private Sprite testImage; //todo: удалить нахуй
 
         #region События
 
+        /// <summary>
+        /// Событие отправки входящего сообщения с изображением.
+        /// Параметры: изображение, имя отправителя.
+        /// </summary>
+        public event Action<Sprite, string> OnIncomeImageSent;
+        
         /// <summary>
         /// Событие отправки входящего сообщения (от персонажа).
         /// Параметры: текст сообщения, имя отправителя.
@@ -183,13 +191,29 @@ namespace UI.MobilePhoneMessager
         {
             
             // Запускаем демонстрационный сценарий
-            //StartDemo();
+            StartDemo();
         }
 
         #endregion
 
         #region Публичное API: Сообщения
 
+        /// <summary>
+        /// Отправляет входящее сообщение с изображением от персонажа.
+        /// </summary>
+        /// <param name="image">Изображение для отправки.</param>
+        /// <param name="senderName">Имя отправителя (по умолчанию: настройка контроллера).</param>
+        /// <param name="avatar">Аватар отправителя (по умолчанию: аватар по умолчанию).</param>
+        /// <param name="delayMs">Ручная задержка в миллисекундах (null = использовать настройки).</param>
+        public void SendIncomeMessageImage(
+            Sprite image, 
+            string senderName = null, 
+            Sprite avatar = null, 
+            int? delayMs = null)
+        {
+            StartCoroutine(SendIncomeMessageImageRoutine(image, senderName, avatar, delayMs));
+        }
+        
         /// <summary>
         /// Отправляет входящее сообщение от персонажа.
         /// </summary>
@@ -347,6 +371,36 @@ namespace UI.MobilePhoneMessager
             OnIncomeMessageSent?.Invoke(text, payload.SenderName);
         }
         
+        private IEnumerator SendIncomeMessageImageRoutine(
+            Sprite image, 
+            string senderName, 
+            Sprite avatar, 
+            int? delayMs)
+        {
+            // Вычисляем задержку (для изображений используем фиксированную или стандартную)
+            float delay = delayMs.HasValue 
+                ? delayMs.Value / 1000f 
+                : _defaultDelayBetweenMessages;
+            
+            if (delay > 0)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+            
+            // Создаём сообщение с изображением
+            var payload = new ImageMessagePayload(senderName, avatar, image)
+            {
+                SenderName = senderName ?? _defaultIncomeSenderName,
+                Avatar = avatar ?? _defaultAvatar,
+                Image = image
+            };
+            
+            CreateIncomeMessageImage(payload);
+            
+            // Вызываем событие
+            OnIncomeImageSent?.Invoke(image, payload.SenderName);
+        }
+        
         private IEnumerator SendUserMessageRoutine(string text, int? delayMs)
         {
             float delay = delayMs.HasValue 
@@ -399,10 +453,9 @@ namespace UI.MobilePhoneMessager
             // Загружаем аватарку
             var avatarAlise = LoadAvatar("Alise", "01");
             
+            yield return SendIncomeMessageImageRoutine(testImage, "Алиса", avatarAlise, 1000);
             // Сообщение 1: Привет от Алисы
             yield return SendIncomeMessageRoutine("Привет!", "Алиса", avatarAlise, 1000);
-            
-            yield return SendIncomeMessageImageRoutine(image1, "Алиса", avatarAlise, 1000);
             // Сообщение 2: Ответ пользователя
             yield return SendUserMessageRoutine("Ну дарова", 1000);
             
@@ -506,6 +559,20 @@ namespace UI.MobilePhoneMessager
             EnforceMessageLimit(); // Применение ограничения
             return message;
         }
+        
+        /// <summary>
+        /// Обёртка для создания сообщений с изображением от персонажа.
+        /// </summary>
+        private IncomeMessageImage CreateIncomeMessageImage(ImageMessagePayload payload)
+        {
+            var message = new IncomeMessageImage();
+            ApplyPayloadToMessage(message, payload, _defaultIncomeSenderName);
+            ApplyImageToMessage(message, payload);
+            _messageHandler.Add(message);
+            _messageCount++;
+            EnforceMessageLimit(); // Применение ограничения
+            return message;
+        }
 
         /// <summary>
         /// Обёртка для создания сообщений от пользователя.
@@ -528,6 +595,14 @@ namespace UI.MobilePhoneMessager
             message.MessageText = payload.Text ?? string.Empty;
             message.Name = !string.IsNullOrEmpty(payload.SenderName) ? payload.SenderName : defaultName;
             message.AvatarSprite = payload.Avatar;
+        }
+        
+        /// <summary>
+        /// Применяет изображение к элементу сообщения с изображением.
+        /// </summary>
+        private void ApplyImageToMessage(IncomeMessageImage message, ImageMessagePayload payload)
+        {
+            message.Image = payload.Image;
         }
         
         /// <summary>
