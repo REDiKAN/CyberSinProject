@@ -19,12 +19,19 @@ public class ChatMessengerPanel : ChatPanel
             return;
         }
 
-        // Определяем нужный префаб по типу сообщения и отправителю
+        // Получаем правильный префаб для сообщения
         GameObject prefabToInstantiate = GetPrefabForMessage(message, messageType);
         if (prefabToInstantiate == null)
-            return; // ошибка уже залогирована в GetPrefabForMessage
+        {
+            // Резервный вариант: используем стандартное сообщение с текстом
+            if (!string.IsNullOrEmpty(message.Text))
+            {
+                base.AddMessage(message, MessageTypeDialogue.SpeechText);
+            }
+            return;
+        }
 
-        // Инстанциируем и настраиваем
+        // Создаем экземпляр сообщения
         GameObject messageGO = Instantiate(prefabToInstantiate, contentContainer);
         messageGO.transform.SetAsLastSibling();
 
@@ -35,9 +42,7 @@ public class ChatMessengerPanel : ChatPanel
             messageObject.SetCharacterName(message.Sender);
         }
 
-        // Прокрутка вниз с принудительным обновлением UI
-        ScrollToBottom();
-
+        // Прокручиваем к последнему сообщению
         ForceScrollToBottom();
     }
 

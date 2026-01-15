@@ -16,13 +16,44 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
     [Header("Message Data")]
     [SerializeField] private Image messageImage;
 
+    [SerializeField] private GameObject noImagePlaceholder; // Объект-заполнитель для случая отсутствия изображения
+
+
+    private void Awake()
+    {
+        // Инициализация объекта-заполнителя, если он не назначен
+        if (noImagePlaceholder == null)
+        {
+            noImagePlaceholder = new GameObject("NoImagePlaceholder");
+            noImagePlaceholder.transform.SetParent(transform);
+            noImagePlaceholder.SetActive(false);
+
+            // Создаем текстовый компонент для отображения ошибки
+            var textObj = new GameObject("ErrorText");
+            textObj.transform.SetParent(noImagePlaceholder.transform);
+            var text = textObj.AddComponent<TMP_Text>();
+            text.text = "Изображение отсутствует";
+            text.color = Color.red;
+            text.fontSize = 14;
+        }
+    }
+
     public void InitializationContent(Message contentMessage)
     {
         if (messageImage == null)
         {
             Debug.LogError("messageImage is not assigned!");
+
+            // Показываем заполнитель
+            if (noImagePlaceholder != null)
+                noImagePlaceholder.SetActive(true);
+
             return;
         }
+
+        // Скрываем заполнитель
+        if (noImagePlaceholder != null)
+            noImagePlaceholder.SetActive(false);
 
         if (contentMessage.Image != null)
         {
@@ -32,6 +63,11 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
         else
         {
             messageImage.enabled = false;
+            Debug.LogWarning("Попытка отобразить сообщение без изображения");
+
+            // Показываем заполнитель
+            if (noImagePlaceholder != null)
+                noImagePlaceholder.SetActive(true);
         }
 
         SetCharacterAvatar(contentMessage.Sender);

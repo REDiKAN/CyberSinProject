@@ -191,7 +191,7 @@ namespace UI.MobilePhoneMessager
         {
             
             // Запускаем демонстрационный сценарий
-            StartDemo();
+            //StartDemo();
         }
 
         #endregion

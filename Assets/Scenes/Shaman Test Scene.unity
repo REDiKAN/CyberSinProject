@@ -695,6 +695,7 @@ MonoBehaviour:
   _defaultIncomeSenderName: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044C"
   _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
   _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
+  testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
 --- !u!114 &1814901147
 MonoBehaviour:
   m_ObjectHideFlags: 0

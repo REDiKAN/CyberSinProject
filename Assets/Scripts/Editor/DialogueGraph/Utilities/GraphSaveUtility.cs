@@ -132,8 +132,8 @@ public class GraphSaveUtility
                 {
                     Guid = speechNodeImage.GUID,
                     Position = node.GetPosition().position,
+                    ImageSpriteGuid = speechNodeImage.ImageSprite ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(speechNodeImage.ImageSprite)) : "",
                     ImageSpritePath = speechNodeImage.ImageSprite ? GetResourcePath(speechNodeImage.ImageSprite) : "",
-                    ImageSpriteGuid = speechNodeImage.ImageSprite ? AssetDatabase.GetAssetPath(speechNodeImage.ImageSprite) : "",
                     SpeakerName = speechNodeImage.Speaker ? speechNodeImage.Speaker.name : "",
                     SpeakerGuid = speechNodeImage.Speaker ? AssetDatabaseHelper.GetAssetGuid(speechNodeImage.Speaker) : "",
                     NodeType = "SpeechNodeImage"
@@ -372,15 +372,25 @@ public class GraphSaveUtility
     private string GetResourcePath(Sprite sprite)
     {
         if (sprite == null) return "";
+
         string path = AssetDatabase.GetAssetPath(sprite);
-        if (string.IsNullOrEmpty(path) || !path.StartsWith("Assets/Resources/"))
+        if (string.IsNullOrEmpty(path))
         {
-            Debug.LogError($"Sprite {sprite.name} must be in Assets/Resources folder to be loaded at runtime!");
+            Debug.LogError($"Cannot get asset path for sprite '{sprite.name}'");
             return "";
         }
 
-        // Убираем "Assets/Resources/" и расширение файла
+        // Проверяем, что спрайт находится в папке Resources
+        if (!path.StartsWith("Assets/Resources/"))
+        {
+            Debug.LogError($"Sprite '{sprite.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
+            return "";
+        }
+
+        // Убираем "Assets/Resources/" 
         path = path.Substring("Assets/Resources/".Length);
+
+        // Убираем расширение файла
         int dotIndex = path.LastIndexOf('.');
         if (dotIndex > 0)
         {
@@ -487,20 +497,51 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSpeechNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
+
             if (tempNode is SpeechNodeImage speechNodeImage)
             {
-                // Восстанавливаем спрайт
-                if (!string.IsNullOrEmpty(nodeData.ImageSpritePath))
+                // Исправленная логика загрузки спрайта
+                Sprite imageSprite = null;
+
+                // Сначала пробуем загрузить по GUID
+                if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
                 {
-                    string fullPath = $"Assets/Resources/{nodeData.ImageSpritePath}.sprite";
-                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
-                    if (sprite == null)
+                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
+                    if (!string.IsNullOrEmpty(assetPath))
                     {
-                        fullPath = $"Assets/Resources/{nodeData.ImageSpritePath}";
-                        sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
+                        imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                        if (imageSprite == null)
+                        {
+                            Debug.LogWarning($"Failed to load sprite by GUID from path: {assetPath}");
+                        }
                     }
-                    speechNodeImage.ImageSprite = sprite;
                 }
+
+                // Если не получилось по GUID, пробуем через Resources
+                if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
+                {
+                    string cleanPath = nodeData.ImageSpritePath;
+                    // Убираем возможные расширения
+                    if (cleanPath.EndsWith(".sprite"))
+                        cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+
+                    imageSprite = Resources.Load<Sprite>(cleanPath);
+                    if (imageSprite == null)
+                    {
+                        Debug.LogWarning($"Failed to load sprite from Resources path: {cleanPath}");
+                    }
+                }
+
+                // Присваиваем спрайт узлу
+                speechNodeImage.ImageSprite = imageSprite;
+
+                // Обновляем поле в UI
+                if (speechNodeImage.imageField != null && imageSprite != null)
+                {
+                    speechNodeImage.imageField.SetValueWithoutNotify(imageSprite);
+                }
+
+                // Восстанавливаем спикера
                 CharacterData speaker = null;
                 if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
                 {
@@ -511,15 +552,14 @@ public class GraphSaveUtility
                     speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
                 }
                 speechNodeImage.SetSpeaker(speaker);
-                // Восстанавливаем спикера
-                if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
+
+                // Дополнительная валидация
+                if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
                 {
-                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(nodeData.ImageSpriteGuid);
-                    speechNodeImage.ImageSprite = sprite;
-                    if (speechNodeImage.imageField != null)
-                        speechNodeImage.imageField.SetValueWithoutNotify(sprite);
+                    Debug.LogWarning($"SpeechImageNode '{nodeData.Guid}' could not load sprite from path '{nodeData.ImageSpritePath}'");
                 }
             }
+
             targetGraphView.AddElement(tempNode);
         }
         // Создаем OptionNode
@@ -1222,24 +1262,40 @@ public class GraphSaveUtility
             Debug.LogError("Cannot save to null container");
             return;
         }
-
-        // === ОЧИЩАЕМ ВСЕ СПИСКИ ===
+        // === ПОЛНАЯ ОЧИСТКА ВСЕХ СПИСКОВ ===
         existingContainer.NodeLinks.Clear();
         existingContainer.SpeechNodeDatas.Clear();
+        existingContainer.SpeechNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Speech Image Nodes
         existingContainer.OptionNodeDatas.Clear();
+        existingContainer.OptionNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Option Image Nodes
         existingContainer.IntConditionNodeDatas.Clear();
         existingContainer.StringConditionNodeDatas.Clear();
         existingContainer.ModifyIntNodeDatas.Clear();
         existingContainer.EndNodeDatas.Clear();
         existingContainer.EventNodeDatas.Clear();
+
+        // Очистка всех типов нод
         existingContainer.DebugLogNodeDatas.Clear();
         existingContainer.DebugWarningNodeDatas.Clear();
         existingContainer.DebugErrorNodeDatas.Clear();
+        existingContainer.CharacterIntConditionNodeDatas.Clear();
+        existingContainer.CharacterModifyIntNodeDatas.Clear();
         existingContainer.CharacterButtonPressNodeDatas.Clear();
+
+        existingContainer.SpeechRandNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.RandomBranchNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.NoteNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.TimerNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.PauseNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.WireNodeDatas.Clear(); // ДОБАВЛЕНО
+
         existingContainer.ChatSwitchNodeDatas.Clear();
-        // ДОБАВЛЯЕМ ОЧИСТКУ НОВЫХ НОД
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
+
+        // Очистка свойств
+        existingContainer.IntExposedProperties.Clear();
+        existingContainer.StringExposedProperties.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 

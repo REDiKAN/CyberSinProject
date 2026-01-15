@@ -5,12 +5,10 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UI.MobilePhoneMessager;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Управляет выполнением диалогов в реальном времени, интегрированный с ChatUIController
-/// </summary>
 /// <summary>
 /// Управляет выполнением диалогов в реальном времени, интегрированный с ChatUIController
 /// </summary>
@@ -27,7 +25,6 @@ public class DialogueManager : MonoBehaviour
     [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
     [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f; //Delay before displaying the selection options (in seconds)
     [SerializeField] private bool showWaitingAnimation = true; // Show animation of waiting before options appear
-
     [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
 
     [Header("События")]
@@ -142,7 +139,6 @@ public class DialogueManager : MonoBehaviour
         {
             intVariables[prop.PropertyName] = prop.IntValue;
         }
-
         foreach (var prop in currentDialogue.StringExposedProperties)
         {
             stringVariables[prop.PropertyName] = prop.StringValue;
@@ -172,10 +168,8 @@ public class DialogueManager : MonoBehaviour
 
         // 50 миллисекунд на символ
         float charDelay = messageText.Length * 50f;
-
         // Общая задержка в миллисекундах
         float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
-
         // Ограничение: максимум 5 секунд = 5000 миллисекунд
         const float maxDelayMs = 5000f;
         return (int)Mathf.Min(totalDelayMs, maxDelayMs);
@@ -209,7 +203,6 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError($"Chat configuration at index {targetChatIndex} has no ChatHandler assigned!");
             return;
         }
-
         newConfig.chatHandler.SetActive(true);
         Debug.Log($"Switched to chat configuration index: {currentChatIndex}, handler: {newConfig.chatHandler?.name}");
     }
@@ -444,6 +437,7 @@ public class DialogueManager : MonoBehaviour
 
         character.RequireButtonPressForMessages = nodeData.RequireButtonPress;
         Debug.Log($"Changed RequireButtonPressForMessages for character '{nodeData.CharacterName}' to {nodeData.RequireButtonPress}");
+
         GoToNextNode(nodeData.Guid);
     }
 
@@ -514,7 +508,6 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator TimerTimeout(float duration, string nextGuid)
     {
         yield return new WaitForSeconds(duration);
-
         if (isWaitingForInput)
         {
             isWaitingForInput = false;
@@ -617,14 +610,12 @@ public class DialogueManager : MonoBehaviour
         // Отправляем сообщение через ChatUIController
         Sprite avatar = null;
         string senderName = speaker != null ? speaker.FirstName : "Unknown";
-
         if (speaker != null && speaker.Icon != null)
         {
             avatar = speaker.Icon;
         }
 
         chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
-
         ProcessOptionsAfterSpeechNode(speechRandNode);
     }
 
@@ -662,6 +653,7 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker. Assign a CharacterData in the graph editor.");
             return;
         }
+
         string messageText = speechNode.DialogueText;
         Sprite avatar = speaker.Icon;
         int delayMs = 1000 + CalculateMessageDelay(messageText);
@@ -679,7 +671,6 @@ public class DialogueManager : MonoBehaviour
         // Ждем полного отображения сообщения (задержка + дополнительное время для анимации)
         float waitTime = totalDelayMs / 1000f + 0.2f; // 0.2 секунды буфера на всякий случай
         yield return new WaitForSeconds(waitTime);
-
         ProcessOptionsAfterSpeechNode(node);
     }
 
@@ -700,8 +691,8 @@ public class DialogueManager : MonoBehaviour
         {
             // ОЧИЩАЕМ СТАРЫЕ ОПЦИИ ПЕРЕД ПОКАЗОМ НОВЫХ
             chatUIController.ClearAllOptions();
-
             currentOptions.Clear();
+
             foreach (var linkToOption in optionLinks)
             {
                 var optionNode = GetNodeByGuid(linkToOption.TargetNodeGuid);
@@ -757,7 +748,7 @@ public class DialogueManager : MonoBehaviour
             // Цепочка Speech → Speech: запускаем следующее сообщение с задержкой
             if (speechLinks.Count > 1)
             {
-                Debug.LogWarning($"SpeechNode {node.Guid} имеет несколько исходящих Speech-связей. Будет использована первая.");
+                Debug.LogWarning($"SpeechNode {node.Guid} has multiple outgoing Speech links. Will use the first one.");
             }
             string nextGuid = speechLinks.First().TargetNodeGuid;
             StartCoroutine(DelayedGoToNextNode(nextGuid));
@@ -791,17 +782,53 @@ public class DialogueManager : MonoBehaviour
         }
 
         Sprite imageSprite = null;
+        bool spriteLoaded = false;
+
+        // Способ 1: Загрузка через Resources, если указан путь
         if (!string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
         {
             imageSprite = Resources.Load<Sprite>(speechImageNode.ImageSpritePath);
-            if (imageSprite == null)
+            if (imageSprite != null)
+            {
+                spriteLoaded = true;
+            }
+            else
             {
                 Debug.LogWarning($"Failed to load sprite from path: {speechImageNode.ImageSpritePath}");
             }
         }
 
-        // Отправляем сообщение через ChatUIController
-        chatUIController.SendIncomeMessage("", speaker.FirstName, imageSprite);
+        // Способ 2: Если путь не сработал, пробуем загрузить через GUID
+        if (!spriteLoaded && !string.IsNullOrEmpty(speechImageNode.ImageSpriteGuid))
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(speechImageNode.ImageSpriteGuid);
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                if (imageSprite != null)
+                {
+                    spriteLoaded = true;
+                }
+                else
+                {
+                    Debug.LogWarning($"Failed to load sprite from GUID path: {assetPath}");
+                }
+            }
+        }
+
+        // Если изображение загружено, отправляем сообщение с изображением
+        if (spriteLoaded && imageSprite != null)
+        {
+            // Используем chatUIController вместо несуществующего chatPanel
+            chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
+        }
+        else
+        {
+            // Если изображение не загружено, отправляем текстовое сообщение с предупреждением
+            string errorMessage = "Изображение не найдено";
+            Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
+            chatUIController.SendIncomeMessage(errorMessage, speaker.FirstName, speaker.Icon);
+        }
 
         ProcessOptionsAfterSpeechImageNode(speechImageNode);
     }
@@ -823,8 +850,8 @@ public class DialogueManager : MonoBehaviour
         {
             // ОЧИЩАЕМ СТАРЫЕ ОПЦИИ ПЕРЕД ПОКАЗОМ НОВЫХ
             chatUIController.ClearAllOptions();
-
             currentOptions.Clear();
+
             foreach (var linkToOption in optionLinks)
             {
                 var optionNode = GetNodeByGuid(linkToOption.TargetNodeGuid);
@@ -879,7 +906,7 @@ public class DialogueManager : MonoBehaviour
         {
             if (speechLinks.Count > 1)
             {
-                Debug.LogWarning($"SpeechImageNode {speechImageNode.Guid} имеет несколько исходящих Speech-связей. Будет использована первая.");
+                Debug.LogWarning($"SpeechImageNode {speechImageNode.Guid} has multiple outgoing Speech links. Will use the first one.");
             }
             string nextGuid = speechLinks.First().TargetNodeGuid;
             StartCoroutine(DelayedGoToNextNode(nextGuid));
@@ -905,7 +932,6 @@ public class DialogueManager : MonoBehaviour
     private void ProcessOptionNode(OptionNodeData optionNode)
     {
         currentOptions.Clear();
-
         // Находим все связи от этого узла
         var optionLinks = currentDialogue.NodeLinks
             .Where(l => l.BaseNodeGuid == optionNode.Guid)
@@ -919,7 +945,7 @@ public class DialogueManager : MonoBehaviour
                 currentOptions.Add(new OptionData
                 {
                     Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ?
-                           optionTarget.ResponseText : "Вариант ответа",
+                        optionTarget.ResponseText : "Вариант ответа",
                     NextNodeGuid = link.TargetNodeGuid
                 });
             }
@@ -964,7 +990,6 @@ public class DialogueManager : MonoBehaviour
     private void ProcessOptionImageNode(OptionNodeImageData optionImageNode)
     {
         currentOptions.Clear();
-
         // Получаем связи от этого узла
         var optionLinks = currentDialogue.NodeLinks
             .Where(l => l.BaseNodeGuid == optionImageNode.Guid)
@@ -978,7 +1003,7 @@ public class DialogueManager : MonoBehaviour
                 currentOptions.Add(new OptionData
                 {
                     Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ?
-                           optionTarget.ResponseText : "Вариант ответа",
+                        optionTarget.ResponseText : "Вариант ответа",
                     NextNodeGuid = link.TargetNodeGuid
                 });
             }
@@ -1035,7 +1060,6 @@ public class DialogueManager : MonoBehaviour
 
         // Очищаем старые опции перед показом новых
         chatUIController.ClearAllOptions();
-
         chatUIController.ShowOptions(options);
         isWaitingForInput = true;
     }
@@ -1160,7 +1184,6 @@ public class DialogueManager : MonoBehaviour
         // Находим следующий узел
         var nextLink = currentDialogue.NodeLinks
             .FirstOrDefault(l => l.BaseNodeGuid == modifyNode.Guid);
-
         if (nextLink != null)
         {
             currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
@@ -1234,7 +1257,6 @@ public class DialogueManager : MonoBehaviour
     {
         if (delay < 0f) delay = defaultMessageDelay;
         yield return new WaitForSeconds(delay);
-
         if (!isWaitingForInput)
         {
             currentNode = GetNodeByGuid(nextNodeGuid);
