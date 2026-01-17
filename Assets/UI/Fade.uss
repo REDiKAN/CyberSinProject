@@ -1,0 +1,13 @@
+:root {
+}
+
+.OpacityAnimator {
+    transition-property: opacity;
+    transition-duration: 1s;
+}
+
+
+
+.Opacity0 {
+    opacity: 0;
+}

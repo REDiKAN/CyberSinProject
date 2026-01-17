@@ -631,7 +631,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -674,6 +674,8 @@ MonoBehaviour:
   inertiaDrag: 5
   elasticityStrength: 15
   elasticityDrag: 5
+  shortClickTimeThreshold: 0.25
+  clickMovementThreshold: 10
 --- !u!114 &1814901146
 MonoBehaviour:
   m_ObjectHideFlags: 0
