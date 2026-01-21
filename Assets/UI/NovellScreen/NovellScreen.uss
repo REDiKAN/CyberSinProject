@@ -1,0 +1,55 @@
+:root {
+}
+
+
+
+.BottomBarSizes {
+    flex-grow: 1;
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 25%;
+}
+
+.BottomBarStyle {
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    background-color: rgba(32, 32, 32, 0.75);
+}
+
+.OptionBarStyle {
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    background-color: rgb(32, 32, 32);
+}
+
+.OptionBarSizes {
+    flex-grow: 1;
+    position: absolute;
+    height: 25%;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    flex-direction: column;
+    bottom: 0;
+    right: 14px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    justify-content: space-around;
+}
