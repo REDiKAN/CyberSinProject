@@ -8,6 +8,7 @@
         <ui:Instance template="ButtonWhithIcon" name="ButtonSettings"/>
     </ui:VisualElement>
     <ui:VisualElement name="BottomBar" class="BottomBar BottomBarSizes BottomBarStyle">
-        <ui:Label text="Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(" name="Text" style="width: 100%; height: 100%; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; font-size: 29px; color: rgb(183, 162, 161); white-space: normal; text-overflow: ellipsis;"/>
+        <ui:Label text="Алиса" name="Name" class="Name" style="margin-top: -67px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 10px;"/>
+        <ui:Label text="Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(" name="Text" class="MainText"/>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,8 +1,6 @@
 :root {
 }
 
-
-
 .BottomBarSizes {
     flex-grow: 1;
     position: absolute;
@@ -52,4 +50,26 @@
     margin-bottom: 0;
     margin-left: 0;
     justify-content: space-around;
+}
+
+.MainText {
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 29px;
+    color: rgb(183, 162, 161);
+    white-space: normal;
+    text-overflow: ellipsis;
+}
+
+.Name {
+    color: rgb(183, 162, 161);
+    font-size: 48px;
 }
