@@ -32,16 +32,6 @@ public enum GameScreen
 public class UIManager : MonoBehaviour
 {
     #region Константы
-
-    /// <summary>USS класс для скрытия элемента (opacity: 0).</summary>
-    private const string CLASS_OPACITY_ZERO = "Opacity0";
-
-    /// <summary>USS класс для анимации прозрачности.</summary>
-    private const string CLASS_OPACITY_ANIMATOR = "OpacityAnimator";
-
-    /// <summary>Имя корневого контейнера для всех экранов.</summary>
-    private const string CONTAINER_NAME = "RootContainer";
-
     /// <summary>Имя элемента черной шторки в UXML.</summary>
     private const string BLACK_SCREEN_NAME = "BlackScreen";
 
@@ -74,6 +64,10 @@ public class UIManager : MonoBehaviour
     [FormerlySerializedAs("Black Screen Uxml")]
     [Tooltip("UXML ассет черной шторки для анимации переходов.")]
     [SerializeField] private VisualTreeAsset _blackScreenUxml;
+    
+    [Header("Transition Settings")]
+    [Tooltip("Цвет шторки для затемнения экрана.")]
+    [SerializeField] private Color _fadeColor = Color.black;
 
     [FormerlySerializedAs("Starting Screen")]
     [Header("Settings")]
@@ -400,9 +394,8 @@ public class UIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Загружает черную шторку для анимации переходов.
+    /// Создает и настраивает черную шторку для переходов.
     /// </summary>
-    /// <param name="container">Родительский контейнер (обычно Root).</param>
     private void LoadBlackScreen(VisualElement container)
     {
         if (_blackScreenUxml == null)
@@ -411,23 +404,36 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        // Создаем экземпляр черной шторки из UXML
         _blackScreen = _blackScreenUxml.Instantiate();
-
-        // Проверяем, что элемент имеет правильное имя
+        
+        // Если UXML имеет сложную структуру, ищем элемент по имени
         VisualElement blackScreenElement = _blackScreen.Q<VisualElement>(BLACK_SCREEN_NAME);
         if (blackScreenElement != null)
         {
             _blackScreen = blackScreenElement;
         }
 
-        // Настраиваем шторку
         _blackScreen.name = BLACK_SCREEN_NAME;
-        _blackScreen.AddToClassList(CLASS_OPACITY_ANIMATOR);
-        _blackScreen.AddToClassList(CLASS_OPACITY_ZERO);
-        _blackScreen.style.display = DisplayStyle.None;
 
-        // Добавляем в контейнер (самым последним, чтобы был поверх слоев)
+        // --- НАСТРОЙКА ГЕОМЕТРИИ И ВИДА ---
+        
+        // Абсолютное позиционирование и полный размер экрана
+        _blackScreen.style.position = Position.Absolute;
+        _blackScreen.style.left = 0;
+        _blackScreen.style.top = 0;
+        _blackScreen.style.width = new Length(100, LengthUnit.Percent);
+        _blackScreen.style.height = new Length(100, LengthUnit.Percent);
+        
+        // Гарантируем черный фон
+        _blackScreen.style.backgroundColor = _fadeColor;
+        
+        // СТАРТУЕМ С НУЛЕВОЙ ПРОЗРАЧНОСТИ (чтобы работала анимация Fade In)
+        _blackScreen.style.opacity = 0f;
+        
+        // Включаем элемент в DOM (он будет невидимым из-за opacity: 0)
+        _blackScreen.style.display = DisplayStyle.Flex;
+
+        // Добавляем в контейнер самым последним (поверх всего)
         container.Add(_blackScreen);
     }
     
@@ -584,56 +590,90 @@ public class UIManager : MonoBehaviour
     private IEnumerator TransitionCoroutine(GameScreen nextScreen)
     {
         _isTransitioning = true;
-
         Debug.Log($"UIManager: Переход с {_currentScreen} на {nextScreen}");
-    
+
         // === ФАЗА 1: Затемнение (Fade In) ===
-        _blackScreen.style.display = DisplayStyle.Flex;
-        _blackScreen.RemoveFromClassList(CLASS_OPACITY_ZERO);
+        // Мы явно говорим: "Покажи черный экран (прозрачность от текущей до 1)"
+        // Предполагаем, что в начале он 0, но Lerp сам сработает корректно.
+        yield return StartCoroutine(AnimateOpacity(1.0f, 1.0f));
 
-        yield return StartCoroutine(WaitForSecondsOrClick(1.0f));
-
-        // === МОМЕНТ ПОЛНОЙ ТЕМНОТЫ (BLIND SPOT) ===
-        // Стек оверлеев уже очищен (в SwitchScreen), старый UI скрыт (ниже), новый UI еще не показан.
-        // Идеальное время для смены фонов/музыки.
+        // === МОМЕНТ ПОЛНОЙ ТЕМНОТЫ ===
         OnTransitionBlackout?.Invoke(nextScreen);
-        
+
         // === БЛОКИРОВКА НА ВРЕМЯ ЗАГРУЗКИ ===
-        // Мы будем ждать здесь в цикле, пока флаг _isLoadingResources равен true.
-        // Если кто-то вызвал StartLoading(), мы не пойдем дальше.
         while (_isLoadingResources)
         {
-            yield return null; // Ждем один кадр и проверяем снова
+            yield return null;
         }
 
         // === ФАЗА 2: Смена экрана ===
-        // Скрываем текущий экран (если он был инициализирован)
         if (_screens.ContainsKey(_currentScreen))
         {
             _screens[_currentScreen].style.display = DisplayStyle.None;
         }
-
-        // Показываем новый экран
         if (_screens.ContainsKey(nextScreen))
         {
             _screens[nextScreen].style.display = DisplayStyle.Flex;
         }
-
         _currentScreen = nextScreen;
 
         // === ФАЗА 3: Проявление (Fade Out) ===
-        _blackScreen.AddToClassList(CLASS_OPACITY_ZERO);
-
-        yield return StartCoroutine(WaitForSecondsOrClick(1.0f));
+        // Явно говорим: "Скрой черный экран (прозрачность от 1 до 0)"
+        yield return StartCoroutine(AnimateOpacity(0.0f, 1.0f));
 
         // === ФАЗА 4: Финал ===
+        // Когда прозрачность стала 0, скрываем сам элемент, чтобы не мешал кликам
         _blackScreen.style.display = DisplayStyle.None;
         _isTransitioning = false;
 
         Debug.Log($"UIManager: Переход завершен. Текущий экран: {_currentScreen}");
-        
-        // Генерируем событие завершения перехода
         OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
+    }
+    
+    /// <summary>
+    /// Плавно меняет прозрачность элемента _blackScreen.
+    /// </summary>
+    /// <param name="targetOpacity">Куда хотим прийти (0 или 1).</param>
+    /// <param name="duration">Длительность анимации.</param>
+    private IEnumerator AnimateOpacity(float targetOpacity, float duration)
+    {
+        // 1. Запоминаем текущее значение (откуда начнем)
+        float startOpacity = _blackScreen.style.opacity.value;
+        
+        float timer = 0f;
+
+        // Если элемент скрыт display: none, обязательно включаем его,
+        // иначе opacity не будет визуально работать
+        if (_blackScreen.style.display == DisplayStyle.None)
+        {
+            _blackScreen.style.display = DisplayStyle.Flex;
+        }
+
+        while (timer < duration)
+        {
+            // Логика скипа (если разрешено)
+            if (_allowSkipFade && Input.GetMouseButtonUp(0))
+            {
+                // Если кликнули — сразу ставим конечное значение и выходим
+                _blackScreen.style.opacity = targetOpacity;
+                yield return null; // Ждем кадр, чтобы клик "проглотился"
+                yield break;
+            }
+
+            // 2. Увеличиваем таймер (используем unscaled, чтобы работало при паузе)
+            timer += Time.unscaledDeltaTime;
+
+            // 3. Считаем промежуточное значение
+            float currentOpacity = Mathf.Lerp(startOpacity, targetOpacity, timer / duration);
+
+            // 4. Применяем к стилю
+            _blackScreen.style.opacity = currentOpacity;
+
+            yield return null; // Ждем следующий кадр
+        }
+
+        // 5. В конце гарантированно ставим точное значение, чтобы не было 0.9999
+        _blackScreen.style.opacity = targetOpacity;
     }
 
     #endregion

@@ -18,7 +18,7 @@
                 <ui:VisualElement name="Buttons" class="header-Buttons" style="flex-grow: 1; flex-direction: row-reverse; justify-content: flex-start; align-items: center; align-self: stretch;">
                     <ui:Instance template="ButtonWhithIcon" name="MainMenuButton" class="ButtonSettigs"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
-                    <ui:Instance template="ButtonWhithIcon"/>
+                    <ui:Instance template="ButtonWhithIcon" name="HeartButton"/>
                     <ui:Image source="project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Image"/>
                     <ui:Instance template="ButtonWhithIcon" class="ButtonStats"/>
                 </ui:VisualElement>

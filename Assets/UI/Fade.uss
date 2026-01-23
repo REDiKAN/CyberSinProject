@@ -6,8 +6,11 @@
     transition-duration: 1s;
 }
 
-
-
 .Opacity0 {
     opacity: 0;
+}
+
+.BlackScreen {
+    background-color: rgb(0, 0, 0);
+    flex-grow: 1;
 }
