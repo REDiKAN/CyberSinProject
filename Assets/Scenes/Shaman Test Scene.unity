@@ -240,7 +240,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &294838450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -541,7 +541,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1167645560
+--- !u!1 &1407339040
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -549,53 +549,91 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1167645561}
-  - component: {fileID: 1167645562}
+  - component: {fileID: 1407339041}
+  - component: {fileID: 1407339042}
+  - component: {fileID: 1407339043}
   m_Layer: 5
-  m_Name: UIMainMenuOverlay
+  m_Name: Helpers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1167645561
+--- !u!4 &1407339041
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1167645560}
+  m_GameObject: {fileID: 1407339040}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1814901144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1167645562
+--- !u!114 &1407339042
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1167645560}
+  m_GameObject: {fileID: 1407339040}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: 868d1f16a7e7495989e5a8a8ef67c4e7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
-  m_ParentUI: {fileID: 1814901143}
-  sourceAsset: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
-  m_SortingOrder: 0
-  m_Position: 1
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::UIInteractionManager
+  uiManager: {fileID: 1814901149}
+  buttonBindings:
+  - buttonName: MainMenuButton
+    targetScreens: 0000000001000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1407339043}
+          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+          m_MethodName: OpenMainMenu
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
+  - buttonName: ContinueButton
+    targetScreens: 02000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1407339043}
+          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+          m_MethodName: CloseMainMenu
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
+--- !u!114 &1407339043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407339040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deccf7fb15284a18ba3cc5af921d724e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuController
 --- !u!1 &1814901142
 GameObject:
   m_ObjectHideFlags: 0
@@ -605,11 +643,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814901144}
-  - component: {fileID: 1814901148}
   - component: {fileID: 1814901146}
   - component: {fileID: 1814901147}
   - component: {fileID: 1814901145}
   - component: {fileID: 1814901143}
+  - component: {fileID: 1814901149}
   m_Layer: 5
   m_Name: Dialogue Manager
   m_TagString: Untagged
@@ -631,7 +669,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -653,8 +691,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1167645561}
   - {fileID: 294838451}
+  - {fileID: 1407339041}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1814901145
@@ -724,7 +762,7 @@ MonoBehaviour:
   endDialogueEvent:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1814901148
+--- !u!114 &1814901149
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -733,13 +771,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 1814901142}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a465f9a28eab08740970c41b03ba3aaa, type: 3}
+  m_Script: {fileID: 11500000, guid: 87bf28578131434d87ee32431323aebb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameController
-  mainScreenDocument: {fileID: 1814901143}
-  menuOverlayDocument: {fileID: 1167645562}
-  hideMenuOnStart: 1
-  useEscKey: 1
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  _mainDocument: {fileID: 1814901143}
+  _chatUxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
+  _novellUxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
+  _mainMenuUxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
+  _settingsUxml: {fileID: 9197481963319205126, guid: f70e3a8084ffbd94b9d7096eb7ec5468, type: 3}
+  _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
+  _startScreen: 0
+  _allowSkipFade: 1
+  _overlayScreens: 02000000
 --- !u!1 &2049304403
 GameObject:
   m_ObjectHideFlags: 0

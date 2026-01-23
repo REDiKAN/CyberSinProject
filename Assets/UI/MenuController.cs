@@ -30,7 +30,6 @@ public class MenuController : MonoBehaviour
     {
         if (_uiManager != null)
         {
-            Debug.Log("MenuController: Запрос на открытие меню");
             _uiManager.SwitchScreen(GameScreen.MainMenu);
         }
     }
@@ -43,16 +42,9 @@ public class MenuController : MonoBehaviour
     /// </summary>
     public void CloseMainMenu()
     {
-        Debug.Log($"<color=yellow>[MenuController] МЕТОД CloseMainMenu ВЫЗВАН!</color>");
-        
         if (_uiManager != null)
         {
-            Debug.Log($"<color=yellow>[MenuController] Попытка вызвать CloseOverlay...</color>");
             _uiManager.CloseOverlay();
-        }
-        else
-        {
-            Debug.LogError("[MenuController] UIManager равен null!");
         }
     }
 }
