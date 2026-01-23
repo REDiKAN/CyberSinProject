@@ -1,57 +1,50 @@
 ﻿using UnityEngine;
 using UnityEngine.UIElements;
-using System;
 using System.Collections;
+using System;
 
 namespace UI.NovellScreen
 {
     /// <summary>
     /// Контроллер интерфейса классической новеллы.
-    /// Отвечает за отображение диалогов, имен и спрайтов персонажей.
+    /// Работает в связке с UIManager. Инициализируется при открытии экрана Novell.
     /// </summary>
     public class NovellUiController : MonoBehaviour
     {
         public static NovellUiController Instance { get; private set; }
 
         [Header("Links")]
-        [Tooltip("Ссылка на UIDocument (если на этом же объекте, найдется автоматически).")]
-        [SerializeField] private UIDocument _uiDocument;
+        [Tooltip("Ссылка на UIManager для отслеживания смены экранов.")]
+        [SerializeField] private UIManager _uiManager;
 
         [Header("Настройки текста")]
         [Tooltip("Скорость печати текста (секунды на символ).")]
         [SerializeField] private float _typingSpeed = 0.05f;
         
         [Tooltip("Задержка перед началом печати текста.")]
-        [SerializeField] private float _startDelay = 0.2f;
+        [SerializeField] private float _startDelay = 0.1f;
 
         #region События
 
-        /// <summary>
-        /// Событие завершения печати текста.
-        /// </summary>
         public event Action OnTextFinished;
-
-        /// <summary>
-        /// Событие начала печати текста.
-        /// </summary>
         public event Action OnTextStarted;
-        
-        /// <summary>
-        /// Событие смены персонажа (спрайта).
-        /// </summary>
         public event Action<Sprite> OnCharacterChanged;
-        
+        public event Action OnDemoStarted; // Событие старта демо (как в чате)
+        public event Action OnDemoFinished;
+
         #endregion
 
         #region Приватные поля
 
-        private VisualElement _root;
+        private VisualElement _root; // Корень ЭКРАНА НОВЕЛЛЫ, не всего UIDocument
         private Label _nameLabel;
         private Label _textLabel;
         private Image _backgroundImage;
         
         private Coroutine _typingCoroutine;
+        private Coroutine _demoCoroutine;
         private bool _isSkipping = false;
+        private bool _isDemoStarted = false;
 
         #endregion
 
@@ -59,6 +52,7 @@ namespace UI.NovellScreen
 
         private void Awake()
         {
+            // Синглтон
             if (Instance == null)
             {
                 Instance = this;
@@ -73,37 +67,69 @@ namespace UI.NovellScreen
 
         private void Start()
         {
-            InitializeUI();
+            // Автопоиск UIManager, если не назначен
+            if (_uiManager == null)
+            {
+                _uiManager = FindObjectOfType<UIManager>();
+            }
+
+            if (_uiManager != null)
+            {
+                // Подписываемся на смену экрана
+                _uiManager.OnScreenChanged += HandleScreenChanged;
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] UIManager не найден на сцене!");
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged -= HandleScreenChanged;
+            }
         }
 
         /// <summary>
-        /// Инициализация ссылок на UI элементы.
+        /// Обработчик события смены экрана от UIManager.
         /// </summary>
-        public void InitializeUI()
+        private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
         {
-            if (_uiDocument == null)
-                _uiDocument = GetComponent<UIDocument>();
-
-            if (_uiDocument == null)
+            // Нас интересует только экран Новеллы
+            if (screen == GameScreen.Novell)
             {
-                Debug.LogError("[NovellUiController] UIDocument не найден!");
-                return;
+                // screenRoot - это именно контейнер экрана NovellScreen, внутри которого лежат BG, Name, Text
+                InitializeUI(screenRoot);
+                
+                // Запускаем демо один раз при первом заходе
+                if (!_isDemoStarted)
+                {
+                    StartDemo();
+                    _isDemoStarted = true;
+                }
             }
+        }
 
-            _root = _uiDocument.rootVisualElement;
+        /// <summary>
+        /// Инициализация ссылок на UI элементы внутри экрана Новеллы.
+        /// </summary>
+        public void InitializeUI(VisualElement screenRoot)
+        {
+            _root = screenRoot;
 
-            // Ищем элементы по именам из UXML
+            // Ищем элементы ТОЛЬКО внутри экрана Новеллы
             _backgroundImage = _root.Q<Image>("BG");
             _nameLabel = _root.Q<Label>("Name");
             _textLabel = _root.Q<Label>("Text");
 
             if (_nameLabel == null || _textLabel == null || _backgroundImage == null)
             {
-                Debug.LogWarning("[NovellUiController] Не удалось найти элементы UI (BG, Name, Text). Проверьте имена в UXML.");
+                Debug.LogWarning("[NovellUiController] Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
             }
-            
-            // Очищаем текст при старте
-            if(_textLabel != null) _textLabel.text = "";
         }
 
         #endregion
@@ -111,39 +137,19 @@ namespace UI.NovellScreen
         #region Публичное API
 
         /// <summary>
-        /// Основной метод: показать диалог.
+        /// Показать диалог (Say).
         /// </summary>
-        /// <param name="text">Текст сообщения.</param>
-        /// <param name="speakerName">Имя говорящего (если null - имя скрывается).</param>
-        /// <param name="characterSprite">Спрайт персонажа/фон (опционально).</param>
         public void Say(string text, string speakerName = null, Sprite characterSprite = null)
         {
-            if (characterSprite != null)
-            {
-                SetCharacterSprite(characterSprite);
-            }
-
+            if (characterSprite != null) SetCharacterSprite(characterSprite);
             SetSpeakerName(speakerName);
             
-            if (_typingCoroutine != null)
-            {
-                StopCoroutine(_typingCoroutine);
-            }
-            
+            if (_typingCoroutine != null) StopCoroutine(_typingCoroutine);
             _typingCoroutine = StartCoroutine(TypeTextRoutine(text));
         }
 
-        /// <summary>
-        /// Мгновенно завершить печать текста (если нужно скипать анимацию по клику).
-        /// </summary>
-        public void SkipTyping()
-        {
-            _isSkipping = true;
-        }
+        public void SkipTyping() => _isSkipping = true;
 
-        /// <summary>
-        /// Установить спрайт фона/персонажа.
-        /// </summary>
         public void SetCharacterSprite(Sprite sprite)
         {
             if (_backgroundImage != null)
@@ -153,9 +159,6 @@ namespace UI.NovellScreen
             }
         }
 
-        /// <summary>
-        /// Установить имя говорящего.
-        /// </summary>
         public void SetSpeakerName(string name)
         {
             if (_nameLabel != null)
@@ -172,22 +175,54 @@ namespace UI.NovellScreen
             }
         }
 
-        /// <summary>
-        /// Скрыть весь интерфейс диалога.
-        /// </summary>
-        public void HideDialogue()
+        // Методы Show/HideDialogue здесь не нужны, так как UIManager сам переключает экраны (Display: None/Flex)
+
+        #endregion
+
+        #region Публичное API: Демо (аналог чата)
+
+        public void StartDemo()
         {
-            if (_root != null)
-                _root.style.display = DisplayStyle.None;
+            if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
+            _demoCoroutine = StartCoroutine(DemoRoutine());
         }
 
-        /// <summary>
-        /// Показать интерфейс диалога.
-        /// </summary>
-        public void ShowDialogue()
+        public void StopDemo()
         {
-            if (_root != null)
-                _root.style.display = DisplayStyle.Flex;
+            if (_demoCoroutine != null)
+            {
+                StopCoroutine(_demoCoroutine);
+                _demoCoroutine = null;
+                OnDemoFinished?.Invoke();
+            }
+        }
+
+        private IEnumerator DemoRoutine()
+        {
+            OnDemoStarted?.Invoke();
+            
+            // Загрузка тестового спрайта (как в чате)
+            var testSprite = Resources.Load<Sprite>("Characters/Shasha/Avatars/01"); // Пример пути
+            
+            yield return new WaitForSeconds(1f);
+            
+            // Фраза 1
+            Say("Это режим визуальной новеллы.", "Система");
+            while (_typingCoroutine != null) yield return null; // Ждем окончания печати
+            
+            yield return new WaitForSeconds(1f);
+            
+            // Фраза 2
+            Say("Здесь нет истории сообщений. Только текущая реплика.", "Дизайнер", testSprite);
+            while (_typingCoroutine != null) yield return null;
+            
+            yield return new WaitForSeconds(1f);
+            
+            // Фраза 3
+            Say("Но архитектура управления UI такая же, как и в чате!", "Программист");
+            while (_typingCoroutine != null) yield return null;
+
+            OnDemoFinished?.Invoke();
         }
 
         #endregion
@@ -200,8 +235,7 @@ namespace UI.NovellScreen
             
             if (_textLabel != null) _textLabel.text = "";
             
-            if (_startDelay > 0)
-                yield return new WaitForSeconds(_startDelay);
+            if (_startDelay > 0) yield return new WaitForSeconds(_startDelay);
 
             _isSkipping = false;
 
@@ -217,9 +251,7 @@ namespace UI.NovellScreen
                 yield return new WaitForSeconds(_typingSpeed);
             }
             
-            // Убеждаемся, что текст полный (на случай прерывания или пропусков)
             _textLabel.text = text; 
-            
             _typingCoroutine = null;
             OnTextFinished?.Invoke();
         }
