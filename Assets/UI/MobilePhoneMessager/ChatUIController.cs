@@ -15,6 +15,10 @@ namespace UI.MobilePhoneMessager
     {        
         public static ChatUIController Instance { get; private set; } 
         
+        [Header("Links")]
+        [Tooltip("Ссылка на UIManager для отслеживания смены экранов.")]
+        [SerializeField] private UIManager _uiManager; 
+        
         [Header("Задержки")]
         [Tooltip("Задержка между сообщениями в секундах.")]
         [SerializeField] private float _defaultDelayBetweenMessages = 1.0f;
@@ -138,6 +142,7 @@ namespace UI.MobilePhoneMessager
         private int _messageCount = 0;
         private bool _inputReceived = false;
         private Coroutine _demoCoroutine;
+        private bool _isDemoStarted = false;
         #endregion
 
         #region Инициализация
@@ -155,29 +160,8 @@ namespace UI.MobilePhoneMessager
                 Destroy(gameObject);
                 return;
             }
-            
-            InitializeUI();
         }
-        
-        private void InitializeUI()
-        {
-            var uidocument = GetComponent<UIDocument>();
-            if (uidocument == null)
-            {
-                Debug.LogError("[ChatUIController] UIDocument не найден!");
-                return;
-            }
-            
-            var root = uidocument.rootVisualElement;
-            _messageHandler = root.Q<VisualElement>("MessageHandler");
-            _optionContainer = root.Q<VisualElement>("OptionContainer");
-            _contentContainer = root.Q<VisualElement>("ContentContainer");
-            
-            if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
-            {
-                Debug.LogError("[ChatUIController] Не все UI элементы найдены!");
-            }
-        }
+
         
         private void OnDestroy()
         {
@@ -185,13 +169,54 @@ namespace UI.MobilePhoneMessager
             {
                 Instance = null;
             }
+
+            // Отписываемся от событий при уничтожении
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged -= HandleScreenChanged;
+            }
         }
         
         private void Start()
         {
-            
-            // Запускаем демонстрационный сценарий
-            //StartDemo();
+            // Находим UIManager автоматически, если не назначен в инспекторе
+            if (_uiManager == null)
+            {
+                _uiManager = FindObjectOfType<UIManager>();
+            }
+
+            if (_uiManager != null)
+            {
+                // Подписываемся на событие смены экрана
+                _uiManager.OnScreenChanged += HandleScreenChanged;
+            }
+            else
+            {
+                Debug.LogWarning("ChatUIController: UIManager не найден! Запуск в fallback режиме.");
+                InitializeUI();
+                StartDemo();
+            }
+        }
+        
+        
+        /// <summary>
+        /// Обработчик события смены экрана от UIManager.
+        /// </summary>
+        private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
+        {
+            // Нас интересует только экран Чата
+            if (screen == GameScreen.Chat)
+            {
+                // 1. Инициализируем ссылки на элементы (теперь дерево правильное)
+                InitializeUI();
+                
+                // 2. Запускаем демо, если оно еще не запускалось
+                if (!_isDemoStarted)
+                {
+                    StartDemo();
+                    _isDemoStarted = true;
+                }
+            }
         }
 
         #endregion
@@ -293,6 +318,40 @@ namespace UI.MobilePhoneMessager
         #endregion
 
         #region Публичное API: Управление
+        
+        /// <summary>
+        /// Инициализирует UI элементы. СДЕЛАЙТЕ ЭТОТ МЕТОД ПУБЛИЧНЫМ.
+        /// </summary>
+        public void InitializeUI() // <- Изменено с private на public
+        {
+            var uidocument = GetComponent<UIDocument>();
+            if (uidocument == null)
+            {
+                // Ошибка может быть нормальной, если UIDocument лежит на другом объекте UIManager
+                // Но так как у вас старый код, проверим:
+                // Если ChatUIController висит на том же объекте, что и UIDocument - OK.
+                // Если нет - нужно получить доступ к UIDocument через UIManager.
+                
+                // Попытка найти UIDocument, если он на этом же объекте
+                uidocument = GetComponent<UIDocument>();
+                if (uidocument == null) return;
+            }
+            
+            // ВАЖНО: Берем root именно отсюда.
+            // Если UIManager перестроил дерево, root будет указывать на актуальное состояние.
+            var root = uidocument.rootVisualElement;
+            
+            _messageHandler = root.Q<VisualElement>("MessageHandler");
+            _optionContainer = root.Q<VisualElement>("OptionContainer");
+            _contentContainer = root.Q<VisualElement>("ContentContainer");
+            
+            if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
+            {
+                // Важно: Если элементы не найдены, возможно, иерархия в UXML изменилась или
+                // ChatUIController пытается найти элементы в "пустом" root до того, как UIManager загрузил экран.
+                Debug.LogWarning("[ChatUIController] Не все UI элементы найдены при инициализации. Попробуйте позже или проверьте имена.");
+            }
+        }
         /// <summary>
         /// Очищает все сообщения.
         /// </summary>
@@ -629,7 +688,8 @@ namespace UI.MobilePhoneMessager
             _optionContainer?.Clear();
         }
     }
-#endregion
+    
+    #endregion
 
         #region Вспомогательные классы
 

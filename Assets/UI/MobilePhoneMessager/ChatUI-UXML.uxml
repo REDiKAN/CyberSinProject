@@ -1,6 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="ButtonWhithIcon" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/OptionButton/ButtonWhithIcon.uxml?fileID=9197481963319205126&amp;guid=22f8780272186d84484292c8a946229a&amp;type=3#ButtonWhithIcon"/>
-    <ui:Template name="IncomeMessageImage" src="project://database/Assets/UI/MobilePhoneMessager/Components/Messages/IncomeMessageImage_UXML.uxml?fileID=9197481963319205126&amp;guid=a261a9d50a54c0245959bd6c215b74c8&amp;type=3#IncomeMessageImage_UXML"/>
     <ui:Template name="MobilePhoneBGPattern" src="project://database/Assets/UI/MobilePhoneMessager/Components/MessagerUI/MobilePhoneBGPattern.uxml?fileID=9197481963319205126&amp;guid=f6d0585d92354e9489549f2232801648&amp;type=3#MobilePhoneBGPattern"/>
     <ui:Template name="OptionButton" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ReplyButton.uxml?fileID=9197481963319205126&amp;guid=1dbeaa513c43ff44591ba5498dcb1b1e&amp;type=3#ReplyButton"/>
     <Style src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
@@ -27,10 +26,7 @@
                 <ui:Instance template="MobilePhoneBGPattern" name="BG" picking-mode="Position" enabled="true" class="BG"/>
                 <ui:VisualElement name="ChatUI" style="height: 100%;">
                     <ui:ScrollView name="ChatMessagesSrollView" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" mouse-wheel-scroll-size="-18" class="ChatMessagesSrollView">
-                        <ui:VisualElement name="MessageHandler" class="Messages MessageHandler">
-                            <ui:Instance template="IncomeMessageImage"/>
-                            <UI.MobilePhoneMessager.Components.Messages.IncomeMessage style="-unity-material: url(&quot;project://database/Assets/UI/Options/Prefabs/DpopShadowMaterial.mat?fileID=2100000&amp;guid=9147d7fc63918464b87857fa6323eb7a&amp;type=2#DpopShadowMaterial&quot;);"/>
-                        </ui:VisualElement>
+                        <ui:VisualElement name="MessageHandler" class="Messages MessageHandler"/>
                     </ui:ScrollView>
                     <ui:VisualElement name="BottomPart">
                         <ui:VisualElement name="SeparatorLine" class="SeparatorLine"/>
