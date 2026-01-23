@@ -86,8 +86,6 @@ public class UIManager : MonoBehaviour
     [FormerlySerializedAs("Overlay Screens")]
     [Tooltip("Список экранов, которые являются оверлеями (поверх основных).")]
     [SerializeField] private GameScreen[] _overlayScreens = { GameScreen.Settings };
-    
-    
 
     #endregion
 

@@ -16,6 +16,7 @@ public class DialogueManager : MonoBehaviour
 {
     [Header("Основные настройки")]
     [SerializeField] private DialogueContainer currentDialogue;
+    [SerializeField] private UIManager uiManager;
 
     [Header("ChatUIController")]
     [SerializeField] private ChatUIController chatUIController;
@@ -181,30 +182,14 @@ public class DialogueManager : MonoBehaviour
     /// <param name="targetChatIndex">Индекс чата для переключения</param>
     private void SwitchChat(int targetChatIndex)
     {
-        if (targetChatIndex < 0 || targetChatIndex >= chatConfigurations.Count)
-        {
-            Debug.LogError($"Invalid chat index: {targetChatIndex}. Available range: 0-{chatConfigurations.Count - 1}");
-            return;
-        }
-
-        if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-        {
-            var currentConfig = chatConfigurations[currentChatIndex];
-            if (currentConfig.chatHandler != null)
-            {
-                currentConfig.chatHandler.SetActive(false);
-            }
-        }
+        if (targetChatIndex == 0)
+            uiManager.ShowChatUI();
+        else if (targetChatIndex == 1)
+            uiManager.ShowNovellUI();
 
         currentChatIndex = targetChatIndex;
-        var newConfig = chatConfigurations[currentChatIndex];
-        if (newConfig.chatHandler == null)
-        {
-            Debug.LogError($"Chat configuration at index {targetChatIndex} has no ChatHandler assigned!");
-            return;
-        }
-        newConfig.chatHandler.SetActive(true);
-        Debug.Log($"Switched to chat configuration index: {currentChatIndex}, handler: {newConfig.chatHandler?.name}");
+
+        Debug.Log($"Switched to chat interface index: {targetChatIndex}");
     }
 
     /// <summary>
