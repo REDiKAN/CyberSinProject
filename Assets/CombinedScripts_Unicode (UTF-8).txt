@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 23.01.2026 20:27:30
+// Generation Time: 25.01.2026 0:21:05
 // Encoding: Unicode (UTF-8)
 // Total Files: 109
 // =================================
@@ -13,6 +13,7 @@ using System.Text.RegularExpressions;
 using System;
 using TMPro;
 using UI.MobilePhoneMessager;
+using UI.NovellScreen;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Search;
 using UnityEditor.UIElements;
@@ -7030,9 +7031,11 @@ public class DialogueManager : MonoBehaviour
 {
     [Header("Основные настройки")]
     [SerializeField] private DialogueContainer currentDialogue;
+    [SerializeField] private UIManager uiManager;
 
     [Header("ChatUIController")]
     [SerializeField] private ChatUIController chatUIController;
+    [SerializeField] private NovellUiController novellUIController;
 
     [Header("Дополнительные настройки")]
     [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
@@ -7195,30 +7198,15 @@ public class DialogueManager : MonoBehaviour
     /// <param name="targetChatIndex">Индекс чата для переключения</param>
     private void SwitchChat(int targetChatIndex)
     {
-        if (targetChatIndex < 0 || targetChatIndex >= chatConfigurations.Count)
-        {
-            Debug.LogError($"Invalid chat index: {targetChatIndex}. Available range: 0-{chatConfigurations.Count - 1}");
-            return;
-        }
-
-        if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-        {
-            var currentConfig = chatConfigurations[currentChatIndex];
-            if (currentConfig.chatHandler != null)
-            {
-                currentConfig.chatHandler.SetActive(false);
-            }
-        }
-
         currentChatIndex = targetChatIndex;
-        var newConfig = chatConfigurations[currentChatIndex];
-        if (newConfig.chatHandler == null)
-        {
-            Debug.LogError($"Chat configuration at index {targetChatIndex} has no ChatHandler assigned!");
-            return;
-        }
-        newConfig.chatHandler.SetActive(true);
-        Debug.Log($"Switched to chat configuration index: {currentChatIndex}, handler: {newConfig.chatHandler?.name}");
+
+        if (targetChatIndex == 0)
+            uiManager.ShowChatUI();
+        else if (targetChatIndex == 1)
+            uiManager.ShowNovellUI();
+
+
+        Debug.Log($"Switched to chat interface index: {targetChatIndex}");
     }
 
     /// <summary>
@@ -7601,10 +7589,7 @@ public class DialogueManager : MonoBehaviour
                 totalWeight += v.WeightPercent;
 
             if (totalWeight <= 0f)
-            {
-                // fallback: первый
                 selectedText = speechRandNode.Variants[0].Text;
-            }
             else
             {
                 float pick = (float)random.NextDouble() * totalWeight;
@@ -7621,13 +7606,10 @@ public class DialogueManager : MonoBehaviour
             }
         }
 
-        // Отправляем сообщение через ChatUIController
         Sprite avatar = null;
         string senderName = speaker != null ? speaker.FirstName : "Unknown";
         if (speaker != null && speaker.Icon != null)
-        {
             avatar = speaker.Icon;
-        }
 
         chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
         ProcessOptionsAfterSpeechNode(speechRandNode);
@@ -7673,10 +7655,13 @@ public class DialogueManager : MonoBehaviour
         int delayMs = 1000 + CalculateMessageDelay(messageText);
 
         // Отправляем сообщение через ChatUIController
-        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
-        Debug.Log(delayMs);
+        if (currentChatIndex == 0)
+            chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
+        else if (currentChatIndex == 1)
+            novellUIController.Say(messageText, speaker.FirstName);
 
-        // ВМЕСТО ПРЯМОГО ВЫЗОВА ProcessOptionsAfterSpeechNode:
+        Debug.Log($"{messageText} | {currentChatIndex}");
+
         StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
     }
 
@@ -12872,9 +12857,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 109
-// Total Size: 474,39 KB
-// Total Lines: 13008
+// Total Size: 473,71 KB
+// Total Lines: 12993
 // Classes: 140
 // Methods: 799
-// Comments (Blocks): 1106
+// Comments (Blocks): 1103
 // =====================================

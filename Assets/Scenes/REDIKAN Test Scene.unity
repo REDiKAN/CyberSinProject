@@ -622,6 +622,23 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 1
+  - buttonName: HeartButton
+    targetScreens: 00000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1814901149}
+          m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+          m_MethodName: ShowNovellUI
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
 --- !u!114 &1407339043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,7 +804,7 @@ MonoBehaviour:
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 0
   _allowSkipFade: 1
-  _overlayScreens: 0200000001000000
+  _overlayScreens: 02000000
 --- !u!114 &1814901150
 MonoBehaviour:
   m_ObjectHideFlags: 0

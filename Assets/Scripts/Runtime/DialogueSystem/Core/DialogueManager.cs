@@ -644,7 +644,7 @@ public class DialogueManager : MonoBehaviour
         if (currentChatIndex == 0)
             chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
         else if (currentChatIndex == 1)
-            novellUIController.Say(messageText, speaker.FirstName, avatar);
+            novellUIController.Say(messageText, speaker.FirstName);
 
         Debug.Log($"{messageText} | {currentChatIndex}");
 
