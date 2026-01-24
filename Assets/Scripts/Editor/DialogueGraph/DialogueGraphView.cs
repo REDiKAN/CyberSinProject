@@ -6,6 +6,7 @@ using UnityEngine;
 using System.Linq;
 using UnityEditor;
 using System;
+using DialogueSystem.Editor;
 
 /// <summary>
 /// Граф для редактирования диалогов с новой логикой соединений

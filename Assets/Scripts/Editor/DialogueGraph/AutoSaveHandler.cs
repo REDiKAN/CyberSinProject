@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Linq;
 using UnityEditor.Experimental.GraphView;
 using System.Collections.Generic;
+using DialogueSystem.Editor;
 
 /// <summary>
 /// Обработчик автоматического сохранения всех открытых окон Dialogue Graph при закрытии Unity

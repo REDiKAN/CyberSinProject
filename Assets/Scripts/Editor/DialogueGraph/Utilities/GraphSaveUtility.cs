@@ -1,11 +1,11 @@
-﻿using UnityEditor.Experimental.GraphView;
+﻿using System;
 using System.Collections.Generic;
-using UnityEngine.UIElements;
 using System.Linq;
-using UnityEngine;
 using UnityEditor;
-using System;
-using UnityEngine.Events;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+using UnityEngine.UIElements;
+
 /// <summary>
 /// Утилита для сохранения и загрузки диалоговых графов
 /// </summary>
@@ -13,8 +13,10 @@ public class GraphSaveUtility
 {
     private DialogueGraphView targetGraphView;
     private DialogueContainer containerCache;
+
     private List<BaseNode> GetNodes() => targetGraphView.nodes.ToList().Cast<BaseNode>().ToList();
     private List<Edge> GetEdges() => targetGraphView.edges.ToList();
+
     /// <summary>
     /// Получение экземпляра утилиты для сохранения
     /// </summary>
@@ -22,6 +24,7 @@ public class GraphSaveUtility
     {
         return new GraphSaveUtility { targetGraphView = targetGraphView };
     }
+
     #region Saving
     /// <summary>
     /// Сохранение графа в файл
@@ -30,6 +33,7 @@ public class GraphSaveUtility
     {
         DialogueSettingsData settings = LoadDialogueSettings();
         string savePath = null;
+
         // Сначала проверяем, включено ли автосохранение
         bool useAutoSave = false;
         if (settings != null && settings.General.enableAutoSaveLocation)
@@ -41,6 +45,7 @@ public class GraphSaveUtility
                 useAutoSave = true;
             }
         }
+
         if (useAutoSave)
         {
             string folderPath = settings.GetFullPath();
@@ -57,28 +62,36 @@ public class GraphSaveUtility
                 "Save dialogue asset"
             );
         }
+
         if (string.IsNullOrEmpty(savePath))
             return;
+
         // Создаем контейнер для данных диалога
         var dialogueContainer = ScriptableObject.CreateInstance<DialogueContainer>();
+
         // Сохраняем узлы и связи
         SaveNodes(dialogueContainer);
+
         // Сохраняем свойства черной доски
         SaveExposedProperties(dialogueContainer);
+
         // Сохраняем ассет
         AssetDatabase.CreateAsset(dialogueContainer, savePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Success", $"Graph saved as {fileName}", "OK");
     }
+
     /// <summary>
     /// Сохраняет узлы в контейнер
     /// </summary>
     private void SaveNodes(DialogueContainer dialogueContainer)
     {
         dialogueContainer.BaseCharacterGuid = targetGraphView.BaseCharacterGuid;
+
         // Сохраняем связи между узлами
         var edgesList = targetGraphView.edges.ToList();
         var connectedPorts = edgesList.Where(x => x.input.node != null).ToArray();
+
         foreach (var edge in connectedPorts)
         {
             var outputNode = edge.output.node as BaseNode;
@@ -90,6 +103,7 @@ public class GraphSaveUtility
                 TargetNodeGuid = inputNode.GUID
             });
         }
+
         // Сохраняем данные узлов
         foreach (var node in GetNodes())
         {
@@ -369,36 +383,33 @@ public class GraphSaveUtility
             }
         }
     }
+
     private string GetResourcePath(Sprite sprite)
     {
         if (sprite == null) return "";
-
         string path = AssetDatabase.GetAssetPath(sprite);
         if (string.IsNullOrEmpty(path))
         {
             Debug.LogError($"Cannot get asset path for sprite '{sprite.name}'");
             return "";
         }
-
         // Проверяем, что спрайт находится в папке Resources
         if (!path.StartsWith("Assets/Resources/"))
         {
             Debug.LogError($"Sprite '{sprite.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
             return "";
         }
-
-        // Убираем "Assets/Resources/" 
+        // Убираем "Assets/Resources/"
         path = path.Substring("Assets/Resources/".Length);
-
         // Убираем расширение файла
         int dotIndex = path.LastIndexOf('.');
         if (dotIndex > 0)
         {
             path = path.Substring(0, dotIndex);
         }
-
         return path;
     }
+
     /// <summary>
     /// Сохранение свойств черной доски
     /// </summary>
@@ -408,11 +419,13 @@ public class GraphSaveUtility
         dialogueContainer.ExposedProperties.Clear(); // для обратной совместимости, если используется
         dialogueContainer.IntExposedProperties.Clear();
         dialogueContainer.StringExposedProperties.Clear();
+
         // Сохранение актуальных данных
         dialogueContainer.IntExposedProperties.AddRange(targetGraphView.IntExposedProperties);
         dialogueContainer.StringExposedProperties.AddRange(targetGraphView.StringExposedProperties);
     }
     #endregion
+
     #region Loading
     /// <summary>
     /// Загрузка графа из файла
@@ -425,12 +438,14 @@ public class GraphSaveUtility
             EditorUtility.DisplayDialog("File Not Found", "Target dialogue graph file does not exist", "OK");
             return;
         }
+
         ClearGraph();
         CreateNodes();
         ConnectNodes();
         CreateExposedProperties();
         EditorUtility.DisplayDialog("Success", $"Graph {fileName} loaded", "OK");
     }
+
     /// <summary>
     /// Создает узлы из загруженных данных
     /// </summary>
@@ -446,6 +461,7 @@ public class GraphSaveUtility
                 entryNode.SetPosition(new Rect(containerCache.EntryNodeData.Position, targetGraphView.DefaultNodeSize));
             }
         }
+
         // Создаем SpeechNode
         foreach (var nodeData in containerCache.SpeechNodeDatas)
         {
@@ -471,6 +487,7 @@ public class GraphSaveUtility
                     break;
             }
             tempNode.GUID = nodeData.Guid;
+
             // Восстанавливаем аудио клип по GUID
             if (!string.IsNullOrEmpty(nodeData.AudioClipGuid))
             {
@@ -481,6 +498,7 @@ public class GraphSaveUtility
                     speechNode.AudioClip = audioClip;
                 }
             }
+
             // Восстанавливаем спикера по GUID
             if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
             {
@@ -490,19 +508,19 @@ public class GraphSaveUtility
                     speechNode.SetSpeaker(speaker);
                 }
             }
+
             targetGraphView.AddElement(tempNode);
         }
+
         // Создаем SpeechNodeImage
         foreach (var nodeData in containerCache.SpeechNodeImageDatas)
         {
             var tempNode = NodeFactory.CreateSpeechNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SpeechNodeImage speechNodeImage)
             {
                 // Исправленная логика загрузки спрайта
                 Sprite imageSprite = null;
-
                 // Сначала пробуем загрузить по GUID
                 if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
                 {
@@ -516,7 +534,6 @@ public class GraphSaveUtility
                         }
                     }
                 }
-
                 // Если не получилось по GUID, пробуем через Resources
                 if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
                 {
@@ -524,23 +541,19 @@ public class GraphSaveUtility
                     // Убираем возможные расширения
                     if (cleanPath.EndsWith(".sprite"))
                         cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-
                     imageSprite = Resources.Load<Sprite>(cleanPath);
                     if (imageSprite == null)
                     {
                         Debug.LogWarning($"Failed to load sprite from Resources path: {cleanPath}");
                     }
                 }
-
                 // Присваиваем спрайт узлу
                 speechNodeImage.ImageSprite = imageSprite;
-
                 // Обновляем поле в UI
                 if (speechNodeImage.imageField != null && imageSprite != null)
                 {
                     speechNodeImage.imageField.SetValueWithoutNotify(imageSprite);
                 }
-
                 // Восстанавливаем спикера
                 CharacterData speaker = null;
                 if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
@@ -552,16 +565,15 @@ public class GraphSaveUtility
                     speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
                 }
                 speechNodeImage.SetSpeaker(speaker);
-
                 // Дополнительная валидация
                 if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
                 {
                     Debug.LogWarning($"SpeechImageNode '{nodeData.Guid}' could not load sprite from path '{nodeData.ImageSpritePath}'");
                 }
             }
-
             targetGraphView.AddElement(tempNode);
         }
+
         // Создаем OptionNode
         foreach (var nodeData in containerCache.OptionNodeDatas)
         {
@@ -587,6 +599,7 @@ public class GraphSaveUtility
                     break;
             }
             tempNode.GUID = nodeData.Guid;
+
             // Восстанавливаем аудио клип по GUID
             if (!string.IsNullOrEmpty(nodeData.AudioClipGuid))
             {
@@ -597,8 +610,10 @@ public class GraphSaveUtility
                     optionNode.AudioClip = audioClip;
                 }
             }
+
             targetGraphView.AddElement(tempNode);
         }
+
         // Создаем OptionNodeImage
         foreach (var nodeData in containerCache.OptionNodeImageDatas)
         {
@@ -616,6 +631,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         // Создаем IntConditionNode
         foreach (var nodeData in containerCache.IntConditionNodeDatas)
         {
@@ -632,6 +648,7 @@ public class GraphSaveUtility
             if (tempNode is IntConditionNode icn)
                 icn.UpdateUIFromData();
         }
+
         // Создаем StringConditionNode
         foreach (var nodeData in containerCache.StringConditionNodeDatas)
         {
@@ -648,6 +665,7 @@ public class GraphSaveUtility
             if (tempNode is StringConditionNode scn)
                 scn.UpdateUIFromData();
         }
+
         // Создаем ModifyIntNode
         foreach (var nodeData in containerCache.ModifyIntNodeDatas)
         {
@@ -662,6 +680,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         // Создаем EndNode
         foreach (var nodeData in containerCache.EndNodeDatas)
         {
@@ -674,6 +693,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.EventNodeDatas)
         {
             var tempNode = new EventNode();
@@ -682,6 +702,7 @@ public class GraphSaveUtility
             tempNode.RuntimeEvent = nodeData.Event;
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.CharacterIntConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterIntConditionNode(nodeData.Position);
@@ -696,6 +717,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.CharacterModifyIntNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterModifyIntNode(nodeData.Position);
@@ -710,6 +732,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.DebugLogNodeDatas)
         {
             var node = new DebugLogNode();
@@ -719,6 +742,7 @@ public class GraphSaveUtility
             if (node._previewLabel != null) node._previewLabel.text = nodeData.MessageText;
             targetGraphView.AddElement(node);
         }
+
         foreach (var nodeData in containerCache.DebugWarningNodeDatas)
         {
             var node = new DebugWarningNode();
@@ -728,6 +752,7 @@ public class GraphSaveUtility
             if (node._previewLabel != null) node._previewLabel.text = nodeData.MessageText;
             targetGraphView.AddElement(node);
         }
+
         foreach (var nodeData in containerCache.DebugErrorNodeDatas)
         {
             var node = new DebugErrorNode();
@@ -737,6 +762,7 @@ public class GraphSaveUtility
             if (node._previewLabel != null) node._previewLabel.text = nodeData.MessageText;
             targetGraphView.AddElement(node);
         }
+
         foreach (var nodeData in containerCache.SpeechRandNodeDatas)
         {
             var tempNode = NodeFactory.CreateSpeechNodeRandText(nodeData.Position);
@@ -749,6 +775,7 @@ public class GraphSaveUtility
             tempNode.LoadVariants(nodeData.Variants);
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.RandomBranchNodeDatas)
         {
             var tempNode = NodeFactory.CreateRandomBranchNode(nodeData.Position);
@@ -759,6 +786,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.NoteNodeDatas)
         {
             var tempNode = NodeFactory.CreateNoteNode(nodeData.Position);
@@ -771,6 +799,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.TimerNodeDatas)
         {
             var tempNode = NodeFactory.CreateTimerNode(nodeData.Position);
@@ -778,6 +807,7 @@ public class GraphSaveUtility
             tempNode.SetDuration(nodeData.DurationSeconds);
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.PauseNodeDatas)
         {
             var tempNode = NodeFactory.CreatePauseNode(nodeData.Position);
@@ -785,12 +815,14 @@ public class GraphSaveUtility
             tempNode.SetDuration(nodeData.DurationSeconds);
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.WireNodeDatas)
         {
             var tempNode = NodeFactory.CreateWireNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.CharacterButtonPressNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterButtonPressNode(nodeData.Position);
@@ -823,6 +855,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.ChatSwitchNodeDatas.ToList())
         {
             // Проверяем, существует ли уже узел с таким GUID
@@ -859,25 +892,20 @@ public class GraphSaveUtility
             var tempNode = new ChangeChatIconNode();
             tempNode.Initialize(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             // Восстанавливаем спрайт
             if (!string.IsNullOrEmpty(nodeData.IconSpritePath))
             {
                 string resourcePath = nodeData.IconSpritePath;
-
                 // Убираем возможные расширения в пути
                 if (resourcePath.EndsWith(".sprite"))
                     resourcePath = resourcePath.Substring(0, resourcePath.Length - 7);
-
                 // Загружаем спрайт из Resources
                 var sprite = Resources.Load<Sprite>(resourcePath);
-
                 // Если не получилось через Resources, пробуем через AssetDatabase
                 if (sprite == null)
                 {
                     string fullPath = $"Assets/Resources/{resourcePath}";
                     sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
-
                     // Попытка с расширениями изображений
                     if (sprite == null)
                     {
@@ -889,19 +917,16 @@ public class GraphSaveUtility
                         }
                     }
                 }
-
                 if (tempNode is ChangeChatIconNode iconNode)
                 {
                     iconNode.ChatIconSprite = sprite;
                     iconNode.UpdateUI();
                 }
-
                 if (sprite == null)
                 {
                     Debug.LogWarning($"Sprite not found at path: {resourcePath}");
                 }
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -909,16 +934,15 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateChangeChatNameNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is ChangeChatNameNode nameNode)
             {
                 nameNode.NewChatName = string.IsNullOrEmpty(nodeData.NewChatName) ? "New Chat Name" : nodeData.NewChatName;
                 nameNode.UpdateUI();
             }
-
             targetGraphView.AddElement(tempNode);
         }
     }
+
     /// <summary>
     /// Восстановление связей между узлами
     /// </summary>
@@ -939,6 +963,7 @@ public class GraphSaveUtility
                         Debug.LogWarning($"Target node not found for GUID: {targetNodeGuid}");
                         continue;
                     }
+
                     Port outputPort = null;
                     // Определяем outputPort в зависимости от типа узла
                     if (nodeList[i] is SpeechNode speechNode)
@@ -1135,12 +1160,14 @@ public class GraphSaveUtility
                             changeChatNameNode.RefreshExpandedState();
                         }
                     }
+
                     // Получаем inputPort у целевого узла
                     Port inputPort = null;
                     if (targetNode.inputContainer.childCount > 0)
                     {
                         inputPort = targetNode.inputContainer[0] as Port;
                     }
+
                     // Соединяем порты
                     if (outputPort != null && inputPort != null)
                     {
@@ -1158,6 +1185,7 @@ public class GraphSaveUtility
             Debug.LogError($"Error connecting nodes: {e.Message}\n{e.StackTrace}");
         }
     }
+
     /// <summary>
     /// Связывание двух портов
     /// </summary>
@@ -1168,12 +1196,14 @@ public class GraphSaveUtility
         tempEdge.output.Connect(tempEdge);
         targetGraphView.Add(tempEdge);
     }
+
     /// <summary>
     /// Восстановление свойств черной доски
     /// </summary>
     private void CreateExposedProperties()
     {
         targetGraphView.ClearBlackBoardAndExposedProperties();
+
         // Загружаем Int свойства
         foreach (var prop in containerCache.IntExposedProperties)
         {
@@ -1188,6 +1218,7 @@ public class GraphSaveUtility
             targetGraphView.IntExposedProperties.Add(newProp);
             targetGraphView.AddIntPropertyToBlackBoard(newProp);
         }
+
         // Загружаем String свойства
         foreach (var prop in containerCache.StringExposedProperties)
         {
@@ -1200,11 +1231,13 @@ public class GraphSaveUtility
             targetGraphView.StringExposedProperties.Add(newProp);
             targetGraphView.AddStringPropertyToBlackBoard(newProp);
         }
+
         // Принудительно обновляем все выпадающие списки после загрузки свойств
         var propertyNodes = targetGraphView.nodes.ToList().OfType<IPropertyNode>();
         foreach (var node in propertyNodes)
             node.RefreshPropertyDropdown();
     }
+
     /// <summary>
     /// Очистка текущего графа перед загрузкой
     /// </summary>
@@ -1223,6 +1256,7 @@ public class GraphSaveUtility
         }
     }
     #endregion
+
     /// <summary>
     /// Загружает граф из уже загруженного DialogueContainer
     /// </summary>
@@ -1233,15 +1267,18 @@ public class GraphSaveUtility
             Debug.LogError("Cannot load null container");
             return;
         }
+
         targetGraphView.containerCache = container;
         // Очищаем стеки отмены перед загрузкой
         targetGraphView.ClearUndoRedoStacks();
         containerCache = container;
+
         ClearGraph();
         CreateNodes();
         ConnectNodes();
         CreateExposedProperties();
     }
+
     private DialogueSettingsData LoadDialogueSettings()
     {
         string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
@@ -1252,6 +1289,7 @@ public class GraphSaveUtility
         }
         return null;
     }
+
     /// <summary>
     /// Сохраняет граф в существующий DialogueContainer
     /// </summary>
@@ -1262,6 +1300,7 @@ public class GraphSaveUtility
             Debug.LogError("Cannot save to null container");
             return;
         }
+
         // === ПОЛНАЯ ОЧИСТКА ВСЕХ СПИСКОВ ===
         existingContainer.NodeLinks.Clear();
         existingContainer.SpeechNodeDatas.Clear();
@@ -1273,7 +1312,6 @@ public class GraphSaveUtility
         existingContainer.ModifyIntNodeDatas.Clear();
         existingContainer.EndNodeDatas.Clear();
         existingContainer.EventNodeDatas.Clear();
-
         // Очистка всех типов нод
         existingContainer.DebugLogNodeDatas.Clear();
         existingContainer.DebugWarningNodeDatas.Clear();
@@ -1281,18 +1319,15 @@ public class GraphSaveUtility
         existingContainer.CharacterIntConditionNodeDatas.Clear();
         existingContainer.CharacterModifyIntNodeDatas.Clear();
         existingContainer.CharacterButtonPressNodeDatas.Clear();
-
         existingContainer.SpeechRandNodeDatas.Clear(); // ДОБАВЛЕНО
         existingContainer.RandomBranchNodeDatas.Clear(); // ДОБАВЛЕНО
         existingContainer.NoteNodeDatas.Clear(); // ДОБАВЛЕНО
         existingContainer.TimerNodeDatas.Clear(); // ДОБАВЛЕНО
         existingContainer.PauseNodeDatas.Clear(); // ДОБАВЛЕНО
         existingContainer.WireNodeDatas.Clear(); // ДОБАВЛЕНО
-
         existingContainer.ChatSwitchNodeDatas.Clear();
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
-
         // Очистка свойств
         existingContainer.IntExposedProperties.Clear();
         existingContainer.StringExposedProperties.Clear();

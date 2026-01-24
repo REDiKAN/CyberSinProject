@@ -1,7 +1,9 @@
-﻿using UnityEditor;
-using UnityEngine;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 public class CharacterEditorWindow : EditorWindow
 {
@@ -72,14 +74,39 @@ public class CharacterEditorWindow : EditorWindow
         // Проверяем, есть ли реальные изменения
         if (HasCharacterChanged(selectedCharacter))
         {
+            // Используем асинхронное сохранение вместо синхронного
+            EditorCoroutineUtility.StartCoroutine(SaveCharacterAsync(), this);
+        }
+    }
+
+    private IEnumerator SaveCharacterAsync()
+    {
+        // Показываем прогресс-бар
+        var progressDialog = ProgressDialog.Show("Auto-saving character", "Saving character data...");
+
+        // Даем время на отображение диалога
+        yield return null;
+
+        try
+        {
             EditorUtility.SetDirty(selectedCharacter);
             AssetDatabase.SaveAssets();
 
             // Создаем копию текущего состояния для последующего сравнения
             _lastSavedCharacterState = Instantiate(selectedCharacter);
             Debug.Log($"Character {selectedCharacter.name} auto-saved");
+
+            progressDialog.UpdateProgress(1.0f, "Character saved successfully!");
         }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error auto-saving character: {e.Message}");
+            progressDialog.UpdateProgress(1.0f, "Error occurred during save!");
+        }
+
+        progressDialog.CloseWhenDone();
     }
+
 
     // === ПРОВЕРКА ИЗМЕНЕНИЙ ===
     private bool HasCharacterChanged(CharacterData currentCharacter)
