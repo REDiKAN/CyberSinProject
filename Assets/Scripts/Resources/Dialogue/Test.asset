@@ -22,24 +22,36 @@ MonoBehaviour:
   - BaseNodeGuid: b9cb0aac-2625-4bec-814f-8a84848c7abd
     PortName: Next
     TargetNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
-  - BaseNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
-    PortName: Next
-    TargetNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
-  - BaseNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
-    PortName: Next
-    TargetNodeGuid: a2885800-9592-4579-a385-263d5d07bc65
-  - BaseNodeGuid: a2885800-9592-4579-a385-263d5d07bc65
-    PortName: Next
-    TargetNodeGuid: fd39057b-b93a-4742-8c42-40c00db60155
-  - BaseNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
-    PortName: Next
-    TargetNodeGuid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
   - BaseNodeGuid: fd39057b-b93a-4742-8c42-40c00db60155
     PortName: Next
     TargetNodeGuid: 89f6e312-d290-40f5-9700-58fabc3ee3c8
   - BaseNodeGuid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
     PortName: Next
     TargetNodeGuid: 00115f57-519d-44d0-a9fd-9792c157a960
+  - BaseNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
+    PortName: Next
+    TargetNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
+  - BaseNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
+    PortName: Next
+    TargetNodeGuid: a2885800-9592-4579-a385-263d5d07bc65
+  - BaseNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
+    PortName: Next
+    TargetNodeGuid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
+  - BaseNodeGuid: a2885800-9592-4579-a385-263d5d07bc65
+    PortName: Next
+    TargetNodeGuid: fd39057b-b93a-4742-8c42-40c00db60155
+  - BaseNodeGuid: 5837a5e1-35aa-47ea-90b7-12c32eb6341b
+    PortName: Next
+    TargetNodeGuid: 22e6973e-7d57-4d39-9043-82c672eefd92
+  - BaseNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
+    PortName: Next
+    TargetNodeGuid: 6ca7190f-58e5-45d8-a3a4-982013028f9c
+  - BaseNodeGuid: 00115f57-519d-44d0-a9fd-9792c157a960
+    PortName: Output
+    TargetNodeGuid: 5837a5e1-35aa-47ea-90b7-12c32eb6341b
+  - BaseNodeGuid: 89f6e312-d290-40f5-9700-58fabc3ee3c8
+    PortName: Output
+    TargetNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
   SpeechNodeDatas:
   - Guid: b9cb0aac-2625-4bec-814f-8a84848c7abd
     Position: {x: 217, y: 201}
@@ -59,8 +71,36 @@ MonoBehaviour:
     Position: {x: 1231, y: 116}
     DialogueText: " \u0421\u043F\u0430\u0441\u0438\u0431\u043E :)"
     AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
+    Position: {x: 1858, y: 306}
+    DialogueText: "\u0422\u044B \u0447\u0442\u043E, \u0435\u0431\u0430\u043D\u0443\u0442\u044B\u0439?"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: 5837a5e1-35aa-47ea-90b7-12c32eb6341b
+    Position: {x: 1858, y: 111}
+    DialogueText: " \u0421\u043F\u0430\u0441\u0438\u0431\u043E :)"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: 6ca7190f-58e5-45d8-a3a4-982013028f9c
+    Position: {x: 2190, y: 311}
+    DialogueText: "\u0422\u044B \u0447\u0442\u043E, \u0435\u0431\u0430\u043D\u0443\u0442\u044B\u0439?"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: 22e6973e-7d57-4d39-9043-82c672eefd92
+    Position: {x: 2190, y: 116}
+    DialogueText: " \u0421\u043F\u0430\u0441\u0438\u0431\u043E :)"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
     NodeType: SpeechNodeText
   OptionNodeDatas:
   - Guid: 8965e4ec-852f-4549-a9d2-1938d8cce18d

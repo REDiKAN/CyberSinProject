@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UI.MobilePhoneMessager;
+using UI.NovellScreen;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
@@ -20,6 +21,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("ChatUIController")]
     [SerializeField] private ChatUIController chatUIController;
+    [SerializeField] private NovellUiController novellUIController;
 
     [Header("Дополнительные настройки")]
     [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
@@ -182,12 +184,13 @@ public class DialogueManager : MonoBehaviour
     /// <param name="targetChatIndex">Индекс чата для переключения</param>
     private void SwitchChat(int targetChatIndex)
     {
+        currentChatIndex = targetChatIndex;
+
         if (targetChatIndex == 0)
             uiManager.ShowChatUI();
         else if (targetChatIndex == 1)
             uiManager.ShowNovellUI();
 
-        currentChatIndex = targetChatIndex;
 
         Debug.Log($"Switched to chat interface index: {targetChatIndex}");
     }
@@ -572,10 +575,7 @@ public class DialogueManager : MonoBehaviour
                 totalWeight += v.WeightPercent;
 
             if (totalWeight <= 0f)
-            {
-                // fallback: первый
                 selectedText = speechRandNode.Variants[0].Text;
-            }
             else
             {
                 float pick = (float)random.NextDouble() * totalWeight;
@@ -592,13 +592,10 @@ public class DialogueManager : MonoBehaviour
             }
         }
 
-        // Отправляем сообщение через ChatUIController
         Sprite avatar = null;
         string senderName = speaker != null ? speaker.FirstName : "Unknown";
         if (speaker != null && speaker.Icon != null)
-        {
             avatar = speaker.Icon;
-        }
 
         chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
         ProcessOptionsAfterSpeechNode(speechRandNode);
@@ -644,10 +641,13 @@ public class DialogueManager : MonoBehaviour
         int delayMs = 1000 + CalculateMessageDelay(messageText);
 
         // Отправляем сообщение через ChatUIController
-        chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
-        Debug.Log(delayMs);
+        if (currentChatIndex == 0)
+            chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
+        else if (currentChatIndex == 1)
+            novellUIController.Say(messageText, speaker.FirstName, avatar);
 
-        // ВМЕСТО ПРЯМОГО ВЫЗОВА ProcessOptionsAfterSpeechNode:
+        Debug.Log($"{messageText} | {currentChatIndex}");
+
         StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
     }
 
