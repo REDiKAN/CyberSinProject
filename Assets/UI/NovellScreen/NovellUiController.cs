@@ -23,6 +23,9 @@ namespace UI.NovellScreen
         
         [Tooltip("Задержка перед началом печати текста.")]
         [SerializeField] private float _startDelay = 0.1f;
+        
+        [Tooltip("Включитm демку")]
+        [SerializeField] private bool _demoOn = true;
 
         #region События
 
@@ -36,7 +39,7 @@ namespace UI.NovellScreen
 
         #region Приватные поля
 
-        private VisualElement _root; // Корень ЭКРАНА НОВЕЛЛЫ, не всего UIDocument
+        private VisualElement _root;
         private Label _nameLabel;
         private Label _textLabel;
         private Image _backgroundImage;
@@ -104,9 +107,8 @@ namespace UI.NovellScreen
             {
                 // screenRoot - это именно контейнер экрана NovellScreen, внутри которого лежат BG, Name, Text
                 InitializeUI(screenRoot);
-                
-                // Запускаем демо один раз при первом заходе
-                if (!_isDemoStarted)
+
+                if (_demoOn && !_isDemoStarted) 
                 {
                     StartDemo();
                     _isDemoStarted = true;
@@ -183,8 +185,8 @@ namespace UI.NovellScreen
 
         public void StartDemo()
         {
-            //if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
-            //_demoCoroutine = StartCoroutine(DemoRoutine());
+            if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
+            _demoCoroutine = StartCoroutine(DemoRoutine());
         }
 
         public void StopDemo()

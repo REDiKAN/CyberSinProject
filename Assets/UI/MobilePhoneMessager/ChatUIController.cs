@@ -47,6 +47,8 @@ namespace UI.MobilePhoneMessager
         [SerializeField] private Sprite _defaultAvatar;
         
         [SerializeField] private Sprite testImage; //todo: удалить нахуй
+        [Tooltip("Включитm демку")]
+        [SerializeField] private bool _demoOn = true;
 
         #region События
 
@@ -194,7 +196,6 @@ namespace UI.MobilePhoneMessager
             {
                 Debug.LogWarning("ChatUIController: UIManager не найден! Запуск в fallback режиме.");
                 InitializeUI();
-                //StartDemo();
             }
         }
         
@@ -211,9 +212,9 @@ namespace UI.MobilePhoneMessager
                 InitializeUI();
                 
                 // 2. Запускаем демо, если оно еще не запускалось
-                if (!_isDemoStarted)
+                if (_demoOn && !_isDemoStarted)
                 {
-                    //StartDemo();
+                    StartDemo();
                     _isDemoStarted = true;
                 }
             }

@@ -622,6 +622,23 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 1
+  - buttonName: HeartButton
+    targetScreens: 00000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1814901149}
+          m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+          m_MethodName: ShowNovellUI
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
 --- !u!114 &1407339043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -648,6 +665,7 @@ GameObject:
   - component: {fileID: 1814901145}
   - component: {fileID: 1814901143}
   - component: {fileID: 1814901149}
+  - component: {fileID: 1814901150}
   m_Layer: 5
   m_Name: Dialogue Manager
   m_TagString: Untagged
@@ -726,6 +744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
+  _uiManager: {fileID: 0}
   _defaultDelayBetweenMessages: 1
   _useDynamicTypingDelay: 1
   _typingSpeedFactor: 0.05
@@ -736,6 +755,7 @@ MonoBehaviour:
   _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
   _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
   testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
+  _demoOn: 0
 --- !u!114 &1814901147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -749,6 +769,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   currentDialogue: {fileID: 11400000, guid: e4bfcb4ebcb74a241841e8b323409001, type: 2}
+  uiManager: {fileID: 0}
   chatUIController: {fileID: 1814901146}
   defaultMessageDelay: 0.2
   perCharacterMs: 50
@@ -780,9 +801,26 @@ MonoBehaviour:
   _mainMenuUxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
   _settingsUxml: {fileID: 9197481963319205126, guid: f70e3a8084ffbd94b9d7096eb7ec5468, type: 3}
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
+  _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 0
   _allowSkipFade: 1
   _overlayScreens: 02000000
+--- !u!114 &1814901150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814901142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9b79a373dab459098d4dcf7de9d9780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.NovellScreen.NovellUiController
+  _uiManager: {fileID: 1814901149}
+  _typingSpeed: 0.05
+  _startDelay: 0.1
+  _demoOn: 0
 --- !u!1 &2049304403
 GameObject:
   m_ObjectHideFlags: 0
