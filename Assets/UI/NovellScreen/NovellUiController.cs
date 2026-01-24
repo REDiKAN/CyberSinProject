@@ -183,8 +183,8 @@ namespace UI.NovellScreen
 
         public void StartDemo()
         {
-            if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
-            _demoCoroutine = StartCoroutine(DemoRoutine());
+            //if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
+            //_demoCoroutine = StartCoroutine(DemoRoutine());
         }
 
         public void StopDemo()

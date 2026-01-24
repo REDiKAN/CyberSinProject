@@ -194,7 +194,7 @@ namespace UI.MobilePhoneMessager
             {
                 Debug.LogWarning("ChatUIController: UIManager не найден! Запуск в fallback режиме.");
                 InitializeUI();
-                StartDemo();
+                //StartDemo();
             }
         }
         
@@ -213,7 +213,7 @@ namespace UI.MobilePhoneMessager
                 // 2. Запускаем демо, если оно еще не запускалось
                 if (!_isDemoStarted)
                 {
-                    StartDemo();
+                    //StartDemo();
                     _isDemoStarted = true;
                 }
             }
