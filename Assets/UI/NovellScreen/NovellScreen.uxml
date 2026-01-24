@@ -8,7 +8,7 @@
         <ui:Instance template="ButtonWhithIcon" name="ButtonSettings"/>
     </ui:VisualElement>
     <ui:VisualElement name="BottomBar" class="BottomBar BottomBarSizes BottomBarStyle">
-        <ui:Label text="Алиса" name="Name" class="Name" style="margin-top: -67px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 10px;"/>
-        <ui:Label text="Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(" name="Text" class="MainText"/>
+        <ui:Label text="" name="Name" class="Name" style="margin-top: -67px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 10px;"/>
+        <ui:Label text="" name="Text" class="MainText"/>
     </ui:VisualElement>
 </ui:UXML>
