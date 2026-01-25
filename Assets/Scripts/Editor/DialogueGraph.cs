@@ -1,10 +1,10 @@
-﻿using UnityEditor;
-using UnityEngine;
-using UnityEditor.Experimental.GraphView;
-using UnityEngine.UIElements;
-using UnityEditor.UIElements;
-using System.Collections.Generic;
+﻿//==== File 4 of 112: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph.cs ====
+using System.Collections;
 using System.Linq;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace DialogueSystem.Editor
 {
@@ -93,23 +93,13 @@ namespace DialogueSystem.Editor
                         return;
                 }
 
-                // Создаём новый контейнер
-                var newContainer = ScriptableObject.CreateInstance<DialogueContainer>();
-                var saveUtility = GraphSaveUtility.GetInstance(graphView);
-                saveUtility.SaveGraphToExistingContainer(newContainer);
-
-                // Сохраняем в AssetDatabase
-                AssetDatabase.CreateAsset(newContainer, path);
-                AssetDatabase.SaveAssets();
-
-                // Обновляем ObjectField
-                assetField.SetValueWithoutNotify(newContainer);
-                EditorUtility.DisplayDialog("Saved", "Dialogue saved successfully!", "OK");
+                // Запускаем асинхронное создание и сохранение
+                AsyncOperationManager.GetInstance(this).StartCoroutine(CreateAndSaveNewDialogueAsync(path));
                 return;
             }
 
-            // Случай: файл уже задан — просто сохраняем
-            SaveCurrentDialogue();
+            // Случай: файл уже задан — просто сохраняем асинхронно
+            SaveCurrentDialogueAsync();
         }
 
         /// <summary>
@@ -152,7 +142,7 @@ namespace DialogueSystem.Editor
             toolbar.Add(new Button(CreateNewDialogue) { text = "Create New..." });
 
             // Кнопка сохранения
-            toolbar.Add(new Button(SaveCurrentDialogue) { text = "Save" });
+            toolbar.Add(new Button(SaveCurrentDialogueAsync) { text = "Save" });
 
             // Base Character field (в конце)
             var baseCharacterField = new ObjectField("Base Character")
@@ -205,26 +195,55 @@ namespace DialogueSystem.Editor
                     return;
             }
 
-            // Создаём контейнер
-            var newContainer = ScriptableObject.CreateInstance<DialogueContainer>();
+            // Запускаем асинхронное создание
+            AsyncOperationManager.GetInstance(this).StartCoroutine(CreateAndSaveNewDialogueAsync(path));
+        }
 
-            // Сохраняем текущее состояние графа в контейнер
+        /// <summary>
+        /// Асинхронная операция создания и сохранения нового диалога
+        /// </summary>
+        private IEnumerator CreateAndSaveNewDialogueAsync(string path)
+        {
+            var progressDialog = ProgressDialog.Show("Creating New Dialogue", "Initializing...");
+            float progress = 0f;
+
+            // Шаг 1: Подготовка контейнера
+            progress = 0.2f;
+            progressDialog.UpdateProgress(progress, "Creating container...");
+            yield return null;
+
+            var newContainer = ScriptableObject.CreateInstance<DialogueContainer>();
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
+
+            // Шаг 2: Сериализация (Фрагментация операции)
+            progress = 0.5f;
+            progressDialog.UpdateProgress(progress, "Serializing graph data...");
+            yield return null;
+
             saveUtility.SaveGraphToExistingContainer(newContainer);
 
-            // Сохраняем файл
+            // Шаг 3: Запись на диск
+            progress = 0.8f;
+            progressDialog.UpdateProgress(progress, "Saving asset file...");
+            yield return null;
+
             AssetDatabase.CreateAsset(newContainer, path);
             AssetDatabase.SaveAssets();
 
-            // Обновляем ObjectField
+            // Шаг 4: Финализация
+            progress = 1.0f;
+            progressDialog.UpdateProgress(progress, "Done!");
+            yield return null;
+
+            progressDialog.CloseWhenDone();
+
+            // Обновляем UI
             var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
             if (assetField != null)
                 assetField.SetValueWithoutNotify(newContainer);
 
-            // Загружаем диалог (это сбросит флаги)
             LoadDialogueFromFile(newContainer);
 
-            // Сбрасываем состояние "без файла"
             graphView._hasUnsavedChangesWithoutFile = false;
             graphView._unsavedChangesWarningShown = false;
 
@@ -303,23 +322,70 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Сохраняет текущий граф в уже загруженный/созданный файл
+        /// Запускает асинхронное сохранение текущего графа
         /// </summary>
-        public void SaveCurrentDialogue()
+        public void SaveCurrentDialogueAsync()
         {
+            AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
+        }
+
+        /// <summary>
+        /// Корутина сохранения с прогресс-баром и очисткой памяти
+        /// </summary>
+        private IEnumerator SaveDialogueRoutine()
+        {
+            var progressDialog = ProgressDialog.Show("Saving Dialogue", "Preparing...");
+            float progress = 0f;
+
+            // Проверка файла
             var container = GetCurrentLoadedContainer();
             if (container == null)
             {
+                progressDialog.Close();
                 EditorUtility.DisplayDialog("No File", "No dialogue file is currently loaded...", "OK");
-                return;
+                yield break;
             }
+
+            // Фаза 1: Подготовка данных
+            progress = 0.2f;
+            progressDialog.UpdateProgress(progress, "Collecting data...");
+            yield return null;
+
+            // Фаза 2: Сериализация (Самая тяжелая часть)
+            // Для очень больших диалогов здесь можно добавить разбивку на чанки, если GraphSaveUtility поддерживает
+            progress = 0.5f;
+            progressDialog.UpdateProgress(progress, "Serializing graph (Nodes & Edges)...");
+            yield return null;
 
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
 
-            // === НОВОЕ: обновляем фон после сохранения настроек ===
+            // Фаза 3: Запись на диск
+            progress = 0.8f;
+            progressDialog.UpdateProgress(progress, "Writing to disk...");
+            yield return null;
+
+            EditorUtility.SetDirty(container);
+            AssetDatabase.SaveAssets();
+
+            // === НОВОЕ: Обновляем фон после сохранения настроек ===
             DialogueGraphView.UpdateGraphBackgroundForAllInstances();
 
+            // Фаза 4: Оптимизация памяти (Undo Stack)
+            // Решает проблему переполнения памяти из-за неограниченного Undo стека
+            progress = 0.9f;
+            progressDialog.UpdateProgress(progress, "Optimizing memory...");
+            yield return null;
+
+            // Схлопываем undo-операции, чтобы стек не рос бесконечно
+            Undo.CollapseUndoOperations(0);
+
+            // Завершение
+            progress = 1.0f;
+            progressDialog.UpdateProgress(progress, "Finished!");
+            yield return null;
+
+            progressDialog.CloseWhenDone();
             EditorUtility.DisplayDialog("Saved", "Dialogue saved successfully!", "OK");
         }
 
