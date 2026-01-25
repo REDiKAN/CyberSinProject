@@ -1,9 +1,7 @@
 ﻿using DialogueSystem;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using TMPro;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
@@ -18,18 +16,15 @@ public class DialogueManager : MonoBehaviour
     [Header("Основные настройки")]
     [SerializeField] private DialogueContainer currentDialogue;
     [SerializeField] private UIManager uiManager;
-
     [Header("ChatUIController")]
     [SerializeField] private ChatUIController chatUIController;
     [SerializeField] private NovellUiController novellUIController;
-
     [Header("Дополнительные настройки")]
     [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
     [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
     [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f; //Delay before displaying the selection options (in seconds)
     [SerializeField] private bool showWaitingAnimation = true; // Show animation of waiting before options appear
     [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
-
     [Header("События")]
     [SerializeField] private UnityEvent startDialogueEvent;
     [SerializeField] private UnityEvent endDialogueEvent;
@@ -47,6 +42,9 @@ public class DialogueManager : MonoBehaviour
     private List<OptionData> currentOptions = new List<OptionData>();
     private OptionNodeData _pendingOptionNode;
     private OptionNodeImageData _pendingOptionImageNode;
+
+    // === ДОБАВЛЕНО: КЭШ НОДОВ ДЛЯ БЫСТРОГО ДОСТУПА ПО GUID ===
+    private Dictionary<string, object> nodeCache = new Dictionary<string, object>();
 
     // Структура для хранения данных опции
     [System.Serializable]
@@ -134,6 +132,10 @@ public class DialogueManager : MonoBehaviour
         ResetVariables();
         visitedNodes.Clear();
 
+        // === ДОБАВЛЕНО: ОЧИСТКА И ЗАПОЛНЕНИЕ КЭША НОДОВ ===
+        nodeCache.Clear();
+        BuildNodeCache();
+
         // Сохраняем исходные состояния всех персонажей перед запуском диалога
         SaveOriginalCharacterStates();
 
@@ -142,6 +144,7 @@ public class DialogueManager : MonoBehaviour
         {
             intVariables[prop.PropertyName] = prop.IntValue;
         }
+
         foreach (var prop in currentDialogue.StringExposedProperties)
         {
             stringVariables[prop.PropertyName] = prop.StringValue;
@@ -160,6 +163,172 @@ public class DialogueManager : MonoBehaviour
     }
 
     /// <summary>
+    /// === ДОБАВЛЕНО: СОЗДАЕТ КЭШ ВСЕХ НОДОВ ДИАЛОГА ДЛЯ БЫСТРОГО ДОСТУПА ПО GUID ===
+    /// </summary>
+    private void BuildNodeCache()
+    {
+        nodeCache.Clear();
+
+        // Добавляем все типы нодов в кэш
+
+        // Speech Node Datas
+        foreach (var node in currentDialogue.SpeechNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Speech Image Node Datas
+        foreach (var node in currentDialogue.SpeechNodeImageDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Option Node Datas
+        foreach (var node in currentDialogue.OptionNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Option Image Node Datas
+        foreach (var node in currentDialogue.OptionNodeImageDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Int Condition Node Datas
+        foreach (var node in currentDialogue.IntConditionNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // String Condition Node Datas
+        foreach (var node in currentDialogue.StringConditionNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Modify Int Node Datas
+        foreach (var node in currentDialogue.ModifyIntNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // End Node Datas
+        foreach (var node in currentDialogue.EndNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Character Int Condition Node Datas
+        foreach (var node in currentDialogue.CharacterIntConditionNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Character Modify Int Node Datas
+        foreach (var node in currentDialogue.CharacterModifyIntNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Debug Log Node Datas
+        foreach (var node in currentDialogue.DebugLogNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Debug Warning Node Datas
+        foreach (var node in currentDialogue.DebugWarningNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Debug Error Node Datas
+        foreach (var node in currentDialogue.DebugErrorNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Speech Rand Node Datas
+        foreach (var node in currentDialogue.SpeechRandNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Timer Node Datas
+        foreach (var node in currentDialogue.TimerNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Pause Node Datas
+        foreach (var node in currentDialogue.PauseNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Wire Node Datas
+        foreach (var node in currentDialogue.WireNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Character Button Press Node Datas
+        foreach (var node in currentDialogue.CharacterButtonPressNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Chat Switch Node Datas
+        foreach (var node in currentDialogue.ChatSwitchNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Change Chat Icon Node Datas
+        foreach (var node in currentDialogue.ChangeChatIconNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Change Chat Name Node Datas
+        foreach (var node in currentDialogue.ChangeChatNameNodeDatas)
+        {
+            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
+                nodeCache[node.Guid] = node;
+        }
+
+        // Entry Node (добавляем отдельно)
+        if (currentDialogue.EntryNodeData != null && !string.IsNullOrEmpty(currentDialogue.EntryNodeData.Guid))
+        {
+            nodeCache[currentDialogue.EntryNodeData.Guid] = currentDialogue.EntryNodeData;
+        }
+
+        // Логируем информацию о кэше для отладки
+        Debug.Log($"Built node cache with {nodeCache.Count} nodes");
+    }
+
+    /// <summary>
     /// Рассчитывает задержку перед отправкой сообщения на основе количества символов
     /// </summary>
     /// <param name="messageText">Текст сообщения</param>
@@ -171,8 +340,10 @@ public class DialogueManager : MonoBehaviour
 
         // 50 миллисекунд на символ
         float charDelay = messageText.Length * 50f;
+
         // Общая задержка в миллисекундах
         float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
+
         // Ограничение: максимум 5 секунд = 5000 миллисекунд
         const float maxDelayMs = 5000f;
         return (int)Mathf.Min(totalDelayMs, maxDelayMs);
@@ -185,12 +356,10 @@ public class DialogueManager : MonoBehaviour
     private void SwitchChat(int targetChatIndex)
     {
         currentChatIndex = targetChatIndex;
-
         if (targetChatIndex == 0)
             uiManager.ShowChatUI();
         else if (targetChatIndex == 1)
             uiManager.ShowNovellUI();
-
 
         Debug.Log($"Switched to chat interface index: {targetChatIndex}");
     }
@@ -425,7 +594,6 @@ public class DialogueManager : MonoBehaviour
 
         character.RequireButtonPressForMessages = nodeData.RequireButtonPress;
         Debug.Log($"Changed RequireButtonPressForMessages for character '{nodeData.CharacterName}' to {nodeData.RequireButtonPress}");
-
         GoToNextNode(nodeData.Guid);
     }
 
@@ -447,6 +615,7 @@ public class DialogueManager : MonoBehaviour
             timeoutTargetGuid = timeoutLink.TargetNodeGuid;
 
         currentOptions.Clear();
+
         foreach (var optNode in optionLinks)
         {
             string text = "Изображение";
@@ -519,6 +688,7 @@ public class DialogueManager : MonoBehaviour
             totalWeight += variant.WeightPercent;
 
         string selectedPort = "";
+
         if (totalWeight <= 0f)
         {
             // fallback: первый вариант
@@ -528,6 +698,7 @@ public class DialogueManager : MonoBehaviour
         {
             float pick = (float)random.NextDouble() * totalWeight;
             float current = 0f;
+
             foreach (var variant in randomBranchNode.Variants)
             {
                 current += variant.WeightPercent;
@@ -550,6 +721,7 @@ public class DialogueManager : MonoBehaviour
             {
                 Debug.LogWarning($"RandomBranchNode {randomBranchNode.Guid} has multiple connections for port {selectedPort}. Using first.");
             }
+
             currentNode = GetNodeByGuid(outgoingLinks.First().TargetNodeGuid);
             ProcessNextNode();
         }
@@ -567,6 +739,7 @@ public class DialogueManager : MonoBehaviour
             speaker = CharacterManager.Instance?.GetCharacter(speechRandNode.SpeakerName);
 
         string selectedText = "";
+
         if (speechRandNode.Variants.Count > 0)
         {
             // Взвешенный случайный выбор
@@ -580,6 +753,7 @@ public class DialogueManager : MonoBehaviour
             {
                 float pick = (float)random.NextDouble() * totalWeight;
                 float current = 0f;
+
                 foreach (var v in speechRandNode.Variants)
                 {
                     current += v.WeightPercent;
@@ -594,10 +768,12 @@ public class DialogueManager : MonoBehaviour
 
         Sprite avatar = null;
         string senderName = speaker != null ? speaker.FirstName : "Unknown";
+
         if (speaker != null && speaker.Icon != null)
             avatar = speaker.Icon;
 
         chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
+
         ProcessOptionsAfterSpeechNode(speechRandNode);
     }
 
@@ -655,6 +831,7 @@ public class DialogueManager : MonoBehaviour
     {
         // Ждем полного отображения сообщения (задержка + дополнительное время для анимации)
         float waitTime = totalDelayMs / 1000f + 0.2f; // 0.2 секунды буфера на всякий случай
+
         yield return new WaitForSeconds(waitTime);
         ProcessOptionsAfterSpeechNode(node);
     }
@@ -735,6 +912,7 @@ public class DialogueManager : MonoBehaviour
             {
                 Debug.LogWarning($"SpeechNode {node.Guid} has multiple outgoing Speech links. Will use the first one.");
             }
+
             string nextGuid = speechLinks.First().TargetNodeGuid;
             StartCoroutine(DelayedGoToNextNode(nextGuid));
             return;
@@ -893,6 +1071,7 @@ public class DialogueManager : MonoBehaviour
             {
                 Debug.LogWarning($"SpeechImageNode {speechImageNode.Guid} has multiple outgoing Speech links. Will use the first one.");
             }
+
             string nextGuid = speechLinks.First().TargetNodeGuid;
             StartCoroutine(DelayedGoToNextNode(nextGuid));
             return;
@@ -917,6 +1096,7 @@ public class DialogueManager : MonoBehaviour
     private void ProcessOptionNode(OptionNodeData optionNode)
     {
         currentOptions.Clear();
+
         // Находим все связи от этого узла
         var optionLinks = currentDialogue.NodeLinks
             .Where(l => l.BaseNodeGuid == optionNode.Guid)
@@ -975,6 +1155,7 @@ public class DialogueManager : MonoBehaviour
     private void ProcessOptionImageNode(OptionNodeImageData optionImageNode)
     {
         currentOptions.Clear();
+
         // Получаем связи от этого узла
         var optionLinks = currentDialogue.NodeLinks
             .Where(l => l.BaseNodeGuid == optionImageNode.Guid)
@@ -1169,6 +1350,7 @@ public class DialogueManager : MonoBehaviour
         // Находим следующий узел
         var nextLink = currentDialogue.NodeLinks
             .FirstOrDefault(l => l.BaseNodeGuid == modifyNode.Guid);
+
         if (nextLink != null)
         {
             currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
@@ -1241,7 +1423,9 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator DelayedGoToNextNode(string nextNodeGuid, float delay = -1f)
     {
         if (delay < 0f) delay = defaultMessageDelay;
+
         yield return new WaitForSeconds(delay);
+
         if (!isWaitingForInput)
         {
             currentNode = GetNodeByGuid(nextNodeGuid);
@@ -1250,7 +1434,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Получает узел по его GUID
+    /// === ИСПРАВЛЕНО: ПОЛУЧАЕТ УЗЕЛ ПО ЕГО GUID ЧЕРЕЗ КЭШ ===
     /// </summary>
     /// <param name="guid">GUID узла</param>
     /// <returns>BaseNodeData или null</returns>
@@ -1259,77 +1443,19 @@ public class DialogueManager : MonoBehaviour
         if (string.IsNullOrEmpty(guid))
             return null;
 
-        // Ищем в Speech
-        var speechNode = currentDialogue.SpeechNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (speechNode != null) return speechNode;
+        // === ИСПОЛЬЗУЕМ КЭШ ДЛЯ БЫСТРОГО ПОИСКА ===
+        if (nodeCache.TryGetValue(guid, out var node))
+        {
+            return node;
+        }
 
-        var speechImageNode = currentDialogue.SpeechNodeImageDatas.FirstOrDefault(n => n.Guid == guid);
-        if (speechImageNode != null) return speechImageNode;
+        // Если узел не найден в кэше (что не должно происходить при корректной инициализации)
+        Debug.LogWarning($"Node with GUID '{guid}' not found in cache. This indicates a potential issue with cache initialization.");
 
-        var optionNode = currentDialogue.OptionNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (optionNode != null) return optionNode;
-
-        var optionImageNode = currentDialogue.OptionNodeImageDatas.FirstOrDefault(n => n.Guid == guid);
-        if (optionImageNode != null) return optionImageNode;
-
-        var intConditionNode = currentDialogue.IntConditionNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (intConditionNode != null) return intConditionNode;
-
-        var stringConditionNode = currentDialogue.StringConditionNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (stringConditionNode != null) return stringConditionNode;
-
-        var modifyIntNode = currentDialogue.ModifyIntNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (modifyIntNode != null) return modifyIntNode;
-
-        var endNode = currentDialogue.EndNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (endNode != null) return endNode;
-
-        var charIntConditionNode = currentDialogue.CharacterIntConditionNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (charIntConditionNode != null) return charIntConditionNode;
-
-        var charModifyIntNode = currentDialogue.CharacterModifyIntNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (charModifyIntNode != null) return charModifyIntNode;
-
-        var debugLogNode = currentDialogue.DebugLogNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (debugLogNode != null) return debugLogNode;
-
-        var debugWarnNode = currentDialogue.DebugWarningNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (debugWarnNode != null) return debugWarnNode;
-
-        var debugErrNode = currentDialogue.DebugErrorNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (debugErrNode != null) return debugErrNode;
-
-        // Поддержка SpeechRandNodeData
-        var speechRandNode = currentDialogue.SpeechRandNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (speechRandNode != null) return speechRandNode;
-
-        var timerNode = currentDialogue.TimerNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (timerNode != null) return timerNode;
-
-        var pauseNode = currentDialogue.PauseNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (pauseNode != null) return pauseNode;
-
-        var wireNode = currentDialogue.WireNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (wireNode != null) return wireNode;
-
-        var charButtonPressNode = currentDialogue.CharacterButtonPressNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (charButtonPressNode != null) return charButtonPressNode;
-
-        // Добавлено: обработка ChatSwitchNodeData
-        var chatSwitchNode = currentDialogue.ChatSwitchNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (chatSwitchNode != null) return chatSwitchNode;
-
-        var changeChatIconNode = currentDialogue.ChangeChatIconNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (changeChatIconNode != null) return changeChatIconNode;
-
-        var changeChatNameNode = currentDialogue.ChangeChatNameNodeDatas.FirstOrDefault(n => n.Guid == guid);
-        if (changeChatNameNode != null) return changeChatNameNode;
-
-        // EntryNode ищем ОТДЕЛЬНО и ТОЛЬКО если guid совпадает
+        // Резервный поиск (на случай, если кэш не был заполнен или узел был добавлен динамически)
         if (currentDialogue.EntryNodeData?.Guid == guid)
             return currentDialogue.EntryNodeData;
 
-        // Если ничего не найдено — возвращаем null
         return null;
     }
 
@@ -1358,9 +1484,13 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = null;
         currentNode = null;
         visitedNodes.Clear();
+
         ResetVariables();
         currentOptions.Clear();
         isWaitingForInput = false;
+
+        // === ДОБАВЛЕНО: ОЧИСТКА КЭША ===
+        nodeCache.Clear();
 
         // ВЫЗОВ СОБЫТИЯ ЗАВЕРШЕНИЯ ДИАЛОГА ПРИ СБРОСЕ
         endDialogueEvent?.Invoke();
@@ -1382,6 +1512,7 @@ public class DialogueManager : MonoBehaviour
                 character.RequireButtonPressForMessages = kvp.Value;
             }
         }
+
         // Очищаем кэш после восстановления
         _originalButtonPressStates.Clear();
     }
@@ -1425,6 +1556,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         bool result = false;
+
         switch (condition.Comparison)
         {
             case ComparisonType.Equal: result = variable.Value == condition.CompareValue; break;
@@ -1437,6 +1569,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         var nextLinks = currentDialogue.NodeLinks.Where(l => l.BaseNodeGuid == condition.Guid).ToList();
+
         foreach (var link in nextLinks)
         {
             if ((link.PortName == "True" && result) || (link.PortName == "False" && !result))

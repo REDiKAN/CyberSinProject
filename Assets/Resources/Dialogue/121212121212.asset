@@ -21,29 +21,67 @@ MonoBehaviour:
     TargetNodeGuid: 3bbda6a3-5cc8-4190-8a86-eaf33aece2aa
   - BaseNodeGuid: 3bbda6a3-5cc8-4190-8a86-eaf33aece2aa
     PortName: Next
-    TargetNodeGuid: f619bbcd-6dc2-486f-9dcd-758f6f1488b5
-  - BaseNodeGuid: f619bbcd-6dc2-486f-9dcd-758f6f1488b5
+    TargetNodeGuid: 7398145b-0d99-4e2c-8e9d-98123488bd19
+  - BaseNodeGuid: 3bbda6a3-5cc8-4190-8a86-eaf33aece2aa
     PortName: Next
-    TargetNodeGuid: e9b455ba-ce10-4005-99d7-c5eff8e2dbc7
-  - BaseNodeGuid: f619bbcd-6dc2-486f-9dcd-758f6f1488b5
+    TargetNodeGuid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
+  - BaseNodeGuid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
     PortName: Next
-    TargetNodeGuid: 74263a46-15cd-427e-8ef0-bf35a2cca789
-  SpeechNodeDatas:
-  - Guid: f619bbcd-6dc2-486f-9dcd-758f6f1488b5
-    Position: {x: 241, y: 268}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-    NodeType: SpeechNodeText
+    TargetNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
+  - BaseNodeGuid: 7398145b-0d99-4e2c-8e9d-98123488bd19
+    PortName: Next
+    TargetNodeGuid: 5b503655-52c3-459c-823e-9e821dc37fad
+  - BaseNodeGuid: 5b503655-52c3-459c-823e-9e821dc37fad
+    PortName: Next
+    TargetNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
+  - BaseNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
+    PortName: True
+    TargetNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+  - BaseNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
+    PortName: False
+    TargetNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
+  - BaseNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
+    PortName: Output
+    TargetNodeGuid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
+  - BaseNodeGuid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
+    PortName: Next
+    TargetNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+    PortName: Next
+    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
+  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+    PortName: Next
+    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
+  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
+    PortName: Next
+    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
+  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
+    PortName: Next
+    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
+  SpeechNodeDatas: []
   OptionNodeDatas:
-  - Guid: e9b455ba-ce10-4005-99d7-c5eff8e2dbc7
-    Position: {x: 574, y: 295}
+  - Guid: 7398145b-0d99-4e2c-8e9d-98123488bd19
+    Position: {x: 157, y: 286}
     ResponseText: New Response
     AudioClipGuid: 
     NodeType: OptionNodeText
-  - Guid: 74263a46-15cd-427e-8ef0-bf35a2cca789
-    Position: {x: 584, y: 434}
+  - Guid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
+    Position: {x: 157, y: 388}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
+    Position: {x: 943, y: 216}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
+    Position: {x: 1548, y: 388}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 7442912f-7375-43e1-a8bb-c51e2160355e
+    Position: {x: 1548, y: 490}
     ResponseText: New Response
     AudioClipGuid: 
     NodeType: OptionNodeText
@@ -56,17 +94,48 @@ MonoBehaviour:
   EndNodeDatas: []
   SpeechNodeImageDatas:
   - Guid: 3bbda6a3-5cc8-4190-8a86-eaf33aece2aa
-    Position: {x: -131, y: 271}
-    ImageSpriteGuid: Assets/Resources/Sprites/image(4).png
+    Position: {x: -157, y: 286}
+    ImageSpriteGuid: 4ef59adaa1262194bbbc0b3bf97f462f
     ImageSpritePath: Sprites/image(4)
     NodeType: SpeechNodeImage
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
+  - Guid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+    Position: {x: 1217, y: 388}
+    ImageSpriteGuid: 
+    ImageSpritePath: 
+    NodeType: SpeechNodeImage
+    SpeakerGuid: 
+    SpeakerName: 
+  - Guid: 6df6e362-f739-4e22-9745-82a5de47eb97
+    Position: {x: 1217, y: 507}
+    ImageSpriteGuid: 
+    ImageSpritePath: 
+    NodeType: SpeechNodeImage
+    SpeakerGuid: 
+    SpeakerName: 
   OptionNodeImageDatas: []
   BaseCharacterGuid: 3a1ec005e0d02b64894bcc932a4e8333
-  EventNodeDatas: []
-  CharacterIntConditionNodeDatas: []
-  CharacterModifyIntNodeDatas: []
+  EventNodeDatas:
+  - Guid: 5b503655-52c3-459c-823e-9e821dc37fad
+    Position: {x: 450, y: 216}
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  CharacterIntConditionNodeDatas:
+  - Guid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
+    Position: {x: 450, y: 388}
+    CharacterName: 
+    SelectedVariable: 
+    Comparison: 0
+    CompareValue: 0
+  CharacterModifyIntNodeDatas:
+  - Guid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
+    Position: {x: 663, y: 216}
+    CharacterName: 
+    SelectedVariable: 
+    Operator: 0
+    Value: 0
   DebugLogNodeDatas: []
   DebugWarningNodeDatas: []
   DebugErrorNodeDatas: []

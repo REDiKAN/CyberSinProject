@@ -17,7 +17,7 @@ MonoBehaviour:
     DefaultMessageDelay: 0.5
     AutoScrollEnabled: 1
     EnableQuickNodeCreationOnDragDrop: 1
-    EnableHotkeyUndoRedo: 1
+    EnableHotkeyUndoRedo: 0
     AutoSaveOnUnityClose: 1
     enableAutoSaveLocation: 0
     autoSaveFolderPath: 
