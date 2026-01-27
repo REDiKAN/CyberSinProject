@@ -11,36 +11,45 @@ public class CharacterEditorWindow : EditorWindow
     private CharacterData selectedCharacter;
     private Vector2 scrollPosition;
     private string searchString = "";
-    // Добавляем переменные для прокрутки
+
     private Vector2 characterListScrollPosition;
     private Vector2 variablesScrollPosition;
     private int variableToRemove = -1;
 
-    // === ДОБАВЛЕННЫЕ ПОЛЯ ДЛЯ АВТОСОХРАНЕНИЯ ===
+    // ДОБАВЛЕННЫЕ ПОЛЯ ДЛЯ АВТОСОХРАНЕНИЯ
     private float _lastChangeTime;
     private const float DEBOUNCE_DELAY = 0.5f;
-    private CharacterData _lastSavedCharacterState; // Для отслеживания предыдущего состояния
+    private CharacterData _lastSavedCharacterState;
+
+    private bool _isCharacterDirty = false;
 
     [MenuItem("Dialog System/Character Editor")]
-    public static void ShowWindow()
-    {
-        GetWindow<CharacterEditorWindow>("Character Editor");
-    }
+    public static void ShowWindow() => GetWindow<CharacterEditorWindow>("Character Editor");
 
     private void OnEnable()
     {
         RefreshCharacterList();
-        // Инициализация времени последнего изменения
-        _lastChangeTime = Time.realtimeSinceStartup;
+        MarkDirty();
     }
 
-    // === МЕТОД UPDATE ДЛЯ ПРОВЕРКИ АВТОСОХРАНЕНИЯ ===
-    private void Update()
+    private void OnDisable() => SaveOnExit();
+    private void SaveOnExit()
     {
-        // Только если окно в фокусе
-        if (EditorWindow.focusedWindow == this)
+        // Если были изменения и персонаж выбран
+        if (_isCharacterDirty && selectedCharacter != null)
         {
-            AutoSaveCharacter();
+            try
+            {
+                EditorUtility.SetDirty(selectedCharacter);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"Character {selectedCharacter.name} saved on window close.");
+
+                _isCharacterDirty = false;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Error saving character on exit: {e.Message}");
+            }
         }
     }
 
@@ -51,40 +60,36 @@ public class CharacterEditorWindow : EditorWindow
         DrawCharacterList();
         DrawCharacterDetails();
         EditorGUILayout.EndHorizontal();
-        // Обрабатываем удаление переменных после отрисовки GUI
+
         if (variableToRemove != -1)
         {
             selectedCharacter.RemoveVariable(variableToRemove);
-            _lastChangeTime = Time.realtimeSinceStartup; // Обновляем время изменения
+            MarkDirty();
             variableToRemove = -1;
             GUIUtility.ExitGUI(); // Выходим из текущего GUI цикла
         }
     }
 
-    // === МЕТОД АВТОСОХРАНЕНИЯ ===
+    private void MarkDirty()
+    {
+        _lastChangeTime = Time.realtimeSinceStartup;
+        _isCharacterDirty = true;
+    }
+
     private void AutoSaveCharacter()
     {
-        if (selectedCharacter == null || _lastSavedCharacterState == null)
-            return;
-
-        // Проверяем, прошло ли достаточно времени с последнего изменения
+        if (selectedCharacter == null) return;
         if (Time.realtimeSinceStartup - _lastChangeTime < DEBOUNCE_DELAY)
             return;
+        if (!_isCharacterDirty) return;
 
-        // Проверяем, есть ли реальные изменения
-        if (HasCharacterChanged(selectedCharacter))
-        {
-            // Используем асинхронное сохранение вместо синхронного
-            EditorCoroutineUtility.StartCoroutine(SaveCharacterAsync(), this);
-        }
+        AsyncOperationManager.GetInstance(this).StartCoroutine(SaveCharacterAsync());
     }
 
     private IEnumerator SaveCharacterAsync()
     {
         // Показываем прогресс-бар
         var progressDialog = ProgressDialog.Show("Auto-saving character", "Saving character data...");
-
-        // Даем время на отображение диалога
         yield return null;
 
         try
@@ -92,23 +97,19 @@ public class CharacterEditorWindow : EditorWindow
             EditorUtility.SetDirty(selectedCharacter);
             AssetDatabase.SaveAssets();
 
-            // Создаем копию текущего состояния для последующего сравнения
-            _lastSavedCharacterState = Instantiate(selectedCharacter);
             Debug.Log($"Character {selectedCharacter.name} auto-saved");
-
+            _isCharacterDirty = false; // Сбрасываем флаг
             progressDialog.UpdateProgress(1.0f, "Character saved successfully!");
         }
         catch (Exception e)
         {
             Debug.LogError($"Error auto-saving character: {e.Message}");
-            progressDialog.UpdateProgress(1.0f, "Error occurred during save!");
+            progressDialog.UpdateProgress(1.0f, "Error!");
         }
 
         progressDialog.CloseWhenDone();
     }
 
-
-    // === ПРОВЕРКА ИЗМЕНЕНИЙ ===
     private bool HasCharacterChanged(CharacterData currentCharacter)
     {
         if (_lastSavedCharacterState == null)
@@ -231,7 +232,7 @@ public class CharacterEditorWindow : EditorWindow
                 {
                     _lastSavedCharacterState = Instantiate(selectedCharacter);
                 }
-                _lastChangeTime = Time.realtimeSinceStartup; // Сбрасываем таймер при смене персонажа
+                MarkDirty();
             }
         }
         EditorGUILayout.EndScrollView();
@@ -260,25 +261,19 @@ public class CharacterEditorWindow : EditorWindow
         EditorGUI.BeginChangeCheck();
         selectedCharacter.FirstName = EditorGUILayout.TextField("First Name", selectedCharacter.FirstName);
         if (EditorGUI.EndChangeCheck())
-        {
-            _lastChangeTime = Time.realtimeSinceStartup;
-        }
+            MarkDirty();
 
         EditorGUI.BeginChangeCheck();
         selectedCharacter.LastName = EditorGUILayout.TextField("Last Name", selectedCharacter.LastName);
         if (EditorGUI.EndChangeCheck())
-        {
-            _lastChangeTime = Time.realtimeSinceStartup;
-        }
+            MarkDirty();
 
         selectedCharacter.Icon = (Sprite)EditorGUILayout.ObjectField("Icon", selectedCharacter.Icon, typeof(Sprite), false);
 
         EditorGUI.BeginChangeCheck();
         selectedCharacter.Description = EditorGUILayout.TextArea(selectedCharacter.Description, GUILayout.Height(60));
         if (EditorGUI.EndChangeCheck())
-        {
-            _lastChangeTime = Time.realtimeSinceStartup;
-        }
+            MarkDirty();
 
         selectedCharacter.NameColor = EditorGUILayout.ColorField("Name Color", selectedCharacter.NameColor);
         EditorGUILayout.Space();
@@ -331,26 +326,25 @@ public class CharacterEditorWindow : EditorWindow
             if (GUILayout.Button("X", GUILayout.Width(20)))
             {
                 variableToRemove = i;
-                _lastChangeTime = Time.realtimeSinceStartup; // Обновляем время при удалении переменной
+                MarkDirty();
             }
             EditorGUILayout.EndHorizontal();
             // Обновляем время после изменения любой переменной
             if (GUI.changed)
-                _lastChangeTime = Time.realtimeSinceStartup;
+                MarkDirty();
         }
         EditorGUILayout.EndScrollView();
 
         if (GUILayout.Button("Add Variable"))
         {
             selectedCharacter.AddVariable();
-            _lastChangeTime = Time.realtimeSinceStartup; // Обновляем время при добавлении переменной
+            MarkDirty();
         }
 
         // Обработка изменений в любом поле
         if (EditorGUI.EndChangeCheck())
-        {
-            _lastChangeTime = Time.realtimeSinceStartup;
-        }
+            MarkDirty();
+
         EditorGUILayout.EndVertical();
     }
 
@@ -376,7 +370,7 @@ public class CharacterEditorWindow : EditorWindow
         }
         // Обновляем время после изменения префаба
         if (GUI.changed)
-            _lastChangeTime = Time.realtimeSinceStartup;
+            MarkDirty();
     }
 
     private void CreateNewCharacter()
@@ -396,7 +390,7 @@ public class CharacterEditorWindow : EditorWindow
             selectedCharacter = newCharacter;
             // Инициализируем состояние для автосохранения
             _lastSavedCharacterState = Instantiate(selectedCharacter);
-            _lastChangeTime = Time.realtimeSinceStartup;
+            MarkDirty();
         }
     }
 

@@ -13,8 +13,9 @@ public class AsyncOperationManager : MonoBehaviour
         {
             GameObject go = new GameObject("AsyncOperationManager");
             _instance = go.AddComponent<AsyncOperationManager>();
-
             DontDestroyOnLoad(go);
+
+            go.hideFlags = HideFlags.HideAndDontSave;
         }
 
         if (editorWindow != null)

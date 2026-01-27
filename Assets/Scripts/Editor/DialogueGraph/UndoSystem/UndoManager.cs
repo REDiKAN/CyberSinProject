@@ -11,7 +11,7 @@ public class UndoManager
     private bool isUndoing = false;
 
     // Максимальное количество команд в стеке отмены
-    private const int MAX_UNDO_STACK_SIZE = 100;
+    private const int MAX_UNDO_STACK_SIZE = 10;
     private const int MEMORY_CLEANUP_THRESHOLD = 50; // Порог для очистки памяти
 
     public UndoManager(DialogueGraphView graphView)
