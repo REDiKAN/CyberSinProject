@@ -16,10 +16,12 @@ public class CharacterEditorWindow : EditorWindow
     private Vector2 variablesScrollPosition;
     private int variableToRemove = -1;
 
-    // ДОБАВЛЕННЫЕ ПОЛЯ ДЛЯ АВТОСОХРАНЕНИЯ
     private float _lastChangeTime;
     private const float DEBOUNCE_DELAY = 0.5f;
     private CharacterData _lastSavedCharacterState;
+
+    private List<CharacterData> _filteredCharactersCache = new List<CharacterData>();
+    private bool _isFilterDirty = true;
 
     private bool _isCharacterDirty = false;
 
@@ -98,13 +100,13 @@ public class CharacterEditorWindow : EditorWindow
             AssetDatabase.SaveAssets();
 
             Debug.Log($"Character {selectedCharacter.name} auto-saved");
-            _isCharacterDirty = false; // Сбрасываем флаг
-            progressDialog.UpdateProgress(1.0f, "Character saved successfully!");
+            _isCharacterDirty = false;
+
+            // if (progressDialog != null) progressDialog.UpdateProgress(1.0f, "Done");
         }
         catch (Exception e)
         {
             Debug.LogError($"Error auto-saving character: {e.Message}");
-            progressDialog.UpdateProgress(1.0f, "Error!");
         }
 
         progressDialog.CloseWhenDone();
@@ -148,6 +150,7 @@ public class CharacterEditorWindow : EditorWindow
     private void DrawToolbar()
     {
         EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+
         if (GUILayout.Button("Create New", EditorStyles.toolbarButton))
         {
             // Сбрасываем фокус перед созданием нового персонажа
@@ -166,28 +169,22 @@ public class CharacterEditorWindow : EditorWindow
             EditorGUIUtility.editingTextField = false;
             DeleteCharacter();
         }
+
         GUILayout.FlexibleSpace();
 
         string newSearchString = EditorGUILayout.TextField(searchString, EditorStyles.toolbarSearchField, GUILayout.Width(200));
-        // Если строка поиска изменилась, сбрасываем фокус и обновляем выделение
+
+        // Обновляем фильтр только если строка поиска изменилась
         if (newSearchString != searchString)
         {
-            EditorGUI.FocusTextInControl(null);
-            EditorGUIUtility.editingTextField = false;
             searchString = newSearchString;
+            _isFilterDirty = true; // Помечаем, что нужно пересчитать список
 
-            // Если строка поиска очищена или изменена, сбрасываем выделение
-            if (string.IsNullOrEmpty(searchString) || selectedCharacter != null)
+            // Сбрасываем фокус корректно
+            if (string.IsNullOrEmpty(searchString))
             {
-                var filteredCharacters = string.IsNullOrEmpty(searchString)
-                    ? characters
-                    : characters.Where(c => c.name.ToLower().Contains(searchString.ToLower())).ToList();
-
-                // Если текущий выбранный персонаж не входит в отфильтрованный список, сбрасываем выделение
-                if (selectedCharacter != null && !filteredCharacters.Contains(selectedCharacter))
-                {
-                    selectedCharacter = null;
-                }
+                EditorGUI.FocusTextInControl(null);
+                selectedCharacter = null; // Опционально, если нужно сбрасывать выбор
             }
         }
         EditorGUILayout.EndHorizontal();
@@ -198,41 +195,50 @@ public class CharacterEditorWindow : EditorWindow
         EditorGUILayout.BeginVertical(GUILayout.Width(250));
         EditorGUILayout.LabelField("Characters", EditorStyles.boldLabel);
 
-        // Сбрасываем выделение, если список персонажей изменяется
-        if (characters.Count == 0 || (searchString != "" && !characters.Any(c => c.name.ToLower().Contains(searchString.ToLower()))))
+        // Пересчитываем список только если он "грязный" (изменился поиск или список персонажей)
+        if (_isFilterDirty)
         {
-            // Сбрасываем выделение, если нет персонажей или нет совпадений с фильтром
-            if (selectedCharacter != null)
+            _filteredCharactersCache.Clear();
+            if (string.IsNullOrEmpty(searchString))
+                _filteredCharactersCache.AddRange(characters);
+
+            else
             {
-                selectedCharacter = null;
-                // Явно сбрасываем фокус со всех текстовых полей
-                EditorGUIUtility.editingTextField = false;
+                var lowerSearch = searchString.ToLower();
+                // Используем foreach вместо Where/ToList для избежания аллокаций
+                foreach (var c in characters)
+                {
+                    if (c.name.ToLower().Contains(lowerSearch))
+                        _filteredCharactersCache.Add(c);
+                }
             }
+
+            // Если выбранный персонаж не входит в новый список, сбрасываем выбор
+            if (selectedCharacter != null && !_filteredCharactersCache.Contains(selectedCharacter))
+                selectedCharacter = null;
+
+            _isFilterDirty = false;
         }
 
-        // Добавляем прокрутку для списка персонажей
+        // Рисуем список из кэша
         characterListScrollPosition = EditorGUILayout.BeginScrollView(characterListScrollPosition, GUILayout.ExpandHeight(true));
-        var filteredCharacters = string.IsNullOrEmpty(searchString)
-            ? characters
-            : characters.Where(c => c.name.ToLower().Contains(searchString.ToLower())).ToList();
 
-        foreach (var character in filteredCharacters)
+        foreach (var character in _filteredCharactersCache)
         {
-            var isSelected = selectedCharacter == character;
-            // При клике на персонажа сбрасываем фокус с текстовых полей перед сменой выделения
+            bool isSelected = (selectedCharacter == character);
+            // Используем стиль кнопки, чтобы клик обрабатывался корректно
             if (GUILayout.Toggle(isSelected, character.name, EditorStyles.toolbarButton) && !isSelected)
             {
-                // Явно сбрасываем фокус со всех текстовых полей
-                EditorGUI.FocusTextInControl(null);
-                EditorGUIUtility.editingTextField = false;
-
                 selectedCharacter = character;
-                // Создаем копию текущего состояния для последующего сравнения
                 if (selectedCharacter != null)
                 {
+                    // Создаем копию состояния (это тоже может быть тяжело, если персонаж огромный, но это делается редко)
                     _lastSavedCharacterState = Instantiate(selectedCharacter);
                 }
                 MarkDirty();
+
+                // Сбрасываем фокус с поля поиска
+                GUI.FocusControl(null);
             }
         }
         EditorGUILayout.EndScrollView();

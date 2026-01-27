@@ -1,6 +1,6 @@
 using System.Collections;
-using UnityEngine;
 using UnityEditor;
+using UnityEngine;
 
 public class AsyncOperationManager : MonoBehaviour
 {
@@ -13,9 +13,13 @@ public class AsyncOperationManager : MonoBehaviour
         {
             GameObject go = new GameObject("AsyncOperationManager");
             _instance = go.AddComponent<AsyncOperationManager>();
-            DontDestroyOnLoad(go);
 
+            // Не используем DontDestroyOnLoad в редакторе в обычном смысле
+            // Вместо этого скрываем и помечаем, чтобы не сохранялся в сцену
             go.hideFlags = HideFlags.HideAndDontSave;
+
+            // Подписываемся на события смены режима игры
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }
 
         if (editorWindow != null)
@@ -24,5 +28,25 @@ public class AsyncOperationManager : MonoBehaviour
         return _instance;
     }
 
+    private static void OnPlayModeStateChanged(PlayModeStateChange state)
+    {
+        // Если мы выходим из Edit Mode или Play Mode, убиваем менеджер
+        if (state == PlayModeStateChange.ExitingEditMode || state == PlayModeStateChange.ExitingPlayMode)
+        {
+            if (_instance != null)
+            {
+                EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+                DestroyImmediate(_instance.gameObject);
+                _instance = null;
+            }
+        }
+    }
+
     public Coroutine StartCoroutine(IEnumerator routine) { return base.StartCoroutine(routine); }
+
+    // Добавляем OnDestroy для страховки
+    private void OnDestroy()
+    {
+        EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+    }
 }

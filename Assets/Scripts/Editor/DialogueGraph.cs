@@ -324,10 +324,7 @@ namespace DialogueSystem.Editor
         /// <summary>
         /// Запускает асинхронное сохранение текущего графа
         /// </summary>
-        public void SaveCurrentDialogueAsync()
-        {
-            AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
-        }
+        public void SaveCurrentDialogueAsync() => AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
 
         /// <summary>
         /// Корутина сохранения с прогресс-баром и очисткой памяти
@@ -403,27 +400,24 @@ namespace DialogueSystem.Editor
         /// </summary>
         private void OnDisable()
         {
-            rootVisualElement.Remove(graphView);
+            rootVisualElement.UnregisterCallback<KeyDownEvent>(OnKeyDownEvent);
+
+            if (graphView != null)
+                rootVisualElement.Remove(graphView);
         }
 
         private void UpdateAllSpeechNodesSpeaker(CharacterData character)
         {
             if (character == null) return;
 
-            foreach (var node in graphView.nodes.ToList())
+            foreach (var node in graphView.nodes)
             {
-                switch (node)
-                {
-                    case SpeechNode speechNode when speechNode.Speaker == null:
-                        speechNode.SetSpeaker(character);
-                        break;
-                    case SpeechNodeImage speechImageNode when speechImageNode.Speaker == null:
-                        speechImageNode.SetSpeaker(character);
-                        break;
-                    case SpeechNodeRandText speechRandNode when speechRandNode.Speaker == null:
-                        speechRandNode.SetSpeaker(character);
-                        break;
-                }
+                if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                    speechNode.SetSpeaker(character);
+                else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
+                    speechImageNode.SetSpeaker(character);
+                else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
+                    speechRandNode.SetSpeaker(character);
             }
         }
     }
