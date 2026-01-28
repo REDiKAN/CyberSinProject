@@ -25,40 +25,1959 @@ MonoBehaviour:
   - BaseNodeGuid: 3bbda6a3-5cc8-4190-8a86-eaf33aece2aa
     PortName: Next
     TargetNodeGuid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
-  - BaseNodeGuid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
+  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
     PortName: Next
-    TargetNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
+    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
+  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+    PortName: Next
+    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
+  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
+    PortName: Next
+    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
+  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
+    PortName: Next
+    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
   - BaseNodeGuid: 7398145b-0d99-4e2c-8e9d-98123488bd19
     PortName: Next
     TargetNodeGuid: 5b503655-52c3-459c-823e-9e821dc37fad
-  - BaseNodeGuid: 5b503655-52c3-459c-823e-9e821dc37fad
+  - BaseNodeGuid: eaad474f-1aea-47c2-990a-8d6c1f1ee5fe
     PortName: Next
-    TargetNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
-  - BaseNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
-    PortName: True
-    TargetNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
-  - BaseNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
-    PortName: False
-    TargetNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
-  - BaseNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
-    PortName: Output
-    TargetNodeGuid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
+    TargetNodeGuid: 0bf31679-26e9-49c1-9f72-b0175be7cbfb
   - BaseNodeGuid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
     PortName: Next
     TargetNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
-  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
+  - BaseNodeGuid: 5b503655-52c3-459c-823e-9e821dc37fad
     PortName: Next
-    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
-  - BaseNodeGuid: eca047fe-a7a3-44d7-ace1-79bbf2fe73fb
-    PortName: Next
-    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
-  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
-    PortName: Next
-    TargetNodeGuid: 7442912f-7375-43e1-a8bb-c51e2160355e
-  - BaseNodeGuid: 6df6e362-f739-4e22-9745-82a5de47eb97
-    PortName: Next
-    TargetNodeGuid: 7573cb56-53d6-4a09-9a01-47f68e8f835a
-  SpeechNodeDatas: []
+    TargetNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
+  - BaseNodeGuid: 109b3f69-1b30-41df-8ec1-660b77b9d3de
+    PortName: Output
+    TargetNodeGuid: 19c3a667-85e4-43fd-87fb-6bcd5e7dca49
+  SpeechNodeDatas:
+  - Guid: 3c9ed93e-e06c-45b2-a32a-37ed29af32f7
+    Position: {x: 1892, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bcc76037-2c2d-4b12-8989-3d9388146952
+    Position: {x: 2174, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 97e5fce0-e5ec-4e4e-904f-77f2036a68cb
+    Position: {x: 2456, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7e9e67d2-34e0-418d-af31-a2d9c4059747
+    Position: {x: 2738, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0f02c796-6740-411d-8a1b-f3a0b3d4d3fc
+    Position: {x: 3020, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: ce9457b1-e83e-41e9-bdf6-a1f4d02693bc
+    Position: {x: 1892, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f74cfcbb-8eeb-4473-bd4e-23b7a7a8623b
+    Position: {x: 2174, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a5fe4870-ba33-43c6-9aa7-02664cfbd3fd
+    Position: {x: 2456, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2af6354d-9857-4426-ba0c-c150afe55c29
+    Position: {x: 2738, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d2a12def-605a-47f2-8317-bf98f37d2d84
+    Position: {x: 3020, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b52f755f-5505-4d16-97f1-a03f67f6e747
+    Position: {x: 1892, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0c76a2d0-f019-4d3f-be91-d9788061ed73
+    Position: {x: 2174, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0f9fb6bd-2e9b-41ae-af8c-aa8c8a8904b8
+    Position: {x: 2456, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 169ace64-ae8b-4fff-8ccf-2ccbbb4450d8
+    Position: {x: 2738, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2b7f7c43-92b0-4f2f-bf7f-2798f8e6bf29
+    Position: {x: 3020, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 12e1cb22-2e43-4405-8d40-ff091c929a44
+    Position: {x: 1892, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 43b619db-f9e3-438f-8263-87be358a6e49
+    Position: {x: 2174, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f668df86-804a-4704-b48b-cf65f9acc66c
+    Position: {x: 2456, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 532b6ba6-d6b4-4600-9ef9-5739dac3de7b
+    Position: {x: 2738, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: dbf11ffe-e340-45ac-815a-ff4555564f71
+    Position: {x: 3020, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: aac390ce-97dc-4dc3-a015-53e53f5c5a39
+    Position: {x: 1892, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 01e9b7a8-7a4b-4d64-b645-c452a06e6181
+    Position: {x: 2174, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 710ab1d8-87dc-49a1-8e24-df0e758a9c6e
+    Position: {x: 2456, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4812a200-58fe-4250-9582-e217984b84fb
+    Position: {x: 2738, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b83a90cc-ec3c-4c23-8a42-002a25a8f72d
+    Position: {x: 3020, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 264e7983-16d0-4203-bac9-09d25c4356eb
+    Position: {x: 1892, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2fb1413a-dd77-4e6b-b90b-e65d814af735
+    Position: {x: 2174, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4145738d-6043-461a-89e4-0d5bd761c94f
+    Position: {x: 2456, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 921a9c8e-226f-4bf9-9f6f-43f61a99d2de
+    Position: {x: 2738, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 92318962-39ba-4bc7-8d15-ba7a47e84799
+    Position: {x: 3020, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 56d6175b-ac04-4f21-a3b0-1701ac44fed7
+    Position: {x: 1892, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 015fe537-1af6-4849-aca0-c674a052bf87
+    Position: {x: 2174, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2ddc5c36-517b-4b64-8f9b-7e614312f5a0
+    Position: {x: 2456, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 30bf4972-5b54-49f0-b446-c089003eb598
+    Position: {x: 2738, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1e725b7b-20a3-45b1-b677-05a17c4b0c75
+    Position: {x: 3020, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 39989863-e46e-43b4-af73-6876610fa8b5
+    Position: {x: 1892, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e16aa4e8-ff4b-48b1-9b01-8eda9c0a3813
+    Position: {x: 2174, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4e97bf50-95f5-427a-af50-d84e2ba70caa
+    Position: {x: 2456, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7a0daa66-ee7e-433d-be79-f5db49d8a918
+    Position: {x: 2738, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3bc716b3-99c3-49f5-813b-dfb29649ca63
+    Position: {x: 3020, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9b8893f9-1ea0-4d95-bb12-afd0c0564f18
+    Position: {x: 1892, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b04053de-1aa5-42a3-9843-c57237ee9029
+    Position: {x: 2174, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e5209e88-9aa9-49a8-b694-c9beb1045d75
+    Position: {x: 2456, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 66b50c09-4b81-4d02-b2b0-aa9c89bdb75f
+    Position: {x: 2738, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 78ee0493-a8cc-4c74-a360-0182cd61262f
+    Position: {x: 3020, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: de4da829-34d2-4ae6-ba8c-b33e793589f5
+    Position: {x: 1892, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3ad31ae0-3570-4a7c-988a-b1a39b1f56dc
+    Position: {x: 2174, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 01543bb8-310a-46ac-b9a9-5870f24b64e5
+    Position: {x: 2456, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f412a5c9-aef9-4efb-9aab-bff0f04f61d1
+    Position: {x: 2738, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2f889ca6-8f37-4cff-b27b-425741fa8f04
+    Position: {x: 3020, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a7977ba1-4e46-4388-9b0b-bf60b03588a3
+    Position: {x: 3304, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d190ce30-d1e2-467a-932e-ac34b8a19eed
+    Position: {x: 3586, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fafffd71-35fb-4320-8380-05a79bec4997
+    Position: {x: 3868, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b7518881-3874-4b8c-8402-cb44cecdb417
+    Position: {x: 4150, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1d0b8a7d-2625-4e45-9ecd-6a8879e99c5b
+    Position: {x: 4432, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9b1908f9-308a-4f93-a09d-d32a8d200fcd
+    Position: {x: 3304, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 263fbd88-d2da-46ff-8189-df89152866bb
+    Position: {x: 3586, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 334a79a3-21c5-4247-af36-23e1271776c0
+    Position: {x: 3868, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 558e9420-413e-4385-ac6c-f01e3c26753f
+    Position: {x: 4150, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bccd1be8-e0ae-48d9-9efd-57e51871b7b3
+    Position: {x: 4432, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 478d6640-0425-457d-a24e-6b285b60bb15
+    Position: {x: 3304, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 748df973-7a77-4df9-8da4-698506a4d590
+    Position: {x: 3586, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3ef91b2f-88fc-412d-b199-121416e3a778
+    Position: {x: 3868, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3b9e8e2e-0ac8-406c-82bd-79075d69ee2c
+    Position: {x: 4150, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7764f733-2d18-4d4f-b497-19143fc81e7a
+    Position: {x: 4432, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1f991fc8-8409-49fd-a2dc-f0e468867695
+    Position: {x: 3304, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d744723d-9fe5-4b14-90b9-a0fac0e34df5
+    Position: {x: 3586, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7c584ba6-3f0a-462d-bb96-27c9fb4e7b80
+    Position: {x: 3868, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fa9811ad-6be1-4320-a5b3-f6883905697e
+    Position: {x: 4150, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 26367074-c062-4ab9-8758-a6b313eecfe0
+    Position: {x: 4432, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b89233a8-dc21-4c3e-be26-ef4ae58a66da
+    Position: {x: 3304, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 228028a3-7b40-4194-889c-ab5b215f6c38
+    Position: {x: 3586, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 68417556-c48b-4b0a-8cde-99574195aa35
+    Position: {x: 3868, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 24ee991e-724e-4d26-833b-a7d8adbada52
+    Position: {x: 4150, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 39d182f1-964e-4a1d-8dc8-c8cebe60de66
+    Position: {x: 4432, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 114b04f1-0bc0-41ae-b64d-64c7c38feb95
+    Position: {x: 3304, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fd6ec514-30da-42a8-84ba-8f52625fd7e5
+    Position: {x: 3586, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7237e62a-dc8a-47a2-853c-eda038882f08
+    Position: {x: 3868, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 63423989-9b4a-4d05-9407-7c1c22e4a6a4
+    Position: {x: 4150, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: af16e58c-d6cf-4516-a6f4-c0c3f5e7143f
+    Position: {x: 4432, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 71680a6c-a769-4288-ace6-09521e77959d
+    Position: {x: 3304, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 740612a1-079b-45da-b63e-56d4139d8031
+    Position: {x: 3586, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f620d2d2-cf6b-4de4-999c-7321aece07de
+    Position: {x: 3868, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fa7341bc-7bd9-4b29-a37e-1c48d2900294
+    Position: {x: 4150, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8b3cb780-e3dc-49c4-9523-97ad71985f97
+    Position: {x: 4432, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 35b1e588-15d8-48f7-a9da-4f784a2a333f
+    Position: {x: 3304, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: cc83f638-82f2-4ebd-9465-3e53c0310ae6
+    Position: {x: 3586, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a0254c6f-69e2-4177-abc1-67477d46ae12
+    Position: {x: 3868, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2fab08ff-3cbe-44d3-8ba0-a63f54d8e910
+    Position: {x: 4150, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0cef4305-3706-4212-a6c9-3978a2a8473d
+    Position: {x: 4432, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 003816a8-da8c-425b-a8b0-a0b05de733ce
+    Position: {x: 3304, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 36957f61-96b6-47bf-90bb-eaf80cdef5a1
+    Position: {x: 3586, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 607a60cc-3c30-4b8b-933d-457c7a8cdc3e
+    Position: {x: 3868, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 638e0537-b4d7-4c50-a26d-90f281766cf9
+    Position: {x: 4150, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d4b3db98-10ae-4a1d-8d64-fea2f17adebc
+    Position: {x: 4432, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 329f7f09-fddc-48a5-b334-57ee5d927f3c
+    Position: {x: 3304, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8bd032cf-626e-43d8-8fe1-c4d4f552669c
+    Position: {x: 3586, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 556a38f6-a234-4038-84bc-beab38be8615
+    Position: {x: 3868, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1ad236ba-851a-41c8-851a-91d1674151ca
+    Position: {x: 4150, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a4dfa677-5ca2-4a2f-9698-7b6593b29dc5
+    Position: {x: 4432, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 809cbc08-e1b1-4f36-8a0e-d9d5ecba9456
+    Position: {x: 4718, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3977675e-8ab3-42a6-93fc-4553a75c068a
+    Position: {x: 5000, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1a3d1449-fabd-475b-a954-925b8d0246f9
+    Position: {x: 5282, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bffdf8d0-34e5-4387-9f68-ea7a91370187
+    Position: {x: 5564, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 71d3b0e1-281f-48bf-a512-9535c3d16a1b
+    Position: {x: 5846, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7d80425a-58c2-4588-bf22-c932a968bc1a
+    Position: {x: 4718, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2437f615-ffa5-4af5-bdd4-94d4c3c3804f
+    Position: {x: 5000, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8b05be09-2aa5-427b-bff8-5c0039352945
+    Position: {x: 5282, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 448df3a8-d91e-4e65-b4b4-9cdb627aa3b4
+    Position: {x: 5564, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bdcc2140-a1c4-4f95-83c4-63f878ebf2fd
+    Position: {x: 5846, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f25aded2-829d-47f8-897f-ea4b1f42ea2a
+    Position: {x: 4718, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: df68ccc3-6c3f-41e7-8c3a-0fdbcb2e6f5d
+    Position: {x: 5000, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fe851ab1-6c84-4876-acc0-72f9b8166d32
+    Position: {x: 5282, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9d67e59e-d19f-474e-b0bd-5bbd6124c98f
+    Position: {x: 5564, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d2a7532e-00c0-4a78-8434-097fb9574f7d
+    Position: {x: 5846, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fc993e61-6c8b-4746-9c85-ccd3aa5bc671
+    Position: {x: 4718, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c9c128ce-00b7-4796-8099-5149110aba40
+    Position: {x: 5000, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e1c1e61d-9f43-4da3-9ce2-94d01c8fed8c
+    Position: {x: 5282, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b5a5ef6e-509e-444d-b9a9-75404a700aa6
+    Position: {x: 5564, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 00a0b057-51a0-4311-aad6-ddffa09dec8f
+    Position: {x: 5846, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 58371fc3-4525-4419-9099-1191fd345f0c
+    Position: {x: 4718, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1029c792-d17d-437b-a346-378defa649ee
+    Position: {x: 5000, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 58fc5361-ce6f-4d41-9cc6-f25a4e56e008
+    Position: {x: 5282, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 68ca515a-54df-4ba5-840e-89a256592c84
+    Position: {x: 5564, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 19d3d8d8-7488-4e16-89f5-8a4effafe997
+    Position: {x: 5846, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e057c471-c9e7-47ef-8d2b-7b0b4be1a2b6
+    Position: {x: 4718, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 543f687f-1966-495b-beae-fdb28fa91393
+    Position: {x: 5000, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 84c4192d-f4d5-417b-b3fb-2f1271734774
+    Position: {x: 5282, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8cfaea7e-4227-41b9-b2a4-1cd73d2f9cb1
+    Position: {x: 5564, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a5aa17ec-ef2c-48f2-9800-f69e6bea39ef
+    Position: {x: 5846, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6802a1ca-7dce-40e1-b6de-753a39283168
+    Position: {x: 4718, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 359b3027-6c8b-4711-87cb-201d90ae5743
+    Position: {x: 5000, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bdef9815-c92b-4a67-acc9-ba3a224f6dbc
+    Position: {x: 5282, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bb7442fc-578d-4546-a29d-242cd3eb3e0d
+    Position: {x: 5564, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 86fa8747-5417-4e23-a498-e2a3e9830b2b
+    Position: {x: 5846, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 073a8279-e21b-4aa9-996e-4e595c4bb005
+    Position: {x: 4718, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 838263d3-9207-4041-b347-991ddf6fcf2b
+    Position: {x: 5000, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 18543eac-0407-4033-98de-7d0b45693c08
+    Position: {x: 5282, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: ce56cfe4-e83a-4812-a3a8-d4cec4b18f56
+    Position: {x: 5564, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 76faf2f8-56b3-4505-b567-81c73aeb0be0
+    Position: {x: 5846, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4e6e188c-c11b-4660-bfbd-f4630d595e4c
+    Position: {x: 4718, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c421d306-8d06-4313-90da-091bb4291ec7
+    Position: {x: 5000, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7a00faaf-f436-4b2d-89fe-f4cce410642b
+    Position: {x: 5282, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 81cb7c90-b3c7-4956-b5ae-55b57950ae92
+    Position: {x: 5564, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bbf64cce-514b-4cba-8096-fa181e0ffb0f
+    Position: {x: 5846, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: def25dfe-3d34-42b0-bcd1-6e4db712d505
+    Position: {x: 4718, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f1f647be-def6-4de0-b21b-469662d11200
+    Position: {x: 5000, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 81d32712-6f3d-41c1-9da7-19fdfde03f60
+    Position: {x: 5282, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0a34625a-b5d3-419e-a285-e02442cc6c59
+    Position: {x: 5564, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 61e01531-0a72-4c6c-99ef-f3e23b24fcae
+    Position: {x: 5846, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8ca34b27-4270-400b-bd94-2d8d370d6837
+    Position: {x: 6125, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3a841337-abd8-42af-b97b-3255b447e37b
+    Position: {x: 6407, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0dcc1922-f786-4286-b101-9711af85dc68
+    Position: {x: 6689, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7e68d657-9830-49c9-8fcf-fad0e92f10fc
+    Position: {x: 6971, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7d429e1a-9a6c-488d-ac46-756fc7687d7d
+    Position: {x: 7253, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3f10b84f-1471-4645-b5d7-d0f6caa488b6
+    Position: {x: 6125, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 76e43c95-ef46-44fa-a438-116275847161
+    Position: {x: 6407, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c683e4cd-1190-4d93-bec2-155b8872c8a3
+    Position: {x: 6689, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d2113e8d-cf69-47fc-bbb9-b14598a2c57e
+    Position: {x: 6971, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 01623ad7-a4ca-4f8b-b305-f0ea2fc837ee
+    Position: {x: 7253, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 73f84bdd-5826-4ba6-95ea-41917d163244
+    Position: {x: 6125, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 973cee4c-b16f-4c9c-9fa7-ba70ed02f39d
+    Position: {x: 6407, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 633d2d03-1be5-4ed3-b11f-094acf44e4f9
+    Position: {x: 6689, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 85dc48eb-1716-49fa-af96-fd8d678521af
+    Position: {x: 6971, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b24e4059-5b4b-4b03-b726-a5e96c553309
+    Position: {x: 7253, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: eb012c31-b425-4bdb-8379-d6026bb0d363
+    Position: {x: 6125, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e43248d7-c35b-40ea-b666-9025df6e47eb
+    Position: {x: 6407, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9738e1d4-14e1-41b3-8814-e6ff21e66e86
+    Position: {x: 6689, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 58303950-18de-48eb-9864-b0ae44609300
+    Position: {x: 6971, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e3321ac7-6a61-4d02-87a3-0c93102c4b16
+    Position: {x: 7253, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bd1d2803-d785-43c5-8f55-b7d7ee106bd2
+    Position: {x: 6125, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 55d0d108-4b3e-4081-87b1-710e1f80cbb6
+    Position: {x: 6407, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 991f653b-970f-4f56-a788-bc1546ff91ba
+    Position: {x: 6689, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3fe5d8b5-a015-4787-91fa-bd1ba9232f7a
+    Position: {x: 6971, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b1cf74bf-55dd-47a1-966f-a7a22abc9cdc
+    Position: {x: 7253, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 45c8e25a-80eb-493f-811e-40f2806ada6c
+    Position: {x: 6125, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3361dd31-84ce-4985-9dbf-4263162d7df0
+    Position: {x: 6407, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 5d48b618-9fda-4cca-a9cd-693c59bf31c5
+    Position: {x: 6689, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a7b49d3f-c414-443f-8fca-767b08e2f1ed
+    Position: {x: 6971, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 654b6e84-a52c-4cd4-8212-4c1d046eecde
+    Position: {x: 7253, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f0dc52ba-0064-48c0-b3d1-109c50aff94a
+    Position: {x: 6125, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6e61c76e-5e4c-4fe0-a46d-798f65fa88f7
+    Position: {x: 6407, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6987364c-a764-40c7-9833-645d8edef1e5
+    Position: {x: 6689, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e6c78c42-ded2-4b81-b8d8-e7d7683a42e5
+    Position: {x: 6971, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fbccab5c-6170-42d2-8152-2d862b34cf3e
+    Position: {x: 7253, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c24e8a4d-c708-4d09-8cba-acc978100394
+    Position: {x: 6125, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3ebe075b-d6f9-4b44-9d42-4cfe24e00dd2
+    Position: {x: 6407, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 5d868883-c914-4d37-b18e-2d5c627daf25
+    Position: {x: 6689, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c4ef7597-b153-4891-b0ad-6f9cd4ca716b
+    Position: {x: 6971, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 88919e41-5fd4-42e1-b728-fba95bdce0bc
+    Position: {x: 7253, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 293c7c73-0e71-4d05-9a67-881ae0f93a70
+    Position: {x: 6125, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fd2859e6-ca3e-4b49-9413-5d9f7aabc9c7
+    Position: {x: 6407, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 93d5d88b-03f7-4fdb-9e6a-c58b6dc00cfc
+    Position: {x: 6689, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8f0f9369-76c7-40c5-80d0-70657441cc26
+    Position: {x: 6971, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2cbbad34-66b5-4eeb-823f-250a2f520dc2
+    Position: {x: 7253, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c7879fd4-0510-421c-a559-5986b968ffb9
+    Position: {x: 6125, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8891545b-89c8-4fb3-8c85-647f166055da
+    Position: {x: 6407, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 797a4d83-3e26-4614-aaf8-21c24dc27b32
+    Position: {x: 6689, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 774e3907-93ec-49e4-9eef-1bb4dd93e900
+    Position: {x: 6971, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: dcfe29c1-5de6-474b-a131-d563ee426d14
+    Position: {x: 7253, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 16410d8f-f208-4bcd-a7ad-8d6903f603c9
+    Position: {x: 7535, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d5941bf1-78a9-46fe-9843-c1f5ca80441d
+    Position: {x: 7817, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 691d94ee-3b7b-4e5b-8bf3-4bf01d5afc2e
+    Position: {x: 8099, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 42f2c93e-2e10-4da1-88f5-37df8b4f14a0
+    Position: {x: 8381, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 7e081b09-23bf-4dd5-810e-6c909b12a57e
+    Position: {x: 8663, y: 778}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 70ac099e-aab9-4ce1-ac24-3929b8fd7805
+    Position: {x: 7535, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: c0773076-48b3-4da7-b18b-23094a7954a5
+    Position: {x: 7817, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 81c7cafb-4d73-4113-bab3-88ff58c985d6
+    Position: {x: 8099, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e1137232-11cd-4729-aa73-1573625d41c0
+    Position: {x: 8381, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6b5a5265-b99c-4f13-a9c0-f809ee438b0a
+    Position: {x: 8663, y: 900}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 737a61fd-58a8-425f-a371-59bef052c86b
+    Position: {x: 7535, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 654398f5-440b-4c74-a4ad-5086fc7e9c86
+    Position: {x: 7817, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8e0fe199-6cc1-45c5-9a08-80bb7cca2f74
+    Position: {x: 8099, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 434bf4b7-ee1e-4652-979e-4697b640572e
+    Position: {x: 8381, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: adf0e089-deb7-435b-acae-7d761e14bb93
+    Position: {x: 8663, y: 1022}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 886e8ab2-2cfd-46d8-b540-206453bcc0fb
+    Position: {x: 7535, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: bb24f21e-a3fe-40b5-9b3b-f246ef725577
+    Position: {x: 7817, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8617f2dd-ba89-4ef6-8bb2-eb6cf7909b06
+    Position: {x: 8099, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f61d7af2-1842-4623-a01f-16cca44e12d8
+    Position: {x: 8381, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 268e32b9-ae8d-4efa-b39f-beab0dc040ee
+    Position: {x: 8663, y: 1144}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 846d804e-8e86-488a-af36-cf82423c3977
+    Position: {x: 7535, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 047bf8e0-b43a-4662-847b-e8fc75f76e58
+    Position: {x: 7817, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: cd486a98-bc6f-43a3-a06a-908f4de7fe73
+    Position: {x: 8099, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0f50d4a2-d95f-4d8e-b0f7-e249c3a1aed8
+    Position: {x: 8381, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e368d3f0-3ada-45af-91c8-aa57815362a9
+    Position: {x: 8663, y: 1266}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: cf9fdccf-07e1-46a1-9cdd-1c5a09d5ec78
+    Position: {x: 7547, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8550dcd9-f6c9-4222-8565-36172333e721
+    Position: {x: 7829, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 59bad071-9def-43c4-9d3b-89fc194d479b
+    Position: {x: 8111, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b4361aea-be3c-47db-a3e7-9ce8a51145b6
+    Position: {x: 8393, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 83dd0230-1f97-468b-bfd6-7f733a4e1f0c
+    Position: {x: 8675, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: aeb6fd96-0839-4089-9076-2ea23e85c38b
+    Position: {x: 7547, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: e94e4f88-a627-4a22-b1b8-5faf6636692a
+    Position: {x: 7829, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3268f580-6f31-4c30-a2d8-eeeb32fcd40f
+    Position: {x: 8111, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b013608a-4188-4709-a9a9-dc9289f5fe5e
+    Position: {x: 8393, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 0c9d92eb-41ac-4075-9685-d3cebce5d3ac
+    Position: {x: 8675, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: fafcc57a-6d67-4b2a-9c3c-f8fa1d78bb78
+    Position: {x: 7547, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8d23abce-fb51-4158-8c6b-6f0a54b41f19
+    Position: {x: 7829, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 5f7dffd2-15aa-4c02-a925-8cbf8c5c8bb3
+    Position: {x: 8111, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 396e9259-fd3f-4fe9-a1d1-3403c6f4073b
+    Position: {x: 8393, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: ebf0471a-6714-4a58-bd72-b30d26848b83
+    Position: {x: 8675, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 226a7c8f-ab66-430c-9f2f-2db969642673
+    Position: {x: 7547, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4fa9490b-a8c2-419a-b219-bde97612f5dd
+    Position: {x: 7829, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3ac0f5e3-1371-478f-a70b-fba1c7bab612
+    Position: {x: 8111, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 982a63d5-f2b3-470c-896a-e064afeb9184
+    Position: {x: 8393, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9fdf968c-3564-4ec3-abce-339c3ea9200f
+    Position: {x: 8675, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a99fb902-0c27-4450-913e-96b9f99d09ba
+    Position: {x: 7547, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 525c377f-2ad5-499f-8e3c-89a57bc460d5
+    Position: {x: 7829, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2873d5cb-ea5c-4186-ae14-3709bb12f286
+    Position: {x: 8111, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 04e084de-a06a-4d8d-8139-c9f2540ae9d3
+    Position: {x: 8393, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 01702a6d-4aa2-4668-a41b-ba182c2da826
+    Position: {x: 8675, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 645cfdd6-597b-41b2-a6ea-c9925124a701
+    Position: {x: 8995, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 8175354d-23f8-4a04-99e3-6963f6ae55ff
+    Position: {x: 9277, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: efa4dba4-777e-402a-83f1-abe1077dfde2
+    Position: {x: 9559, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2cd8aba0-4f1c-4af0-98a9-8d5047915e15
+    Position: {x: 9841, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6a5cda13-8579-4e88-b0b3-fbe374e5f552
+    Position: {x: 10123, y: 168}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6ba2483b-7756-43ed-bd62-e86b80aa14ee
+    Position: {x: 8995, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 9c020a0a-5f18-400f-b734-ba7d38f7cda2
+    Position: {x: 9277, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3a2d77bf-5d0a-4a78-8656-71c4e345bbd3
+    Position: {x: 9559, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 2d8e5da8-c42b-4e56-8575-a751932fb0e4
+    Position: {x: 9841, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4a42a7a9-04e8-4a8d-98e8-4981c8d6cd73
+    Position: {x: 10123, y: 290}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f213ce01-34d2-417e-8a3c-63e89dcd2c98
+    Position: {x: 8995, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4fa7e8c0-72fc-4945-92f4-dc1ad49df6c7
+    Position: {x: 9277, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 146bcf28-6dee-4db7-a85a-057be3a66523
+    Position: {x: 9559, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: d902775d-67f7-4a2f-9dbb-ebecd46a1f7a
+    Position: {x: 9841, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 1d5bc47e-b9a1-4fb2-ad7e-d3cd0ef14972
+    Position: {x: 10123, y: 412}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 76fe7b6d-8196-42a0-b6e7-017cf83663bd
+    Position: {x: 8995, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 4477bdd0-5fac-47bc-a771-d9975162b656
+    Position: {x: 9277, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 40c9d766-abd3-4a14-8a6d-fc8cae2bf5eb
+    Position: {x: 9559, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 636061d9-756b-4e00-8562-1f204d4d8056
+    Position: {x: 9841, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 3bd47290-2aef-4e21-86e6-01407905c4bc
+    Position: {x: 10123, y: 534}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: a852f13a-9d02-404d-8930-ee3b590a73d0
+    Position: {x: 8995, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: f33410be-f23c-4b63-8087-f3120b2a3476
+    Position: {x: 9277, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 5b5ebb97-556d-4382-ac64-37d867366812
+    Position: {x: 9559, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: b039aea9-bd73-4959-a335-b174b4947a0e
+    Position: {x: 9841, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: 6b482d6d-2216-47b0-827e-a582a43f925e
+    Position: {x: 10123, y: 656}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
   OptionNodeDatas:
   - Guid: 7398145b-0d99-4e2c-8e9d-98123488bd19
     Position: {x: 157, y: 286}

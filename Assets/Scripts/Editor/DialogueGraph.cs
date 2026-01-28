@@ -16,6 +16,7 @@ namespace DialogueSystem.Editor
     {
         public DialogueGraphView graphView;
         private string fileName = "New Narrative";
+        private bool _isClosingWithUnsavedChanges = false;
 
         /// <summary>
         /// Открывает окно редактора диалоговых графов
@@ -37,6 +38,31 @@ namespace DialogueSystem.Editor
             rootVisualElement.RegisterCallback<KeyDownEvent>(OnKeyDownEvent);
             if (graphView != null)
                 graphView.UpdateGraphBackgroundInternal();
+        }
+
+        private void OnDisable()
+        {
+            // Предотвращаем рекурсивный вызов при отмене закрытия
+            if (_isClosingWithUnsavedChanges)
+                return;
+
+            // Проверяем наличие несохраненных изменений
+            if (HasUnsavedChanges())
+            {
+                _isClosingWithUnsavedChanges = true;
+
+                // ДВОЙНАЯ ЗАДЕРЖКА: даёт редактору время завершить переход состояний
+                EditorApplication.delayCall += () =>
+                {
+                    EditorApplication.delayCall += ShowSaveDialogOnClose;
+                };
+
+                // БЛОКИРУЕМ немедленную очистку ресурсов — они будут очищены после выбора пользователя
+                return;
+            }
+
+            // Нормальная очистка при отсутствии изменений
+            CleanupResources();
         }
 
         private void OnKeyDownEvent(KeyDownEvent evt)
@@ -97,10 +123,138 @@ namespace DialogueSystem.Editor
                 AsyncOperationManager.GetInstance(this).StartCoroutine(CreateAndSaveNewDialogueAsync(path));
                 return;
             }
+            if (container != null)
+            {
+                SaveCurrentDialogueAsync();
+                return;
+            }
 
             // Случай: файл уже задан — просто сохраняем асинхронно
             SaveCurrentDialogueAsync();
         }
+
+        private bool HasUnsavedChanges()
+        {
+            return graphView?._hasUnsavedChangesWithoutFile == true ||
+           (graphView != null && graphView.undoManager != null && graphView.undoManager.CanUndo());
+        }
+
+        private void ShowSaveDialogOnClose()
+        {
+            // Проверка: окно действительно закрывается (не переключение фокуса)
+            if (EditorWindow.focusedWindow == this)
+            {
+                _isClosingWithUnsavedChanges = false;
+                return;
+            }
+
+            var result = EditorUtility.DisplayDialogComplex(
+                "Несохраненные изменения",
+                "Диалог содержит несохраненные изменения. Сохранить перед закрытием?",
+                "Сохранить",
+                "Не сохранять",
+                "Отмена"
+            );
+
+            switch (result)
+            {
+                case 0: // Сохранить
+                    var container = GetCurrentLoadedContainer();
+                    if (container != null)
+                    {
+                        SaveCurrentDialogueSync(); // Синхронное сохранение
+                    }
+                    else
+                    {
+                        CreateNewDialogueSync(); // Синхронное создание + сохранение
+                    }
+                    CloseWindowGracefully();
+                    break;
+
+                case 1: // Не сохранять
+                        // Сбрасываем флаги изменений
+                    if (graphView != null)
+                    {
+                        graphView._hasUnsavedChangesWithoutFile = false;
+                        graphView._unsavedChangesWarningShown = false;
+                    }
+                    CloseWindowGracefully();
+                    break;
+
+                case 2: // Отмена
+                    _isClosingWithUnsavedChanges = false;
+                    this.Show();
+                    this.Focus();
+                    break;
+            }
+        }
+
+        private void CreateNewDialogueSync()
+        {
+            DialogueSettingsData settings = LoadDialogueSettings();
+            string path = null;
+
+            // Автоматический путь при включённом автосохранении
+            if (settings != null && settings.General.enableAutoSaveLocation &&
+                !string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
+                settings.IsValidSavePath(settings.General.autoSaveFolderPath))
+            {
+                string folderPath = settings.GetFullPath();
+                string timestamp = System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                string fileName = $"Dialogue_{timestamp}.asset";
+                path = System.IO.Path.Combine(folderPath, fileName).Replace("\\", "/");
+            }
+            else
+            {
+                // Диалог выбора пути (блокирующий)
+                path = EditorUtility.SaveFilePanelInProject(
+                    "Save New Dialogue",
+                    "NewDialogue",
+                    "asset",
+                    "Choose location for the dialogue file"
+                );
+
+                if (string.IsNullOrEmpty(path))
+                    return;
+            }
+
+            // Создание и сохранение контейнера
+            var newContainer = ScriptableObject.CreateInstance<DialogueContainer>();
+            var saveUtility = GraphSaveUtility.GetInstance(graphView);
+            saveUtility.SaveGraphToExistingContainer(newContainer);
+
+            AssetDatabase.CreateAsset(newContainer, path);
+            AssetDatabase.SaveAssets();
+
+            // Обновление UI
+            var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
+            if (assetField != null)
+                assetField.SetValueWithoutNotify(newContainer);
+
+            LoadDialogueFromFile(newContainer);
+
+            if (graphView != null)
+            {
+                graphView._hasUnsavedChangesWithoutFile = false;
+                graphView._unsavedChangesWarningShown = false;
+            }
+
+            Debug.Log($"Создан и сохранён новый диалог: {path}");
+        }
+
+        private void CloseWindowGracefully()
+        {
+            CleanupResources();
+            this.Close();
+        }
+
+        private void CleanupResources()
+        {
+            rootVisualElement.UnregisterCallback<KeyDownEvent>(OnKeyDownEvent);
+            if (graphView != null)
+                rootVisualElement.Remove(graphView);
+        }
+
 
         /// <summary>
         /// Создает область для редактирования графа
@@ -142,7 +296,7 @@ namespace DialogueSystem.Editor
             toolbar.Add(new Button(CreateNewDialogue) { text = "Create New..." });
 
             // Кнопка сохранения
-            toolbar.Add(new Button(SaveCurrentDialogueAsync) { text = "Save" });
+            toolbar.Add(new Button(() => SaveCurrentDialogueAsync()) { text = "Save" });
 
             // Base Character field (в конце)
             var baseCharacterField = new ObjectField("Base Character")
@@ -320,11 +474,33 @@ namespace DialogueSystem.Editor
             graphView._hasUnsavedChangesWithoutFile = false;
             graphView._unsavedChangesWarningShown = false;
         }
+        public void SaveCurrentDialogueAsync()
+        {
+            AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
+        }
+
 
         /// <summary>
         /// Запускает асинхронное сохранение текущего графа
         /// </summary>
-        public void SaveCurrentDialogueAsync() => AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
+        private void SaveCurrentDialogueSync()
+        {
+            var container = GetCurrentLoadedContainer();
+            if (container == null)
+                return;
+
+            var saveUtility = GraphSaveUtility.GetInstance(graphView);
+            saveUtility.SaveGraphToExistingContainer(container);
+            AssetDatabase.SaveAssets();
+
+            if (graphView != null)
+            {
+                graphView._hasUnsavedChangesWithoutFile = false;
+                graphView._unsavedChangesWarningShown = false;
+            }
+
+            Debug.Log("Диалог сохранён перед закрытием");
+        }
 
         /// <summary>
         /// Корутина сохранения с прогресс-баром и очисткой памяти
@@ -393,17 +569,6 @@ namespace DialogueSystem.Editor
         {
             var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
             return assetField?.value as DialogueContainer;
-        }
-
-        /// <summary>
-        /// Очищает ресурсы при закрытии окна
-        /// </summary>
-        private void OnDisable()
-        {
-            rootVisualElement.UnregisterCallback<KeyDownEvent>(OnKeyDownEvent);
-
-            if (graphView != null)
-                rootVisualElement.Remove(graphView);
         }
 
         private void UpdateAllSpeechNodesSpeaker(CharacterData character)
