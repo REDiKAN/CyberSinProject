@@ -51,7 +51,8 @@ public class DialogueGraphView : GraphView
     {
         this.editorWindow = editorWindow;
         styleSheets.Add(Resources.Load<StyleSheet>("DialogueGraph"));
-        SetupZoom(ContentZoomer.DefaultMinScale, ContentZoomer.DefaultMaxScale);
+        //SetupZoom(ContentZoomer.DefaultMinScale, ContentZoomer.DefaultMaxScale);
+
         this.AddManipulator(new ContentDragger());
         this.AddManipulator(new SelectionDragger());
         this.AddManipulator(new RectangleSelector());
