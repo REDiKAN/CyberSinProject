@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: NewDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: b8ddde2f-1465-442d-b9f0-ac8c3bd729de
+    Position: {x: 108, y: 200}
+  NodeLinks:
+  - BaseNodeGuid: b8ddde2f-1465-442d-b9f0-ac8c3bd729de
+    PortName: Next
+    TargetNodeGuid: 8986c471-beb0-4edf-bca1-7d3b7020260d
+  - BaseNodeGuid: 8986c471-beb0-4edf-bca1-7d3b7020260d
+    PortName: Next
+    TargetNodeGuid: 9830e542-b810-4d61-b332-93037d4e9337
+  SpeechNodeDatas:
+  - Guid: 9830e542-b810-4d61-b332-93037d4e9337
+    Position: {x: 538, y: 201}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  OptionNodeDatas: []
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas: []
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: 
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas:
+  - Guid: 8986c471-beb0-4edf-bca1-7d3b7020260d
+    Position: {x: 293, y: 201}
+    MessageText: 
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  noteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  ChatSwitchNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []

@@ -271,18 +271,18 @@ public class RandomBranchNode : BaseNode
 
     public void LoadVariants(List<RandomBranchVariant> variants)
     {
-        // Clear before loading
         foreach (var element in variantElements.ToArray())
-        {
             RemoveVariant(element.Data);
-        }
 
         foreach (var v in variants)
         {
             var variant = new RandomBranchVariant { PortName = v.PortName, WeightPercent = v.WeightPercent };
             CreateVariantUI(variant);
         }
+
         UpdateTotalWeight();
+        RefreshPorts();
+        RefreshExpandedState();
     }
 
     [System.Serializable]

@@ -783,6 +783,8 @@ public class GraphSaveUtility
             if (tempNode is RandomBranchNode randomBranchNode)
             {
                 randomBranchNode.LoadVariants(nodeData.Variants);
+                randomBranchNode.RefreshPorts();
+                randomBranchNode.RefreshExpandedState();
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -985,6 +987,26 @@ public class GraphSaveUtility
                             speechNode.RefreshExpandedState();
                         }
                     }
+                    else if (nodeList[i] is SpeechNodeRandText speechRandNode)
+                    {
+                        foreach (var port in speechRandNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет
+                            outputPort = speechRandNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            speechRandNode.outputContainer.Add(outputPort);
+                            speechRandNode.RefreshPorts();
+                            speechRandNode.RefreshExpandedState();
+                        }
+                    }
                     else if (nodeList[i] is OptionNode optionNode)
                     {
                         outputPort = optionNode.outputContainer[0].Q<Port>();
@@ -1006,6 +1028,26 @@ public class GraphSaveUtility
                         if (outputPort == null)
                         {
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
+                        }
+                    }
+                    else if (nodeList[i] is CharacterIntConditionNode charIntCondNode)
+                    {
+                        foreach (var port in charIntCondNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = charIntCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charIntCondNode.outputContainer.Add(outputPort);
+                            charIntCondNode.RefreshPorts();
+                            charIntCondNode.RefreshExpandedState();
                         }
                     }
                     else if (nodeList[i] is TimerNode timerNode)
@@ -1048,13 +1090,113 @@ public class GraphSaveUtility
                             pauseNode.RefreshExpandedState();
                         }
                     }
+                    else if (nodeList[i] is RandomBranchNode randomBranchNode)
+                    {
+                        foreach (var port in randomBranchNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = randomBranchNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            randomBranchNode.outputContainer.Add(outputPort);
+                            randomBranchNode.RefreshPorts();
+                            randomBranchNode.RefreshExpandedState();
+                        }
+                    }
                     else if (nodeList[i] is ModifyIntNode modifyNode)
                     {
                         outputPort = modifyNode.outputContainer[0].Q<Port>();
                     }
+                    else if (nodeList[i] is CharacterModifyIntNode charModifyNode)
+                    {
+                        foreach (var port in charModifyNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = charModifyNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            charModifyNode.outputContainer.Add(outputPort);
+                            charModifyNode.RefreshPorts();
+                            charModifyNode.RefreshExpandedState();
+                        }
+                    }
                     else if (nodeList[i] is EndNode endNode)
                     {
                         outputPort = endNode.outputContainer[0].Q<Port>();
+                    }
+                    else if (nodeList[i] is DebugLogNode debugLogNode)
+                    {
+                        foreach (var port in debugLogNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = debugLogNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            debugLogNode.outputContainer.Add(outputPort);
+                            debugLogNode.RefreshPorts();
+                            debugLogNode.RefreshExpandedState();
+                        }
+                    }
+                    else if (nodeList[i] is DebugWarningNode debugWarningNode)
+                    {
+                        foreach (var port in debugWarningNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = debugWarningNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName; // Должно быть "Next"
+                            debugWarningNode.outputContainer.Add(outputPort);
+                            debugWarningNode.RefreshPorts();
+                            debugWarningNode.RefreshExpandedState();
+                        }
+                    }
+                    else if (nodeList[i] is DebugErrorNode debugErrorNode)
+                    {
+                        foreach (var port in debugErrorNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет (например, после загрузки)
+                            outputPort = debugErrorNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName; // Должно быть "Next"
+                            debugErrorNode.outputContainer.Add(outputPort);
+                            debugErrorNode.RefreshPorts();
+                            debugErrorNode.RefreshExpandedState();
+                        }
                     }
                     else if (nodeList[i] is EventNode eventNode)
                     {
