@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Search;
@@ -19,6 +20,10 @@ namespace DialogueSystem.Editor
         private Dictionary<int, List<BaseNode>> _depthDistributionCache;
         private List<VisualElement> _histogramBars = new List<VisualElement>();
         private BaseNode[] _highlightedNodesCache = null;
+        private VisualElement _readingTimeContainer;
+        private Label _readingTimeLabel;
+        private VisualElement _readingTimeCircle;
+        private Label _readingTimeValueLabel;
         private class CharacterStat
         {
             public string CharacterName;
@@ -90,7 +95,8 @@ namespace DialogueSystem.Editor
             AddStatisticRow("Wire Nodes", stats.WireNodes.ToString());
             AddStatisticRow("Random Branches", stats.RandomBranches.ToString());
             AddDepthHistogramSection();
-            // ИСПРАВЛЕНО: Передаём НЕПУСТОЙ список статистики
+            AddReadingTimeSection();
+
             AddRoleBalanceSection(_roleBalanceStats ?? new List<CharacterStat>());
         }
         private void AddRoleBalanceSection(List<CharacterStat> stats)
@@ -214,6 +220,7 @@ backgroundColor = new StyleColor(displayColor),
             stats.RandomBranches = nodes.Count(n => n is RandomBranchNode);
             return stats;
         }
+
         /// <summary>
         /// Расчёт баланса ролей — ИСПРАВЛЕНО: принимает IEnumerable для совместимости
         /// </summary>
@@ -329,6 +336,212 @@ backgroundColor = new StyleColor(displayColor),
                 }
             }
             return distribution;
+        }
+
+        /// <summary>
+        /// Рассчитывает оценку времени чтения диалога на основе количества слов
+        /// </summary>
+        private float CalculateReadingTimeMinutes()
+        {
+            var nodes = _graphView.nodes.ToList();
+            int totalWords = 0;
+
+            foreach (var node in nodes.OfType<SpeechNodeText>())
+            {
+                if (!string.IsNullOrEmpty(node.DialogueText))
+                    totalWords += CountWords(node.DialogueText);
+            }
+
+            // Подсчет слов во взвешенных вариантах (с учетом вероятности)
+            foreach (var node in nodes.OfType<SpeechNodeRandText>())
+            {
+                float totalWeight = node.variantElements.Sum(v => v.Data.WeightPercent);
+                if (totalWeight <= 0) continue;
+
+                foreach (var variant in node.variantElements)
+                {
+                    if (!string.IsNullOrEmpty(variant.Data.Text))
+                    {
+                        // Взвешенный подсчет: слова * (вес_варианта / общий_вес)
+                        int words = CountWords(variant.Data.Text);
+                        float weightRatio = variant.Data.WeightPercent / totalWeight;
+                        totalWords += (int)(words * weightRatio);
+                    }
+                }
+            }
+
+            // Средняя скорость чтения: 200 слов/минуту (стандарт для русского языка)
+            const float wordsPerMinute = 200f;
+            return totalWords / wordsPerMinute;
+        }
+
+        /// <summary>
+        /// Подсчитывает количество слов в тексте, игнорируя TMP-теги
+        /// </summary>
+        private int CountWords(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return 0;
+
+            // Удаляем все TMP-теги (<b>, <i>, <color=#...> и т.д.)
+            string cleanText = Regex.Replace(text, @"<[^>]+>", "");
+
+            // Разделяем по пробелам, знакам препинания и переносам строк
+            var words = Regex.Split(cleanText, @"[\s\p{P}]+")
+                .Where(w => !string.IsNullOrWhiteSpace(w))
+                .ToList();
+
+            return words.Count;
+        }
+
+        /// <summary>
+        /// Добавляет секцию оценки времени чтения в статистику
+        /// </summary>
+        private void AddReadingTimeSection()
+        {
+            // Удаляем предыдущую секцию, если существует
+            if (_readingTimeContainer != null && _readingTimeContainer.parent != null)
+                _contentContainer.Remove(_readingTimeContainer);
+
+            // Создаем контейнер секции
+            _readingTimeContainer = new VisualElement
+            {
+                style =
+        {
+            flexDirection = FlexDirection.Column,
+            alignItems = Align.Center,
+            marginBottom = 20,
+            marginTop = 10
+        }
+            };
+
+            // Заголовок секции
+            var headerLabel = new Label("Estimation of reading time")
+            {
+                style =
+        {
+            fontSize = 12,
+            color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
+            unityFontStyleAndWeight = FontStyle.Bold,
+            marginBottom = 10
+        }
+            };
+            _readingTimeContainer.Add(headerLabel);
+
+            // Круглая шкала (визуализация спидометра) - ИСПРАВЛЕНО: borderRadius → отдельные свойства углов
+            _readingTimeCircle = new VisualElement
+            {
+                style =
+        {
+            width = 150,
+            height = 150,
+            borderTopLeftRadius = 75,      // ИСПРАВЛЕНО: замена borderRadius
+            borderTopRightRadius = 75,     // ИСПРАВЛЕНО: замена borderRadius
+            borderBottomLeftRadius = 75,   // ИСПРАВЛЕНО: замена borderRadius
+            borderBottomRightRadius = 75,  // ИСПРАВЛЕНО: замена borderRadius
+            backgroundColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f)),
+            position = Position.Relative,
+            alignItems = Align.Center,
+            justifyContent = Justify.Center
+        }
+            };
+
+            // Центральное значение времени - ИСПРАВЛЕНО: textAlign → unityTextAlign
+            _readingTimeValueLabel = new Label("0 minutes 0 seconds")
+            {
+                style =
+        {
+            fontSize = 24,
+            unityFontStyleAndWeight = FontStyle.Bold,
+            color = new StyleColor(new Color(0.7f, 0.9f, 1f)),
+            position = Position.Absolute,
+            top = 45,
+            left = 0,
+            right = 0,
+            unityTextAlign = TextAnchor.MiddleCenter  // ИСПРАВЛЕНО: замена textAlign
+        }
+            };
+            _readingTimeCircle.Add(_readingTimeValueLabel);
+
+            // Подпись под шкалой - ИСПРАВЛЕНО: textAlign → unityTextAlign
+            _readingTimeLabel = new Label("The full time of the dialogue")
+            {
+                style =
+        {
+            fontSize = 10,
+            color = new StyleColor(Color.gray),
+            unityTextAlign = TextAnchor.MiddleCenter,  // ИСПРАВЛЕНО: замена textAlign
+            marginTop = 10,
+            maxWidth = 180
+        }
+            };
+
+            _readingTimeContainer.Add(_readingTimeCircle);
+            _readingTimeContainer.Add(_readingTimeLabel);
+            _contentContainer.Add(_readingTimeContainer);
+
+            // Обновляем значение времени
+            UpdateReadingTimeDisplay();
+        }
+
+        /// <summary>
+        /// Обновляет отображение времени чтения
+        /// </summary>
+        [System.Obsolete]
+        private void UpdateReadingTimeDisplay()
+        {
+            float readingTime = CalculateReadingTimeMinutes();
+            string formattedTime = FormatReadingTime(readingTime);
+
+            if (_readingTimeValueLabel != null)
+                _readingTimeValueLabel.text = formattedTime;
+
+            // Визуальная индикация длительности (цвет шкалы меняется от зеленого к красному)
+            Color indicatorColor;
+            if (readingTime < 5f)
+                indicatorColor = new Color(0.4f, 0.9f, 0.5f); // Зеленый - короткий диалог
+            else if (readingTime < 15f)
+                indicatorColor = new Color(0.9f, 0.8f, 0.4f); // Желтый - средний диалог
+            else
+                indicatorColor = new Color(0.9f, 0.4f, 0.4f); // Красный - длинный диалог
+
+            // Создаем "стрелку" спидометра (визуальный индикатор)
+            float angle = Mathf.Clamp01(readingTime / 30f) * 270f - 135f; // Максимум 30 минут на шкале
+
+            // Удаляем старую стрелку, если есть
+            var existingNeedle = _readingTimeCircle.Q("reading-time-needle");
+            if (existingNeedle != null)
+                _readingTimeCircle.Remove(existingNeedle);
+
+
+            var needle = new VisualElement
+            {
+                name = "reading-time-needle",
+                style =
+        {
+            position = Position.Absolute,
+            width = 4,
+            height = 70,
+            backgroundColor = new StyleColor(indicatorColor),
+            transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) },
+            bottom = 75 - 60,  // radius = 60
+            left = 73,         // Центр круга (150/2 - 2/2)
+            rotate = new StyleRotate(new Rotate(angle + 90f)) // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ
+        }
+            };
+
+            _readingTimeCircle.Add(needle);
+        }
+
+        /// <summary>
+        /// Форматирует время в формат "X мин Y сек"
+        /// </summary>
+        private string FormatReadingTime(float minutes)
+        {
+            int totalSeconds = (int)(minutes * 60);
+            int mins = totalSeconds / 60;
+            int secs = totalSeconds % 60;
+            return $"{mins} мин {secs} сек";
         }
 
         private void AddDepthHistogramSection()
