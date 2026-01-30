@@ -18,6 +18,9 @@ namespace DialogueSystem.Editor
         private string fileName = "New Narrative";
         private bool _isClosingWithUnsavedChanges = false;
 
+        private DialogueStatisticsWindow _statisticsWindow;
+        private VisualElement _clickMask;
+
         /// <summary>
         /// Открывает окно редактора диалоговых графов
         /// </summary>
@@ -36,8 +39,17 @@ namespace DialogueSystem.Editor
             ConstructGraphView();
             GenerateToolbar();
             rootVisualElement.RegisterCallback<KeyDownEvent>(OnKeyDownEvent);
+
             if (graphView != null)
+            {
+                graphView.graphViewChanged += (changes) =>
+                {
+                    OnGraphChanged();
+                    return changes;
+                };
+
                 graphView.UpdateGraphBackgroundInternal();
+            }
         }
 
         private void OnDisable()
@@ -132,6 +144,75 @@ namespace DialogueSystem.Editor
             // Случай: файл уже задан — просто сохраняем асинхронно
             SaveCurrentDialogueAsync();
         }
+
+        private void ToggleStatisticsWindow()
+        {
+            if (_statisticsWindow == null)
+            {
+                _statisticsWindow = new DialogueStatisticsWindow(graphView);
+                graphView.Add(_statisticsWindow);
+            }
+
+            _statisticsWindow.ToggleVisibility();
+
+            // Управление маской для закрытия по клику
+            if (_statisticsWindow.IsVisible())
+                CreateClickMask();
+            else
+                RemoveClickMask();
+        }
+
+        private void CreateClickMask()
+        {
+            if (_clickMask != null) return;
+
+            _clickMask = new VisualElement();
+
+            _clickMask.style.position = Position.Absolute;
+            _clickMask.pickingMode = PickingMode.Position;
+
+            _clickMask.style.width = Length.Percent(100);
+            _clickMask.style.height = Length.Percent(100);
+
+            _clickMask.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (_statisticsWindow != null && _statisticsWindow.IsVisible())
+                {
+                    var localPoint = _statisticsWindow.WorldToLocal(evt.position);
+                    if (!ContainsPoint(_statisticsWindow, localPoint))
+                    {
+                        _statisticsWindow.Close();
+                        RemoveClickMask();
+                    }
+                }
+            });
+
+            graphView.Add(_clickMask);
+        }
+
+        private void RemoveClickMask()
+        {
+            if (_clickMask != null && _clickMask.parent != null)
+            {
+                graphView.Remove(_clickMask);
+                _clickMask = null;
+            }
+        }
+
+        private void OnGraphChanged()
+        {
+            if (_statisticsWindow != null && _statisticsWindow.IsVisible())
+            {
+                _statisticsWindow.UpdateStatistics();
+            }
+        }
+
+        private bool ContainsPoint(VisualElement element, Vector2 point)
+        {
+            return point.x >= 0 && point.x <= element.layout.width &&
+                   point.y >= 0 && point.y <= element.layout.height;
+        }
+
 
         private bool HasUnsavedChanges()
         {
@@ -272,6 +353,9 @@ namespace DialogueSystem.Editor
         /// <summary>
         /// Генерация тулбара с новыми элементами управления
         /// </summary>
+        /// <summary>
+        /// Генерация тулбара с новыми элементами управления
+        /// </summary>
         private void GenerateToolbar()
         {
             var toolbar = new Toolbar();
@@ -298,7 +382,7 @@ namespace DialogueSystem.Editor
             // Кнопка сохранения
             toolbar.Add(new Button(() => SaveCurrentDialogueAsync()) { text = "Save" });
 
-            // Base Character field (в конце)
+            // Base Character field
             var baseCharacterField = new ObjectField("Base Character")
             {
                 objectType = typeof(CharacterData),
@@ -309,9 +393,16 @@ namespace DialogueSystem.Editor
                 var character = evt.newValue as CharacterData;
                 graphView.BaseCharacterGuid = AssetDatabaseHelper.GetAssetGuid(character);
                 UpdateAllSpeechNodesSpeaker(character);
-                graphView.MarkUnsavedChangeWithoutFile(); // ← добавлено
+                graphView.MarkUnsavedChangeWithoutFile();
             });
             toolbar.Add(baseCharacterField);
+
+            var statsButton = new Button(ToggleStatisticsWindow)
+            {
+                text = "📊 Stats",
+                style = { marginLeft = 10 }
+            };
+            toolbar.Add(statsButton);
 
             rootVisualElement.Add(toolbar);
         }
