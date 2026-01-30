@@ -14,9 +14,11 @@ namespace DialogueSystem.Editor
         private readonly DialogueGraphView _graphView;
         private readonly VisualElement _contentContainer;
         private bool _isVisible = false;
-
         private List<CharacterStat> _roleBalanceStats;
-
+        private VisualElement _depthHistogramContainer;
+        private Dictionary<int, List<BaseNode>> _depthDistributionCache;
+        private List<VisualElement> _histogramBars = new List<VisualElement>();
+        private BaseNode[] _highlightedNodesCache = null;
         private class CharacterStat
         {
             public string CharacterName;
@@ -24,12 +26,10 @@ namespace DialogueSystem.Editor
             public float Percentage;
             public Color Color;
         }
-
         public DialogueStatisticsWindow(DialogueGraphView graphView)
         {
             _graphView = graphView;
             name = "DialogueStatisticsWindow";
-
             // Стилизация окна (убраны устаревшие свойства)
             style.position = Position.Absolute;
             style.top = 15;
@@ -45,45 +45,38 @@ namespace DialogueSystem.Editor
             style.borderBottomLeftRadius = 6;
             style.borderBottomRightRadius = 6;
             // Убраны: boxShadow (устарело), zIndex (недоступно в текущей версии)
-
             // Заголовок окна
             var header = new VisualElement { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.SpaceBetween, marginBottom = 10 } };
             var title = new Label("Dialogue Statistics") { style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold, color = new StyleColor(new Color(0.7f, 0.9f, 1f)) } };
             header.Add(title);
             Add(header);
-
             // Контейнер для статистики
             _contentContainer = new VisualElement { style = { flexDirection = FlexDirection.Column } };
             Add(_contentContainer);
-
             // Скрыть по умолчанию
             this.style.display = DisplayStyle.None;
         }
-
         public void ToggleVisibility()
         {
             _isVisible = !_isVisible;
             this.style.display = _isVisible ? DisplayStyle.Flex : DisplayStyle.None;
-
             if (_isVisible)
             {
                 UpdateStatistics();
             }
         }
-
         public void Close()
         {
             _isVisible = false;
             this.style.display = DisplayStyle.None;
         }
-
         public bool IsVisible() => _isVisible;
-
         public void UpdateStatistics()
         {
             _contentContainer.Clear();
             var stats = CalculateStatistics();
-
+            if (_depthHistogramContainer != null && _depthHistogramContainer.parent != null)
+                _contentContainer.Remove(_depthHistogramContainer);
             AddStatisticRow("Total Nodes", stats.TotalNodes.ToString());
             AddStatisticRow("Total Connections", stats.TotalConnections.ToString());
             AddStatisticRow("Speech Nodes Ratio", $"{stats.SpeechNodePercentage:F1}%");
@@ -96,11 +89,10 @@ namespace DialogueSystem.Editor
             AddStatisticRow("Player Options", stats.PlayerOptions.ToString());
             AddStatisticRow("Wire Nodes", stats.WireNodes.ToString());
             AddStatisticRow("Random Branches", stats.RandomBranches.ToString());
-
+            AddDepthHistogramSection();
             // ИСПРАВЛЕНО: Передаём НЕПУСТОЙ список статистики
             AddRoleBalanceSection(_roleBalanceStats ?? new List<CharacterStat>());
         }
-
         private void AddRoleBalanceSection(List<CharacterStat> stats)
         {
             // Заголовок
@@ -109,72 +101,64 @@ namespace DialogueSystem.Editor
             var headerLabel = new Label($"Role Balance ({charCountText})")
             {
                 style =
-        {
-            fontSize = 11,
-            color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
-            unityFontStyleAndWeight = FontStyle.Bold
-        }
+{
+fontSize = 11,
+color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
+unityFontStyleAndWeight = FontStyle.Bold
+}
             };
             headerRow.Add(headerLabel);
             _contentContainer.Add(headerRow);
-
             // Обработка отсутствия данных
             if (stats == null || stats.Count == 0)
             {
                 var noDataLabel = new Label("No speech nodes with speakers found.")
                 {
                     style =
-            {
-                fontSize = 10,
-                color = new StyleColor(Color.gray),
-                marginLeft = 10
-            }
+{
+fontSize = 10,
+color = new StyleColor(Color.gray),
+marginLeft = 10
+}
                 };
                 _contentContainer.Add(noDataLabel);
                 return;
             }
-
             // Контейнер полосы — фон серый для контраста
             var barContainer = new VisualElement
             {
                 style =
-        {
-            flexDirection = FlexDirection.Row,
-            height = 24,
-            marginBottom = 12,
-            backgroundColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f)), // серый фон
-            overflow = Overflow.Hidden
-            // УДАЛЕНО: borderRadius (ошибка 1 и 2) — закругление устанавливается через отдельные свойства
-        }
+{
+flexDirection = FlexDirection.Row,
+height = 24,
+marginBottom = 12,
+backgroundColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f)), // серый фон
+overflow = Overflow.Hidden
+// УДАЛЕНО: borderRadius (ошибка 1 и 2) — закругление устанавливается через отдельные свойства
+}
             };
-
             // Сегменты персонажей — ИСПРАВЛЕНО: добавлена высота и правильная установка тултипа
             foreach (var stat in stats)
             {
                 if (stat.Percentage < 0.5f) continue; // Скрыть микросегменты
-
                 Color displayColor = stat.Color;
                 if (displayColor.a == 0) displayColor.a = 1f; // нормализация прозрачности
-
                 var segment = new VisualElement
                 {
                     style =
-            {
-                width = new StyleLength(new Length(stat.Percentage, LengthUnit.Percent)),
-                height = 24, // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: явная высота!
-                backgroundColor = new StyleColor(displayColor),
-                // УДАЛЕНО: borderRadius — закругление не поддерживается для сегментов внутри полосы
-            }
+{
+width = new StyleLength(new Length(stat.Percentage, LengthUnit.Percent)),
+height = 24, // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: явная высота!
+backgroundColor = new StyleColor(displayColor),
+// УДАЛЕНО: borderRadius — закругление не поддерживается для сегментов внутри полосы
+}
                 };
                 // ИСПРАВЛЕНО (ошибка 3): тултип устанавливается НАПРЯМУЮ на элемент, а не через стиль
                 segment.tooltip = $"{stat.CharacterName}: {stat.Percentage:F1}% ({stat.CharCount} chars)";
-
                 barContainer.Add(segment);
             }
-
             _contentContainer.Add(barContainer);
         }
-
         private void AddStatisticRow(string label, string value)
         {
             var row = new VisualElement { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.SpaceBetween, marginBottom = 6, alignItems = Align.Center } };
@@ -184,33 +168,26 @@ namespace DialogueSystem.Editor
             row.Add(valueElement);
             _contentContainer.Add(row);
         }
-
         private DialogueStatistics CalculateStatistics()
         {
             var stats = new DialogueStatistics();
             var nodes = _graphView.nodes.ToList();
             var edges = _graphView.edges.ToList();
-
             // 1. Общее количество нодов (без EntryNode)
             stats.TotalNodes = nodes.Count(n => n is BaseNode && !(n is EntryNode));
-
             // 2. Количество связей
             stats.TotalConnections = edges.Count;
-
             // 3. Speech ноды (% от общего количества)
             var speechNodes = nodes.OfType<BaseNode>()
-                .Count(n => n is SpeechNode || n is SpeechNodeText ||
-                            n is SpeechNodeImage || n is SpeechNodeRandText);
+            .Count(n => n is SpeechNode || n is SpeechNodeText ||
+            n is SpeechNodeImage || n is SpeechNodeRandText);
             stats.SpeechNodePercentage = stats.TotalNodes > 0 ? (speechNodes * 100f / stats.TotalNodes) : 0f;
-
             // 4. Оценка размера файла
             stats.EstimatedFileSize = EstimateFileSize();
-
             // 5. Баланс ролей
             _roleBalanceStats = CalculateRoleBalance(nodes);
             stats.RoleBalance = _roleBalanceStats;
             stats.UniqueCharacters = _roleBalanceStats.Count;
-
             // 6. Средняя длина текста
             var textLengths = new List<int>();
             foreach (var node in nodes.OfType<SpeechNodeText>())
@@ -219,32 +196,24 @@ namespace DialogueSystem.Editor
                     textLengths.Add(node.DialogueText.Length);
             }
             stats.AverageTextLength = (float)(textLengths.Count > 0 ? textLengths.Average() : 0f);
-
             // 7. Условные ноды
             stats.ConditionNodes = nodes.Count(n =>
-                n is IntConditionNode || n is StringConditionNode ||
-                n is CharacterIntConditionNode);
-
+            n is IntConditionNode || n is StringConditionNode ||
+            n is CharacterIntConditionNode);
             // 8. End ноды
             stats.EndNodes = nodes.Count(n => n is EndNode);
-
             // 9. Максимальная глубина графа
             stats.MaxDepth = CalculateMaxDepth();
-
             // 10. Опции игрока
             stats.PlayerOptions = nodes.Count(n =>
-                n is OptionNode || n is OptionNodeText ||
-                n is OptionNodeImage || n is TimerNode);
-
+            n is OptionNode || n is OptionNodeText ||
+            n is OptionNodeImage || n is TimerNode);
             // 11. Wire ноды
             stats.WireNodes = nodes.Count(n => n is WireNode);
-
             // 12. Random Branch ноды
             stats.RandomBranches = nodes.Count(n => n is RandomBranchNode);
-
             return stats;
         }
-
         /// <summary>
         /// Расчёт баланса ролей — ИСПРАВЛЕНО: принимает IEnumerable для совместимости
         /// </summary>
@@ -252,16 +221,14 @@ namespace DialogueSystem.Editor
         {
             var characterCharCounts = new Dictionary<string, int>();
             var characterColors = new Dictionary<string, Color>();
-
             // SpeechNodeText — подсчёт символов в тексте
             foreach (var node in nodes.OfType<SpeechNodeText>())
             {
                 if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name) &&
-                    !string.IsNullOrEmpty(node.DialogueText))
+                !string.IsNullOrEmpty(node.DialogueText))
                 {
                     string charName = node.Speaker.name;
                     int charCount = node.DialogueText.Length;
-
                     if (!characterCharCounts.ContainsKey(charName))
                     {
                         characterCharCounts[charName] = 0;
@@ -270,7 +237,6 @@ namespace DialogueSystem.Editor
                     characterCharCounts[charName] += charCount;
                 }
             }
-
             // SpeechNodeRandText — подсчёт средневзвешенного количества символов
             foreach (var node in nodes.OfType<SpeechNodeRandText>())
             {
@@ -279,7 +245,6 @@ namespace DialogueSystem.Editor
                     string charName = node.Speaker.name;
                     float totalWeight = node.variantElements.Sum(v => v.Data.WeightPercent);
                     int weightedCharCount = 0;
-
                     foreach (var variant in node.variantElements)
                     {
                         if (!string.IsNullOrEmpty(variant.Data.Text))
@@ -288,7 +253,6 @@ namespace DialogueSystem.Editor
                             weightedCharCount += (int)(variant.Data.Text.Length * weightRatio);
                         }
                     }
-
                     if (weightedCharCount > 0)
                     {
                         if (!characterCharCounts.ContainsKey(charName))
@@ -300,7 +264,6 @@ namespace DialogueSystem.Editor
                     }
                 }
             }
-
             // SpeechNodeImage — фиксированный вес (100 символов за изображение)
             foreach (var node in nodes.OfType<SpeechNodeImage>())
             {
@@ -308,7 +271,6 @@ namespace DialogueSystem.Editor
                 {
                     string charName = node.Speaker.name;
                     int charCount = 100; // условный вес для изображений
-
                     if (!characterCharCounts.ContainsKey(charName))
                     {
                         characterCharCounts[charName] = 0;
@@ -317,17 +279,14 @@ namespace DialogueSystem.Editor
                     characterCharCounts[charName] += charCount;
                 }
             }
-
             // Расчёт процентов
             int totalChars = characterCharCounts.Values.Sum();
             var roleBalance = new List<CharacterStat>();
-
             foreach (var kvp in characterCharCounts.OrderByDescending(x => x.Value))
             {
                 string charName = kvp.Key;
                 int count = kvp.Value;
                 float percentage = totalChars > 0 ? (count * 100f / totalChars) : 0f;
-
                 roleBalance.Add(new CharacterStat
                 {
                     CharacterName = charName,
@@ -336,10 +295,288 @@ namespace DialogueSystem.Editor
                     Color = characterColors[charName]
                 });
             }
-
             return roleBalance;
         }
+        private Dictionary<int, List<BaseNode>> CalculateDepthDistribution()
+        {
+            var distribution = new Dictionary<int, List<BaseNode>>();
+            var visited = new HashSet<string>();
+            var entryNode = _graphView.nodes.FirstOrDefault(n => n is EntryNode) as EntryNode;
+            if (entryNode == null) return distribution;
+            // BFS для определения глубины каждой ноды
+            var queue = new Queue<(BaseNode node, int depth)>();
+            queue.Enqueue((entryNode, 0));
+            visited.Add(entryNode.GUID);
+            while (queue.Count > 0)
+            {
+                var (currentNode, depth) = queue.Dequeue();
+                // Инициализируем список для текущей глубины
+                if (!distribution.ContainsKey(depth))
+                    distribution[depth] = new List<BaseNode>();
+                distribution[depth].Add(currentNode);
+                // Обходим все исходящие соединения
+                foreach (var port in currentNode.outputContainer.Children().OfType<Port>())
+                {
+                    foreach (var edge in port.connections)
+                    {
+                        var nextNode = edge.input?.node as BaseNode;
+                        if (nextNode != null && !visited.Contains(nextNode.GUID) && !(nextNode is EntryNode))
+                        {
+                            visited.Add(nextNode.GUID);
+                            queue.Enqueue((nextNode, depth + 1));
+                        }
+                    }
+                }
+            }
+            return distribution;
+        }
 
+        private void AddDepthHistogramSection()
+        {
+            _histogramBars.Clear();
+
+            var headerRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 6 } };
+            var headerLabel = new Label("Depth Analysis (Plot Structure)")
+            {
+                style =
+                {
+                    fontSize = 11,
+                    color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
+                    unityFontStyleAndWeight = FontStyle.Bold
+                }
+            };
+            headerRow.Add(headerLabel);
+            _contentContainer.Add(headerRow);
+
+            _depthHistogramContainer = new VisualElement
+            {
+                style =
+                {
+                    flexDirection = FlexDirection.Column,
+                    marginBottom = 15,
+                    backgroundColor = new StyleColor(new Color(0.2f, 0.2f, 0.2f, 1f)),
+                    paddingTop = 8,
+                    paddingBottom = 8,
+                    paddingLeft = 8,
+                    paddingRight = 8,
+                    borderTopLeftRadius = 4,
+                    borderTopRightRadius = 4,
+                    borderBottomLeftRadius = 4,
+                    borderBottomRightRadius = 4
+                }
+            };
+            // Вычисляем распределение по глубине
+            _depthDistributionCache = CalculateDepthDistribution();
+            if (_depthDistributionCache.Count == 0)
+            {
+                var noDataLabel = new Label("No graph structure to analyze")
+                {
+                    style =
+                    {
+                        fontSize = 10,
+                        color = new StyleColor(Color.gray),
+                        marginLeft = 10,
+                        marginTop = 5
+                    }
+                };
+                _depthHistogramContainer.Add(noDataLabel);
+                _contentContainer.Add(_depthHistogramContainer);
+                return;
+            }
+            // Находим максимальное количество нод на уровне для нормализации высоты
+            int maxNodesAtLevel = _depthDistributionCache.Values.Max(nodes => nodes.Count);
+            int totalLevels = _depthDistributionCache.Keys.Max() + 1;
+            // Создаем контейнер для баров гистограммы
+            var barsContainer = new VisualElement
+            {
+                style =
+                {
+                    flexDirection = FlexDirection.Row,
+                    height = 100,
+                    alignItems = Align.FlexEnd,
+                    justifyContent = Justify.FlexStart,
+                    marginTop = 10
+                }
+            };
+            // Создаем бары для каждого уровня глубины
+            for (int depth = 0; depth < totalLevels; depth++)
+            {
+                if (!_depthDistributionCache.TryGetValue(depth, out var nodesAtDepth))
+                    continue;
+                int nodeCount = nodesAtDepth.Count;
+                float barHeight = nodeCount > 0 ? (nodeCount * 100f / maxNodesAtLevel) : 0f;
+                // Контейнер для бара и подписи
+                var barColumn = new VisualElement
+                {
+                    style =
+                    {
+                        flexDirection = FlexDirection.Column,
+                        alignItems = Align.Center,
+                        marginRight = 4,
+                        marginLeft = 4
+                    }
+                };
+                // Бар гистограммы
+                var bar = new VisualElement
+                {
+                    style =
+                    {
+                        width = 24,
+                        backgroundColor = new StyleColor(new Color(0.4f, 0.7f, 1f, 1f)),
+                        borderTopLeftRadius = 2,
+                        borderTopRightRadius = 2,
+                        height = barHeight > 0 ? new StyleLength(new Length(barHeight, LengthUnit.Percent)) : new StyleLength(1f)
+                    }
+                };
+                // Подпись уровня (Act N)
+                var depthLabel = new Label($"")
+                {
+                    style =
+                    {
+                        fontSize = 9,
+                        color = new StyleColor(Color.white),
+                        unityTextAlign = TextAnchor.MiddleCenter,
+                        marginTop = 4,
+                        width = 24
+                    }
+                };
+                // Подпись количества нод
+                var countLabel = new Label($"{nodeCount}")
+                {
+                    style =
+                    {
+                        fontSize = 9,
+                        color = new StyleColor(Color.white),
+                        unityTextAlign = TextAnchor.MiddleCenter,
+                        position = Position.Absolute,
+                        bottom = barHeight > 0 ? new StyleLength(new Length(barHeight, LengthUnit.Percent)) : 0f,
+                        width = 24
+                    }
+                };
+                // Интерактивность: подсветка нод при наведении
+                bar.RegisterCallback<PointerEnterEvent>(evt =>
+                {
+                    HighlightNodesAtDepth(depth);
+                    bar.style.backgroundColor = new StyleColor(new Color(0.6f, 0.9f, 1f, 1f));
+                    countLabel.style.color = new StyleColor(new Color(0.3f, 0.3f, 1f));
+                });
+                bar.RegisterCallback<PointerLeaveEvent>(evt =>
+                {
+                    ClearNodeHighlights();
+                    bar.style.backgroundColor = new StyleColor(new Color(0.4f, 0.7f, 1f, 1f));
+                    countLabel.style.color = new StyleColor(Color.white);
+                });
+                barColumn.Add(countLabel);
+                barColumn.Add(bar);
+                barColumn.Add(depthLabel);
+                barsContainer.Add(barColumn);
+                _histogramBars.Add(bar);
+            }
+            // Подписи осей
+            var axisLabels = new VisualElement
+            {
+                style =
+                {
+                    flexDirection = FlexDirection.Row,
+                    justifyContent = Justify.SpaceBetween,
+                    marginTop = 4
+                }
+            };
+            var yLabel = new Label("Nodes")
+            {
+                style =
+                {
+                    fontSize = 8,
+                    color = new StyleColor(new Color(0.7f, 0.7f, 0.7f)),
+                    unityFontStyleAndWeight = FontStyle.Italic
+                }
+            };
+            var xLabel = new Label("Depth Level")
+            {
+                style =
+                {
+                    fontSize = 8,
+                    color = new StyleColor(new Color(0.7f, 0.7f, 0.7f)),
+                    unityFontStyleAndWeight = FontStyle.Italic,
+                    alignSelf = Align.FlexEnd,
+                    marginTop = 5
+                }
+            };
+            axisLabels.Add(yLabel);
+            axisLabels.Add(xLabel);
+            _depthHistogramContainer.Add(new Label("Nodes per depth level")
+            {
+                style = { fontSize = 9, color = new StyleColor(new Color(0.7f, 0.9f, 1f)), marginBottom = 5 }
+            });
+            _depthHistogramContainer.Add(barsContainer);
+            _depthHistogramContainer.Add(axisLabels);
+            _contentContainer.Add(_depthHistogramContainer);
+        }
+        private void HighlightNodesAtDepth(int depth)
+        {
+            if (_depthDistributionCache == null || !_depthDistributionCache.ContainsKey(depth))
+                return;
+            // Сохраняем текущие выделенные ноды
+            _highlightedNodesCache = _graphView.selection.OfType<BaseNode>().ToArray();
+            // Снимаем текущее выделение
+            _graphView.ClearSelection();
+            // Подсвечиваем ноды нужной глубины
+            foreach (var node in _depthDistributionCache[depth])
+            {
+                if (node != null && node.parent != null)
+                {
+                    // Сохраняем оригинальный цвет фона
+                    var originalColor = node.style.backgroundColor;
+                    node.userData = originalColor; // Сохраняем в userData для восстановления
+                                                   // Применяем подсветку
+                    node.style.backgroundColor = new StyleColor(new Color(0.3f, 0.6f, 1f, 0.3f));
+                    node.AddToClassList("depth-highlighted");
+                }
+            }
+            // Прокручиваем к первой ноде уровня для лучшей видимости
+            if (_depthDistributionCache[depth].Count > 0)
+            {
+                var firstNode = _depthDistributionCache[depth][0];
+                if (firstNode != null)
+                {
+                    // ИСПРАВЛЕНО ОШИБКА 3: заменён прямой вызов приватного метода на публичный аналог
+                    _graphView.ScrollToNode(firstNode.GUID);
+                }
+            }
+        }
+        private void ClearNodeHighlights()
+        {
+            if (_highlightedNodesCache == null)
+                return;
+            // Восстанавливаем оригинальные цвета нод
+            foreach (var node in _graphView.nodes.OfType<BaseNode>())
+            {
+                if (node.ClassListContains("depth-highlighted"))
+                {
+                    node.RemoveFromClassList("depth-highlighted");
+                    // Восстанавливаем оригинальный цвет из userData
+                    if (node.userData is StyleColor originalColor)
+                    {
+                        node.style.backgroundColor = originalColor;
+                        node.userData = null;
+                    }
+                    else
+                    {
+                        node.style.backgroundColor = StyleKeyword.Null;
+                    }
+                }
+            }
+            // Восстанавливаем предыдущее выделение
+            _graphView.ClearSelection();
+            foreach (var node in _highlightedNodesCache)
+            {
+                if (node != null && node.parent != null)
+                {
+                    _graphView.AddToSelection(node);
+                }
+            }
+            _highlightedNodesCache = null;
+        }
         /// <summary>
         /// Нормализация цвета (проверка прозрачности)
         /// </summary>
@@ -347,17 +584,14 @@ namespace DialogueSystem.Editor
         {
             return color.a == 0 ? new Color(color.r, color.g, color.b, 1f) : color;
         }
-
         private string EstimateFileSize()
         {
             var container = _graphView.parent?.parent?.Q<ObjectField>("Dialogue File")?.value as DialogueContainer;
             if (container == null)
                 return "~" + (50 + (_graphView.nodes.ToList().Count * 2) + (_graphView.edges.ToList().Count * 1.5f)).ToString("F0") + " KB";
-
             var path = AssetDatabase.GetAssetPath(container);
             if (string.IsNullOrEmpty(path) || !System.IO.File.Exists(path))
                 return "~" + (50 + (_graphView.nodes.ToList().Count * 2) + (_graphView.edges.ToList().Count * 1.5f)).ToString("F0") + " KB";
-
             var fileInfo = new System.IO.FileInfo(path);
             if (fileInfo.Length < 1024)
                 return $"{fileInfo.Length} B";
@@ -366,22 +600,18 @@ namespace DialogueSystem.Editor
             else
                 return $"{fileInfo.Length / 1048576.0f:F2} MB";
         }
-
         private int CalculateMaxDepth()
         {
             // Упрощенный расчет глубины через обход графа от EntryNode
             var entryNode = _graphView.nodes.FirstOrDefault(n => n is EntryNode) as EntryNode;
             if (entryNode == null) return 0;
-
             var visited = new HashSet<string>();
             return TraverseDepth(entryNode, visited);
         }
-
         private int TraverseDepth(BaseNode node, HashSet<string> visited)
         {
             if (node == null || visited.Contains(node.GUID)) return 0;
             visited.Add(node.GUID);
-
             var maxDepth = 0;
             foreach (var port in node.outputContainer.Children().OfType<Port>())
             {
@@ -389,9 +619,7 @@ namespace DialogueSystem.Editor
                 {
                     var nextNode = edge.input?.node as BaseNode;
                     if (nextNode != null && !(nextNode is EntryNode))
-                    {
                         maxDepth = Mathf.Max(maxDepth, TraverseDepth(nextNode, visited));
-                    }
                 }
             }
             return 1 + maxDepth;
