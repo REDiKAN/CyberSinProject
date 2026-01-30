@@ -25,15 +25,21 @@ MonoBehaviour:
   - BaseNodeGuid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
     PortName: Next
     TargetNodeGuid: 00115f57-519d-44d0-a9fd-9792c157a960
+  - BaseNodeGuid: 22e6973e-7d57-4d39-9043-82c672eefd92
+    PortName: Next
+    TargetNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
+  - BaseNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
+    PortName: Next
+    TargetNodeGuid: 6ca7190f-58e5-45d8-a3a4-982013028f9c
   - BaseNodeGuid: 0a8b93c8-d81a-432a-81de-813a0dd5fd99
     PortName: Next
     TargetNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
   - BaseNodeGuid: 8965e4ec-852f-4549-a9d2-1938d8cce18d
     PortName: Next
     TargetNodeGuid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
-  - BaseNodeGuid: 00115f57-519d-44d0-a9fd-9792c157a960
-    PortName: Output
-    TargetNodeGuid: 249fa68c-b4e3-47d9-88b4-94d52cd7ee5e
+  - BaseNodeGuid: 9219a3c3-f0f8-46e7-83fa-99d35f0512bc
+    PortName: Next
+    TargetNodeGuid: 22e6973e-7d57-4d39-9043-82c672eefd92
   - BaseNodeGuid: 249fa68c-b4e3-47d9-88b4-94d52cd7ee5e
     PortName: Output
     TargetNodeGuid: 599a59de-d9fd-48b0-b75e-ee6b51f98e48
@@ -43,22 +49,16 @@ MonoBehaviour:
   - BaseNodeGuid: 1f4dd1d2-f527-42a0-8cb0-1c511d4dca49
     PortName: Output
     TargetNodeGuid: 9219a3c3-f0f8-46e7-83fa-99d35f0512bc
-  - BaseNodeGuid: 9219a3c3-f0f8-46e7-83fa-99d35f0512bc
-    PortName: Next
-    TargetNodeGuid: 22e6973e-7d57-4d39-9043-82c672eefd92
-  - BaseNodeGuid: 22e6973e-7d57-4d39-9043-82c672eefd92
-    PortName: Next
-    TargetNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
-  - BaseNodeGuid: 24f89960-6610-4eac-9047-a3f8f5eaab4b
-    PortName: Next
-    TargetNodeGuid: 6ca7190f-58e5-45d8-a3a4-982013028f9c
+  - BaseNodeGuid: 00115f57-519d-44d0-a9fd-9792c157a960
+    PortName: Output
+    TargetNodeGuid: 249fa68c-b4e3-47d9-88b4-94d52cd7ee5e
   SpeechNodeDatas:
   - Guid: b9cb0aac-2625-4bec-814f-8a84848c7abd
     Position: {x: 217, y: 111}
     DialogueText: "\u0421\u043C\u043E\u0442\u0440\u0438 \u0447\u0442\u043E \u043F\u043E\u043A\u0430\u0436\u0443!"
     AudioClipGuid: 
-    SpeakerGuid: 9c350932098057440a0ccc790af5da30
-    SpeakerName: Alise
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
     NodeType: SpeechNodeText
   - Guid: 5fef8edf-6a4b-49a4-94d3-39e4680381a2
     Position: {x: 1231, y: 116}
@@ -78,8 +78,8 @@ MonoBehaviour:
     Position: {x: 940, y: 432}
     DialogueText: "\u0422\u044B \u0447\u0442\u043E, tf"
     AudioClipGuid: 
-    SpeakerGuid: 9c350932098057440a0ccc790af5da30
-    SpeakerName: Alise
+    SpeakerGuid: f5cf4f5b00c5aa54c9f9edae2407a0c7
+    SpeakerName: System
     NodeType: SpeechNodeText
   - Guid: 6ca7190f-58e5-45d8-a3a4-982013028f9c
     Position: {x: 1272, y: 432}

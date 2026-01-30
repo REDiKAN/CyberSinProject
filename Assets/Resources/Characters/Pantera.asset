@@ -16,7 +16,7 @@ MonoBehaviour:
   LastName: asdasd
   Icon: {fileID: 0}
   Description: 
-  NameColor: {r: 1, g: 1, b: 1, a: 1}
+  NameColor: {r: 1, g: 0, b: 0, a: 1}
   Variables: []
   SpeechTextMessagePrefab: {fileID: 3713886175979679301, guid: 0110fc194df2bd2449b6128658dab362, type: 3}
   SpeechImageMessagePrefab: {fileID: 3713886175979679301, guid: e2e2077b0c1a3ab4383bbd0eadbb41ce, type: 3}

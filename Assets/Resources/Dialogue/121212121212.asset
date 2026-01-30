@@ -2024,15 +2024,15 @@ MonoBehaviour:
     ImageSpriteGuid: 
     ImageSpritePath: 
     NodeType: SpeechNodeImage
-    SpeakerGuid: 
-    SpeakerName: 
+    SpeakerGuid: f5cf4f5b00c5aa54c9f9edae2407a0c7
+    SpeakerName: System
   - Guid: 6df6e362-f739-4e22-9745-82a5de47eb97
     Position: {x: 1217, y: 507}
     ImageSpriteGuid: 
     ImageSpritePath: 
     NodeType: SpeechNodeImage
-    SpeakerGuid: 
-    SpeakerName: 
+    SpeakerGuid: 40e935b07d2b8694186b4a4f9dc1c539
+    SpeakerName: Pantera
   OptionNodeImageDatas: []
   BaseCharacterGuid: 3a1ec005e0d02b64894bcc932a4e8333
   EventNodeDatas:

@@ -15,6 +15,16 @@ namespace DialogueSystem.Editor
         private readonly VisualElement _contentContainer;
         private bool _isVisible = false;
 
+        private List<CharacterStat> _roleBalanceStats;
+
+        private class CharacterStat
+        {
+            public string CharacterName;
+            public int CharCount;
+            public float Percentage;
+            public Color Color;
+        }
+
         public DialogueStatisticsWindow(DialogueGraphView graphView)
         {
             _graphView = graphView;
@@ -72,7 +82,6 @@ namespace DialogueSystem.Editor
         public void UpdateStatistics()
         {
             _contentContainer.Clear();
-
             var stats = CalculateStatistics();
 
             AddStatisticRow("Total Nodes", stats.TotalNodes.ToString());
@@ -87,6 +96,83 @@ namespace DialogueSystem.Editor
             AddStatisticRow("Player Options", stats.PlayerOptions.ToString());
             AddStatisticRow("Wire Nodes", stats.WireNodes.ToString());
             AddStatisticRow("Random Branches", stats.RandomBranches.ToString());
+
+            // ИСПРАВЛЕНО: Передаём НЕПУСТОЙ список статистики
+            AddRoleBalanceSection(_roleBalanceStats ?? new List<CharacterStat>());
+        }
+
+        private void AddRoleBalanceSection(List<CharacterStat> stats)
+        {
+            // Заголовок
+            var headerRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 6 } };
+            string charCountText = stats?.Count > 0 ? $"{stats.Count} characters" : "0 characters";
+            var headerLabel = new Label($"Role Balance ({charCountText})")
+            {
+                style =
+        {
+            fontSize = 11,
+            color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
+            unityFontStyleAndWeight = FontStyle.Bold
+        }
+            };
+            headerRow.Add(headerLabel);
+            _contentContainer.Add(headerRow);
+
+            // Обработка отсутствия данных
+            if (stats == null || stats.Count == 0)
+            {
+                var noDataLabel = new Label("No speech nodes with speakers found.")
+                {
+                    style =
+            {
+                fontSize = 10,
+                color = new StyleColor(Color.gray),
+                marginLeft = 10
+            }
+                };
+                _contentContainer.Add(noDataLabel);
+                return;
+            }
+
+            // Контейнер полосы — фон серый для контраста
+            var barContainer = new VisualElement
+            {
+                style =
+        {
+            flexDirection = FlexDirection.Row,
+            height = 24,
+            marginBottom = 12,
+            backgroundColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f)), // серый фон
+            overflow = Overflow.Hidden
+            // УДАЛЕНО: borderRadius (ошибка 1 и 2) — закругление устанавливается через отдельные свойства
+        }
+            };
+
+            // Сегменты персонажей — ИСПРАВЛЕНО: добавлена высота и правильная установка тултипа
+            foreach (var stat in stats)
+            {
+                if (stat.Percentage < 0.5f) continue; // Скрыть микросегменты
+
+                Color displayColor = stat.Color;
+                if (displayColor.a == 0) displayColor.a = 1f; // нормализация прозрачности
+
+                var segment = new VisualElement
+                {
+                    style =
+            {
+                width = new StyleLength(new Length(stat.Percentage, LengthUnit.Percent)),
+                height = 24, // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: явная высота!
+                backgroundColor = new StyleColor(displayColor),
+                // УДАЛЕНО: borderRadius — закругление не поддерживается для сегментов внутри полосы
+            }
+                };
+                // ИСПРАВЛЕНО (ошибка 3): тултип устанавливается НАПРЯМУЮ на элемент, а не через стиль
+                segment.tooltip = $"{stat.CharacterName}: {stat.Percentage:F1}% ({stat.CharCount} chars)";
+
+                barContainer.Add(segment);
+            }
+
+            _contentContainer.Add(barContainer);
         }
 
         private void AddStatisticRow(string label, string value)
@@ -105,33 +191,25 @@ namespace DialogueSystem.Editor
             var nodes = _graphView.nodes.ToList();
             var edges = _graphView.edges.ToList();
 
-            // 1. Общее количество нодов
+            // 1. Общее количество нодов (без EntryNode)
             stats.TotalNodes = nodes.Count(n => n is BaseNode && !(n is EntryNode));
 
             // 2. Количество связей
             stats.TotalConnections = edges.Count;
 
-            // 3. Speech ноды
+            // 3. Speech ноды (% от общего количества)
             var speechNodes = nodes.OfType<BaseNode>()
-                .Count(n => n is SpeechNode || n is SpeechNodeText || n is SpeechNodeImage || n is SpeechNodeRandText);
+                .Count(n => n is SpeechNode || n is SpeechNodeText ||
+                            n is SpeechNodeImage || n is SpeechNodeRandText);
             stats.SpeechNodePercentage = stats.TotalNodes > 0 ? (speechNodes * 100f / stats.TotalNodes) : 0f;
 
-            // 4. Вес файла (оценка)
+            // 4. Оценка размера файла
             stats.EstimatedFileSize = EstimateFileSize();
 
-            // 5. Уникальные персонажи
-            var characters = new HashSet<string>();
-            foreach (var node in nodes.OfType<SpeechNode>())
-            {
-                if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name))
-                    characters.Add(node.Speaker.name);
-            }
-            foreach (var node in nodes.OfType<SpeechNodeText>())
-            {
-                if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name))
-                    characters.Add(node.Speaker.name);
-            }
-            stats.UniqueCharacters = characters.Count;
+            // 5. Баланс ролей
+            _roleBalanceStats = CalculateRoleBalance(nodes);
+            stats.RoleBalance = _roleBalanceStats;
+            stats.UniqueCharacters = _roleBalanceStats.Count;
 
             // 6. Средняя длина текста
             var textLengths = new List<int>();
@@ -150,7 +228,7 @@ namespace DialogueSystem.Editor
             // 8. End ноды
             stats.EndNodes = nodes.Count(n => n is EndNode);
 
-            // 9. Максимальная глубина графа (упрощенный расчет)
+            // 9. Максимальная глубина графа
             stats.MaxDepth = CalculateMaxDepth();
 
             // 10. Опции игрока
@@ -165,6 +243,109 @@ namespace DialogueSystem.Editor
             stats.RandomBranches = nodes.Count(n => n is RandomBranchNode);
 
             return stats;
+        }
+
+        /// <summary>
+        /// Расчёт баланса ролей — ИСПРАВЛЕНО: принимает IEnumerable для совместимости
+        /// </summary>
+        private List<CharacterStat> CalculateRoleBalance(IEnumerable<GraphElement> nodes)
+        {
+            var characterCharCounts = new Dictionary<string, int>();
+            var characterColors = new Dictionary<string, Color>();
+
+            // SpeechNodeText — подсчёт символов в тексте
+            foreach (var node in nodes.OfType<SpeechNodeText>())
+            {
+                if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name) &&
+                    !string.IsNullOrEmpty(node.DialogueText))
+                {
+                    string charName = node.Speaker.name;
+                    int charCount = node.DialogueText.Length;
+
+                    if (!characterCharCounts.ContainsKey(charName))
+                    {
+                        characterCharCounts[charName] = 0;
+                        characterColors[charName] = GetValidNameColor(node.Speaker.NameColor);
+                    }
+                    characterCharCounts[charName] += charCount;
+                }
+            }
+
+            // SpeechNodeRandText — подсчёт средневзвешенного количества символов
+            foreach (var node in nodes.OfType<SpeechNodeRandText>())
+            {
+                if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name))
+                {
+                    string charName = node.Speaker.name;
+                    float totalWeight = node.variantElements.Sum(v => v.Data.WeightPercent);
+                    int weightedCharCount = 0;
+
+                    foreach (var variant in node.variantElements)
+                    {
+                        if (!string.IsNullOrEmpty(variant.Data.Text))
+                        {
+                            float weightRatio = totalWeight > 0 ? variant.Data.WeightPercent / totalWeight : 0f;
+                            weightedCharCount += (int)(variant.Data.Text.Length * weightRatio);
+                        }
+                    }
+
+                    if (weightedCharCount > 0)
+                    {
+                        if (!characterCharCounts.ContainsKey(charName))
+                        {
+                            characterCharCounts[charName] = 0;
+                            characterColors[charName] = GetValidNameColor(node.Speaker.NameColor);
+                        }
+                        characterCharCounts[charName] += weightedCharCount;
+                    }
+                }
+            }
+
+            // SpeechNodeImage — фиксированный вес (100 символов за изображение)
+            foreach (var node in nodes.OfType<SpeechNodeImage>())
+            {
+                if (node.Speaker != null && !string.IsNullOrEmpty(node.Speaker.name))
+                {
+                    string charName = node.Speaker.name;
+                    int charCount = 100; // условный вес для изображений
+
+                    if (!characterCharCounts.ContainsKey(charName))
+                    {
+                        characterCharCounts[charName] = 0;
+                        characterColors[charName] = GetValidNameColor(node.Speaker.NameColor);
+                    }
+                    characterCharCounts[charName] += charCount;
+                }
+            }
+
+            // Расчёт процентов
+            int totalChars = characterCharCounts.Values.Sum();
+            var roleBalance = new List<CharacterStat>();
+
+            foreach (var kvp in characterCharCounts.OrderByDescending(x => x.Value))
+            {
+                string charName = kvp.Key;
+                int count = kvp.Value;
+                float percentage = totalChars > 0 ? (count * 100f / totalChars) : 0f;
+
+                roleBalance.Add(new CharacterStat
+                {
+                    CharacterName = charName,
+                    CharCount = count,
+                    Percentage = percentage,
+                    Color = characterColors[charName]
+                });
+            }
+
+            return roleBalance;
+        }
+
+        /// <summary>
+        /// Нормализация цвета (проверка прозрачности)
+        /// </summary>
+        private Color GetValidNameColor(Color color)
+        {
+            return color.a == 0 ? new Color(color.r, color.g, color.b, 1f) : color;
         }
 
         private string EstimateFileSize()
@@ -230,6 +411,7 @@ namespace DialogueSystem.Editor
             public int PlayerOptions { get; set; }
             public int WireNodes { get; set; }
             public int RandomBranches { get; set; }
+            public List<CharacterStat> RoleBalance { get; set; } = new List<CharacterStat>();
         }
     }
 }
