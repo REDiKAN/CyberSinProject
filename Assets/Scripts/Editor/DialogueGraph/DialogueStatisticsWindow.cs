@@ -36,7 +36,6 @@ namespace DialogueSystem.Editor
         {
             _graphView = graphView;
             name = "DialogueStatisticsWindow";
-            // Стилизация окна (убраны устаревшие свойства)
             style.position = Position.Absolute;
             style.top = 15;
             style.right = 15;
@@ -347,13 +346,14 @@ backgroundColor = new StyleColor(displayColor),
             var nodes = _graphView.nodes.ToList();
             int totalWords = 0;
 
+            // Подсчёт слов в обычных текстовых нодах
             foreach (var node in nodes.OfType<SpeechNodeText>())
             {
                 if (!string.IsNullOrEmpty(node.DialogueText))
                     totalWords += CountWords(node.DialogueText);
             }
 
-            // Подсчет слов во взвешенных вариантах (с учетом вероятности)
+            // Подсчёт слов во взвешенных вариантах (с учётом вероятности)
             foreach (var node in nodes.OfType<SpeechNodeRandText>())
             {
                 float totalWeight = node.variantElements.Sum(v => v.Data.WeightPercent);
@@ -363,7 +363,6 @@ backgroundColor = new StyleColor(displayColor),
                 {
                     if (!string.IsNullOrEmpty(variant.Data.Text))
                     {
-                        // Взвешенный подсчет: слова * (вес_варианта / общий_вес)
                         int words = CountWords(variant.Data.Text);
                         float weightRatio = variant.Data.WeightPercent / totalWeight;
                         totalWords += (int)(words * weightRatio);
@@ -371,9 +370,25 @@ backgroundColor = new StyleColor(displayColor),
                 }
             }
 
-            // Средняя скорость чтения: 200 слов/минуту (стандарт для русского языка)
-            const float wordsPerMinute = 200f;
-            return totalWords / wordsPerMinute;
+            // Получаем скорость чтения из настроек
+            int wordsPerMinute = GetReadingSpeedFromSettings();
+
+            return totalWords / (float)wordsPerMinute;
+        }
+
+        private int GetReadingSpeedFromSettings()
+        {
+            // Загружаем настройки
+            DialogueSettingsData settings = null;
+            string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length > 0)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+                settings = AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            }
+
+            // Возвращаем настроенную скорость или значение по умолчанию
+            return settings?.Statistics.ReadingSpeedWordsPerMinute ?? 200;
         }
 
         /// <summary>

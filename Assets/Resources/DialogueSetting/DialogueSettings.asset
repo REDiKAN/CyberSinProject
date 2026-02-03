@@ -25,6 +25,8 @@ MonoBehaviour:
   UI:
     UseCustomBackgroundColor: 0
     CustomBackgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  Statistics:
+    ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
   - DebugLogNode
   - DebugWarningNode

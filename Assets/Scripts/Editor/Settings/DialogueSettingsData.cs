@@ -8,6 +8,17 @@ public class DialogueSettingsData : ScriptableObject
     public bool EnableHotkeyUndoRedo = false; // ќтключаем по умолчанию
     public GeneralSettings General = new GeneralSettings();
     public UISettings UI = new UISettings();
+
+    public StatisticsSettings Statistics = new StatisticsSettings();
+
+    [System.Serializable]
+    public class StatisticsSettings
+    {
+        [Tooltip("—редн€€ скорость чтени€ в словах в минуту (стандарт дл€ русского €зыка: 200)")]
+        [Range(50, 500)]
+        public int ReadingSpeedWordsPerMinute = 200;
+    }
+
     [System.Serializable]
     public class GeneralSettings
     {

@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 03.02.2026 13:25:42
+// Generation Time: 03.02.2026 13:35:38
 // Encoding: Unicode (UTF-8)
 // Total Files: 113
 // =================================
@@ -3508,14 +3508,14 @@ backgroundColor = new StyleColor(displayColor),
             if (_readingTimeContainer != null && _readingTimeContainer.parent != null)
                 _contentContainer.Remove(_readingTimeContainer);
 
-            // Создаем контейнер секции
+            // Создаём контейнер секции
             _readingTimeContainer = new VisualElement
             {
                 style =
         {
             flexDirection = FlexDirection.Column,
             alignItems = Align.Center,
-            marginBottom = 20,
+            marginBottom = 15,
             marginTop = 10
         }
             };
@@ -3528,131 +3528,25 @@ backgroundColor = new StyleColor(displayColor),
             fontSize = 14,
             color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
             unityFontStyleAndWeight = FontStyle.Bold,
-            marginBottom = 12
+            marginBottom = 8
         }
             };
             _readingTimeContainer.Add(headerLabel);
 
-            // === СПИДОМЕТР С ЦВЕТОВЫМИ ЗОНАМИ ===
-            _readingTimeCircle = new VisualElement
-            {
-                style =
-        {
-            width = 180,
-            height = 180,
-            borderTopLeftRadius = 90,
-            borderTopRightRadius = 90,
-            borderBottomLeftRadius = 90,
-            borderBottomRightRadius = 90,
-            backgroundColor = new StyleColor(new Color(0.18f, 0.18f, 0.18f, 1f)),
-            position = Position.Relative,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center,
-            overflow = Overflow.Hidden  // Важно для обрезки сегментов
-        }
-            };
-
-            // Создаем 3 цветовых сегмента для шкалы (без использования clipMode)
-            CreateArcSegment(0f, 90f, new Color(0.3f, 0.8f, 0.4f, 0.9f), _readingTimeCircle);   // Зелёный (0-10 мин)
-            CreateArcSegment(90f, 180f, new Color(0.9f, 0.8f, 0.3f, 0.9f), _readingTimeCircle); // Жёлтый (10-20 мин)
-            CreateArcSegment(180f, 270f, new Color(0.9f, 0.35f, 0.35f, 0.9f), _readingTimeCircle); // Красный (20-30 мин)
-
-            // Деления на шкале
-            for (int i = 0; i <= 10; i++)
-            {
-                float angle = i * 27f - 135f; // 270 градусов / 10 делений
-                float radians = angle * Mathf.Deg2Rad;
-                float radius = 80f;
-                float x = Mathf.Sin(radians) * radius + 90f;
-                float y = -Mathf.Cos(radians) * radius + 90f;
-
-                var marker = new VisualElement
-                {
-                    style =
-            {
-                position = Position.Absolute,
-                width = i == 0 || i == 5 || i == 10 ? 3 : 1.5f,
-                height = i == 0 || i == 5 || i == 10 ? 14 : 10,
-                backgroundColor = new StyleColor(new Color(0.7f, 0.7f, 0.7f, 0.9f)),
-                transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) }
-            }
-                };
-                marker.style.left = x - 1.5f;
-                marker.style.top = y - 7f;
-                marker.style.rotate = new StyleRotate(new Rotate(angle));
-
-                _readingTimeCircle.Add(marker);
-
-                // Подписи для основных делений (0, 15, 30 минут)
-                if (i == 0 || i == 5 || i == 10)
-                {
-                    int minutes = i * 3;
-                    var label = new Label(minutes.ToString())
-                    {
-                        style =
-                {
-                    position = Position.Absolute,
-                    fontSize = 10,
-                    color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
-                    unityTextAlign = TextAnchor.MiddleCenter,
-                    width = 24,
-                    height = 14
-                }
-                    };
-
-                    float labelRadius = 92f;
-                    float labelX = Mathf.Sin(radians) * labelRadius + 90f - 12f;
-                    float labelY = -Mathf.Cos(radians) * labelRadius + 90f - 7f;
-                    label.style.left = labelX;
-                    label.style.top = labelY;
-
-                    _readingTimeCircle.Add(label);
-                }
-            }
-
-            // Центральный диск
-            var centerDisc = new VisualElement
-            {
-                style =
-        {
-            position = Position.Absolute,
-            width = 110,
-            height = 110,
-            borderTopLeftRadius = 55,
-            borderTopRightRadius = 55,
-            borderBottomLeftRadius = 55,
-            borderBottomRightRadius = 55,
-            backgroundColor = new StyleColor(new Color(0.22f, 0.22f, 0.22f, 1f)),
-            borderTopWidth = 1,
-            borderTopColor = new StyleColor(new Color(0.4f, 0.4f, 0.4f)),
-            borderRightWidth = 1,
-            borderRightColor = new StyleColor(new Color(0.3f, 0.3f, 0.3f)),
-            borderBottomWidth = 1,
-            borderBottomColor = new StyleColor(new Color(0.3f, 0.3f, 0.3f)),
-            borderLeftWidth = 1,
-            borderLeftColor = new StyleColor(new Color(0.4f, 0.4f, 0.4f))
-        }
-            };
-            _readingTimeCircle.Add(centerDisc);
-
-            // Центральное значение времени
+            // Текстовое отображение времени (крупный шрифт)
             _readingTimeValueLabel = new Label("0 мин 0 сек")
             {
                 style =
         {
-            fontSize = 28,
+            fontSize = 24,
             unityFontStyleAndWeight = FontStyle.Bold,
-            color = new StyleColor(new Color(0.85f, 0.95f, 1f)),
-            position = Position.Absolute,
-            top = 68,
-            left = 0,
-            right = 0,
-            unityTextAlign = TextAnchor.MiddleCenter
+            color = new StyleColor(new Color(0.6f, 0.9f, 0.7f)),
+            marginBottom = 4
         }
             };
-            _readingTimeCircle.Add(_readingTimeValueLabel);
+            _readingTimeContainer.Add(_readingTimeValueLabel);
 
-            // Подпись под шкалой
+            // Описание
             _readingTimeLabel = new Label("Полное время прохождения диалога")
             {
                 style =
@@ -3660,16 +3554,12 @@ backgroundColor = new StyleColor(displayColor),
             fontSize = 11,
             color = new StyleColor(new Color(0.7f, 0.7f, 0.7f)),
             unityTextAlign = TextAnchor.MiddleCenter,
-            marginTop = 12,
-            maxWidth = 200
+            maxWidth = 280
         }
             };
-
-            _readingTimeContainer.Add(_readingTimeCircle);
             _readingTimeContainer.Add(_readingTimeLabel);
-            _contentContainer.Add(_readingTimeContainer);
 
-            // Обновляем значение времени
+            _contentContainer.Add(_readingTimeContainer);
             UpdateReadingTimeDisplay();
         }
 
@@ -3716,7 +3606,6 @@ backgroundColor = new StyleColor(displayColor),
             parent.Add(segment);
         }
 
-
         /// <summary>
         /// Обновляет отображение времени чтения
         /// </summary>
@@ -3729,82 +3618,16 @@ backgroundColor = new StyleColor(displayColor),
             if (_readingTimeValueLabel != null)
                 _readingTimeValueLabel.text = formattedTime;
 
-            // Удаляем старую стрелку, если есть
-            var existingNeedle = _readingTimeCircle.Q("reading-time-needle");
-            if (existingNeedle != null)
-                _readingTimeCircle.Remove(existingNeedle);
-
-            // Создаем новую стрелку
-            float angle = Mathf.Clamp01(readingTime / 30f) * 270f - 135f; // Максимум 30 минут на шкале
-
-            // Тело стрелки
-            var needleBody = new VisualElement
+            // Добавляем цветовую индикацию в зависимости от длительности
+            if (_readingTimeValueLabel != null)
             {
-                style =
-        {
-            position = Position.Absolute,
-            width = 4,
-            height = 75,
-            backgroundColor = new StyleColor(new Color(1f, 1f, 1f, 0.95f)),
-            transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) },
-            left = 88,
-            bottom = 90
-        }
-            };
-            needleBody.style.rotate = new StyleRotate(new Rotate(angle + 90f));
-
-            // Наконечник стрелки (треугольник через границы)
-            var needleTip = new VisualElement
-            {
-                style =
-        {
-            position = Position.Absolute,
-            width = 0,
-            height = 0,
-            borderLeftWidth = 8,
-            borderLeftColor = new StyleColor(Color.clear),
-            borderRightWidth = 8,
-            borderRightColor = new StyleColor(Color.clear),
-            borderBottomWidth = 16,
-            borderBottomColor = new StyleColor(new Color(0.95f, 0.2f, 0.2f, 1f)),
-            transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(0) },
-            left = 82,
-            bottom = 158
-        }
-            };
-            needleTip.style.rotate = new StyleRotate(new Rotate(angle));
-
-            // Основание стрелки
-            var needleBase = new VisualElement
-            {
-                name = "reading-time-needle",
-                style =
-        {
-            position = Position.Absolute,
-            width = 18,
-            height = 18,
-            borderTopLeftRadius = 9,
-            borderTopRightRadius = 9,
-            borderBottomLeftRadius = 9,
-            borderBottomRightRadius = 9,
-            backgroundColor = new StyleColor(new Color(0.15f, 0.15f, 0.15f, 1f)),
-            left = 81,
-            top = 81,
-            borderLeftWidth = 2,
-            borderLeftColor = new StyleColor(new Color(0.6f, 0.6f, 0.6f)),
-            borderRightWidth = 2,
-            borderRightColor = new StyleColor(new Color(0.3f, 0.3f, 0.3f)),
-            borderTopWidth = 2,
-            borderTopColor = new StyleColor(new Color(0.7f, 0.7f, 0.7f)),
-            borderBottomWidth = 2,
-            borderBottomColor = new StyleColor(new Color(0.4f, 0.4f, 0.4f))
-        }
-            };
-
-            // Добавляем элементы в правильном порядке наложения
-            _readingTimeCircle.Add(needleBody);   // Сначала тело
-            _readingTimeCircle.Add(needleTip);    // Потом наконечник
-            _readingTimeCircle.Add(needleBase);   // И основание сверху
+                if (readingTime < 5f)
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.6f, 0.9f, 0.7f)); // Зелёный
+                else if (readingTime < 15f)
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.9f, 0.85f, 0.5f)); // Жёлтый
+                else
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.95f, 0.6f, 0.6f)); // Красный
+            }
         }
 
         /// <summary>
@@ -14838,9 +14661,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 113
-// Total Size: 553,35 KB
-// Total Lines: 14983
+// Total Size: 546,13 KB
+// Total Lines: 14806
 // Classes: 147
-// Methods: 917
-// Comments (Blocks): 1274
+// Methods: 911
+// Comments (Blocks): 1263
 // =====================================

@@ -10,7 +10,7 @@ public class DialogueSettingsWindow : EditorWindow
     private DialogueSettingsData _settings;
     private VisualElement _root;
     private VisualElement _rightPanel;
-    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes" };
+    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics" };
     private int _selectedCategoryIndex = 0;
 
     // Словарь для хранения всех переключателей
@@ -106,6 +106,9 @@ public class DialogueSettingsWindow : EditorWindow
                 break;
             case 4:
                 DrawFavoriteNodesSettings();
+                break;
+            case 5:
+                DrawStatisticsSettings();
                 break;
         }
     }
@@ -359,6 +362,41 @@ public class DialogueSettingsWindow : EditorWindow
             _settings.General.enableAutoSaveLocation = false;
             EditorUtility.SetDirty(_settings);
         }
+    }
+
+    private void DrawStatisticsSettings()
+    {
+        _rightPanel.Add(new Label("Statistics Settings")
+        {
+            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
+        });
+
+        // Настройка скорости чтения
+        var readingSpeedField = new IntegerField("Reading Speed (words/min)")
+        {
+            value = _settings.Statistics.ReadingSpeedWordsPerMinute,
+            tooltip = "Средняя скорость чтения для расчёта времени прохождения диалога"
+        };
+        readingSpeedField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.Statistics.ReadingSpeedWordsPerMinute = Mathf.Clamp(evt.newValue, 50, 500);
+            EditorUtility.SetDirty(_settings);
+        });
+
+        // Описание
+        var descriptionLabel = new Label("Стандартная скорость чтения для русского языка: 200 слов/мин")
+        {
+            style =
+        {
+            fontSize = 10,
+            color = new StyleColor(Color.gray),
+            marginTop = 2,
+            marginBottom = 10
+        }
+        };
+
+        _rightPanel.Add(readingSpeedField);
+        _rightPanel.Add(descriptionLabel);
     }
 
     private void DrawGeneralSettings()
