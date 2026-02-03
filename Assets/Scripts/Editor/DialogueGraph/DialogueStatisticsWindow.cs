@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Search;
@@ -395,7 +396,7 @@ backgroundColor = new StyleColor(displayColor),
         }
 
         /// <summary>
-        /// Добавляет секцию оценки времени чтения в статистику
+        /// Добавляет секцию оценки времени чтения в статистику с улучшенным дизайном спидометра
         /// </summary>
         private void AddReadingTimeSection()
         {
@@ -403,85 +404,102 @@ backgroundColor = new StyleColor(displayColor),
             if (_readingTimeContainer != null && _readingTimeContainer.parent != null)
                 _contentContainer.Remove(_readingTimeContainer);
 
-            // Создаем контейнер секции
+            // Создаём контейнер секции
             _readingTimeContainer = new VisualElement
             {
                 style =
         {
             flexDirection = FlexDirection.Column,
             alignItems = Align.Center,
-            marginBottom = 20,
+            marginBottom = 15,
             marginTop = 10
         }
             };
 
             // Заголовок секции
-            var headerLabel = new Label("Estimation of reading time")
+            var headerLabel = new Label("Оценка времени чтения")
             {
                 style =
         {
-            fontSize = 12,
+            fontSize = 14,
             color = new StyleColor(new Color(0.85f, 0.85f, 0.85f)),
             unityFontStyleAndWeight = FontStyle.Bold,
-            marginBottom = 10
+            marginBottom = 8
         }
             };
             _readingTimeContainer.Add(headerLabel);
 
-            // Круглая шкала (визуализация спидометра) - ИСПРАВЛЕНО: borderRadius → отдельные свойства углов
-            _readingTimeCircle = new VisualElement
-            {
-                style =
-        {
-            width = 150,
-            height = 150,
-            borderTopLeftRadius = 75,      // ИСПРАВЛЕНО: замена borderRadius
-            borderTopRightRadius = 75,     // ИСПРАВЛЕНО: замена borderRadius
-            borderBottomLeftRadius = 75,   // ИСПРАВЛЕНО: замена borderRadius
-            borderBottomRightRadius = 75,  // ИСПРАВЛЕНО: замена borderRadius
-            backgroundColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f)),
-            position = Position.Relative,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center
-        }
-            };
-
-            // Центральное значение времени - ИСПРАВЛЕНО: textAlign → unityTextAlign
-            _readingTimeValueLabel = new Label("0 minutes 0 seconds")
+            // Текстовое отображение времени (крупный шрифт)
+            _readingTimeValueLabel = new Label("0 мин 0 сек")
             {
                 style =
         {
             fontSize = 24,
             unityFontStyleAndWeight = FontStyle.Bold,
-            color = new StyleColor(new Color(0.7f, 0.9f, 1f)),
-            position = Position.Absolute,
-            top = 45,
-            left = 0,
-            right = 0,
-            unityTextAlign = TextAnchor.MiddleCenter  // ИСПРАВЛЕНО: замена textAlign
+            color = new StyleColor(new Color(0.6f, 0.9f, 0.7f)),
+            marginBottom = 4
         }
             };
-            _readingTimeCircle.Add(_readingTimeValueLabel);
+            _readingTimeContainer.Add(_readingTimeValueLabel);
 
-            // Подпись под шкалой - ИСПРАВЛЕНО: textAlign → unityTextAlign
-            _readingTimeLabel = new Label("The full time of the dialogue")
+            // Описание
+            _readingTimeLabel = new Label("Полное время прохождения диалога")
             {
                 style =
         {
-            fontSize = 10,
-            color = new StyleColor(Color.gray),
-            unityTextAlign = TextAnchor.MiddleCenter,  // ИСПРАВЛЕНО: замена textAlign
-            marginTop = 10,
-            maxWidth = 180
+            fontSize = 11,
+            color = new StyleColor(new Color(0.7f, 0.7f, 0.7f)),
+            unityTextAlign = TextAnchor.MiddleCenter,
+            maxWidth = 280
+        }
+            };
+            _readingTimeContainer.Add(_readingTimeLabel);
+
+            _contentContainer.Add(_readingTimeContainer);
+            UpdateReadingTimeDisplay();
+        }
+
+
+        /// <summary>
+        /// Создает сегмент градиентной шкалы без использования clipMode
+        /// </summary>
+        private void CreateGradientSegment(float startAngle, float endAngle, Color color, VisualElement parent)
+        {
+            // Создаем сегмент как треугольник через наложение элементов
+            var segment = new VisualElement
+            {
+                style =
+        {
+            position = Position.Absolute,
+            width = 180,
+            height = 180,
+            borderTopLeftRadius = 90,
+            borderTopRightRadius = 90,
+            borderBottomLeftRadius = 90,
+            borderBottomRightRadius = 90,
+            backgroundColor = new StyleColor(color),
+            transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) }
         }
             };
 
-            _readingTimeContainer.Add(_readingTimeCircle);
-            _readingTimeContainer.Add(_readingTimeLabel);
-            _contentContainer.Add(_readingTimeContainer);
+            // Поворачиваем сегмент на начальный угол
+            segment.style.rotate = new StyleRotate(new Rotate(startAngle));
 
-            // Обновляем значение времени
-            UpdateReadingTimeDisplay();
+            // Создаем маску для обрезки сегмента до нужного угла
+            var mask = new VisualElement
+            {
+                style =
+        {
+            position = Position.Absolute,
+            width = 90,
+            height = 180,
+            backgroundColor = new StyleColor(new Color(0.18f, 0.18f, 0.18f, 1f)),
+            overflow = Overflow.Hidden // ← ИСПРАВЛЕНО: вместо clipMode
+        }
+            };
+
+            segment.Add(mask);
+            parent.Add(segment);
         }
 
         /// <summary>
@@ -496,42 +514,81 @@ backgroundColor = new StyleColor(displayColor),
             if (_readingTimeValueLabel != null)
                 _readingTimeValueLabel.text = formattedTime;
 
-            // Визуальная индикация длительности (цвет шкалы меняется от зеленого к красному)
-            Color indicatorColor;
-            if (readingTime < 5f)
-                indicatorColor = new Color(0.4f, 0.9f, 0.5f); // Зеленый - короткий диалог
-            else if (readingTime < 15f)
-                indicatorColor = new Color(0.9f, 0.8f, 0.4f); // Желтый - средний диалог
-            else
-                indicatorColor = new Color(0.9f, 0.4f, 0.4f); // Красный - длинный диалог
-
-            // Создаем "стрелку" спидометра (визуальный индикатор)
-            float angle = Mathf.Clamp01(readingTime / 30f) * 270f - 135f; // Максимум 30 минут на шкале
-
-            // Удаляем старую стрелку, если есть
-            var existingNeedle = _readingTimeCircle.Q("reading-time-needle");
-            if (existingNeedle != null)
-                _readingTimeCircle.Remove(existingNeedle);
-
-
-            var needle = new VisualElement
+            // Добавляем цветовую индикацию в зависимости от длительности
+            if (_readingTimeValueLabel != null)
             {
-                name = "reading-time-needle",
+                if (readingTime < 5f)
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.6f, 0.9f, 0.7f)); // Зелёный
+                else if (readingTime < 15f)
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.9f, 0.85f, 0.5f)); // Жёлтый
+                else
+                    _readingTimeValueLabel.style.color = new StyleColor(new Color(0.95f, 0.6f, 0.6f)); // Красный
+            }
+        }
+
+        /// <summary>
+        /// Создает цветовой сегмент дуги спидометра
+        /// </summary>
+        private void CreateArcSegment(float startAngle, float arcAngle, Color color, VisualElement parent)
+        {
+            var segment = new VisualElement
+            {
                 style =
         {
             position = Position.Absolute,
-            width = 4,
-            height = 70,
-            backgroundColor = new StyleColor(indicatorColor),
+            width = 180,
+            height = 180,
+            borderTopLeftRadius = 90,
+            borderTopRightRadius = 90,
+            borderBottomLeftRadius = 90,
+            borderBottomRightRadius = 90,
+            backgroundColor = new StyleColor(color),
             transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) },
-            bottom = 75 - 60,  // radius = 60
-            left = 73,         // Центр круга (150/2 - 2/2)
-            rotate = new StyleRotate(new Rotate(angle + 90f)) // ← КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ
+            overflow = Overflow.Hidden
+        }
+            };
+            segment.style.rotate = new StyleRotate(new Rotate(startAngle));
+
+            // Маска для создания сектора (прямоугольник, обрезающий лишнее)
+            var mask = new VisualElement
+            {
+                style =
+        {
+            position = Position.Absolute,
+            width = 90,
+            height = 180,
+            backgroundColor = new StyleColor(new Color(0.18f, 0.18f, 0.18f, 1f)),
+            overflow = Overflow.Hidden
         }
             };
 
-            _readingTimeCircle.Add(needle);
+            // Вторая маска для ограничения угла дуги
+            if (arcAngle < 180f)
+            {
+                var angleMask = new VisualElement
+                {
+                    style =
+            {
+                position = Position.Absolute,
+                width = 180,
+                height = 180,
+                borderTopLeftRadius = 90,
+                borderTopRightRadius = 90,
+                borderBottomLeftRadius = 90,
+                borderBottomRightRadius = 90,
+                backgroundColor = new StyleColor(new Color(0.18f, 0.18f, 0.18f, 1f)),
+                transformOrigin = new TransformOrigin { x = Length.Percent(50), y = Length.Percent(100) },
+                overflow = Overflow.Hidden
+            }
+                };
+                angleMask.style.rotate = new StyleRotate(new Rotate(-arcAngle));
+                segment.Add(angleMask);
+            }
+
+            segment.Add(mask);
+            parent.Add(segment);
         }
+
 
         /// <summary>
         /// Форматирует время в формат "X мин Y сек"
