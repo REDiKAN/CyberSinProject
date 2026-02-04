@@ -18,7 +18,7 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: 538dfbbb-6414-4927-93e3-311d797f52af
     PortName: Next
-    TargetNodeGuid: b9cb0aac-2625-4bec-814f-8a84848c7abd
+    TargetNodeGuid: 3708e4dd-e309-46bb-82b4-c1d83c476681
   - BaseNodeGuid: e476a3ae-ffd9-4ea7-9ebb-5092a1c6fb8b
     PortName: Next
     TargetNodeGuid: e86a8081-701c-4474-9974-95713f982450
@@ -34,9 +34,6 @@ MonoBehaviour:
   - BaseNodeGuid: 547f6ee1-39dc-495a-abeb-5de9a171b49e
     PortName: Next
     TargetNodeGuid: df1791a6-c54b-47e5-b071-d02085a5be9f
-  - BaseNodeGuid: b9cb0aac-2625-4bec-814f-8a84848c7abd
-    PortName: Next
-    TargetNodeGuid: fe5d297e-f316-49f5-af95-2237d07d3e50
   - BaseNodeGuid: a53886d8-416e-4d87-9f2f-5b070ccb8580
     PortName: Next
     TargetNodeGuid: a7316f0e-de75-4d34-bc74-81af93925c2a
@@ -70,9 +67,6 @@ MonoBehaviour:
   - BaseNodeGuid: df1791a6-c54b-47e5-b071-d02085a5be9f
     PortName: Next
     TargetNodeGuid: a673bbf6-0762-42d1-b4d9-d6794ef988ec
-  - BaseNodeGuid: 30a1db2c-9cd1-47b6-9834-aab13e4de793
-    PortName: Next
-    TargetNodeGuid: 54f112d9-bd5d-4b54-99dc-f61089a35d42
   - BaseNodeGuid: 0e9ab091-9ed1-48a2-8726-08dc9dc7a538
     PortName: Next
     TargetNodeGuid: e476a3ae-ffd9-4ea7-9ebb-5092a1c6fb8b
@@ -88,9 +82,6 @@ MonoBehaviour:
   - BaseNodeGuid: fb79e78e-0c7d-4e9b-bf66-20771f04e536
     PortName: Next
     TargetNodeGuid: 547f6ee1-39dc-495a-abeb-5de9a171b49e
-  - BaseNodeGuid: fe5d297e-f316-49f5-af95-2237d07d3e50
-    PortName: Next
-    TargetNodeGuid: 30a1db2c-9cd1-47b6-9834-aab13e4de793
   - BaseNodeGuid: a7316f0e-de75-4d34-bc74-81af93925c2a
     PortName: Next
     TargetNodeGuid: a5520502-524f-4e0c-8b1f-b659f29cf52c
@@ -139,13 +130,6 @@ MonoBehaviour:
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
     NodeType: SpeechNodeText
-  - Guid: b9cb0aac-2625-4bec-814f-8a84848c7abd
-    Position: {x: 210, y: 106}
-    DialogueText: "\u0421\u043C\u043E\u0442\u0440\u0438 \u0447\u0442\u043E \u043F\u043E\u043A\u0430\u0436\u0443!"
-    AudioClipGuid: 
-    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
-    SpeakerName: Player
-    NodeType: SpeechNodeText
   - Guid: a53886d8-416e-4d87-9f2f-5b070ccb8580
     Position: {x: 4009, y: 172}
     DialogueText: "\u0421\u043C\u043E\u0442\u0440\u0438 \u0447\u0442\u043E \u043F\u043E\u043A\u0430\u0436\u0443!"
@@ -188,13 +172,6 @@ MonoBehaviour:
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
     NodeType: SpeechNodeText
-  - Guid: 30a1db2c-9cd1-47b6-9834-aab13e4de793
-    Position: {x: 837, y: 126}
-    DialogueText: "\u0421\u043C\u043E\u0442\u0440\u0438 \u0447\u0442\u043E \u043F\u043E\u043A\u0430\u0436\u0443!"
-    AudioClipGuid: 
-    SpeakerGuid: 40e935b07d2b8694186b4a4f9dc1c539
-    SpeakerName: Pantera
-    NodeType: SpeechNodeText
   - Guid: b6b31a54-1143-4552-a12a-404482cb196c
     Position: {x: 1418, y: 126}
     DialogueText: "\u0421\u043C\u043E\u0442\u0440\u0438 \u0447\u0442\u043E \u043F\u043E\u043A\u0430\u0436\u0443!"
@@ -225,11 +202,6 @@ MonoBehaviour:
     NodeType: OptionNodeText
   - Guid: fb79e78e-0c7d-4e9b-bf66-20771f04e536
     Position: {x: 2772, y: 274}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: fe5d297e-f316-49f5-af95-2237d07d3e50
-    Position: {x: 544, y: 126}
     ResponseText: New Response
     AudioClipGuid: 
     NodeType: OptionNodeText
@@ -304,7 +276,13 @@ MonoBehaviour:
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
   EventNodeDatas: []
-  CharacterIntConditionNodeDatas: []
+  CharacterIntConditionNodeDatas:
+  - Guid: 3708e4dd-e309-46bb-82b4-c1d83c476681
+    Position: {x: 263, y: 132}
+    CharacterName: P
+    SelectedVariable: A
+    Comparison: 0
+    CompareValue: 0
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas: []
   DebugWarningNodeDatas: []

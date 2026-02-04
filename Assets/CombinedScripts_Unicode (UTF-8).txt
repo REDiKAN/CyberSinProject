@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 03.02.2026 13:35:38
+// Generation Time: 04.02.2026 18:24:07
 // Encoding: Unicode (UTF-8)
 // Total Files: 113
 // =================================
@@ -3140,7 +3140,6 @@ namespace DialogueSystem.Editor
         {
             _graphView = graphView;
             name = "DialogueStatisticsWindow";
-            // Стилизация окна (убраны устаревшие свойства)
             style.position = Position.Absolute;
             style.top = 15;
             style.right = 15;
@@ -3451,13 +3450,14 @@ backgroundColor = new StyleColor(displayColor),
             var nodes = _graphView.nodes.ToList();
             int totalWords = 0;
 
+            // Подсчёт слов в обычных текстовых нодах
             foreach (var node in nodes.OfType<SpeechNodeText>())
             {
                 if (!string.IsNullOrEmpty(node.DialogueText))
                     totalWords += CountWords(node.DialogueText);
             }
 
-            // Подсчет слов во взвешенных вариантах (с учетом вероятности)
+            // Подсчёт слов во взвешенных вариантах (с учётом вероятности)
             foreach (var node in nodes.OfType<SpeechNodeRandText>())
             {
                 float totalWeight = node.variantElements.Sum(v => v.Data.WeightPercent);
@@ -3467,7 +3467,6 @@ backgroundColor = new StyleColor(displayColor),
                 {
                     if (!string.IsNullOrEmpty(variant.Data.Text))
                     {
-                        // Взвешенный подсчет: слова * (вес_варианта / общий_вес)
                         int words = CountWords(variant.Data.Text);
                         float weightRatio = variant.Data.WeightPercent / totalWeight;
                         totalWords += (int)(words * weightRatio);
@@ -3475,9 +3474,25 @@ backgroundColor = new StyleColor(displayColor),
                 }
             }
 
-            // Средняя скорость чтения: 200 слов/минуту (стандарт для русского языка)
-            const float wordsPerMinute = 200f;
-            return totalWords / wordsPerMinute;
+            // Получаем скорость чтения из настроек
+            int wordsPerMinute = GetReadingSpeedFromSettings();
+
+            return totalWords / (float)wordsPerMinute;
+        }
+
+        private int GetReadingSpeedFromSettings()
+        {
+            // Загружаем настройки
+            DialogueSettingsData settings = null;
+            string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length > 0)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+                settings = AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            }
+
+            // Возвращаем настроенную скорость или значение по умолчанию
+            return settings?.Statistics.ReadingSpeedWordsPerMinute ?? 200;
         }
 
         /// <summary>
@@ -5041,6 +5056,17 @@ public class DialogueSettingsData : ScriptableObject
     public bool EnableHotkeyUndoRedo = false; // ��������� �� ���������
     public GeneralSettings General = new GeneralSettings();
     public UISettings UI = new UISettings();
+
+    public StatisticsSettings Statistics = new StatisticsSettings();
+
+    [System.Serializable]
+    public class StatisticsSettings
+    {
+        [Tooltip("������� �������� ������ � ������ � ������ (�������� ��� �������� �����: 200)")]
+        [Range(50, 500)]
+        public int ReadingSpeedWordsPerMinute = 200;
+    }
+
     [System.Serializable]
     public class GeneralSettings
     {
@@ -5191,7 +5217,7 @@ public class DialogueSettingsWindow : EditorWindow
     private DialogueSettingsData _settings;
     private VisualElement _root;
     private VisualElement _rightPanel;
-    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes" };
+    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics" };
     private int _selectedCategoryIndex = 0;
 
     // Словарь для хранения всех переключателей
@@ -5287,6 +5313,9 @@ public class DialogueSettingsWindow : EditorWindow
                 break;
             case 4:
                 DrawFavoriteNodesSettings();
+                break;
+            case 5:
+                DrawStatisticsSettings();
                 break;
         }
     }
@@ -5540,6 +5569,41 @@ public class DialogueSettingsWindow : EditorWindow
             _settings.General.enableAutoSaveLocation = false;
             EditorUtility.SetDirty(_settings);
         }
+    }
+
+    private void DrawStatisticsSettings()
+    {
+        _rightPanel.Add(new Label("Statistics Settings")
+        {
+            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
+        });
+
+        // Настройка скорости чтения
+        var readingSpeedField = new IntegerField("Reading Speed (words/min)")
+        {
+            value = _settings.Statistics.ReadingSpeedWordsPerMinute,
+            tooltip = "Средняя скорость чтения для расчёта времени прохождения диалога"
+        };
+        readingSpeedField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.Statistics.ReadingSpeedWordsPerMinute = Mathf.Clamp(evt.newValue, 50, 500);
+            EditorUtility.SetDirty(_settings);
+        });
+
+        // Описание
+        var descriptionLabel = new Label("Стандартная скорость чтения для русского языка: 200 слов/мин")
+        {
+            style =
+        {
+            fontSize = 10,
+            color = new StyleColor(Color.gray),
+            marginTop = 2,
+            marginBottom = 10
+        }
+        };
+
+        _rightPanel.Add(readingSpeedField);
+        _rightPanel.Add(descriptionLabel);
     }
 
     private void DrawGeneralSettings()
@@ -14661,9 +14725,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 113
-// Total Size: 546,13 KB
-// Total Lines: 14806
-// Classes: 147
-// Methods: 911
-// Comments (Blocks): 1263
+// Total Size: 548,35 KB
+// Total Lines: 14870
+// Classes: 148
+// Methods: 917
+// Comments (Blocks): 1266
 // =====================================

@@ -243,7 +243,7 @@ public class GraphSaveUtility
                 {
                     Guid = charIntCond.GUID,
                     Position = node.GetPosition().position,
-                    CharacterName = charIntCond.name,
+                    CharacterName = charIntCond.CharacterAsset ? charIntCond.CharacterAsset.name : "",
                     SelectedVariable = charIntCond.SelectedVariable,
                     Comparison = charIntCond.Comparison,
                     CompareValue = charIntCond.CompareValue
@@ -709,7 +709,11 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is CharacterIntConditionNode n)
             {
-                n.name = nodeData.CharacterName;
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                    n.CharacterAsset = Resources.Load<CharacterData>($"Characters/{nodeData.CharacterName}");
+
                 n.SelectedVariable = nodeData.SelectedVariable;
                 n.Comparison = nodeData.Comparison;
                 n.CompareValue = nodeData.CompareValue;
