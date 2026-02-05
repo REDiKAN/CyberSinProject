@@ -1,26 +1,25 @@
+using UnityEditor;
+using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEditor.Experimental.GraphView;
-using UnityEditor.Search;
 
 public class OptionNodeImage : OptionNode
 {
     public Sprite ImageSprite { get; set; }
-    private ObjectField imageField;
+    public ObjectField imageField;
 
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);
         title = "Option (Image)";
 
-        // Убираем ненужные поля
+        // Удаляем текстовое и аудио поля
         if (responseTextField != null)
         {
             mainContainer.Remove(responseTextField);
             responseTextField = null;
             ResponseText = string.Empty;
         }
-
         if (audioField != null)
         {
             mainContainer.Remove(audioField);
@@ -28,7 +27,7 @@ public class OptionNodeImage : OptionNode
             AudioClip = null;
         }
 
-        // Добавляем поле для изображения
+        // Поле для спрайта
         imageField = new ObjectField("Image Sprite");
         imageField.objectType = typeof(Sprite);
         imageField.RegisterValueChangedCallback(evt =>
@@ -37,7 +36,57 @@ public class OptionNodeImage : OptionNode
         });
         mainContainer.Add(imageField);
 
-        // Устанавливаем цвет
         styleSheets.Add(Resources.Load<StyleSheet>("OptionNodeImage"));
+    }
+
+    // === ДОБАВЛЕНО: Сериализация данных узла ===
+    [System.Serializable]
+    private class OptionNodeImageSerializedData
+    {
+        public string ImageSpriteGuid;
+    }
+
+    public override string SerializeNodeData()
+    {
+        string spriteGuid = string.Empty;
+        if (ImageSprite != null)
+        {
+            string path = AssetDatabase.GetAssetPath(ImageSprite);
+            if (!string.IsNullOrEmpty(path))
+            {
+                spriteGuid = AssetDatabase.AssetPathToGUID(path);
+            }
+        }
+
+        var data = new OptionNodeImageSerializedData
+        {
+            ImageSpriteGuid = spriteGuid
+        };
+
+        return JsonUtility.ToJson(data);
+    }
+
+    public override void DeserializeNodeData(string jsonData)
+    {
+        if (string.IsNullOrEmpty(jsonData)) return;
+
+        var data = JsonUtility.FromJson<OptionNodeImageSerializedData>(jsonData);
+
+        // Загрузка спрайта по GUID
+        ImageSprite = null;
+        if (!string.IsNullOrEmpty(data.ImageSpriteGuid))
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(data.ImageSpriteGuid);
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                ImageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            }
+        }
+
+        // Обновление UI поля
+        if (imageField != null)
+        {
+            imageField.SetValueWithoutNotify(ImageSprite);
+        }
     }
 }

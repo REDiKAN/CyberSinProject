@@ -620,16 +620,27 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateOptionNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-            // Восстанавливаем изображение по GUID
+
+            // Загрузка спрайта по GUID
             if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
             {
-                var imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(
-                    AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid));
-                if (tempNode is OptionNodeImage optionNodeImage)
+                string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
+                if (!string.IsNullOrEmpty(assetPath))
                 {
-                    optionNodeImage.ImageSprite = imageSprite;
+                    var imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                    if (imageSprite != null && tempNode is OptionNodeImage optionNodeImage)
+                    {
+                        optionNodeImage.ImageSprite = imageSprite;
+
+                        if (optionNodeImage.imageField != null)
+                            optionNodeImage.imageField.SetValueWithoutNotify(imageSprite);
+                    }
+                    else if (imageSprite == null)
+                        Debug.LogWarning($"Failed to load sprite from GUID path: {assetPath} for OptionNodeImage '{nodeData.Guid}'");
                 }
+                else Debug.LogWarning($"Invalid asset path for sprite GUID: {nodeData.ImageSpriteGuid} in OptionNodeImage '{nodeData.Guid}'");
             }
+
             targetGraphView.AddElement(tempNode);
         }
 

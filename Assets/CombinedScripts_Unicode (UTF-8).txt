@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 05.02.2026 13:48:39
+// Generation Time: 05.02.2026 14:28:35
 // Encoding: Unicode (UTF-8)
 // Total Files: 113
 // =================================
@@ -7039,6 +7039,7 @@ public class GraphSaveUtility
                 {
                     Guid = speechRandNode.GUID,
                     Position = node.GetPosition().position,
+                    SpeakerGuid = speechRandNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(speechRandNode.Speaker) : "",
                     SpeakerName = speechRandNode.Speaker ? speechRandNode.Speaker.name : "",
                     Variants = speechRandNode.GetVariants()
                 });
@@ -7516,11 +7517,14 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSpeechNodeRandText(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-            if (!string.IsNullOrEmpty(nodeData.SpeakerName))
-            {
-                var speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
-                tempNode.SetSpeaker(speaker);
-            }
+
+            CharacterData speaker = null;
+            if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
+                speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
+            else if (!string.IsNullOrEmpty(nodeData.SpeakerName))
+                speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
+
+            tempNode.SetSpeaker(speaker);
             tempNode.LoadVariants(nodeData.Variants);
             targetGraphView.AddElement(tempNode);
         }
@@ -14685,9 +14689,10 @@ public class SpeechNodeImageData : BaseNodeData
 
 
 //==== File 110 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
-[Serializable]
+[System.Serializable]
 public class SpeechRandNodeData : BaseNodeData
 {
+    public string SpeakerGuid = "";
     public string SpeakerName;
     public List<SpeechVariant> Variants = new List<SpeechVariant>();
 }
@@ -14729,9 +14734,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 113
-// Total Size: 548,66 KB
-// Total Lines: 14874
+// Total Size: 548,99 KB
+// Total Lines: 14879
 // Classes: 148
-// Methods: 918
+// Methods: 919
 // Comments (Blocks): 1266
 // =====================================
