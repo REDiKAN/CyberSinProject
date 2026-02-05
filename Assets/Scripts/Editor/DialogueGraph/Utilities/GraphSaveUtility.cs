@@ -294,6 +294,7 @@ public class GraphSaveUtility
                 {
                     Guid = speechRandNode.GUID,
                     Position = node.GetPosition().position,
+                    SpeakerGuid = speechRandNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(speechRandNode.Speaker) : "",
                     SpeakerName = speechRandNode.Speaker ? speechRandNode.Speaker.name : "",
                     Variants = speechRandNode.GetVariants()
                 });
@@ -771,11 +772,14 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSpeechNodeRandText(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-            if (!string.IsNullOrEmpty(nodeData.SpeakerName))
-            {
-                var speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
-                tempNode.SetSpeaker(speaker);
-            }
+
+            CharacterData speaker = null;
+            if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
+                speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
+            else if (!string.IsNullOrEmpty(nodeData.SpeakerName))
+                speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
+
+            tempNode.SetSpeaker(speaker);
             tempNode.LoadVariants(nodeData.Variants);
             targetGraphView.AddElement(tempNode);
         }

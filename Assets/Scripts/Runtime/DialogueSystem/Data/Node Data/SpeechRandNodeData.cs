@@ -1,9 +1,10 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-[Serializable]
+[System.Serializable]
 public class SpeechRandNodeData : BaseNodeData
 {
+    public string SpeakerGuid = "";
     public string SpeakerName;
     public List<SpeechVariant> Variants = new List<SpeechVariant>();
 }
