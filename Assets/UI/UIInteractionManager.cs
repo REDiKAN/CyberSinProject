@@ -109,6 +109,16 @@ public class UIInteractionManager : MonoBehaviour
                         Callback = action
                     });
                 }
+                else
+                {
+                    // === НОВОЕ: Логируем ошибку если кнопка не найдена ===
+                    string screenInfo = binding.targetScreens != null && binding.targetScreens.Length > 0 
+                        ? string.Join(", ", binding.targetScreens) 
+                        : "все экраны (глобальная)";
+                    
+                    Debug.LogError($"UIInteractionManager: Кнопка '{binding.buttonName}' не найдена на экране '{screenType}' (целевые экраны: {screenInfo}). " +
+                                   $"Проверьте правильность имени в UXML и назначение кнопки в инспекторе.");
+                }
             }
         }
     }

@@ -34,14 +34,14 @@
     padding-top: 5px;
 }
 
-#NavigationContainer.vertical {
+.vertical #NavigationContainer {
     flex-direction: column;
     width: 64px;
     height: auto;
     flex-grow: 1;
 }
 
-#NavigationContainer.vertical #Separator {
+.vertical #NavigationContainer #Separator {
     rotate: 90deg;
     height: 64px;
     width: 64px;
