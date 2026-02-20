@@ -744,7 +744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
-  _uiManager: {fileID: 1814901149}
+  _uiManager: {fileID: 0}
   _defaultDelayBetweenMessages: 1
   _useDynamicTypingDelay: 1
   _typingSpeedFactor: 0.05
@@ -755,7 +755,7 @@ MonoBehaviour:
   _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
   _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
   testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
-  _demoOn: 1
+  _demoOn: 0
 --- !u!114 &1814901147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -763,15 +763,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  currentDialogue: {fileID: 11400000, guid: a07270d1f2df3e949ac4747f4f49b6b3, type: 2}
-  uiManager: {fileID: 1814901149}
+  currentDialogue: {fileID: 11400000, guid: e4bfcb4ebcb74a241841e8b323409001, type: 2}
+  uiManager: {fileID: 0}
   chatUIController: {fileID: 1814901146}
-  novellUIController: {fileID: 1814901150}
+  novellUIController: {fileID: 0}
   defaultMessageDelay: 0.2
   perCharacterMs: 50
   optionsDelay: 3
@@ -821,7 +821,7 @@ MonoBehaviour:
   _uiManager: {fileID: 1814901149}
   _typingSpeed: 0.05
   _startDelay: 0.1
-  _demoOn: 1
+  _demoOn: 0
 --- !u!1 &2049304403
 GameObject:
   m_ObjectHideFlags: 0

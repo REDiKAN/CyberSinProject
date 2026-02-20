@@ -1,14 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="ButtonWhithIcon" src="project://database/Assets/UI/MobilePhoneMessager/Components/Buttons/OptionButton/ButtonWhithIcon.uxml?fileID=9197481963319205126&amp;guid=22f8780272186d84484292c8a946229a&amp;type=3#ButtonWhithIcon"/>
+    <ui:Template name="SettingsPanel" src="project://database/Assets/UI/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
     <Style src="project://database/Assets/UI/NovellScreen/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
     <ui:Image name="BG" source="project://database/Assets/Resources/Characters/Shasha/Avatars/01.jpg?fileID=-3164809056393425246&amp;guid=25c376eaeddae354db6eff87c7ba6829&amp;type=3#Avatar" scale-mode="ScaleAndCrop" uv="-0.02,-0.15,1,1" style="flex-grow: 1; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;"/>
     <ui:VisualElement name="OptionBar" class="OptionBar OptionBarSizes">
-        <ui:Instance template="ButtonWhithIcon" name="ButtonStats"/>
-        <ui:Instance template="ButtonWhithIcon" name="ButtonHeart"/>
-        <ui:Instance template="ButtonWhithIcon" name="ButtonSettings"/>
+        <ui:Instance template="SettingsPanel" class="vertical"/>
     </ui:VisualElement>
     <ui:VisualElement name="BottomBar" class="BottomBar BottomBarSizes BottomBarStyle">
-        <ui:Label text="Алиса" name="Name" class="Name" style="margin-top: -67px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 10px;"/>
-        <ui:Label text="Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(Текст плэйсхолдер. Если вы это видите - случилась ошибка. У программистов рак мозга :(" name="Text" class="MainText"/>
+        <ui:Label text="" name="Name" class="Name" style="margin-top: -67px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-left: 10px;"/>
+        <ui:Label text="" name="Text" class="MainText"/>
     </ui:VisualElement>
 </ui:UXML>

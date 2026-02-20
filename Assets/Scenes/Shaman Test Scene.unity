@@ -763,14 +763,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814901142}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  currentDialogue: {fileID: 11400000, guid: e4bfcb4ebcb74a241841e8b323409001, type: 2}
-  uiManager: {fileID: 0}
+  currentDialogue: {fileID: 11400000, guid: d88bcd74685ab4c48b2dfd68378d7b60, type: 2}
+  uiManager: {fileID: 1814901149}
   chatUIController: {fileID: 1814901146}
+  novellUIController: {fileID: 1814901150}
   defaultMessageDelay: 0.2
   perCharacterMs: 50
   optionsDelay: 3
