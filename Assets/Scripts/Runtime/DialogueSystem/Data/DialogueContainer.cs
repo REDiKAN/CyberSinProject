@@ -1,6 +1,7 @@
+using DialogueSystem;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
 
 /// <summary>
 /// Контейнер для хранения данных диалогового граф
@@ -86,4 +87,7 @@ public class DialogueContainer : ScriptableObject
     [Header("Change Chat Design Nodes")]
     public List<ChangeChatIconNodeData> ChangeChatIconNodeDatas = new List<ChangeChatIconNodeData>();
     public List<ChangeChatNameNodeData> ChangeChatNameNodeDatas = new List<ChangeChatNameNodeData>();
+
+    [Header("Sub Dialogue Nodes")]
+    public List<SubDialogueNodeData> SubDialogueNodeDatas = new List<SubDialogueNodeData>();
 }

@@ -582,17 +582,18 @@ namespace DialogueSystem.Editor
 
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
+
+            EditorUtility.SetDirty(container);
             AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
 
             if (graphView != null)
             {
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
-
             Debug.Log("Диалог сохранён перед закрытием");
         }
-
         /// <summary>
         /// Корутина сохранения с прогресс-баром и очисткой памяти
         /// </summary>

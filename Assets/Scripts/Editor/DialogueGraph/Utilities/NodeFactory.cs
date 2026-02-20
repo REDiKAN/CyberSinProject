@@ -1,7 +1,7 @@
-﻿// Assets/Scripts/Editor/DialogueGraph/Utilities/NodeFactory.cs
-using UnityEngine;
+﻿using DialogueSystem.Editor;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public static class NodeFactory
 {
@@ -65,11 +65,20 @@ public static class NodeFactory
             return CreateChangeChatIconNode(position);
         else if (nodeType == typeof(ChangeChatNameNode))
             return CreateChangeChatNameNode(position);
+        else if (nodeType == typeof(SubDialogueNode))
+            return CreateSubDialogueNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
+    }
+
+    public static SubDialogueNode CreateSubDialogueNode(Vector2 position)
+    {
+        var node = new SubDialogueNode();
+        node.Initialize(position);
+        return node;
     }
 
     public static BaseNode CreateChangeChatIconNode(Vector2 position)

@@ -10,25 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
-  m_Name: NewDialogue
+  m_Name: 2
   m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
   EntryNodeData:
-    Guid: b8ddde2f-1465-442d-b9f0-ac8c3bd729de
-    Position: {x: 108, y: 200}
+    Guid: 092bff91-3172-43c1-a4fc-4309e992a9eb
+    Position: {x: 100, y: 200}
   NodeLinks:
-  - BaseNodeGuid: b8ddde2f-1465-442d-b9f0-ac8c3bd729de
+  - BaseNodeGuid: 092bff91-3172-43c1-a4fc-4309e992a9eb
     PortName: Next
-    TargetNodeGuid: 8986c471-beb0-4edf-bca1-7d3b7020260d
-  - BaseNodeGuid: 8986c471-beb0-4edf-bca1-7d3b7020260d
+    TargetNodeGuid: 958f1cf1-76cd-4f26-aab1-c400686ff700
+  - BaseNodeGuid: 958f1cf1-76cd-4f26-aab1-c400686ff700
     PortName: Next
-    TargetNodeGuid: 9830e542-b810-4d61-b332-93037d4e9337
+    TargetNodeGuid: 13cbad47-612a-4a82-b68f-79758763bcba
   SpeechNodeDatas:
-  - Guid: 9830e542-b810-4d61-b332-93037d4e9337
-    Position: {x: 538, y: 201}
-    DialogueText: New Dialogue
+  - Guid: 958f1cf1-76cd-4f26-aab1-c400686ff700
+    Position: {x: 244, y: 200}
+    DialogueText: 2
     AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
     NodeType: SpeechNodeText
   OptionNodeDatas: []
   ExposedProperties: []
@@ -37,7 +37,12 @@ MonoBehaviour:
   IntConditionNodeDatas: []
   StringConditionNodeDatas: []
   ModifyIntNodeDatas: []
-  EndNodeDatas: []
+  EndNodeDatas:
+  - Guid: 13cbad47-612a-4a82-b68f-79758763bcba
+    Position: {x: 571, y: 200}
+    NextDialogueName: 
+    ShouldEndDialogue: 0
+    DialogueEndName: One
   SpeechNodeImageDatas: []
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
@@ -46,10 +51,7 @@ MonoBehaviour:
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas: []
   DebugWarningNodeDatas: []
-  DebugErrorNodeDatas:
-  - Guid: 8986c471-beb0-4edf-bca1-7d3b7020260d
-    Position: {x: 293, y: 201}
-    MessageText: 
+  DebugErrorNodeDatas: []
   SpeechRandNodeDatas: []
   RandomBranchNodeDatas: []
   noteNodeDatas: []
@@ -60,3 +62,4 @@ MonoBehaviour:
   ChatSwitchNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []

@@ -18,7 +18,7 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: 538dfbbb-6414-4927-93e3-311d797f52af
     PortName: Next
-    TargetNodeGuid: 53d8a6a1-6b6b-45aa-9129-c6681ffa685d
+    TargetNodeGuid: 0ecb16bd-b08b-4e8c-8091-8e46ce048a1d
   - BaseNodeGuid: 1766cf84-2c2f-4082-af1c-68b07835f670
     PortName: Next
     TargetNodeGuid: fe81b3e1-7a70-489c-a6d3-66fecc4b6b18
@@ -52,8 +52,8 @@ MonoBehaviour:
   - BaseNodeGuid: cfb1845c-5cd2-455a-a87f-129946666c51
     PortName: Next
     TargetNodeGuid: 1766cf84-2c2f-4082-af1c-68b07835f670
-  - BaseNodeGuid: 53d8a6a1-6b6b-45aa-9129-c6681ffa685d
-    PortName: Output
+  - BaseNodeGuid: 0ecb16bd-b08b-4e8c-8091-8e46ce048a1d
+    PortName: 1
     TargetNodeGuid: 220c140a-5d80-4009-bc63-ca861539f39d
   SpeechNodeDatas:
   - Guid: 1766cf84-2c2f-4082-af1c-68b07835f670
@@ -150,10 +150,13 @@ MonoBehaviour:
   - Guid: cfb1845c-5cd2-455a-a87f-129946666c51
     Position: {x: 643, y: 107}
     DurationSeconds: 1
-  WireNodeDatas:
-  - Guid: 53d8a6a1-6b6b-45aa-9129-c6681ffa685d
-    Position: {x: 212, y: 107}
+  WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
   ChatSwitchNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas:
+  - Guid: 0ecb16bd-b08b-4e8c-8091-8e46ce048a1d
+    Position: {x: 212, y: -113}
+    SubDialogueGuid: b848cccd90c4e404db2eaac0adfa8db4
+    SubDialoguePath: Dialogue/1

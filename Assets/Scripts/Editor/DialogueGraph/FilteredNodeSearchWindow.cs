@@ -1,9 +1,10 @@
-﻿using UnityEditor.Experimental.GraphView;
+﻿using DialogueSystem.Editor;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using System;
 
 public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
 {
@@ -34,6 +35,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
         tree.Add(new SearchTreeEntry(new GUIContent("Wire Node")) { level = 2, userData = typeof(WireNode) });
         tree.Add(new SearchTreeEntry(new GUIContent("Random Branch Node")) { level = 2, userData = typeof(RandomBranchNode) });
         tree.Add(new SearchTreeEntry(new GUIContent("Pause Node")) { level = 2, userData = typeof(PauseNode) });
+        tree.Add(new SearchTreeEntry(new GUIContent("Sub Dialogue Node")) { level = 2, userData = typeof(SubDialogueNode) });
 
         // ===== Group 2: Dialogue Content (Контент диалога) =====
         tree.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
@@ -127,6 +129,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -142,6 +145,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -157,6 +161,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -172,6 +177,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(TimerNode), typeof(PauseNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -185,6 +191,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -197,6 +204,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -211,6 +219,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -225,6 +234,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -251,6 +261,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -265,6 +276,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -281,6 +293,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -294,11 +307,26 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
         typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
         typeof(IntConditionNode), typeof(StringConditionNode),
         typeof(CharacterIntConditionNode),
+        typeof(SubDialogueNode),
         typeof(EndNode), typeof(EventNode),
         typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
         typeof(TimerNode), typeof(PauseNode),
         typeof(RandomBranchNode), typeof(WireNode),
         typeof(CharacterButtonPressNode)
+    });
+        }
+        else if (sourceType == typeof(DialogueSystem.Editor.SubDialogueNode))
+        {
+            allowed.UnionWith(new Type[] {
+        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+        typeof(IntConditionNode), typeof(StringConditionNode),
+        typeof(CharacterIntConditionNode),
+        typeof(SubDialogueNode),
+        typeof(EndNode), typeof(EventNode),
+        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+        typeof(TimerNode), typeof(PauseNode),
+        typeof(RandomBranchNode), typeof(WireNode)
     });
         }
 

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using DialogueSystem;
+using DialogueSystem.Editor;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -225,7 +227,8 @@ public class GraphSaveUtility
                     Guid = endNode.GUID,
                     Position = node.GetPosition().position,
                     NextDialogueName = endNode.GetNextDialoguePath(),
-                    ShouldEndDialogue = endNode.ShouldEndDialogue
+                    ShouldEndDialogue = endNode.ShouldEndDialogue,
+                    DialogueEndName = endNode.DialogueEndName
                 });
             }
             else if (node is EventNode eventNode)
@@ -382,6 +385,17 @@ public class GraphSaveUtility
                     NewChatName = changeChatNameNode.NewChatName
                 });
             }
+            else if (node is DialogueSystem.Editor.SubDialogueNode subDialogueNode)
+            {
+                dialogueContainer.SubDialogueNodeDatas.Add(new SubDialogueNodeData
+                {
+                    Guid = subDialogueNode.GUID,
+                    Position = node.GetPosition().position,
+                    SubDialogueGuid = subDialogueNode.SubDialogueContainer ?
+                        AssetDatabaseHelper.GetAssetGuid(subDialogueNode.SubDialogueContainer) : "",
+                    SubDialoguePath = GetResourcePathForContainer(subDialogueNode.SubDialogueContainer)
+                });
+            }
         }
     }
 
@@ -410,6 +424,33 @@ public class GraphSaveUtility
         }
         return path;
     }
+
+    private string GetResourcePathForContainer(DialogueContainer container)
+    {
+        if (container == null) return "";
+        string path = AssetDatabase.GetAssetPath(container);
+        if (string.IsNullOrEmpty(path))
+        {
+            Debug.LogError($"Cannot get asset path for DialogueContainer '{container.name}'");
+            return "";
+        }
+        // Проверяем, что контейнер находится в папке Resources
+        if (!path.StartsWith("Assets/Resources/"))
+        {
+            Debug.LogError($"DialogueContainer '{container.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
+            return "";
+        }
+        // Убираем "Assets/Resources/"
+        path = path.Substring("Assets/Resources/".Length);
+        // Убираем расширение файла
+        int dotIndex = path.LastIndexOf('.');
+        if (dotIndex > 0)
+        {
+            path = path.Substring(0, dotIndex);
+        }
+        return path;
+    }
+
 
     /// <summary>
     /// Сохранение свойств черной доски
@@ -701,7 +742,8 @@ public class GraphSaveUtility
             if (tempNode is EndNode endNodeEditor)
             {
                 endNodeEditor.SetNextDialogueFromPath(nodeData.NextDialogueName);
-                endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue; // Восстанавливаем новое поле
+                endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue;
+                endNodeEditor.DialogueEndName = nodeData.DialogueEndName ?? "";
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -959,6 +1001,37 @@ public class GraphSaveUtility
             {
                 nameNode.NewChatName = string.IsNullOrEmpty(nodeData.NewChatName) ? "New Chat Name" : nodeData.NewChatName;
                 nameNode.UpdateUI();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.SubDialogueNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSubDialogueNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            if (tempNode is SubDialogueNode subNode)
+            {
+                // 1. Сначала загрузка по GUID (приоритет)
+                if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
+                {
+                    subNode.SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(nodeData.SubDialogueGuid);
+                }
+
+                // 2. Если не получилось, загрузка по пути
+                if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
+                {
+                    subNode.SubDialogueContainer = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+                }
+
+                // 3. КРИТИЧНО: Обновить порты ПОСЛЕ загрузки контейнера
+                subNode.UpdateOutputPorts();
+
+                // 4. Обновить UI поле
+                if (subNode.containerField != null)
+                {
+                    subNode.containerField.SetValueWithoutNotify(subNode.SubDialogueContainer);
+                }
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -1321,6 +1394,26 @@ public class GraphSaveUtility
                             changeChatNameNode.RefreshExpandedState();
                         }
                     }
+                    else if (nodeList[i] is SubDialogueNode subDialogueNode)
+                    {
+                        foreach (var port in subDialogueNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет
+                            outputPort = subDialogueNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            subDialogueNode.outputContainer.Add(outputPort);
+                            subDialogueNode.RefreshPorts();
+                            subDialogueNode.RefreshExpandedState();
+                        }
+                    }
 
                     // Получаем inputPort у целевого узла
                     Port inputPort = null;
@@ -1462,44 +1555,42 @@ public class GraphSaveUtility
             return;
         }
 
-        // === ПОЛНАЯ ОЧИСТКА ВСЕХ СПИСКОВ ===
         existingContainer.NodeLinks.Clear();
         existingContainer.SpeechNodeDatas.Clear();
-        existingContainer.SpeechNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Speech Image Nodes
+        existingContainer.SpeechNodeImageDatas.Clear();
         existingContainer.OptionNodeDatas.Clear();
-        existingContainer.OptionNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Option Image Nodes
+        existingContainer.OptionNodeImageDatas.Clear();
         existingContainer.IntConditionNodeDatas.Clear();
         existingContainer.StringConditionNodeDatas.Clear();
         existingContainer.ModifyIntNodeDatas.Clear();
         existingContainer.EndNodeDatas.Clear();
         existingContainer.EventNodeDatas.Clear();
-        // Очистка всех типов нод
         existingContainer.DebugLogNodeDatas.Clear();
         existingContainer.DebugWarningNodeDatas.Clear();
         existingContainer.DebugErrorNodeDatas.Clear();
         existingContainer.CharacterIntConditionNodeDatas.Clear();
         existingContainer.CharacterModifyIntNodeDatas.Clear();
         existingContainer.CharacterButtonPressNodeDatas.Clear();
-        existingContainer.SpeechRandNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.RandomBranchNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.NoteNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.TimerNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.PauseNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.WireNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.SpeechRandNodeDatas.Clear();
+        existingContainer.RandomBranchNodeDatas.Clear();
+        existingContainer.NoteNodeDatas.Clear();
+        existingContainer.TimerNodeDatas.Clear();
+        existingContainer.PauseNodeDatas.Clear();
+        existingContainer.WireNodeDatas.Clear();
         existingContainer.ChatSwitchNodeDatas.Clear();
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
-        // Очистка свойств
+        existingContainer.SubDialogueNodeDatas.Clear();
         existingContainer.IntExposedProperties.Clear();
         existingContainer.StringExposedProperties.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 
-        // === Сохраняем новые данные ===
         SaveNodes(existingContainer);
         SaveExposedProperties(existingContainer);
 
         EditorUtility.SetDirty(existingContainer);
         AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
     }
 }

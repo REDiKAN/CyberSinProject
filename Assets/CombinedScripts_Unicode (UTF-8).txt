@@ -1,12 +1,13 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 05.02.2026 14:28:35
+// Generation Time: 18.02.2026 18:15:32
 // Encoding: Unicode (UTF-8)
-// Total Files: 113
+// Total Files: 116
 // =================================
 
 // ===== Consolidated Usings =====
 using DialogueSystem.Editor;
 using DialogueSystem;
+using Random = System.Random;
 using static UnityEngine.Rendering.DebugUI.MessageBox;
 using System.Collections.Generic;
 using System.Collections;
@@ -22,12 +23,13 @@ using UnityEditor.Search;
 using UnityEditor.UIElements;
 using UnityEditor;
 using UnityEngine.Events;
+using UnityEngine.Networking;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine;
 // =================================
 
-//==== File 1 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\AsyncOperationManager.cs ====
+//==== File 1 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\AsyncOperationManager.cs ====
 public class AsyncOperationManager : MonoBehaviour
 {
     private static AsyncOperationManager _instance;
@@ -78,7 +80,7 @@ public class AsyncOperationManager : MonoBehaviour
 }
 
 
-//==== File 2 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\ChatPanel.cs ====
+//==== File 2 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\ChatPanel.cs ====
 public class ChatPanel : MonoBehaviour
 {
     private Dictionary<(CharacterData, MessageTypeDialogue), bool> _prefabValidationCache = new();
@@ -146,7 +148,7 @@ public class ChatPanel : MonoBehaviour
 }
 
 
-//==== File 3 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\ProgressDialog.cs ====
+//==== File 3 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\ProgressDialog.cs ====
 public class ProgressDialog : EditorWindow
 {
     private VisualElement _root;
@@ -256,7 +258,7 @@ public class ProgressDialog : EditorWindow
 }
 
 
-//==== File 4 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph.cs ====
+//==== File 4 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph.cs ====
 //==== File 4 of 112: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph.cs ====
 namespace DialogueSystem.Editor
 {
@@ -932,7 +934,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 5 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DuplicateNodesCommand.cs ====
+//==== File 5 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DuplicateNodesCommand.cs ====
 [System.Serializable]
 public class SerializedConnection
 {
@@ -1117,7 +1119,7 @@ public class DuplicateNodesCommand : GraphCommand
 }
 
 
-//==== File 6 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\PasteNodesCommand.cs ====
+//==== File 6 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\PasteNodesCommand.cs ====
 [System.Serializable]
 public class ClipboardData
 {
@@ -1279,7 +1281,7 @@ public class PasteNodesCommand : GraphCommand
 }
 
 
-//==== File 7 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\TMPToMarkdown.cs ====
+//==== File 7 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\TMPToMarkdown.cs ====
 // Assets/Scripts/Editor/TMPToMarkdown.cs
 public static class TMPToMarkdown
 {
@@ -1301,7 +1303,7 @@ public static class TMPToMarkdown
 }
 
 
-//==== File 8 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
+//==== File 8 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
 public class CharacterEditorWindow : EditorWindow
 {
     private List<CharacterData> characters = new List<CharacterData>();
@@ -1740,7 +1742,7 @@ public class CharacterEditorWindow : EditorWindow
 }
 
 
-//==== File 9 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
+//==== File 9 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
 /// <summary>
 /// ���������� ��������������� ���������� ���� �������� ���� Dialogue Graph ��� �������� Unity
 /// </summary>
@@ -1828,7 +1830,7 @@ public static class AutoSaveHandler
 }
 
 
-//==== File 10 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
+//==== File 10 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
 /// <summary>
 /// Граф для редактирования диалогов с новой логикой соединений
 /// </summary>
@@ -3073,7 +3075,7 @@ public class DialogueGraphView : GraphView
 }
 
 
-//==== File 11 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
+//==== File 11 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
 public class DialogueNode : BaseNode
 {
     public string DialogueText { get; set; }
@@ -3112,7 +3114,7 @@ public class DialogueNode : BaseNode
 }
 
 
-//==== File 12 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
+//==== File 12 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class DialogueStatisticsWindow : VisualElement
@@ -4034,7 +4036,7 @@ backgroundColor = new StyleColor(displayColor),
 }
 
 
-//==== File 13 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
+//==== File 13 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
 public static class EditorCoroutineUtility
 {
     private class Runner : EditorWindow
@@ -4069,7 +4071,7 @@ public static class EditorCoroutineUtility
 }
 
 
-//==== File 14 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
+//==== File 14 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
 public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
 {
     private EditorWindow _editorWindow;
@@ -4099,6 +4101,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
         tree.Add(new SearchTreeEntry(new GUIContent("Wire Node")) { level = 2, userData = typeof(WireNode) });
         tree.Add(new SearchTreeEntry(new GUIContent("Random Branch Node")) { level = 2, userData = typeof(RandomBranchNode) });
         tree.Add(new SearchTreeEntry(new GUIContent("Pause Node")) { level = 2, userData = typeof(PauseNode) });
+        tree.Add(new SearchTreeEntry(new GUIContent("Sub Dialogue Node")) { level = 2, userData = typeof(SubDialogueNode) });
 
         // ===== Group 2: Dialogue Content (Контент диалога) =====
         tree.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
@@ -4192,6 +4195,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4207,6 +4211,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -4222,6 +4227,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4237,6 +4243,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(TimerNode), typeof(PauseNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -4250,6 +4257,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(RandomBranchNode), typeof(WireNode)
@@ -4262,6 +4270,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4276,6 +4285,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4290,6 +4300,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4316,6 +4327,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4330,6 +4342,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4346,6 +4359,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
             typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
             typeof(IntConditionNode), typeof(StringConditionNode),
             typeof(CharacterIntConditionNode),
+            typeof(SubDialogueNode),
             typeof(EndNode), typeof(EventNode),
             typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
             typeof(TimerNode), typeof(PauseNode),
@@ -4359,6 +4373,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
         typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
         typeof(IntConditionNode), typeof(StringConditionNode),
         typeof(CharacterIntConditionNode),
+        typeof(SubDialogueNode),
         typeof(EndNode), typeof(EventNode),
         typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
         typeof(TimerNode), typeof(PauseNode),
@@ -4372,7 +4387,7 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
 }
 
 
-//==== File 15 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
+//==== File 15 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
 /// <summary>
 /// Window for searching and creating nodes in the dialogue graph
 /// </summary>
@@ -4406,7 +4421,8 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         {"DebugLogNode", "Debug Log Node"},
         {"DebugWarningNode", "Debug Warning Node"},
         {"DebugErrorNode", "Debug Error Node"},
-        {"TimerNode", "Timer Node"}
+        {"TimerNode", "Timer Node"},
+        {"SubDialogueNode", "Sub Dialogue Node"},
     };
 
     /// <summary>
@@ -4469,6 +4485,7 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         AddNodeEntry(entries, "WireNode", 2);
         AddNodeEntry(entries, "RandomBranchNode", 2);
         AddNodeEntry(entries, "PauseNode", 2);
+        AddNodeEntry(entries, "SubDialogueNode", 2);
 
         // Group 2: Dialogue Content (Контент диалога)
         entries.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
@@ -4578,7 +4595,7 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
 }
 
 
-//==== File 16 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
+//==== File 16 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
 // Assets/Scripts/Editor/TextEditorModalWindow.cs
 public class TextEditorModalWindow : VisualElement
 {
@@ -5049,7 +5066,7 @@ public class TextEditorModalWindow : VisualElement
 }
 
 
-//==== File 17 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Settings\DialogueSettingsData.cs ====
+//==== File 17 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Settings\DialogueSettingsData.cs ====
 [CreateAssetMenu(fileName = "DialogueSettings", menuName = "Dialogue System/Settings Data")]
 public class DialogueSettingsData : ScriptableObject
 {
@@ -5211,7 +5228,7 @@ public class DialogueSettingsData : ScriptableObject
 }
 
 
-//==== File 18 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
+//==== File 18 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
 public class DialogueSettingsWindow : EditorWindow
 {
     private DialogueSettingsData _settings;
@@ -5680,7 +5697,7 @@ public class DialogueSettingsWindow : EditorWindow
 }
 
 
-//==== File 19 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\Characters\CharacterData.cs ====
+//==== File 19 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\Characters\CharacterData.cs ====
 // Assets/Scripts/Runtime/Characters/CharacterData.cs
 [CreateAssetMenu(fileName = "NewCharacter", menuName = "Dialogue System/Character Data")]
 public class CharacterData : ScriptableObject
@@ -5735,7 +5752,7 @@ public class CharacterVariable
 }
 
 
-//==== File 20 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\Characters\CharacterManager.cs ====
+//==== File 20 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\Characters\CharacterManager.cs ====
 public class CharacterManager : MonoBehaviour
 {
     private static CharacterManager _instance;
@@ -5786,7 +5803,7 @@ public class CharacterManager : MonoBehaviour
 }
 
 
-//==== File 21 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
+//==== File 21 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
 [System.Serializable]
 public class NoteNodeData : BaseNodeData
 {
@@ -5796,7 +5813,7 @@ public class NoteNodeData : BaseNodeData
 }
 
 
-//==== File 22 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
+//==== File 22 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/RandomBranchNodeData.cs
 [System.Serializable]
 public class RandomBranchNodeData : BaseNodeData
@@ -5812,11 +5829,11 @@ public class RandomBranchVariant
 }
 
 
-//==== File 23 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
+//==== File 23 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
 public class EventNodeHelperSO : ScriptableObject { public UnityEvent Event = new UnityEvent(); }
 
 
-//==== File 24 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
+//==== File 24 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
 public class ContextualDeleteCommand : GraphCommand
 {
     private List<ISelectable> _nodesToDelete;
@@ -6146,7 +6163,7 @@ public class ContextualDeleteCommand : GraphCommand
 }
 
 
-//==== File 25 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
+//==== File 25 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
 public class CreateConnectionCommand : GraphCommand
 {
     private Edge edge;
@@ -6184,7 +6201,7 @@ public class CreateConnectionCommand : GraphCommand
 }
 
 
-//==== File 26 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
+//==== File 26 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
 public class CreateNodeAndConnectionCommand : GraphCommand
 {
     private Type _nodeType;
@@ -6360,7 +6377,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 }
 
 
-//==== File 27 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
+//==== File 27 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
 public class CreateNodeCommand : GraphCommand
 {
     private BaseNode node;
@@ -6406,7 +6423,7 @@ public class CreateNodeCommand : GraphCommand
 }
 
 
-//==== File 28 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
+//==== File 28 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
 public class DeleteEdgeCommand : GraphCommand
 {
     private Edge edge;
@@ -6443,7 +6460,7 @@ public class DeleteEdgeCommand : GraphCommand
 }
 
 
-//==== File 29 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
+//==== File 29 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
 public class DeleteElementCommand : GraphCommand
 {
     private ISelectable element;
@@ -6567,7 +6584,7 @@ public class DeleteElementCommand : GraphCommand
 }
 
 
-//==== File 30 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
+//==== File 30 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
 public abstract class GraphCommand : ICommand
 {
     protected DialogueGraphView graphView;
@@ -6583,7 +6600,7 @@ public abstract class GraphCommand : ICommand
 }
 
 
-//==== File 31 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
+//==== File 31 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
 public interface ICommand
 {
     void Execute();
@@ -6591,7 +6608,7 @@ public interface ICommand
 }
 
 
-//==== File 32 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
+//==== File 32 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
 /// <summary>
 /// ��������� ����������� ������ ������/������� � ����� �������
 /// </summary>
@@ -6708,7 +6725,7 @@ public class UndoManager
 }
 
 
-//==== File 33 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
+//==== File 33 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
 public static class AssetDatabaseHelper
 {
     public static string GetAssetGuid(Object asset)
@@ -6733,7 +6750,7 @@ public static class AssetDatabaseHelper
 }
 
 
-//==== File 34 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
+//==== File 34 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
 public static class DialogueValidator
 {
     public static void ValidateSpeechNodes(DialogueContainer container)
@@ -6750,7 +6767,7 @@ public static class DialogueValidator
 }
 
 
-//==== File 35 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
+//==== File 35 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
 /// <summary>
 /// Утилита для сохранения и загрузки диалоговых графов
 /// </summary>
@@ -6970,7 +6987,8 @@ public class GraphSaveUtility
                     Guid = endNode.GUID,
                     Position = node.GetPosition().position,
                     NextDialogueName = endNode.GetNextDialoguePath(),
-                    ShouldEndDialogue = endNode.ShouldEndDialogue
+                    ShouldEndDialogue = endNode.ShouldEndDialogue,
+                    DialogueEndName = endNode.DialogueEndName
                 });
             }
             else if (node is EventNode eventNode)
@@ -7127,6 +7145,17 @@ public class GraphSaveUtility
                     NewChatName = changeChatNameNode.NewChatName
                 });
             }
+            else if (node is SubDialogueNode subDialogueNode)
+            {
+                dialogueContainer.SubDialogueNodeDatas.Add(new SubDialogueNodeData
+                {
+                    Guid = subDialogueNode.GUID,
+                    Position = node.GetPosition().position,
+                    SubDialogueGuid = subDialogueNode.SubDialogueContainer ?
+                        AssetDatabaseHelper.GetAssetGuid(subDialogueNode.SubDialogueContainer) : "",
+                    SubDialoguePath = GetResourcePathForContainer(subDialogueNode.SubDialogueContainer)
+                });
+            }
         }
     }
 
@@ -7155,6 +7184,33 @@ public class GraphSaveUtility
         }
         return path;
     }
+
+    private string GetResourcePathForContainer(DialogueContainer container)
+    {
+        if (container == null) return "";
+        string path = AssetDatabase.GetAssetPath(container);
+        if (string.IsNullOrEmpty(path))
+        {
+            Debug.LogError($"Cannot get asset path for DialogueContainer '{container.name}'");
+            return "";
+        }
+        // Проверяем, что контейнер находится в папке Resources
+        if (!path.StartsWith("Assets/Resources/"))
+        {
+            Debug.LogError($"DialogueContainer '{container.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
+            return "";
+        }
+        // Убираем "Assets/Resources/"
+        path = path.Substring("Assets/Resources/".Length);
+        // Убираем расширение файла
+        int dotIndex = path.LastIndexOf('.');
+        if (dotIndex > 0)
+        {
+            path = path.Substring(0, dotIndex);
+        }
+        return path;
+    }
+
 
     /// <summary>
     /// Сохранение свойств черной доски
@@ -7365,16 +7421,27 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateOptionNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-            // Восстанавливаем изображение по GUID
+
+            // Загрузка спрайта по GUID
             if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
             {
-                var imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(
-                    AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid));
-                if (tempNode is OptionNodeImage optionNodeImage)
+                string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
+                if (!string.IsNullOrEmpty(assetPath))
                 {
-                    optionNodeImage.ImageSprite = imageSprite;
+                    var imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                    if (imageSprite != null && tempNode is OptionNodeImage optionNodeImage)
+                    {
+                        optionNodeImage.ImageSprite = imageSprite;
+
+                        if (optionNodeImage.imageField != null)
+                            optionNodeImage.imageField.SetValueWithoutNotify(imageSprite);
+                    }
+                    else if (imageSprite == null)
+                        Debug.LogWarning($"Failed to load sprite from GUID path: {assetPath} for OptionNodeImage '{nodeData.Guid}'");
                 }
+                else Debug.LogWarning($"Invalid asset path for sprite GUID: {nodeData.ImageSpriteGuid} in OptionNodeImage '{nodeData.Guid}'");
             }
+
             targetGraphView.AddElement(tempNode);
         }
 
@@ -7435,7 +7502,8 @@ public class GraphSaveUtility
             if (tempNode is EndNode endNodeEditor)
             {
                 endNodeEditor.SetNextDialogueFromPath(nodeData.NextDialogueName);
-                endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue; // Восстанавливаем новое поле
+                endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue;
+                endNodeEditor.DialogueEndName = nodeData.DialogueEndName ?? "";
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -7694,6 +7762,31 @@ public class GraphSaveUtility
                 nameNode.NewChatName = string.IsNullOrEmpty(nodeData.NewChatName) ? "New Chat Name" : nodeData.NewChatName;
                 nameNode.UpdateUI();
             }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.SubDialogueNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSubDialogueNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            if (tempNode is SubDialogueNode subNode)
+            {
+                // Загрузка по GUID
+                if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
+                {
+                    subNode.SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(nodeData.SubDialogueGuid);
+                }
+
+                // Загрузка по пути
+                if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
+                {
+                    subNode.SubDialogueContainer = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+                }
+
+                subNode.UpdateOutputPorts();
+            }
+
             targetGraphView.AddElement(tempNode);
         }
     }
@@ -8239,7 +8332,7 @@ public class GraphSaveUtility
 }
 
 
-//==== File 36 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
+//==== File 36 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Utilities/NodeFactory.cs
 public static class NodeFactory
 {
@@ -8303,11 +8396,20 @@ public static class NodeFactory
             return CreateChangeChatIconNode(position);
         else if (nodeType == typeof(ChangeChatNameNode))
             return CreateChangeChatNameNode(position);
+        else if (nodeType == typeof(SubDialogueNode))
+            return CreateSubDialogueNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
+    }
+
+    public static SubDialogueNode CreateSubDialogueNode(Vector2 position)
+    {
+        var node = new SubDialogueNode();
+        node.Initialize(position);
+        return node;
     }
 
     public static BaseNode CreateChangeChatIconNode(Vector2 position)
@@ -8516,7 +8618,7 @@ public static class NodeFactory
 }
 
 
-//==== File 37 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
+//==== File 37 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
 /// <summary>
 /// ����������� ���������� ����, ������������ ��� ���������� ����������
 /// </summary>
@@ -8603,7 +8705,7 @@ public class ChatHandler : MonoBehaviour
 
 
 
-//==== File 38 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
+//==== File 38 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
 public class ChatMessengerPanel : ChatPanel
 {
     [SerializeField] private ScrollRect scrollRect;
@@ -8670,7 +8772,7 @@ public class ChatMessengerPanel : ChatPanel
 }
 
 
-//==== File 39 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
+//==== File 39 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
 public class ChatStandardPanel : ChatPanel
 {
     [Header("Chat Components")]
@@ -8696,7 +8798,7 @@ public class ChatStandardPanel : ChatPanel
 }
 
 
-//==== File 40 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
+//==== File 40 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
 /// <summary>
 /// ���������� ������� ��� ���������� �����
 /// </summary>
@@ -8764,1626 +8866,1271 @@ public static class ConditionHandler
 }
 
 
-//==== File 41 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
-/// <summary>
-/// Управляет выполнением диалогов в реальном времени, интегрированный с ChatUIController
-/// </summary>
-public class DialogueManager : MonoBehaviour
+//==== File 41 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs ====
+namespace DialogueSystem
 {
-    [Header("Основные настройки")]
-    [SerializeField] private DialogueContainer currentDialogue;
-    [SerializeField] private UIManager uiManager;
-    [Header("ChatUIController")]
-    [SerializeField] private ChatUIController chatUIController;
-    [SerializeField] private NovellUiController novellUIController;
-    [Header("Дополнительные настройки")]
-    [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
-    [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
-    [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f; //Delay before displaying the selection options (in seconds)
-    [SerializeField] private bool showWaitingAnimation = true; // Show animation of waiting before options appear
-    [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
-    [Header("События")]
-    [SerializeField] private UnityEvent startDialogueEvent;
-    [SerializeField] private UnityEvent endDialogueEvent;
-
-    private object currentNode;
-    private Dictionary<string, int> intVariables = new Dictionary<string, int>();
-    private Dictionary<string, string> stringVariables = new Dictionary<string, string>();
-    private List<object> visitedNodes = new List<object>();
-    private readonly System.Random random = new System.Random();
-    private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
-    private int currentChatIndex = 0;
-    private bool isWaitingForInput = false;
-
-    // Для обработки опций
-    private List<OptionData> currentOptions = new List<OptionData>();
-    private OptionNodeData _pendingOptionNode;
-    private OptionNodeImageData _pendingOptionImageNode;
-
-    // === ДОБАВЛЕНО: КЭШ НОДОВ ДЛЯ БЫСТРОГО ДОСТУПА ПО GUID ===
-    private Dictionary<string, object> nodeCache = new Dictionary<string, object>();
-
-    // Структура для хранения данных опции
-    [System.Serializable]
-    private class OptionData
+    public class DialogueContext
     {
-        public string Text;
-        public string NextNodeGuid;
-    }
-
-    [System.Serializable]
-    public class ChatConfiguration
-    {
-        public ChatHandler chatHandler;
-    }
-
-    private void Awake()
-    {
-        // Гарантируем создание CharacterManager при запуске
-        if (CharacterManager.Instance == null)
-        {
-            GameObject managerObject = GameObject.Find("CharacterManager");
-            if (managerObject == null)
-            {
-                managerObject = new GameObject("CharacterManager");
-                managerObject.AddComponent<CharacterManager>();
-            }
-            else
-            {
-                managerObject.AddComponent<CharacterManager>();
-            }
-            DontDestroyOnLoad(managerObject);
-        }
-    }
-
-    private void Start()
-    {
-        // Проверяем наличие ChatUIController
-        if (chatUIController == null)
-        {
-            Debug.LogError("ChatUIController не назначен в инспекторе!");
-            return;
-        }
-
-        // Подписываемся на события ChatUIController
-        chatUIController.OnOptionSelected += HandleOptionSelection;
-
-        // Проверяем, что хотя бы один ChatHandler настроен
-        if (chatConfigurations.Count == 0)
-        {
-            Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
-        }
-
-        // Запускаем диалог, если он назначен
-        if (currentDialogue != null)
-        {
-            StartDialogue(currentDialogue);
-        }
-    }
-
-    private void OnDestroy()
-    {
-        // Отписываемся от событий при уничтожении
-        if (chatUIController != null)
-        {
-            chatUIController.OnOptionSelected -= HandleOptionSelection;
-        }
-
-        // Восстанавливаем исходные состояния персонажей
-        RestoreOriginalCharacterStates();
-
-        // Вызываем событие завершения диалога
-        if (currentNode != null)
-        {
-            endDialogueEvent?.Invoke();
-        }
-    }
-
-    /// <summary>
-    /// Запускает диалог по указанному контейнеру
-    /// </summary>
-    /// <param name="dialogueContainer">Контейнер диалога для запуска</param>
-    public void StartDialogue(DialogueContainer dialogueContainer)
-    {
-        currentDialogue = dialogueContainer;
-        ResetVariables();
-        visitedNodes.Clear();
-
-        // === ДОБАВЛЕНО: ОЧИСТКА И ЗАПОЛНЕНИЕ КЭША НОДОВ ===
-        nodeCache.Clear();
-        BuildNodeCache();
-
-        // Сохраняем исходные состояния всех персонажей перед запуском диалога
-        SaveOriginalCharacterStates();
-
-        // Инициализация переменных из Exposed Properties
-        foreach (var prop in currentDialogue.IntExposedProperties)
-        {
-            intVariables[prop.PropertyName] = prop.IntValue;
-        }
-
-        foreach (var prop in currentDialogue.StringExposedProperties)
-        {
-            stringVariables[prop.PropertyName] = prop.StringValue;
-        }
-
-        // Начинаем диалог с EntryNode
-        currentNode = currentDialogue.EntryNodeData;
-
-        // ВЫЗОВ СОБЫТИЯ ЗАПУСКА ДИАЛОГА
-        startDialogueEvent?.Invoke();
-
-        // Очищаем старые сообщения перед началом нового диалога
-        chatUIController.ClearAllMessages();
-
-        ProcessNextNode();
-    }
-
-    /// <summary>
-    /// === ДОБАВЛЕНО: СОЗДАЕТ КЭШ ВСЕХ НОДОВ ДИАЛОГА ДЛЯ БЫСТРОГО ДОСТУПА ПО GUID ===
-    /// </summary>
-    private void BuildNodeCache()
-    {
-        nodeCache.Clear();
-
-        // Добавляем все типы нодов в кэш
-
-        // Speech Node Datas
-        foreach (var node in currentDialogue.SpeechNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Speech Image Node Datas
-        foreach (var node in currentDialogue.SpeechNodeImageDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Option Node Datas
-        foreach (var node in currentDialogue.OptionNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Option Image Node Datas
-        foreach (var node in currentDialogue.OptionNodeImageDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Int Condition Node Datas
-        foreach (var node in currentDialogue.IntConditionNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // String Condition Node Datas
-        foreach (var node in currentDialogue.StringConditionNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Modify Int Node Datas
-        foreach (var node in currentDialogue.ModifyIntNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // End Node Datas
-        foreach (var node in currentDialogue.EndNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Character Int Condition Node Datas
-        foreach (var node in currentDialogue.CharacterIntConditionNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Character Modify Int Node Datas
-        foreach (var node in currentDialogue.CharacterModifyIntNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Debug Log Node Datas
-        foreach (var node in currentDialogue.DebugLogNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Debug Warning Node Datas
-        foreach (var node in currentDialogue.DebugWarningNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Debug Error Node Datas
-        foreach (var node in currentDialogue.DebugErrorNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Speech Rand Node Datas
-        foreach (var node in currentDialogue.SpeechRandNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Timer Node Datas
-        foreach (var node in currentDialogue.TimerNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Pause Node Datas
-        foreach (var node in currentDialogue.PauseNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Wire Node Datas
-        foreach (var node in currentDialogue.WireNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Character Button Press Node Datas
-        foreach (var node in currentDialogue.CharacterButtonPressNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Chat Switch Node Datas
-        foreach (var node in currentDialogue.ChatSwitchNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Change Chat Icon Node Datas
-        foreach (var node in currentDialogue.ChangeChatIconNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Change Chat Name Node Datas
-        foreach (var node in currentDialogue.ChangeChatNameNodeDatas)
-        {
-            if (!string.IsNullOrEmpty(node.Guid) && !nodeCache.ContainsKey(node.Guid))
-                nodeCache[node.Guid] = node;
-        }
-
-        // Entry Node (добавляем отдельно)
-        if (currentDialogue.EntryNodeData != null && !string.IsNullOrEmpty(currentDialogue.EntryNodeData.Guid))
-        {
-            nodeCache[currentDialogue.EntryNodeData.Guid] = currentDialogue.EntryNodeData;
-        }
-
-        // Логируем информацию о кэше для отладки
-        Debug.Log($"Built node cache with {nodeCache.Count} nodes");
-    }
-
-    /// <summary>
-    /// Рассчитывает задержку перед отправкой сообщения на основе количества символов
-    /// </summary>
-    /// <param name="messageText">Текст сообщения</param>
-    /// <returns>Задержка в секундах</returns>
-    private int CalculateMessageDelay(string messageText)
-    {
-        if (string.IsNullOrEmpty(messageText))
-            return (int)(defaultMessageDelay * 1000);
-
-        // 50 миллисекунд на символ
-        float charDelay = messageText.Length * 50f;
-
-        // Общая задержка в миллисекундах
-        float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
-
-        // Ограничение: максимум 5 секунд = 5000 миллисекунд
-        const float maxDelayMs = 5000f;
-        return (int)Mathf.Min(totalDelayMs, maxDelayMs);
-    }
-
-    /// <summary>
-    /// Переключает активный чат
-    /// </summary>
-    /// <param name="targetChatIndex">Индекс чата для переключения</param>
-    private void SwitchChat(int targetChatIndex)
-    {
-        currentChatIndex = targetChatIndex;
-        if (targetChatIndex == 0)
-            uiManager.ShowChatUI();
-        else if (targetChatIndex == 1)
-            uiManager.ShowNovellUI();
-
-        Debug.Log($"Switched to chat interface index: {targetChatIndex}");
-    }
-
-    /// <summary>
-    /// Обрабатывает узел смены иконки чата
-    /// </summary>
-    private void ProcessChangeChatIconNode(ChangeChatIconNodeData nodeData)
-    {
-        // Получаем активный ChatHandler
-        if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-        {
-            var chatConfig = chatConfigurations[currentChatIndex];
-            if (chatConfig != null && chatConfig.chatHandler != null)
-            {
-                var chatHandler = chatConfig.chatHandler;
-                // ПРОВЕРКА: Используется ли иконка в этом хандлере?
-                if (chatHandler.useIconPanel)
-                {
-                    if (chatHandler.iconChatPanel != null && !string.IsNullOrEmpty(nodeData.IconSpritePath))
-                    {
-                        // Убираем возможные расширения в пути
-                        string cleanPath = nodeData.IconSpritePath;
-                        if (cleanPath.EndsWith(".sprite"))
-                            cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-
-                        var sprite = Resources.Load<Sprite>(cleanPath);
-                        if (sprite != null)
-                        {
-                            chatHandler.iconChatPanel.sprite = sprite;
-                        }
-                        else
-                        {
-                            Debug.LogWarning($"Sprite not found in Resources for path: {cleanPath}. " +
-                                $"Make sure the sprite is in Assets/Resources folder with correct path.");
-                        }
-                    }
-                }
-            }
-        }
-
-        // Всегда переходим к следующему узлу
-        GoToNextNode(nodeData.Guid);
-    }
-
-    /// <summary>
-    /// Обрабатывает узел смены названия чата
-    /// </summary>
-    private void ProcessChangeChatNameNode(ChangeChatNameNodeData nodeData)
-    {
-        // Получаем активный ChatHandler
-        if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-        {
-            var chatConfig = chatConfigurations[currentChatIndex];
-            if (chatConfig != null && chatConfig.chatHandler != null)
-            {
-                var chatHandler = chatConfig.chatHandler;
-                // ПРОВЕРКА: Используется ли название в этом хандлере?
-                if (chatHandler.useNamePanel && chatHandler.nameChatPanel != null)
-                {
-                    chatHandler.nameChatPanel.text = nodeData.NewChatName;
-                }
-            }
-        }
-
-        // Всегда переходим к следующему узлу
-        GoToNextNode(nodeData.Guid);
-    }
-
-    private void SaveOriginalCharacterStates()
-    {
-        _originalButtonPressStates.Clear();
-        // Получаем всех персонажей из CharacterManager
-        if (CharacterManager.Instance != null)
-        {
-            var allCharacters = CharacterManager.Instance.GetAllCharacters();
-            foreach (var character in allCharacters)
-            {
-                if (!_originalButtonPressStates.ContainsKey(character.name))
-                {
-                    _originalButtonPressStates[character.name] = character.RequireButtonPressForMessages;
-                }
-            }
-        }
-    }
-
-    /// <summary>
-    /// Сбрасывает все переменные диалога к значениям по умолчанию
-    /// </summary>
-    private void ResetVariables()
-    {
-        intVariables.Clear();
-        stringVariables.Clear();
-    }
-
-    private void ProcessNextNode()
-    {
-        if (currentNode == null || isWaitingForInput)
-            return;
-
-        if (!visitedNodes.Contains(currentNode))
-            visitedNodes.Add(currentNode);
-
-        switch (currentNode)
-        {
-            case EntryNodeData entryNode:
-                ProcessEntryNode(entryNode);
-                break;
-            case SpeechNodeData speechNode:
-                ProcessSpeechNode(speechNode);
-                break;
-            case SpeechNodeImageData speechImageNode:
-                ProcessSpeechImageNode(speechImageNode);
-                break;
-            case IntConditionNodeData intCondition:
-                ProcessIntCondition(intCondition);
-                break;
-            case StringConditionNodeData stringCondition:
-                ProcessStringCondition(stringCondition);
-                break;
-            case ModifyIntNodeData modifyNode:
-                ProcessModifyIntNode(modifyNode);
-                break;
-            case EndNodeData endNode:
-                ProcessEndNode(endNode);
-                break;
-            case OptionNodeData optionNode:
-                ProcessOptionNode(optionNode);
-                break;
-            case OptionNodeImageData optionImageNode:
-                ProcessOptionImageNode(optionImageNode);
-                break;
-            case EventNodeData eventNode:
-                eventNode.Event.Invoke();
-                var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == eventNode.Guid);
-                if (nextLink != null)
-                {
-                    currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-                    ProcessNextNode();
-                }
-                else
-                    currentNode = null;
-                break;
-            case CharacterIntConditionNodeData charIntCondition:
-                ProcessCharacterIntCondition(charIntCondition);
-                break;
-            case CharacterModifyIntNodeData charModifyInt:
-                ProcessCharacterModifyInt(charModifyInt);
-                break;
-            case DebugLogNodeData debugLog:
-                Debug.Log(debugLog.MessageText);
-                GoToNextNode(debugLog.Guid);
-                break;
-            case DebugWarningNodeData debugWarn:
-                Debug.LogWarning(debugWarn.MessageText);
-                GoToNextNode(debugWarn.Guid);
-                break;
-            case DebugErrorNodeData debugErr:
-                Debug.LogError(debugErr.MessageText);
-                GoToNextNode(debugErr.Guid);
-                break;
-            case SpeechRandNodeData speechRandNode:
-                ProcessSpeechRandNode(speechRandNode);
-                break;
-            case RandomBranchNodeData randomBranchNode:
-                ProcessRandomBranchNode(randomBranchNode);
-                break;
-            case TimerNodeData timerNode:
-                ProcessTimerNode(timerNode);
-                break;
-            case PauseNodeData pauseNode:
-                ProcessPauseNode(pauseNode);
-                break;
-            case WireNodeData wireNode:
-                GoToNextNode(wireNode.Guid);
-                break;
-            case CharacterButtonPressNodeData characterButtonPressNode:
-                ProcessCharacterButtonPressNode(characterButtonPressNode);
-                break;
-            case ChatSwitchNodeData chatSwitchNode:
-                SwitchChat(chatSwitchNode.TargetChatIndex);
-                GoToNextNode(chatSwitchNode.Guid);
-                break;
-            case ChangeChatIconNodeData changeChatIconNode:
-                ProcessChangeChatIconNode(changeChatIconNode);
-                break;
-            case ChangeChatNameNodeData changeChatNameNode:
-                ProcessChangeChatNameNode(changeChatNameNode);
-                break;
-            default:
-                Debug.LogWarning($"Неизвестный тип узла: {currentNode?.GetType().Name}");
-                currentNode = null;
-                break;
-        }
-    }
-
-    private void ProcessPauseNode(PauseNodeData pauseNode)
-    {
-        StartCoroutine(DelayedGoToNextNode(pauseNode));
-    }
-
-    private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
-    {
-        yield return new WaitForSeconds(pauseNode.DurationSeconds);
-        var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == pauseNode.Guid);
-        if (nextLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            currentNode = null;
-        }
-    }
-
-    private void ProcessCharacterButtonPressNode(CharacterButtonPressNodeData nodeData)
-    {
-        var character = CharacterManager.Instance.GetCharacter(nodeData.CharacterName);
-        if (character == null)
-        {
-            Debug.LogError($"Character '{nodeData.CharacterName}' not found for button press node '{nodeData.Guid}'.");
-            GoToNextNode(nodeData.Guid);
-            return;
-        }
-
-        // Если мы впервые меняем этого персонажа в текущем диалоге, сохраняем исходное состояние
-        if (!_originalButtonPressStates.ContainsKey(nodeData.CharacterName))
-        {
-            _originalButtonPressStates[nodeData.CharacterName] = character.RequireButtonPressForMessages;
-        }
-
-        character.RequireButtonPressForMessages = nodeData.RequireButtonPress;
-        Debug.Log($"Changed RequireButtonPressForMessages for character '{nodeData.CharacterName}' to {nodeData.RequireButtonPress}");
-        GoToNextNode(nodeData.Guid);
-    }
-
-    private void ProcessTimerNode(TimerNodeData timerNode)
-    {
-        var outgoingLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == timerNode.Guid)
-            .ToList();
-
-        var optionLinks = outgoingLinks
-            .Where(link => link.PortName == "Options")
-            .Select(link => GetNodeByGuid(link.TargetNodeGuid))
-            .Where(node => node is OptionNodeData or OptionNodeImageData)
-            .ToList();
-
-        string timeoutTargetGuid = null;
-        var timeoutLink = outgoingLinks.FirstOrDefault(l => l.PortName == "Timeout");
-        if (timeoutLink != null)
-            timeoutTargetGuid = timeoutLink.TargetNodeGuid;
-
-        currentOptions.Clear();
-
-        foreach (var optNode in optionLinks)
-        {
-            string text = "Изображение";
-            string nextGuid = null;
-
-            if (optNode is OptionNodeData optionNode)
-            {
-                text = !string.IsNullOrEmpty(optionNode.ResponseText) ? optionNode.ResponseText : "Неизвестный вариант";
-                var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionNode.Guid);
-                if (nextLink != null)
-                    nextGuid = nextLink.TargetNodeGuid;
-            }
-            else if (optNode is OptionNodeImageData)
-            {
-                text = "Изображение";
-                var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optNode).Guid);
-                if (nextLink != null)
-                    nextGuid = nextLink.TargetNodeGuid;
-            }
-
-            if (nextGuid != null)
-            {
-                currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
-            }
-        }
-
-        if (currentOptions.Count > 0)
-        {
-            string[] options = currentOptions.Select(o => o.Text).ToArray();
-            StartCoroutine(ShowOptionsWithDelay(options));
-        }
-        else
-        {
-            Debug.LogError("No valid options found for TimerNode");
-            if (!string.IsNullOrEmpty(timeoutTargetGuid))
-            {
-                currentNode = GetNodeByGuid(timeoutTargetGuid);
-                ProcessNextNode();
-            }
-            else
-            {
-                currentNode = null;
-            }
-        }
-    }
-
-    private IEnumerator TimerTimeout(float duration, string nextGuid)
-    {
-        yield return new WaitForSeconds(duration);
-        if (isWaitingForInput)
-        {
-            isWaitingForInput = false;
-            currentNode = GetNodeByGuid(nextGuid);
-            ProcessNextNode();
-        }
-    }
-
-    private void ProcessRandomBranchNode(RandomBranchNodeData randomBranchNode)
-    {
-        if (randomBranchNode.Variants.Count == 0)
-        {
-            Debug.LogError($"RandomBranchNode {randomBranchNode.Guid} has no variants");
-            currentNode = null;
-            return;
-        }
-
-        // Взвешенный случайный выбор
-        float totalWeight = 0f;
-        foreach (var variant in randomBranchNode.Variants)
-            totalWeight += variant.WeightPercent;
-
-        string selectedPort = "";
-
-        if (totalWeight <= 0f)
-        {
-            // fallback: первый вариант
-            selectedPort = randomBranchNode.Variants[0].PortName;
-        }
-        else
-        {
-            float pick = (float)random.NextDouble() * totalWeight;
-            float current = 0f;
-
-            foreach (var variant in randomBranchNode.Variants)
-            {
-                current += variant.WeightPercent;
-                if (pick <= current)
-                {
-                    selectedPort = variant.PortName;
-                    break;
-                }
-            }
-        }
-
-        // Находим связь по выбранному порту
-        var outgoingLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == randomBranchNode.Guid && l.PortName == selectedPort)
-            .ToList();
-
-        if (outgoingLinks.Count > 0)
-        {
-            if (outgoingLinks.Count > 1)
-            {
-                Debug.LogWarning($"RandomBranchNode {randomBranchNode.Guid} has multiple connections for port {selectedPort}. Using first.");
-            }
-
-            currentNode = GetNodeByGuid(outgoingLinks.First().TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            Debug.LogWarning($"RandomBranchNode {randomBranchNode.Guid} has no connection for selected port {selectedPort}");
-            currentNode = null;
-        }
-    }
-
-    private void ProcessSpeechRandNode(SpeechRandNodeData speechRandNode)
-    {
-        CharacterData speaker = null;
-        if (!string.IsNullOrEmpty(speechRandNode.SpeakerName))
-            speaker = CharacterManager.Instance?.GetCharacter(speechRandNode.SpeakerName);
-
-        string selectedText = "";
-
-        if (speechRandNode.Variants.Count > 0)
-        {
-            // Взвешенный случайный выбор
-            float totalWeight = 0f;
-            foreach (var v in speechRandNode.Variants)
-                totalWeight += v.WeightPercent;
-
-            if (totalWeight <= 0f)
-                selectedText = speechRandNode.Variants[0].Text;
-            else
-            {
-                float pick = (float)random.NextDouble() * totalWeight;
-                float current = 0f;
-
-                foreach (var v in speechRandNode.Variants)
-                {
-                    current += v.WeightPercent;
-                    if (pick <= current)
-                    {
-                        selectedText = v.Text;
-                        break;
-                    }
-                }
-            }
-        }
-
-        Sprite avatar = null;
-        string senderName = speaker != null ? speaker.FirstName : "Unknown";
-
-        if (speaker != null && speaker.Icon != null)
-            avatar = speaker.Icon;
-
-        chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
-
-        ProcessOptionsAfterSpeechNode(speechRandNode);
-    }
-
-    /// <summary>
-    /// Обрабатывает EntryNodeData
-    /// </summary>
-    /// <param name="entryNode">Данные начального узла</param>
-    private void ProcessEntryNode(EntryNodeData entryNode)
-    {
-        // Находим следующий узел после EntryNode
-        var nextLink = currentDialogue.NodeLinks
-            .FirstOrDefault(l => l.BaseNodeGuid == entryNode.Guid);
-
-        if (nextLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            // Если нет следующего узла, завершаем диалог
-            currentNode = null;
-        }
-    }
-
-    /// <summary>
-    /// Обрабатывает SpeechNodeData
-    /// </summary>
-    /// <param name="speechNode">Данные узла речи</param>
-    private void ProcessSpeechNode(SpeechNodeData speechNode)
-    {
-        CharacterData speaker = GetCharacterByName(speechNode.SpeakerName);
-        if (speaker == null)
-        {
-            Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker. Assign a CharacterData in the graph editor.");
-            return;
-        }
-
-        string messageText = speechNode.DialogueText;
-        Sprite avatar = speaker.Icon;
-        int delayMs = 1000 + CalculateMessageDelay(messageText);
-
-        // Отправляем сообщение через ChatUIController
-        if (currentChatIndex == 0)
-            chatUIController.SendIncomeMessage(messageText, speaker.FirstName, avatar, delayMs);
-        else if (currentChatIndex == 1)
-            novellUIController.Say(messageText, speaker.FirstName);
-
-        Debug.Log($"{messageText} | {currentChatIndex}");
-
-        StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
-    }
-
-    private IEnumerator WaitForMessageDisplayThenProcessOptions(BaseNodeData node, int totalDelayMs)
-    {
-        // Ждем полного отображения сообщения (задержка + дополнительное время для анимации)
-        float waitTime = totalDelayMs / 1000f + 0.2f; // 0.2 секунды буфера на всякий случай
-
-        yield return new WaitForSeconds(waitTime);
-        ProcessOptionsAfterSpeechNode(node);
-    }
-
-    private void ProcessOptionsAfterSpeechNode(BaseNodeData node)
-    {
-        var outgoingLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == node.Guid)
-            .ToList();
-
-        // Проверяем: есть ли исходящие связи к OptionNode?
-        var optionLinks = outgoingLinks.Where(link =>
-        {
-            var target = GetNodeByGuid(link.TargetNodeGuid);
-            return target is OptionNodeData || target is OptionNodeImageData;
-        }).ToList();
-
-        if (optionLinks.Any())
-        {
-            // ОЧИЩАЕМ СТАРЫЕ ОПЦИИ ПЕРЕД ПОКАЗОМ НОВЫХ
-            chatUIController.ClearAllOptions();
-            currentOptions.Clear();
-
-            foreach (var linkToOption in optionLinks)
-            {
-                var optionNode = GetNodeByGuid(linkToOption.TargetNodeGuid);
-                if (optionNode == null) continue;
-
-                string text = "Изображение";
-                string nextGuid = null;
-
-                if (optionNode is OptionNodeData optNode)
-                {
-                    text = !string.IsNullOrEmpty(optNode.ResponseText) ? optNode.ResponseText : "Неизвестный вариант";
-                    var optionNextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optNode.Guid);
-                    if (optionNextLink != null)
-                        nextGuid = optionNextLink.TargetNodeGuid;
-                }
-                else if (optionNode is OptionNodeImageData)
-                {
-                    text = "Изображение";
-                    var optionNextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optionNode).Guid);
-                    if (optionNextLink != null)
-                        nextGuid = optionNextLink.TargetNodeGuid;
-                }
-
-                if (nextGuid != null)
-                {
-                    currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
-                }
-            }
-
-            if (currentOptions.Count > 0)
-            {
-                string[] options = currentOptions.Select(o => o.Text).ToArray();
-                StartCoroutine(ShowOptionsWithDelay(options));
-                return;
-            }
-            else
-            {
-                Debug.LogError("Нет валидных вариантов для отображения!");
-                currentNode = null;
-            }
-            return;
-        }
-
-        // Нет Option — проверяем: есть ли Speech-связи?
-        var speechLinks = outgoingLinks.Where(link =>
-        {
-            var target = GetNodeByGuid(link.TargetNodeGuid);
-            return target is SpeechNodeData || target is SpeechNodeImageData;
-        }).ToList();
-
-        if (speechLinks.Any())
-        {
-            // Цепочка Speech → Speech: запускаем следующее сообщение с задержкой
-            if (speechLinks.Count > 1)
-            {
-                Debug.LogWarning($"SpeechNode {node.Guid} has multiple outgoing Speech links. Will use the first one.");
-            }
-
-            string nextGuid = speechLinks.First().TargetNodeGuid;
-            StartCoroutine(DelayedGoToNextNode(nextGuid));
-            return;
-        }
-
-        // Нет ни Option, ни Speech — линейный переход (к Condition, Modify, End и т.д.)
-        var nextLinearLink = outgoingLinks.FirstOrDefault();
-        if (nextLinearLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLinearLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            currentNode = null;
-        }
-    }
-
-    /// <summary>
-    /// Обрабатывает SpeechNodeImageData
-    /// </summary>
-    /// <param name="speechImageNode">Данные узла изображения речи</param>
-    private void ProcessSpeechImageNode(SpeechNodeImageData speechImageNode)
-    {
-        CharacterData speaker = GetCharacterByName(speechImageNode.SpeakerName);
-        if (speaker == null)
-        {
-            Debug.LogError($"SpeechImageNode '{speechImageNode.Guid}' has no valid speaker...");
-            return;
-        }
-
-        Sprite imageSprite = null;
-        bool spriteLoaded = false;
-
-        // Способ 1: Загрузка через Resources, если указан путь
-        if (!string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
-        {
-            imageSprite = Resources.Load<Sprite>(speechImageNode.ImageSpritePath);
-            if (imageSprite != null)
-            {
-                spriteLoaded = true;
-            }
-            else
-            {
-                Debug.LogWarning($"Failed to load sprite from path: {speechImageNode.ImageSpritePath}");
-            }
-        }
-
-        // Способ 2: Если путь не сработал, пробуем загрузить через GUID
-        if (!spriteLoaded && !string.IsNullOrEmpty(speechImageNode.ImageSpriteGuid))
-        {
-            string assetPath = AssetDatabase.GUIDToAssetPath(speechImageNode.ImageSpriteGuid);
-            if (!string.IsNullOrEmpty(assetPath))
-            {
-                imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-                if (imageSprite != null)
-                {
-                    spriteLoaded = true;
-                }
-                else
-                {
-                    Debug.LogWarning($"Failed to load sprite from GUID path: {assetPath}");
-                }
-            }
-        }
-
-        // Если изображение загружено, отправляем сообщение с изображением
-        if (spriteLoaded && imageSprite != null)
-        {
-            // Используем chatUIController вместо несуществующего chatPanel
-            chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
-        }
-        else
-        {
-            // Если изображение не загружено, отправляем текстовое сообщение с предупреждением
-            string errorMessage = "Изображение не найдено";
-            Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
-            chatUIController.SendIncomeMessage(errorMessage, speaker.FirstName, speaker.Icon);
-        }
-
-        ProcessOptionsAfterSpeechImageNode(speechImageNode);
-    }
-
-    private void ProcessOptionsAfterSpeechImageNode(SpeechNodeImageData speechImageNode)
-    {
-        var outgoingLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == speechImageNode.Guid)
-            .ToList();
-
-        // Проверяем: есть ли исходящие связи к OptionNode?
-        var optionLinks = outgoingLinks.Where(link =>
-        {
-            var target = GetNodeByGuid(link.TargetNodeGuid);
-            return target is OptionNodeData || target is OptionNodeImageData;
-        }).ToList();
-
-        if (optionLinks.Any())
-        {
-            // ОЧИЩАЕМ СТАРЫЕ ОПЦИИ ПЕРЕД ПОКАЗОМ НОВЫХ
-            chatUIController.ClearAllOptions();
-            currentOptions.Clear();
-
-            foreach (var linkToOption in optionLinks)
-            {
-                var optionNode = GetNodeByGuid(linkToOption.TargetNodeGuid);
-                if (optionNode == null) continue;
-
-                string text = "Изображение";
-                string nextGuid = null;
-
-                if (optionNode is OptionNodeData optNode)
-                {
-                    text = !string.IsNullOrEmpty(optNode.ResponseText) ? optNode.ResponseText : "Неизвестный вариант";
-                    var optionNextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optNode.Guid);
-                    if (optionNextLink != null)
-                        nextGuid = optionNextLink.TargetNodeGuid;
-                }
-                else if (optionNode is OptionNodeImageData)
-                {
-                    text = "Изображение";
-                    var optionNextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optionNode).Guid);
-                    if (optionNextLink != null)
-                        nextGuid = optionNextLink.TargetNodeGuid;
-                }
-
-                if (nextGuid != null)
-                {
-                    currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
-                }
-            }
-
-            if (currentOptions.Count > 0)
-            {
-                string[] options = currentOptions.Select(o => o.Text).ToArray();
-                StartCoroutine(ShowOptionsWithDelay(options));
-                return;
-            }
-            else
-            {
-                Debug.LogError("Нет валидных вариантов для отображения!");
-                currentNode = null;
-            }
-            return;
-        }
-
-        // Нет Option — проверяем Speech-связи
-        var speechLinks = outgoingLinks.Where(link =>
-        {
-            var target = GetNodeByGuid(link.TargetNodeGuid);
-            return target is SpeechNodeData || target is SpeechNodeImageData;
-        }).ToList();
-
-        if (speechLinks.Any())
-        {
-            if (speechLinks.Count > 1)
-            {
-                Debug.LogWarning($"SpeechImageNode {speechImageNode.Guid} has multiple outgoing Speech links. Will use the first one.");
-            }
-
-            string nextGuid = speechLinks.First().TargetNodeGuid;
-            StartCoroutine(DelayedGoToNextNode(nextGuid));
-            return;
-        }
-
-        // Линейный переход
-        var nextLinearLink = outgoingLinks.FirstOrDefault();
-        if (nextLinearLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLinearLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            currentNode = null;
-        }
-    }
-
-    /// <summary>
-    /// Обрабатывает OptionNodeData
-    /// </summary>
-    private void ProcessOptionNode(OptionNodeData optionNode)
-    {
-        currentOptions.Clear();
-
-        // Находим все связи от этого узла
-        var optionLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == optionNode.Guid)
-            .ToList();
-
-        foreach (var link in optionLinks)
-        {
-            var targetNode = GetNodeByGuid(link.TargetNodeGuid);
-            if (targetNode is OptionNodeData optionTarget)
-            {
-                currentOptions.Add(new OptionData
-                {
-                    Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ?
-                        optionTarget.ResponseText : "Вариант ответа",
-                    NextNodeGuid = link.TargetNodeGuid
-                });
-            }
-            else if (targetNode is OptionNodeImageData)
-            {
-                currentOptions.Add(new OptionData
-                {
-                    Text = "Изображение",
-                    NextNodeGuid = link.TargetNodeGuid
-                });
-            }
-        }
-
-        // Показываем варианты ответа
-        if (currentOptions.Count > 0)
-        {
-            string[] options = currentOptions.Select(o => o.Text).ToArray();
-            StartCoroutine(ShowOptionsWithDelay(options));
-            _pendingOptionNode = optionNode;
-        }
-        else
-        {
-            Debug.LogWarning($"No options found for OptionNode {optionNode.Guid}");
-            // Пытаемся найти следующий узел
-            var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionNode.Guid);
-            if (nextLink != null)
-            {
-                currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-                ProcessNextNode();
-            }
-            else
-            {
-                currentNode = null;
-            }
-        }
-    }
-
-    /// <summary>
-    /// Обрабатывает OptionNodeImageData
-    /// </summary>
-    /// <param name="optionImageNode">Данные узла изображения вариантов ответа</param>
-    private void ProcessOptionImageNode(OptionNodeImageData optionImageNode)
-    {
-        currentOptions.Clear();
-
-        // Получаем связи от этого узла
-        var optionLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == optionImageNode.Guid)
-            .ToList();
-
-        foreach (var link in optionLinks)
-        {
-            var targetNode = GetNodeByGuid(link.TargetNodeGuid);
-            if (targetNode is OptionNodeData optionTarget)
-            {
-                currentOptions.Add(new OptionData
-                {
-                    Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ?
-                        optionTarget.ResponseText : "Вариант ответа",
-                    NextNodeGuid = link.TargetNodeGuid
-                });
-            }
-            else if (targetNode is OptionNodeImageData)
-            {
-                currentOptions.Add(new OptionData
-                {
-                    Text = "Изображение",
-                    NextNodeGuid = link.TargetNodeGuid
-                });
-            }
-        }
-
-        // Показываем опции
-        if (currentOptions.Count > 0)
-        {
-            string[] options = currentOptions.Select(o => o.Text).ToArray();
-            StartCoroutine(ShowOptionsWithDelay(options));
-            _pendingOptionImageNode = optionImageNode;
-        }
-        else
-        {
-            Debug.LogWarning($"No options found for OptionNodeImage {optionImageNode.Guid}");
-            var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionImageNode.Guid);
-            if (nextLink != null)
-            {
-                currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-                ProcessNextNode();
-            }
-            else
-            {
-                currentNode = null;
-            }
-        }
-    }
-
-    /// <summary>
-    /// Показывает варианты выбора с задержкой
-    /// </summary>
-    /// <param name="options">Массив текстов вариантов выбора</param>
-    private IEnumerator ShowOptionsWithDelay(string[] options)
-    {
-        if (showWaitingAnimation)
-        {
-            // Временно закомментировано, так как методы ShowWaitingIndicator и HideWaitingIndicator отсутствуют в ChatUIController
-            // chatUIController.ShowWaitingIndicator();
-            yield return new WaitForSeconds(optionsDelay);
-            // chatUIController.HideWaitingIndicator();
-        }
-        else
-        {
-            yield return new WaitForSeconds(optionsDelay);
-        }
-
-        // Очищаем старые опции перед показом новых
-        chatUIController.ClearAllOptions();
-        chatUIController.ShowOptions(options);
-        isWaitingForInput = true;
-    }
-
-    /// <summary>
-    /// Обрабатывает IntConditionNodeData
-    /// </summary>
-    /// <param name="intCondition">Данные числового условия</param>
-    private void ProcessIntCondition(IntConditionNodeData intCondition)
-    {
-        // Проверяем условие
-        bool conditionResult = ConditionHandler.EvaluateIntCondition(
-            intCondition, intVariables);
-
-        // Определяем следующий узел в зависимости от результата
-        var nextLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == intCondition.Guid)
-            .ToList();
-
-        // Находим подходящий выход
-        foreach (var link in nextLinks)
-        {
-            if (link.PortName == "True" && conditionResult)
-            {
-                currentNode = GetNodeByGuid(link.TargetNodeGuid);
-                ProcessNextNode();
-                return;
-            }
-            else if (link.PortName == "False" && !conditionResult)
-            {
-                currentNode = GetNodeByGuid(link.TargetNodeGuid);
-                ProcessNextNode();
-                return;
-            }
-        }
-
-        // Если подходящий выход не найден, завершаем диалог
-        Debug.LogWarning($"Не найден подходящий выход для условия IntConditionNode {intCondition.Guid}");
-        currentNode = null;
-    }
-
-    /// <summary>
-    /// Обрабатывает StringConditionNodeData
-    /// </summary>
-    /// <param name="stringCondition">Данные строкового условия</param>
-    private void ProcessStringCondition(StringConditionNodeData stringCondition)
-    {
-        // Проверяем условие
-        bool conditionResult = ConditionHandler.EvaluateStringCondition(
-            stringCondition, stringVariables);
-
-        // Определяем следующий узел в зависимости от результата
-        var nextLinks = currentDialogue.NodeLinks
-            .Where(l => l.BaseNodeGuid == stringCondition.Guid)
-            .ToList();
-
-        // Находим подходящий выход
-        foreach (var link in nextLinks)
-        {
-            if (link.PortName == "True" && conditionResult)
-            {
-                currentNode = GetNodeByGuid(link.TargetNodeGuid);
-                ProcessNextNode();
-                return;
-            }
-            else if (link.PortName == "False" && !conditionResult)
-            {
-                currentNode = GetNodeByGuid(link.TargetNodeGuid);
-                ProcessNextNode();
-                return;
-            }
-        }
-
-        // Если подходящий выход не найден, завершаем диалог
-        Debug.LogWarning($"Не найден подходящий выход для условия StringConditionNode {stringCondition.Guid}");
-        currentNode = null;
-    }
-
-    /// <summary>
-    /// Обрабатывает ModifyIntNodeData
-    /// </summary>
-    /// <param name="modifyNode">Данные модификатора числа</param>
-    private void ProcessModifyIntNode(ModifyIntNodeData modifyNode)
-    {
-        // Проверяем наличие переменной
-        if (!intVariables.ContainsKey(modifyNode.SelectedProperty))
-        {
-            Debug.LogError($"Переменная {modifyNode.SelectedProperty} не найдена в intVariables");
-            currentNode = null;
-            return;
-        }
-
-        // Применяем операцию
-        switch (modifyNode.Operator)
-        {
-            case OperatorType.Set:
-                intVariables[modifyNode.SelectedProperty] = modifyNode.Value;
-                break;
-            case OperatorType.Add:
-                intVariables[modifyNode.SelectedProperty] += modifyNode.Value;
-                break;
-            case OperatorType.Subtract:
-                intVariables[modifyNode.SelectedProperty] -= modifyNode.Value;
-                break;
-            case OperatorType.Multiply:
-                intVariables[modifyNode.SelectedProperty] *= modifyNode.Value;
-                break;
-            case OperatorType.Divide:
-                if (modifyNode.Value != 0)
-                    intVariables[modifyNode.SelectedProperty] /= modifyNode.Value;
-                else
-                    Debug.LogWarning("Деление на ноль в ModifyIntNode");
-                break;
-            case OperatorType.Increment:
-                intVariables[modifyNode.SelectedProperty]++;
-                break;
-            case OperatorType.Decrement:
-                intVariables[modifyNode.SelectedProperty]--;
-                break;
-        }
-
-        // Находим следующий узел
-        var nextLink = currentDialogue.NodeLinks
-            .FirstOrDefault(l => l.BaseNodeGuid == modifyNode.Guid);
-
-        if (nextLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            currentNode = null;
-        }
-    }
-
-    /// <summary>
-    /// Обрабатывает EndNodeData
-    /// </summary>
-    /// <param name="endNode">Данные конечного узла</param>
-    private void ProcessEndNode(EndNodeData endNode)
-    {
-        // Добавляем системное сообщение о завершении диалога
-        chatUIController.SendIncomeMessage("Диалог завершен", "System");
-
-        // Если указан следующий диалог, запускаем его
-        if (!string.IsNullOrEmpty(endNode.NextDialogueName))
-        {
-            DialogueContainer nextDialogue = Resources.Load<DialogueContainer>(endNode.NextDialogueName);
-            if (nextDialogue != null)
-            {
-                StartDialogue(nextDialogue);
-            }
-            else
-            {
-                Debug.LogError($"Диалог {endNode.NextDialogueName} не найден в ресурсах");
-                // Явное завершение текущего диалога при ошибке
-                currentNode = null;
-                endDialogueEvent?.Invoke();
-            }
-        }
-        else
-        {
-            // Завершаем текущий диалог
-            currentNode = null;
-            // ВЫЗОВ СОБЫТИЯ ЗАВЕРШЕНИЯ ДИАЛОГА
-            endDialogueEvent?.Invoke();
-        }
-    }
-
-    /// <summary>
-    /// Обработка выбора опции игроком
-    /// </summary>
-    private void HandleOptionSelection(int index, string optionText)
-    {
-        if (!isWaitingForInput || index < 0 || index >= currentOptions.Count)
-            return;
-
-        isWaitingForInput = false;
-
-        // Отправляем сообщение от игрока с текстом выбранной опции
-        chatUIController.SendUserMessage(optionText);
-
-        // Очищаем опции после выбора
-        chatUIController.ClearAllOptions();
-
-        // Определяем следующий узел на основе выбранной опции
-        string nextNodeGuid = currentOptions[index].NextNodeGuid;
-        currentNode = GetNodeByGuid(nextNodeGuid);
-
-        // Продолжаем обработку диалога
-        ProcessNextNode();
-    }
-
-    private IEnumerator DelayedGoToNextNode(string nextNodeGuid, float delay = -1f)
-    {
-        if (delay < 0f) delay = defaultMessageDelay;
-
-        yield return new WaitForSeconds(delay);
-
-        if (!isWaitingForInput)
-        {
-            currentNode = GetNodeByGuid(nextNodeGuid);
-            ProcessNextNode();
-        }
-    }
-
-    /// <summary>
-    /// === ИСПРАВЛЕНО: ПОЛУЧАЕТ УЗЕЛ ПО ЕГО GUID ЧЕРЕЗ КЭШ ===
-    /// </summary>
-    /// <param name="guid">GUID узла</param>
-    /// <returns>BaseNodeData или null</returns>
-    private object GetNodeByGuid(string guid)
-    {
-        if (string.IsNullOrEmpty(guid))
+        public DialogueContainer Container;
+        public object CurrentNode;
+        public List<object> VisitedNodes;
+        public Dictionary<string, int> IntVariables;
+        public Dictionary<string, string> StringVariables;
+        public Dictionary<string, object> NodeCache;
+        public string ReturnPortName;
+
+        public DialogueContext(DialogueContainer container)
+        {
+            Container = container;
+            VisitedNodes = new List<object>();
+            IntVariables = new Dictionary<string, int>();
+            StringVariables = new Dictionary<string, string>();
+            NodeCache = new Dictionary<string, object>();
+        }
+
+        public void BuildNodeCache()
+        {
+            NodeCache.Clear();
+
+            if (Container.EntryNodeData != null && !string.IsNullOrEmpty(Container.EntryNodeData.Guid))
+                NodeCache[Container.EntryNodeData.Guid] = Container.EntryNodeData;
+
+            foreach (var node in Container.SpeechNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.SpeechNodeImageDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.OptionNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.OptionNodeImageDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.IntConditionNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.StringConditionNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.ModifyIntNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.EndNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.EventNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.CharacterIntConditionNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.CharacterModifyIntNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.DebugLogNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.DebugWarningNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.DebugErrorNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.SpeechRandNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.RandomBranchNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.NoteNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.TimerNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.PauseNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.WireNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.CharacterButtonPressNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.ChatSwitchNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.ChangeChatIconNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.ChangeChatNameNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.SubDialogueNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+        }
+
+        public object GetNodeByGuid(string guid)
+        {
+            if (string.IsNullOrEmpty(guid)) return null;
+            if (NodeCache.TryGetValue(guid, out var node)) return node;
             return null;
-
-        // === ИСПОЛЬЗУЕМ КЭШ ДЛЯ БЫСТРОГО ПОИСКА ===
-        if (nodeCache.TryGetValue(guid, out var node))
-        {
-            return node;
         }
-
-        // Если узел не найден в кэше (что не должно происходить при корректной инициализации)
-        Debug.LogWarning($"Node with GUID '{guid}' not found in cache. This indicates a potential issue with cache initialization.");
-
-        // Резервный поиск (на случай, если кэш не был заполнен или узел был добавлен динамически)
-        if (currentDialogue.EntryNodeData?.Guid == guid)
-            return currentDialogue.EntryNodeData;
-
-        return null;
-    }
-
-    private void GoToNextNode(string currentGuid)
-    {
-        var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == currentGuid);
-        if (nextLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else
-        {
-            currentNode = null;
-        }
-    }
-
-    /// <summary>
-    /// Сбрасывает текущий диалог
-    /// </summary>
-    public void ResetDialogue()
-    {
-        // Восстанавливаем исходные состояния персонажей
-        RestoreOriginalCharacterStates();
-
-        currentDialogue = null;
-        currentNode = null;
-        visitedNodes.Clear();
-
-        ResetVariables();
-        currentOptions.Clear();
-        isWaitingForInput = false;
-
-        // === ДОБАВЛЕНО: ОЧИСТКА КЭША ===
-        nodeCache.Clear();
-
-        // ВЫЗОВ СОБЫТИЯ ЗАВЕРШЕНИЯ ДИАЛОГА ПРИ СБРОСЕ
-        endDialogueEvent?.Invoke();
-
-        // Очищаем сообщения в UI
-        if (chatUIController != null)
-        {
-            chatUIController.ClearAllMessages();
-        }
-    }
-
-    private void RestoreOriginalCharacterStates()
-    {
-        foreach (var kvp in _originalButtonPressStates)
-        {
-            var character = CharacterManager.Instance.GetCharacter(kvp.Key);
-            if (character != null)
-            {
-                character.RequireButtonPressForMessages = kvp.Value;
-            }
-        }
-
-        // Очищаем кэш после восстановления
-        _originalButtonPressStates.Clear();
-    }
-
-    /// <summary>
-    /// Получает персонажа по имени из Resources/Characters
-    /// </summary>
-    private CharacterData GetCharacterByName(string characterName)
-    {
-        if (string.IsNullOrEmpty(characterName))
-            return null;
-
-        // Ищем в кэше CharacterManager
-        var character = CharacterManager.Instance?.GetCharacter(characterName);
-        if (character != null)
-            return character;
-
-        // Fallback: загрузка напрямую из Resources
-        character = Resources.Load<CharacterData>($"Characters/{characterName}");
-        if (character == null)
-            Debug.LogError($"Character '{characterName}' not found in Resources/Characters");
-
-        return character;
-    }
-
-    private void ProcessCharacterIntCondition(CharacterIntConditionNodeData condition)
-    {
-        var character = CharacterManager.Instance.GetCharacter(condition.CharacterName);
-        if (character == null)
-        {
-            Debug.LogError($"Character '{condition.CharacterName}' not found for condition node.");
-            currentNode = null;
-            return;
-        }
-
-        if (!character.TryGetVariable(condition.SelectedVariable, out var variable))
-        {
-            Debug.LogError($"Variable '{condition.SelectedVariable}' not found on character '{condition.CharacterName}'.");
-            currentNode = null;
-            return;
-        }
-
-        bool result = false;
-
-        switch (condition.Comparison)
-        {
-            case ComparisonType.Equal: result = variable.Value == condition.CompareValue; break;
-            case ComparisonType.NotEqual: result = variable.Value != condition.CompareValue; break;
-            case ComparisonType.Greater: result = variable.Value > condition.CompareValue; break;
-            case ComparisonType.Less: result = variable.Value < condition.CompareValue; break;
-            case ComparisonType.GreaterOrEqual: result = variable.Value >= condition.CompareValue; break;
-            case ComparisonType.LessOrEqual: result = variable.Value <= condition.CompareValue; break;
-            default: result = false; break;
-        }
-
-        var nextLinks = currentDialogue.NodeLinks.Where(l => l.BaseNodeGuid == condition.Guid).ToList();
-
-        foreach (var link in nextLinks)
-        {
-            if ((link.PortName == "True" && result) || (link.PortName == "False" && !result))
-            {
-                currentNode = GetNodeByGuid(link.TargetNodeGuid);
-                ProcessNextNode();
-                return;
-            }
-        }
-
-        Debug.LogWarning($"No matching output port for CharacterIntConditionNode {condition.Guid}");
-        currentNode = null;
-    }
-
-    private void ProcessCharacterModifyInt(CharacterModifyIntNodeData modify)
-    {
-        var character = CharacterManager.Instance.GetCharacter(modify.CharacterName);
-        if (character == null)
-        {
-            Debug.LogError($"Character '{modify.CharacterName}' not found for modify node.");
-            currentNode = null;
-            return;
-        }
-
-        if (!character.TryGetVariable(modify.SelectedVariable, out var variable))
-        {
-            Debug.LogError($"Variable '{modify.SelectedVariable}' not found on character '{modify.CharacterName}'.");
-            currentNode = null;
-            return;
-        }
-
-        switch (modify.Operator)
-        {
-            case OperatorType.Set: variable.Value = modify.Value; break;
-            case OperatorType.Add: variable.Value += modify.Value; break;
-            case OperatorType.Subtract: variable.Value -= modify.Value; break;
-            case OperatorType.Multiply: variable.Value *= modify.Value; break;
-            case OperatorType.Divide:
-                if (modify.Value != 0) variable.Value /= modify.Value;
-                else Debug.LogWarning("Division by zero in CharacterModifyIntNode");
-                break;
-            case OperatorType.Increment: variable.Value++; break;
-            case OperatorType.Decrement: variable.Value--; break;
-        }
-
-        var nextLink = currentDialogue.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modify.Guid);
-        if (nextLink != null)
-        {
-            currentNode = GetNodeByGuid(nextLink.TargetNodeGuid);
-            ProcessNextNode();
-        }
-        else currentNode = null;
     }
 }
 
 
-//==== File 42 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
+//==== File 42 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
+namespace DialogueSystem
+{
+    /// <summary>
+    /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов
+    /// Интегрирован с ChatUIController и CharacterManager
+    /// </summary>
+    public class DialogueManager : MonoBehaviour
+    {
+        [Header("Основные настройки")]
+        [SerializeField] private DialogueContainer currentDialogue;
+        [SerializeField] private UIManager uiManager;
+
+        [Header("ChatUIController")]
+        [SerializeField] private ChatUIController chatUIController;
+        [SerializeField] private NovellUiController novellUIController;
+
+        [Header("Дополнительные настройки")]
+        [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
+        [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
+        [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f;
+        [SerializeField] private bool showWaitingAnimation = true;
+        [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
+
+        [Header("События")]
+        [SerializeField] private UnityEvent startDialogueEvent;
+        [SerializeField] private UnityEvent endDialogueEvent;
+
+        // === СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ ===
+        private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
+        private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
+
+        private bool isWaitingForInput = false;
+        private int currentChatIndex = 0;
+        private readonly Random random = new Random();
+        private List<OptionData> currentOptions = new List<OptionData>();
+        private OptionNodeData _pendingOptionNode;
+        private OptionNodeImageData _pendingOptionImageNode;
+        private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
+
+        [Serializable]
+        private class OptionData
+        {
+            public string Text;
+            public string NextNodeGuid;
+        }
+
+        [Serializable]
+        public class ChatConfiguration
+        {
+            public ChatHandler chatHandler;
+        }
+
+        private void Awake()
+        {
+            if (CharacterManager.Instance == null)
+            {
+                GameObject managerObject = GameObject.Find("CharacterManager");
+                if (managerObject == null)
+                {
+                    managerObject = new GameObject("CharacterManager");
+                    managerObject.AddComponent<CharacterManager>();
+                }
+                else
+                {
+                    managerObject.AddComponent<CharacterManager>();
+                }
+                DontDestroyOnLoad(managerObject);
+            }
+        }
+
+        private void Start()
+        {
+            if (chatUIController == null)
+            {
+                Debug.LogError("ChatUIController не назначен в инспекторе!");
+                return;
+            }
+
+            chatUIController.OnOptionSelected += HandleOptionSelection;
+
+            if (chatConfigurations.Count == 0)
+            {
+                Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
+            }
+
+            if (currentDialogue != null)
+            {
+                StartDialogue(currentDialogue);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (chatUIController != null)
+            {
+                chatUIController.OnOptionSelected -= HandleOptionSelection;
+            }
+
+            RestoreOriginalCharacterStates();
+
+            if (CurrentContext?.CurrentNode != null)
+            {
+                endDialogueEvent?.Invoke();
+            }
+        }
+
+        public void StartDialogue(DialogueContainer dialogueContainer)
+        {
+            var context = new DialogueContext(dialogueContainer);
+
+            foreach (var prop in dialogueContainer.IntExposedProperties)
+                context.IntVariables[prop.PropertyName] = prop.IntValue;
+            foreach (var prop in dialogueContainer.StringExposedProperties)
+                context.StringVariables[prop.PropertyName] = prop.StringValue;
+
+            context.BuildNodeCache();
+            context.CurrentNode = dialogueContainer.EntryNodeData;
+
+            dialogueStack.Push(context);
+
+            // === ИСПРАВЛЕНИЕ: Метод теперь существует в классе ===
+            SaveOriginalCharacterStates();
+
+            startDialogueEvent?.Invoke();
+            chatUIController.ClearAllMessages();
+
+            ProcessNextNode();
+        }
+
+        private void ProcessNextNode()
+        {
+            var context = CurrentContext;
+            if (context == null || context.CurrentNode == null || isWaitingForInput)
+                return;
+
+            if (!context.VisitedNodes.Contains(context.CurrentNode))
+                context.VisitedNodes.Add(context.CurrentNode);
+
+            switch (context.CurrentNode)
+            {
+                case EntryNodeData entryNode:
+                    ProcessEntryNode(entryNode);
+                    break;
+                case SpeechNodeData speechNode:
+                    ProcessSpeechNode(speechNode);
+                    break;
+                case SpeechNodeImageData speechImageNode:
+                    ProcessSpeechImageNode(speechImageNode);
+                    break;
+                case IntConditionNodeData intCondition:
+                    ProcessIntCondition(intCondition);
+                    break;
+                case StringConditionNodeData stringCondition:
+                    ProcessStringCondition(stringCondition);
+                    break;
+                case ModifyIntNodeData modifyNode:
+                    ProcessModifyIntNode(modifyNode);
+                    break;
+                case EndNodeData endNode:
+                    ProcessEndNode(endNode);
+                    break;
+                case OptionNodeData optionNode:
+                    ProcessOptionNode(optionNode);
+                    break;
+                case OptionNodeImageData optionImageNode:
+                    ProcessOptionImageNode(optionImageNode);
+                    break;
+                case EventNodeData eventNode:
+                    eventNode.Event.Invoke();
+                    var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == eventNode.Guid);
+                    if (nextLink != null)
+                    {
+                        context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                        ProcessNextNode();
+                    }
+                    else
+                        context.CurrentNode = null;
+                    break;
+                case CharacterIntConditionNodeData charIntCondition:
+                    ProcessCharacterIntCondition(charIntCondition);
+                    break;
+                case CharacterModifyIntNodeData charModifyInt:
+                    ProcessCharacterModifyInt(charModifyInt);
+                    break;
+                case DebugLogNodeData debugLog:
+                    Debug.Log(debugLog.MessageText);
+                    GoToNextNode(debugLog.Guid);
+                    break;
+                case DebugWarningNodeData debugWarn:
+                    Debug.LogWarning(debugWarn.MessageText);
+                    GoToNextNode(debugWarn.Guid);
+                    break;
+                case DebugErrorNodeData debugErr:
+                    Debug.LogError(debugErr.MessageText);
+                    GoToNextNode(debugErr.Guid);
+                    break;
+                case SpeechRandNodeData speechRandNode:
+                    ProcessSpeechRandNode(speechRandNode);
+                    break;
+                case RandomBranchNodeData randomBranchNode:
+                    ProcessRandomBranchNode(randomBranchNode);
+                    break;
+                case TimerNodeData timerNode:
+                    ProcessTimerNode(timerNode);
+                    break;
+                case PauseNodeData pauseNode:
+                    ProcessPauseNode(pauseNode);
+                    break;
+                case WireNodeData wireNode:
+                    GoToNextNode(wireNode.Guid);
+                    break;
+                case CharacterButtonPressNodeData characterButtonPressNode:
+                    ProcessCharacterButtonPressNode(characterButtonPressNode);
+                    break;
+                case ChatSwitchNodeData chatSwitchNode:
+                    SwitchChat(chatSwitchNode.TargetChatIndex);
+                    GoToNextNode(chatSwitchNode.Guid);
+                    break;
+                case ChangeChatIconNodeData changeChatIconNode:
+                    ProcessChangeChatIconNode(changeChatIconNode);
+                    break;
+                case ChangeChatNameNodeData changeChatNameNode:
+                    ProcessChangeChatNameNode(changeChatNameNode);
+                    break;
+                case SubDialogueNodeData subDialogueNode:
+                    ProcessSubDialogueNode(subDialogueNode);
+                    break;
+                default:
+                    Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
+                    context.CurrentNode = null;
+                    break;
+            }
+        }
+
+        private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
+        {
+            DialogueContainer subDialogue = null;
+
+            if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
+            {
+                subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+            }
+
+            if (subDialogue == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
+            {
+                subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+            }
+
+            if (subDialogue == null)
+            {
+                Debug.LogError($"SubDialogueNode: Не удалось загрузить диалог по GUID {nodeData.SubDialogueGuid} или пути {nodeData.SubDialoguePath}");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            var subContext = new DialogueContext(subDialogue);
+
+            foreach (var prop in subDialogue.IntExposedProperties)
+                subContext.IntVariables[prop.PropertyName] = prop.IntValue;
+            foreach (var prop in subDialogue.StringExposedProperties)
+                subContext.StringVariables[prop.PropertyName] = prop.StringValue;
+
+            subContext.BuildNodeCache();
+            subContext.CurrentNode = subDialogue.EntryNodeData;
+
+            dialogueStack.Push(subContext);
+
+            Debug.Log($"[SubDialogue] Запуск поддиалога: {subDialogue.name}");
+
+            ProcessNextNode();
+        }
+
+        private void ProcessPauseNode(PauseNodeData pauseNode)
+        {
+            StartCoroutine(DelayedGoToNextNode(pauseNode));
+        }
+
+        private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
+        {
+            yield return new WaitForSeconds(pauseNode.DurationSeconds);
+            var context = CurrentContext;
+            if (context != null)
+            {
+                var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == pauseNode.Guid);
+                if (nextLink != null)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                    ProcessNextNode();
+                }
+                else
+                    context.CurrentNode = null;
+            }
+        }
+
+        private void ProcessCharacterButtonPressNode(CharacterButtonPressNodeData nodeData)
+        {
+            var character = CharacterManager.Instance.GetCharacter(nodeData.CharacterName);
+            if (character == null)
+            {
+                Debug.LogError($"Character '{nodeData.CharacterName}' not found");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+            if (!_originalButtonPressStates.ContainsKey(nodeData.CharacterName))
+                _originalButtonPressStates[nodeData.CharacterName] = character.RequireButtonPressForMessages;
+            character.RequireButtonPressForMessages = nodeData.RequireButtonPress;
+            GoToNextNode(nodeData.Guid);
+        }
+
+        private void ProcessTimerNode(TimerNodeData timerNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == timerNode.Guid).ToList();
+            var optionLinks = outgoingLinks.Where(link => link.PortName == "Options")
+                .Select(link => context.GetNodeByGuid(link.TargetNodeGuid))
+                .Where(node => node is OptionNodeData or OptionNodeImageData).ToList();
+
+            string timeoutTargetGuid = null;
+            var timeoutLink = outgoingLinks.FirstOrDefault(l => l.PortName == "Timeout");
+            if (timeoutLink != null)
+                timeoutTargetGuid = timeoutLink.TargetNodeGuid;
+
+            currentOptions.Clear();
+            foreach (var optNode in optionLinks)
+            {
+                string text = "Изображение";
+                string nextGuid = null;
+                if (optNode is OptionNodeData optionNode)
+                {
+                    text = !string.IsNullOrEmpty(optionNode.ResponseText) ? optionNode.ResponseText : "Неизвестный вариант";
+                    var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionNode.Guid);
+                    if (nextLink != null) nextGuid = nextLink.TargetNodeGuid;
+                }
+                else if (optNode is OptionNodeImageData)
+                {
+                    var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optNode).Guid);
+                    if (nextLink != null) nextGuid = nextLink.TargetNodeGuid;
+                }
+                if (nextGuid != null)
+                    currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
+            }
+
+            if (currentOptions.Count > 0)
+            {
+                string[] options = currentOptions.Select(o => o.Text).ToArray();
+                StartCoroutine(ShowOptionsWithDelay(options));
+            }
+            else
+            {
+                Debug.LogError("No valid options found for TimerNode");
+                if (!string.IsNullOrEmpty(timeoutTargetGuid))
+                {
+                    context.CurrentNode = context.GetNodeByGuid(timeoutTargetGuid);
+                    ProcessNextNode();
+                }
+                else
+                    context.CurrentNode = null;
+            }
+        }
+
+        private void ProcessRandomBranchNode(RandomBranchNodeData randomBranchNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (randomBranchNode.Variants.Count == 0)
+            {
+                Debug.LogError($"RandomBranchNode {randomBranchNode.Guid} has no variants");
+                context.CurrentNode = null;
+                return;
+            }
+
+            float totalWeight = randomBranchNode.Variants.Sum(v => v.WeightPercent);
+            string selectedPort = "";
+
+            if (totalWeight <= 0f)
+                selectedPort = randomBranchNode.Variants[0].PortName;
+            else
+            {
+                float pick = (float)random.NextDouble() * totalWeight;
+                float current = 0f;
+                foreach (var variant in randomBranchNode.Variants)
+                {
+                    current += variant.WeightPercent;
+                    if (pick <= current)
+                    {
+                        selectedPort = variant.PortName;
+                        break;
+                    }
+                }
+            }
+
+            var outgoingLinks = context.Container.NodeLinks
+                .Where(l => l.BaseNodeGuid == randomBranchNode.Guid && l.PortName == selectedPort).ToList();
+
+            if (outgoingLinks.Count > 0)
+            {
+                context.CurrentNode = context.GetNodeByGuid(outgoingLinks.First().TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+            {
+                Debug.LogWarning($"RandomBranchNode has no connection for port {selectedPort}");
+                context.CurrentNode = null;
+            }
+        }
+
+        private void ProcessSpeechRandNode(SpeechRandNodeData speechRandNode)
+        {
+            CharacterData speaker = null;
+            if (!string.IsNullOrEmpty(speechRandNode.SpeakerName))
+                speaker = CharacterManager.Instance?.GetCharacter(speechRandNode.SpeakerName);
+
+            string selectedText = "";
+            if (speechRandNode.Variants.Count > 0)
+            {
+                float totalWeight = speechRandNode.Variants.Sum(v => v.WeightPercent);
+                if (totalWeight <= 0f)
+                    selectedText = speechRandNode.Variants[0].Text;
+                else
+                {
+                    float pick = (float)random.NextDouble() * totalWeight;
+                    float current = 0f;
+                    foreach (var v in speechRandNode.Variants)
+                    {
+                        current += v.WeightPercent;
+                        if (pick <= current)
+                        {
+                            selectedText = v.Text;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            Sprite avatar = speaker?.Icon;
+            string senderName = speaker?.FirstName ?? "Unknown";
+            chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
+            ProcessOptionsAfterSpeechNode(speechRandNode);
+        }
+
+        private void ProcessEntryNode(EntryNodeData entryNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == entryNode.Guid);
+            if (nextLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        private void ProcessSpeechNode(SpeechNodeData speechNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            CharacterData speaker = GetCharacterByName(speechNode.SpeakerName);
+            if (speaker == null)
+            {
+                Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker");
+                return;
+            }
+
+            string messageText = speechNode.DialogueText;
+            int delayMs = 1000 + CalculateMessageDelay(messageText);
+
+            if (currentChatIndex == 0)
+                chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
+            else if (currentChatIndex == 1)
+                novellUIController.Say(messageText, speaker.FirstName);
+
+            StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
+        }
+
+        private IEnumerator WaitForMessageDisplayThenProcessOptions(BaseNodeData node, int totalDelayMs)
+        {
+            float waitTime = totalDelayMs / 1000f + 0.2f;
+            yield return new WaitForSeconds(waitTime);
+            ProcessOptionsAfterSpeechNode(node);
+        }
+
+        private void ProcessOptionsAfterSpeechNode(BaseNodeData node)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == node.Guid).ToList();
+            var optionLinks = outgoingLinks.Where(link =>
+            {
+                var target = context.GetNodeByGuid(link.TargetNodeGuid);
+                return target is OptionNodeData || target is OptionNodeImageData;
+            }).ToList();
+
+            if (optionLinks.Any())
+            {
+                chatUIController.ClearAllOptions();
+                currentOptions.Clear();
+                foreach (var linkToOption in optionLinks)
+                {
+                    var optionNode = context.GetNodeByGuid(linkToOption.TargetNodeGuid);
+                    if (optionNode == null) continue;
+                    string text = "Изображение";
+                    string nextGuid = null;
+                    if (optionNode is OptionNodeData optNode)
+                    {
+                        text = !string.IsNullOrEmpty(optNode.ResponseText) ? optNode.ResponseText : "Неизвестный вариант";
+                        var optionNextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optNode.Guid);
+                        if (optionNextLink != null) nextGuid = optionNextLink.TargetNodeGuid;
+                    }
+                    else if (optionNode is OptionNodeImageData)
+                    {
+                        var optionNextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optionNode).Guid);
+                        if (optionNextLink != null) nextGuid = optionNextLink.TargetNodeGuid;
+                    }
+                    if (nextGuid != null)
+                        currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
+                }
+
+                if (currentOptions.Count > 0)
+                {
+                    string[] options = currentOptions.Select(o => o.Text).ToArray();
+                    StartCoroutine(ShowOptionsWithDelay(options));
+                    return;
+                }
+                else
+                {
+                    Debug.LogError("Нет валидных вариантов!");
+                    context.CurrentNode = null;
+                    return;
+                }
+            }
+
+            var speechLinks = outgoingLinks.Where(link =>
+            {
+                var target = context.GetNodeByGuid(link.TargetNodeGuid);
+                return target is SpeechNodeData || target is SpeechNodeImageData;
+            }).ToList();
+
+            if (speechLinks.Any())
+            {
+                string nextGuid = speechLinks.First().TargetNodeGuid;
+                StartCoroutine(DelayedGoToNextNode(nextGuid));
+                return;
+            }
+
+            var nextLinearLink = outgoingLinks.FirstOrDefault();
+            if (nextLinearLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLinearLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        private void ProcessSpeechImageNode(SpeechNodeImageData speechImageNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            CharacterData speaker = GetCharacterByName(speechImageNode.SpeakerName);
+            if (speaker == null)
+            {
+                Debug.LogError($"SpeechImageNode '{speechImageNode.Guid}' has no valid speaker");
+                return;
+            }
+
+            Sprite imageSprite = null;
+            if (!string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
+                imageSprite = Resources.Load<Sprite>(speechImageNode.ImageSpritePath);
+
+            if (imageSprite != null)
+                chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
+            else
+            {
+                Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
+                chatUIController.SendIncomeMessage("Изображение не найдено", speaker.FirstName, speaker.Icon);
+            }
+
+            ProcessOptionsAfterSpeechImageNode(speechImageNode);
+        }
+
+        private void ProcessOptionsAfterSpeechImageNode(SpeechNodeImageData speechImageNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == speechImageNode.Guid).ToList();
+            var optionLinks = outgoingLinks.Where(link =>
+            {
+                var target = context.GetNodeByGuid(link.TargetNodeGuid);
+                return target is OptionNodeData || target is OptionNodeImageData;
+            }).ToList();
+
+            if (optionLinks.Any())
+            {
+                chatUIController.ClearAllOptions();
+                currentOptions.Clear();
+                foreach (var linkToOption in optionLinks)
+                {
+                    var optionNode = context.GetNodeByGuid(linkToOption.TargetNodeGuid);
+                    if (optionNode == null) continue;
+                    string text = "Изображение";
+                    string nextGuid = null;
+                    if (optionNode is OptionNodeData optNode)
+                    {
+                        text = !string.IsNullOrEmpty(optNode.ResponseText) ? optNode.ResponseText : "Неизвестный вариант";
+                        var optionNextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optNode.Guid);
+                        if (optionNextLink != null) nextGuid = optionNextLink.TargetNodeGuid;
+                    }
+                    else if (optionNode is OptionNodeImageData)
+                    {
+                        var optionNextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optionNode).Guid);
+                        if (optionNextLink != null) nextGuid = optionNextLink.TargetNodeGuid;
+                    }
+                    if (nextGuid != null)
+                        currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
+                }
+
+                if (currentOptions.Count > 0)
+                {
+                    string[] options = currentOptions.Select(o => o.Text).ToArray();
+                    StartCoroutine(ShowOptionsWithDelay(options));
+                    return;
+                }
+                else
+                {
+                    Debug.LogError("Нет валидных вариантов!");
+                    context.CurrentNode = null;
+                    return;
+                }
+            }
+
+            var speechLinks = outgoingLinks.Where(link =>
+            {
+                var target = context.GetNodeByGuid(link.TargetNodeGuid);
+                return target is SpeechNodeData || target is SpeechNodeImageData;
+            }).ToList();
+
+            if (speechLinks.Any())
+            {
+                string nextGuid = speechLinks.First().TargetNodeGuid;
+                StartCoroutine(DelayedGoToNextNode(nextGuid));
+                return;
+            }
+
+            var nextLinearLink = outgoingLinks.FirstOrDefault();
+            if (nextLinearLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLinearLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        private void ProcessOptionNode(OptionNodeData optionNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            currentOptions.Clear();
+            var optionLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == optionNode.Guid).ToList();
+
+            foreach (var link in optionLinks)
+            {
+                var targetNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                if (targetNode is OptionNodeData optionTarget)
+                {
+                    currentOptions.Add(new OptionData
+                    {
+                        Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ? optionTarget.ResponseText : "Вариант ответа",
+                        NextNodeGuid = link.TargetNodeGuid
+                    });
+                }
+                else if (targetNode is OptionNodeImageData)
+                {
+                    currentOptions.Add(new OptionData { Text = "Изображение", NextNodeGuid = link.TargetNodeGuid });
+                }
+            }
+
+            if (currentOptions.Count > 0)
+            {
+                string[] options = currentOptions.Select(o => o.Text).ToArray();
+                StartCoroutine(ShowOptionsWithDelay(options));
+                _pendingOptionNode = optionNode;
+            }
+            else
+            {
+                Debug.LogWarning($"No options found for OptionNode {optionNode.Guid}");
+                var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionNode.Guid);
+                if (nextLink != null)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                    ProcessNextNode();
+                }
+                else
+                    context.CurrentNode = null;
+            }
+        }
+
+        private void ProcessOptionImageNode(OptionNodeImageData optionImageNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            currentOptions.Clear();
+            var optionLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == optionImageNode.Guid).ToList();
+
+            foreach (var link in optionLinks)
+            {
+                var targetNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                if (targetNode is OptionNodeData optionTarget)
+                {
+                    currentOptions.Add(new OptionData
+                    {
+                        Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ? optionTarget.ResponseText : "Вариант ответа",
+                        NextNodeGuid = link.TargetNodeGuid
+                    });
+                }
+                else if (targetNode is OptionNodeImageData)
+                {
+                    currentOptions.Add(new OptionData { Text = "Изображение", NextNodeGuid = link.TargetNodeGuid });
+                }
+            }
+
+            if (currentOptions.Count > 0)
+            {
+                string[] options = currentOptions.Select(o => o.Text).ToArray();
+                StartCoroutine(ShowOptionsWithDelay(options));
+                _pendingOptionImageNode = optionImageNode;
+            }
+            else
+            {
+                Debug.LogWarning($"No options found for OptionNodeImage {optionImageNode.Guid}");
+                var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionImageNode.Guid);
+                if (nextLink != null)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                    ProcessNextNode();
+                }
+                else
+                    context.CurrentNode = null;
+            }
+        }
+
+        private IEnumerator ShowOptionsWithDelay(string[] options)
+        {
+            if (showWaitingAnimation)
+                yield return new WaitForSeconds(optionsDelay);
+            else
+                yield return new WaitForSeconds(optionsDelay);
+
+            chatUIController.ClearAllOptions();
+            chatUIController.ShowOptions(options);
+            isWaitingForInput = true;
+        }
+
+        private void ProcessIntCondition(IntConditionNodeData intCondition)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            bool conditionResult = ConditionHandler.EvaluateIntCondition(intCondition, context.IntVariables);
+            var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == intCondition.Guid).ToList();
+
+            foreach (var link in nextLinks)
+            {
+                if (link.PortName == "True" && conditionResult)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode();
+                    return;
+                }
+                else if (link.PortName == "False" && !conditionResult)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode();
+                    return;
+                }
+            }
+
+            Debug.LogWarning($"Не найден подходящий выход для условия IntConditionNode {intCondition.Guid}");
+            context.CurrentNode = null;
+        }
+
+        private void ProcessStringCondition(StringConditionNodeData stringCondition)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            bool conditionResult = ConditionHandler.EvaluateStringCondition(stringCondition, context.StringVariables);
+            var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == stringCondition.Guid).ToList();
+
+            foreach (var link in nextLinks)
+            {
+                if (link.PortName == "True" && conditionResult)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode();
+                    return;
+                }
+                else if (link.PortName == "False" && !conditionResult)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode();
+                    return;
+                }
+            }
+
+            Debug.LogWarning($"Не найден подходящий выход для условия StringConditionNode {stringCondition.Guid}");
+            context.CurrentNode = null;
+        }
+
+        private void ProcessModifyIntNode(ModifyIntNodeData modifyNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!context.IntVariables.ContainsKey(modifyNode.SelectedProperty))
+            {
+                Debug.LogError($"Переменная {modifyNode.SelectedProperty} не найдена");
+                context.CurrentNode = null;
+                return;
+            }
+
+            switch (modifyNode.Operator)
+            {
+                case OperatorType.Set:
+                    context.IntVariables[modifyNode.SelectedProperty] = modifyNode.Value;
+                    break;
+                case OperatorType.Add:
+                    context.IntVariables[modifyNode.SelectedProperty] += modifyNode.Value;
+                    break;
+                case OperatorType.Subtract:
+                    context.IntVariables[modifyNode.SelectedProperty] -= modifyNode.Value;
+                    break;
+                case OperatorType.Multiply:
+                    context.IntVariables[modifyNode.SelectedProperty] *= modifyNode.Value;
+                    break;
+                case OperatorType.Divide:
+                    if (modifyNode.Value != 0)
+                        context.IntVariables[modifyNode.SelectedProperty] /= modifyNode.Value;
+                    else
+                        Debug.LogWarning("Деление на ноль в ModifyIntNode");
+                    break;
+                case OperatorType.Increment:
+                    context.IntVariables[modifyNode.SelectedProperty]++;
+                    break;
+                case OperatorType.Decrement:
+                    context.IntVariables[modifyNode.SelectedProperty]--;
+                    break;
+            }
+
+            var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modifyNode.Guid);
+            if (nextLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        private void ProcessEndNode(EndNodeData endNode)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (dialogueStack.Count > 1)
+            {
+                Debug.Log($"[SubDialogue] Завершение поддиалога: {context.Container.name} (End: {endNode.DialogueEndName})");
+
+                string returnPortName = !string.IsNullOrEmpty(endNode.DialogueEndName)
+                    ? endNode.DialogueEndName
+                    : endNode.Guid;
+
+                dialogueStack.Pop();
+
+                var parentContext = CurrentContext;
+                if (parentContext != null && parentContext.CurrentNode is SubDialogueNodeData subNode)
+                {
+                    var nextLink = parentContext.Container.NodeLinks
+                        .FirstOrDefault(l => l.BaseNodeGuid == subNode.Guid && l.PortName == returnPortName);
+
+                    if (nextLink != null)
+                    {
+                        Debug.Log($"[SubDialogue] Возврат в родительский граф через порт: {returnPortName}");
+                        parentContext.CurrentNode = parentContext.GetNodeByGuid(nextLink.TargetNodeGuid);
+                        ProcessNextNode();
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"[SubDialogue] Не найдена связь для порта {returnPortName} в узле {subNode.Guid}");
+                        parentContext.CurrentNode = null;
+                    }
+                }
+            }
+            else
+            {
+                chatUIController.SendIncomeMessage("Диалог завершен", "System");
+
+                if (!string.IsNullOrEmpty(endNode.NextDialogueName))
+                {
+                    DialogueContainer nextDialogue = Resources.Load<DialogueContainer>(endNode.NextDialogueName);
+                    if (nextDialogue != null)
+                    {
+                        StartDialogue(nextDialogue);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Диалог {endNode.NextDialogueName} не найден");
+                        context.CurrentNode = null;
+                        endDialogueEvent?.Invoke();
+                    }
+                }
+                else
+                {
+                    context.CurrentNode = null;
+                    endDialogueEvent?.Invoke();
+                }
+            }
+        }
+
+        private void HandleOptionSelection(int index, string optionText)
+        {
+            var context = CurrentContext;
+            if (context == null || !isWaitingForInput || index < 0 || index >= currentOptions.Count)
+                return;
+
+            isWaitingForInput = false;
+            chatUIController.SendUserMessage(optionText);
+            chatUIController.ClearAllOptions();
+
+            string nextNodeGuid = currentOptions[index].NextNodeGuid;
+            context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
+            ProcessNextNode();
+        }
+
+        private IEnumerator DelayedGoToNextNode(string nextNodeGuid, float delay = -1f)
+        {
+            if (delay < 0f) delay = defaultMessageDelay;
+            yield return new WaitForSeconds(delay);
+
+            var context = CurrentContext;
+            if (context != null && !isWaitingForInput)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
+                ProcessNextNode();
+            }
+        }
+
+        private void GoToNextNode(string currentGuid)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == currentGuid);
+            if (nextLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        public void ResetDialogue()
+        {
+            RestoreOriginalCharacterStates();
+            dialogueStack.Clear();
+            currentOptions.Clear();
+            isWaitingForInput = false;
+            endDialogueEvent?.Invoke();
+            if (chatUIController != null)
+                chatUIController.ClearAllMessages();
+        }
+
+        private void RestoreOriginalCharacterStates()
+        {
+            foreach (var kvp in _originalButtonPressStates)
+            {
+                var character = CharacterManager.Instance.GetCharacter(kvp.Key);
+                if (character != null)
+                    character.RequireButtonPressForMessages = kvp.Value;
+            }
+            _originalButtonPressStates.Clear();
+        }
+
+        private CharacterData GetCharacterByName(string characterName)
+        {
+            if (string.IsNullOrEmpty(characterName)) return null;
+            var character = CharacterManager.Instance?.GetCharacter(characterName);
+            if (character != null) return character;
+            character = Resources.Load<CharacterData>($"Characters/{characterName}");
+            if (character == null)
+                Debug.LogError($"Character '{characterName}' not found");
+            return character;
+        }
+
+        private void ProcessCharacterIntCondition(CharacterIntConditionNodeData condition)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var character = CharacterManager.Instance.GetCharacter(condition.CharacterName);
+            if (character == null)
+            {
+                Debug.LogError($"Character '{condition.CharacterName}' not found");
+                context.CurrentNode = null;
+                return;
+            }
+
+            if (!character.TryGetVariable(condition.SelectedVariable, out var variable))
+            {
+                Debug.LogError($"Variable '{condition.SelectedVariable}' not found");
+                context.CurrentNode = null;
+                return;
+            }
+
+            bool result = false;
+            switch (condition.Comparison)
+            {
+                case ComparisonType.Equal: result = variable.Value == condition.CompareValue; break;
+                case ComparisonType.NotEqual: result = variable.Value != condition.CompareValue; break;
+                case ComparisonType.Greater: result = variable.Value > condition.CompareValue; break;
+                case ComparisonType.Less: result = variable.Value < condition.CompareValue; break;
+                case ComparisonType.GreaterOrEqual: result = variable.Value >= condition.CompareValue; break;
+                case ComparisonType.LessOrEqual: result = variable.Value <= condition.CompareValue; break;
+            }
+
+            var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == condition.Guid).ToList();
+            foreach (var link in nextLinks)
+            {
+                if ((link.PortName == "True" && result) || (link.PortName == "False" && !result))
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode();
+                    return;
+                }
+            }
+
+            Debug.LogWarning($"No matching output for CharacterIntConditionNode {condition.Guid}");
+            context.CurrentNode = null;
+        }
+
+        private void ProcessCharacterModifyInt(CharacterModifyIntNodeData modify)
+        {
+            var context = CurrentContext;
+            if (context == null) return;
+
+            var character = CharacterManager.Instance.GetCharacter(modify.CharacterName);
+            if (character == null)
+            {
+                Debug.LogError($"Character '{modify.CharacterName}' not found");
+                context.CurrentNode = null;
+                return;
+            }
+
+            if (!character.TryGetVariable(modify.SelectedVariable, out var variable))
+            {
+                Debug.LogError($"Variable '{modify.SelectedVariable}' not found");
+                context.CurrentNode = null;
+                return;
+            }
+
+            switch (modify.Operator)
+            {
+                case OperatorType.Set: variable.Value = modify.Value; break;
+                case OperatorType.Add: variable.Value += modify.Value; break;
+                case OperatorType.Subtract: variable.Value -= modify.Value; break;
+                case OperatorType.Multiply: variable.Value *= modify.Value; break;
+                case OperatorType.Divide:
+                    if (modify.Value != 0) variable.Value /= modify.Value;
+                    else Debug.LogWarning("Division by zero");
+                    break;
+                case OperatorType.Increment: variable.Value++; break;
+                case OperatorType.Decrement: variable.Value--; break;
+            }
+
+            var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modify.Guid);
+            if (nextLink != null)
+            {
+                context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                ProcessNextNode();
+            }
+            else
+                context.CurrentNode = null;
+        }
+
+        private void SwitchChat(int targetChatIndex)
+        {
+            currentChatIndex = targetChatIndex;
+            if (targetChatIndex == 0)
+                uiManager.ShowChatUI();
+            else if (targetChatIndex == 1)
+                uiManager.ShowNovellUI();
+        }
+
+        private void ProcessChangeChatIconNode(ChangeChatIconNodeData nodeData)
+        {
+            if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
+            {
+                var chatConfig = chatConfigurations[currentChatIndex];
+                if (chatConfig?.chatHandler != null)
+                {
+                    var chatHandler = chatConfig.chatHandler;
+                    if (chatHandler.useIconPanel && chatHandler.iconChatPanel != null && !string.IsNullOrEmpty(nodeData.IconSpritePath))
+                    {
+                        string cleanPath = nodeData.IconSpritePath;
+                        if (cleanPath.EndsWith(".sprite"))
+                            cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+                        var sprite = Resources.Load<Sprite>(cleanPath);
+                        if (sprite != null)
+                            chatHandler.iconChatPanel.sprite = sprite;
+                    }
+                }
+            }
+            GoToNextNode(nodeData.Guid);
+        }
+
+        private void ProcessChangeChatNameNode(ChangeChatNameNodeData nodeData)
+        {
+            if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
+            {
+                var chatConfig = chatConfigurations[currentChatIndex];
+                if (chatConfig?.chatHandler != null)
+                {
+                    var chatHandler = chatConfig.chatHandler;
+                    if (chatHandler.useNamePanel && chatHandler.nameChatPanel != null)
+                        chatHandler.nameChatPanel.text = nodeData.NewChatName;
+                }
+            }
+            GoToNextNode(nodeData.Guid);
+        }
+
+        private int CalculateMessageDelay(string messageText)
+        {
+            if (string.IsNullOrEmpty(messageText))
+                return (int)(defaultMessageDelay * 1000);
+            float charDelay = messageText.Length * 50f;
+            float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
+            return (int)Mathf.Min(totalDelayMs, 5000f);
+        }
+
+        // === ИСПРАВЛЕНИЕ: Добавлен отсутствующий метод ===
+        private void SaveOriginalCharacterStates()
+        {
+            _originalButtonPressStates.Clear();
+            if (CharacterManager.Instance != null)
+            {
+                var allCharacters = CharacterManager.Instance.GetAllCharacters();
+                foreach (var character in allCharacters)
+                {
+                    if (!_originalButtonPressStates.ContainsKey(character.name))
+                    {
+                        _originalButtonPressStates[character.name] = character.RequireButtonPressForMessages;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+//==== File 43 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
 public class OptionPanel : MonoBehaviour
 {
     [SerializeField] private GameObject optionButtonPrefab;
@@ -10436,7 +10183,7 @@ public class OptionPanel : MonoBehaviour
 }
 
 
-//==== File 43 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
+//==== File 44 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
 public class TimerDisplayController : MonoBehaviour
 {
     //[SerializeField] private TMP_Text _timerText;
@@ -10484,7 +10231,7 @@ public class TimerDisplayController : MonoBehaviour
 }
 
 
-//==== File 44 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
+//==== File 45 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
 /// <summary>
 /// ��������� ��� �������� ������ ����������� ����
 /// </summary>
@@ -10569,10 +10316,13 @@ public class DialogueContainer : ScriptableObject
     [Header("Change Chat Design Nodes")]
     public List<ChangeChatIconNodeData> ChangeChatIconNodeDatas = new List<ChangeChatIconNodeData>();
     public List<ChangeChatNameNodeData> ChangeChatNameNodeDatas = new List<ChangeChatNameNodeData>();
+
+    [Header("Sub Dialogue Nodes")]
+    public List<SubDialogueNodeData> SubDialogueNodeDatas = new List<SubDialogueNodeData>();
 }
 
 
-//==== File 45 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
+//==== File 46 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
 /// <summary>
 /// �������� ��� ������ ����� - ����������, ������� ����� ������������ � ��������
 /// </summary>
@@ -10584,7 +10334,7 @@ public class ExposedProperty
 }
 
 
-//==== File 46 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
+//==== File 47 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
 [System.Serializable]
 public class IntExposedProperty
 {
@@ -10595,7 +10345,7 @@ public class IntExposedProperty
 }
 
 
-//==== File 47 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
+//==== File 48 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
 [System.Serializable]
 public class NodeLinkData
 {
@@ -10605,7 +10355,7 @@ public class NodeLinkData
 }
 
 
-//==== File 48 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
+//==== File 49 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
 [System.Serializable]
 public class StringExposedProperty
 {
@@ -10614,7 +10364,7 @@ public class StringExposedProperty
 }
 
 
-//==== File 49 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
+//==== File 50 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
 namespace DialogueSystem
 {
     public enum ComparisonType
@@ -10647,7 +10397,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 50 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
+//==== File 51 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
 /// <summary>
 /// ������ ������ ��� ��������� � ����
 /// </summary>
@@ -10700,7 +10450,7 @@ public enum MessageTypeDialogue
 
 
 
-//==== File 51 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
+//==== File 52 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
 public interface IMessageObject
 {
     void InitializationContent(Message contentMessage);
@@ -10709,7 +10459,7 @@ public interface IMessageObject
 }
 
 
-//==== File 52 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
+//==== File 53 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
 /// <summary>
 /// ������ �������� ������
 /// </summary>
@@ -10721,7 +10471,7 @@ public class Option
 }
 
 
-//==== File 53 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
+//==== File 54 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
 public class OptionTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Message Data")]
@@ -10748,7 +10498,7 @@ public class OptionTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 54 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
+//==== File 55 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
 // Assets/Scripts/SpeechAudioMessage.cs
 /// <summary>
 /// ������ ��������� � ����� �� ��������� (��� ������/�����������)
@@ -10793,7 +10543,7 @@ public class SpeechAudioMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 55 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
+//==== File 56 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
 // Assets/Scripts/SpeechImageMessage.cs
 /// <summary>
 /// ��������� ��� ����������� ��������� � ���� ����������� �� ���������
@@ -10883,7 +10633,7 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 56 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
+//==== File 57 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
 public class SpeechTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Character Data")]
@@ -10957,7 +10707,7 @@ public class SpeechTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 57 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
+//==== File 58 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
 // Assets/Scripts/Editor/MarkdownToTMP.cs
 public static class MarkdownToTMP
 {
@@ -11022,7 +10772,7 @@ public static class MarkdownToTMP
 }
 
 
-//==== File 58 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
+//==== File 59 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -11050,7 +10800,7 @@ public abstract class BaseConditionNode : BaseNode
 }
 
 
-//==== File 59 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
+//==== File 60 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -11092,14 +10842,14 @@ UnityEngine.Object
 }
 
 
-//==== File 60 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
+//==== File 61 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
 public interface IPropertyNode
 {
     void RefreshPropertyDropdown();
 }
 
 
-//==== File 61 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
+//==== File 62 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
 // File: Assets/Scripts/Editor/DialogueGraph/Nodes/CharacterButtonPressNode.cs
 public class CharacterButtonPressNode : BaseNode
 {
@@ -11201,7 +10951,7 @@ public class CharacterButtonPressNode : BaseNode
 }
 
 
-//==== File 62 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
+//==== File 63 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
 public class CharacterIntConditionNode : BaseConditionNode
 {
     public CharacterData CharacterAsset;
@@ -11317,7 +11067,7 @@ public class CharacterIntConditionNode : BaseConditionNode
 }
 
 
-//==== File 63 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
+//==== File 64 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
 public class CharacterModifyIntNode : BaseNode
 {
     public CharacterData CharacterAsset;
@@ -11450,7 +11200,7 @@ public class CharacterModifyIntNode : BaseNode
 }
 
 
-//==== File 64 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
+//==== File 65 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
 public class IntConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -11575,7 +11325,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 65 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
+//==== File 66 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
 public class StringConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -11721,7 +11471,7 @@ public class StringConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 66 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
+//==== File 67 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNode.cs
 /// <summary>
 /// Базовый узел речи NPC — позволяет выбирать спикера из выпадающего списка персонажей из Resources/Characters
@@ -11797,7 +11547,7 @@ public class SpeechNode : BaseNode
 }
 
 
-//==== File 67 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
+//==== File 68 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
 public class SpeechNodeAudio : SpeechNode
 {
     public override void Initialize(Vector2 position)
@@ -11819,7 +11569,7 @@ public class SpeechNodeAudio : SpeechNode
 }
 
 
-//==== File 68 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
+//==== File 69 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeImage.cs
 public class SpeechNodeImage : SpeechNode
 {
@@ -11858,7 +11608,7 @@ public class SpeechNodeImage : SpeechNode
 }
 
 
-//==== File 69 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
+//==== File 70 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
 public class SpeechNodeRandText : BaseNode
 {
     public CharacterData Speaker;
@@ -12208,7 +11958,7 @@ public class SpeechNodeRandText : BaseNode
 }
 
 
-//==== File 70 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
+//==== File 71 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeText.cs
 public class SpeechNodeText : SpeechNode
 {
@@ -12401,14 +12151,16 @@ public class SpeechNodeText : SpeechNode
 }
 
 
-//==== File 71 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
+//==== File 72 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
 public class EndNode : BaseNode
 {
     public DialogueContainer NextDialogueAsset { get; set; }
     public bool ShouldEndDialogue = true;
+    public string DialogueEndName = "";
 
     private ObjectField nextDialogueField;
     private Toggle endDialogueToggle;
+    private TextField dialogueEndNameField;
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);
@@ -12419,7 +12171,7 @@ public class EndNode : BaseNode
         inputPort.portName = "Input";
         inputContainer.Add(inputPort);
 
-        // Toggle ��� ���������� ����������� �������
+        // Toggle для завершения диалога
         endDialogueToggle = new Toggle("End Dialogue")
         {
             value = ShouldEndDialogue,
@@ -12431,7 +12183,19 @@ public class EndNode : BaseNode
         });
         mainContainer.Add(endDialogueToggle);
 
-        // ObjectField ��� drag-and-drop ���������� �������
+        // ← НОВОЕ: Поле для названия конца диалога
+        dialogueEndNameField = new TextField("Dialogue End Name")
+        {
+            value = DialogueEndName,
+            tooltip = "Enter a name/title for this dialogue ending"
+        };
+        dialogueEndNameField.RegisterValueChangedCallback(evt =>
+        {
+            DialogueEndName = evt.newValue;
+        });
+        mainContainer.Add(dialogueEndNameField);
+
+        // ObjectField для drag-and-drop следующего диалога
         nextDialogueField = new ObjectField("Next Dialogue")
         {
             objectType = typeof(DialogueContainer)
@@ -12452,6 +12216,7 @@ public class EndNode : BaseNode
     {
         public string NextDialoguePath;
         public bool ShouldEndDialogue;
+        public string DialogueEndName;
     }
 
     public override string SerializeNodeData()
@@ -12459,7 +12224,8 @@ public class EndNode : BaseNode
         var data = new EndNodeSerializedData
         {
             NextDialoguePath = GetNextDialoguePath(),
-            ShouldEndDialogue = ShouldEndDialogue
+            ShouldEndDialogue = ShouldEndDialogue,
+            DialogueEndName = DialogueEndName
         };
         return JsonUtility.ToJson(data);
     }
@@ -12469,15 +12235,20 @@ public class EndNode : BaseNode
         var data = JsonUtility.FromJson<EndNodeSerializedData>(jsonData);
         SetNextDialogueFromPath(data.NextDialoguePath);
         ShouldEndDialogue = data.ShouldEndDialogue;
-        // ���������� UI
+        DialogueEndName = data.DialogueEndName ?? "";
+
         if (endDialogueToggle != null)
         {
             endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
         }
+        if (dialogueEndNameField != null)
+        {
+            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
+        }
     }
 
     /// <summary>
-    /// �������� ���� � ���������� ������� � Resources (��� .asset), ��� ���������� ������ ������, ���� ���� �� � Resources.
+    /// Получает путь к следующему диалогу в Resources (для .asset), или возвращает пустую строку, если файл не в Resources.
     /// </summary>
     public string GetNextDialoguePath()
     {
@@ -12488,14 +12259,14 @@ public class EndNode : BaseNode
         if (string.IsNullOrEmpty(assetPath))
             return string.Empty;
 
-        // ���������, ��� ���� ��������� � ����� Assets/Resources/
+        // Проверяем, что файл находится в папке Assets/Resources/
         if (!assetPath.StartsWith("Assets/Resources/"))
         {
             Debug.LogWarning($"Dialogue asset '{NextDialogueAsset.name}' is not in Resources folder. It will not be loadable at runtime via Resources.Load.", NextDialogueAsset);
             return string.Empty;
         }
 
-        // ������� "Assets/Resources/" � ���������� ".asset"
+        // Убираем "Assets/Resources/" и расширение ".asset"
         string relativePath = assetPath.Substring("Assets/Resources/".Length);
         if (relativePath.EndsWith(".asset"))
             relativePath = relativePath.Substring(0, relativePath.Length - 6);
@@ -12504,7 +12275,7 @@ public class EndNode : BaseNode
     }
 
     /// <summary>
-    /// ������������� ��������� ������ �� ���� (��������������� ������ ��� ��������)
+    /// Устанавливает следующий диалог по пути (восстанавливает ссылку при загрузке)
     /// </summary>
     public void SetNextDialogueFromPath(string path)
     {
@@ -12515,7 +12286,7 @@ public class EndNode : BaseNode
             return;
         }
 
-        // �������� ��������� �� Resources
+        // Пытаемся загрузить из Resources
         var asset = Resources.Load<DialogueContainer>(path);
         if (asset != null)
         {
@@ -12524,7 +12295,7 @@ public class EndNode : BaseNode
             return;
         }
 
-        // �������� ��������� ����� AssetDatabase (��� ���������)
+        // Пытаемся загрузить через AssetDatabase (для редактора)
         string fullPath = $"Assets/Resources/{path}.asset";
         var assetAtPath = AssetDatabase.LoadAssetAtPath<DialogueContainer>(fullPath);
         if (assetAtPath != null)
@@ -12542,7 +12313,7 @@ public class EndNode : BaseNode
 }
 
 
-//==== File 72 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
+//==== File 73 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
 /// <summary>
 /// ��������� ���� - ����� ����� � ���������� ����
 /// �� ����� ���� ������ ��� ���������
@@ -12605,7 +12376,7 @@ public class EntryNode : BaseNode
 }
 
 
-//==== File 73 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
+//==== File 74 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/RandomBranchNode.cs
 public class RandomBranchNode : BaseNode
 {
@@ -12936,7 +12707,181 @@ public class RandomBranchNode : BaseNode
 }
 
 
-//==== File 74 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
+//==== File 75 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs ====
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Experimental.GraphView;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace DialogueSystem.Editor
+{
+    public class SubDialogueNode : BaseNode
+    {
+        public DialogueContainer SubDialogueContainer;
+        private ObjectField containerField;
+        private List<Port> outputPorts = new List<Port>();
+
+        public override void Initialize(Vector2 position)
+        {
+            base.Initialize(position);
+            title = "Sub Dialogue";
+
+            // Input port
+            var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
+            inputPort.portName = "Input";
+            inputContainer.Add(inputPort);
+
+            // Container field
+            containerField = new ObjectField("Dialogue Container")
+            {
+                objectType = typeof(DialogueContainer)
+            };
+            containerField.RegisterValueChangedCallback(evt =>
+            {
+                SubDialogueContainer = evt.newValue as DialogueContainer;
+                UpdateOutputPorts();
+            });
+            mainContainer.Add(containerField);
+
+            // Info label
+            var infoLabel = new Label("����� ��������� �������������\n�� ������ EndNode � ����������")
+            {
+                style = {
+                    fontSize = 9,
+                    color = Color.gray,
+                    marginTop = 5
+                }
+            };
+            mainContainer.Add(infoLabel);
+
+            RefreshExpandedState();
+            RefreshPorts();
+            styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
+        }
+
+        // === �����������: ����� public ��� ������� �� GraphSaveUtility ===
+        public void UpdateOutputPorts()
+        {
+            // === �����������: ��������� targetGraphView ���� ��� � ������ ������ ===
+            var targetGraphView = GetFirstAncestorOfType<DialogueGraphView>();
+
+            // ������� ������ �����
+            foreach (var port in outputPorts.ToList())
+            {
+                // ��������� ��� ����� ����� ���������
+                var edgesToRemove = port.connections.ToList();
+                foreach (var edge in edgesToRemove)
+                {
+                    edge.input?.Disconnect(edge);
+                    edge.output?.Disconnect(edge);
+                    if (edge.parent != null)
+                    {
+                        // === �����������: ���������� ��� ����������� ���������� ===
+                        targetGraphView?.RemoveElement(edge);
+                    }
+                }
+
+                outputContainer.Remove(port);
+                outputPorts.Remove(port);
+            }
+
+            // ������� ����� ����� �� ������ EndNode � ����������
+            if (SubDialogueContainer == null)
+                return;
+
+            foreach (var endNodeData in SubDialogueContainer.EndNodeDatas)
+            {
+                var portName = !string.IsNullOrEmpty(endNodeData.DialogueEndName)
+                    ? endNodeData.DialogueEndName
+                    : endNodeData.Guid.Substring(0, 8); // ������ 8 �������� GUID
+
+                var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                outputPort.portName = portName;
+                outputContainer.Add(outputPort);
+                outputPorts.Add(outputPort);
+            }
+
+            RefreshPorts();
+            RefreshExpandedState();
+
+            // === �����������: ���������� ��� ����������� ���������� ===
+            targetGraphView?.MarkUnsavedChangeWithoutFile();
+        }
+
+        [Serializable]
+        private class SubDialogueNodeSerializedData
+        {
+            public string SubDialogueGuid;
+            public string SubDialoguePath;
+        }
+
+        public override string SerializeNodeData()
+        {
+            string guid = string.Empty;
+            string path = string.Empty;
+
+            if (SubDialogueContainer != null)
+            {
+                guid = AssetDatabaseHelper.GetAssetGuid(SubDialogueContainer);
+                path = GetResourcePath(SubDialogueContainer);
+            }
+
+            var data = new SubDialogueNodeSerializedData
+            {
+                SubDialogueGuid = guid,
+                SubDialoguePath = path
+            };
+
+            return JsonUtility.ToJson(data);
+        }
+
+        public override void DeserializeNodeData(string jsonData)
+        {
+            var data = JsonUtility.FromJson<SubDialogueNodeSerializedData>(jsonData);
+
+            // �������� �� GUID
+            if (!string.IsNullOrEmpty(data.SubDialogueGuid))
+            {
+                SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(data.SubDialogueGuid);
+            }
+
+            // �������� �� ���� (���� GUID �� ��������)
+            if (SubDialogueContainer == null && !string.IsNullOrEmpty(data.SubDialoguePath))
+            {
+                SubDialogueContainer = Resources.Load<DialogueContainer>(data.SubDialoguePath);
+            }
+
+            // ���������� UI
+            if (containerField != null)
+                containerField.SetValueWithoutNotify(SubDialogueContainer);
+
+            // ���������� ������
+            UpdateOutputPorts();
+        }
+
+        private string GetResourcePath(DialogueContainer container)
+        {
+            if (container == null) return "";
+            string path = AssetDatabase.GetAssetPath(container);
+            if (string.IsNullOrEmpty(path) || !path.StartsWith("Assets/Resources/"))
+                return "";
+            path = path.Substring("Assets/Resources/".Length);
+            int dotIndex = path.LastIndexOf('.');
+            if (dotIndex > 0)
+                path = path.Substring(0, dotIndex);
+            return path;
+        }
+    }
+}
+#endif
+
+
+//==== File 76 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
 public class WireNode : BaseNode
 {
     public override void Initialize(Vector2 position)
@@ -12976,7 +12921,7 @@ public class WireNode : BaseNode
 }
 
 
-//==== File 75 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
+//==== File 77 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
 /// <summary>
 /// ���� �������� ������ ������ - �������� ����� ������ � �������
 /// ����� ���� ��������� ������ � SpeechNode
@@ -13055,7 +13000,7 @@ public class OptionNode : BaseNode
 }
 
 
-//==== File 76 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
+//==== File 78 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
 public class OptionNodeAudio : OptionNode
 {
     public override void Initialize(Vector2 position)
@@ -13077,25 +13022,24 @@ public class OptionNodeAudio : OptionNode
 }
 
 
-//==== File 77 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
+//==== File 79 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
 public class OptionNodeImage : OptionNode
 {
     public Sprite ImageSprite { get; set; }
-    private ObjectField imageField;
+    public ObjectField imageField;
 
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);
         title = "Option (Image)";
 
-        // ������� �������� ����
+        // ������� ��������� � ����� ����
         if (responseTextField != null)
         {
             mainContainer.Remove(responseTextField);
             responseTextField = null;
             ResponseText = string.Empty;
         }
-
         if (audioField != null)
         {
             mainContainer.Remove(audioField);
@@ -13103,7 +13047,7 @@ public class OptionNodeImage : OptionNode
             AudioClip = null;
         }
 
-        // ��������� ���� ��� �����������
+        // ���� ��� �������
         imageField = new ObjectField("Image Sprite");
         imageField.objectType = typeof(Sprite);
         imageField.RegisterValueChangedCallback(evt =>
@@ -13112,13 +13056,63 @@ public class OptionNodeImage : OptionNode
         });
         mainContainer.Add(imageField);
 
-        // ������������� ����
         styleSheets.Add(Resources.Load<StyleSheet>("OptionNodeImage"));
+    }
+
+    // === ���������: ������������ ������ ���� ===
+    [System.Serializable]
+    private class OptionNodeImageSerializedData
+    {
+        public string ImageSpriteGuid;
+    }
+
+    public override string SerializeNodeData()
+    {
+        string spriteGuid = string.Empty;
+        if (ImageSprite != null)
+        {
+            string path = AssetDatabase.GetAssetPath(ImageSprite);
+            if (!string.IsNullOrEmpty(path))
+            {
+                spriteGuid = AssetDatabase.AssetPathToGUID(path);
+            }
+        }
+
+        var data = new OptionNodeImageSerializedData
+        {
+            ImageSpriteGuid = spriteGuid
+        };
+
+        return JsonUtility.ToJson(data);
+    }
+
+    public override void DeserializeNodeData(string jsonData)
+    {
+        if (string.IsNullOrEmpty(jsonData)) return;
+
+        var data = JsonUtility.FromJson<OptionNodeImageSerializedData>(jsonData);
+
+        // �������� ������� �� GUID
+        ImageSprite = null;
+        if (!string.IsNullOrEmpty(data.ImageSpriteGuid))
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(data.ImageSpriteGuid);
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                ImageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            }
+        }
+
+        // ���������� UI ����
+        if (imageField != null)
+        {
+            imageField.SetValueWithoutNotify(ImageSprite);
+        }
     }
 }
 
 
-//==== File 78 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
+//==== File 80 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
 public class OptionNodeText : OptionNode
 {
     private Label _previewLabel;
@@ -13285,7 +13279,7 @@ public class OptionNodeText : OptionNode
 }
 
 
-//==== File 79 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
+//==== File 81 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
 /// Assets/Scripts/Editor/DialogueGraph/Nodes/NoteNode.cs
 public class NoteNode : BaseNode
 {
@@ -13494,7 +13488,7 @@ public class NoteNode : BaseNode
 }
 
 
-//==== File 80 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
+//==== File 82 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
 public class PauseNode : BaseNode
 {
     public float DurationSeconds = 1.0f;
@@ -13573,7 +13567,7 @@ public class PauseNode : BaseNode
 }
 
 
-//==== File 81 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
+//==== File 83 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/TimerNode.cs
 public class TimerNode : BaseNode
 {
@@ -13658,7 +13652,7 @@ public class TimerNode : BaseNode
 }
 
 
-//==== File 82 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
+//==== File 84 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
 public class DebugErrorNode : BaseNode
 {
     public Label _previewLabel;
@@ -13753,7 +13747,7 @@ public class DebugErrorNode : BaseNode
 }
 
 
-//==== File 83 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
+//==== File 85 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
 public class DebugLogNode : BaseNode
 {
     public Label _previewLabel;
@@ -13919,7 +13913,7 @@ public class DebugLogNode : BaseNode
 }
 
 
-//==== File 84 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
+//==== File 86 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
 public class DebugWarningNode : BaseNode
 {
     public Label _previewLabel;
@@ -14014,7 +14008,7 @@ public class DebugWarningNode : BaseNode
 }
 
 
-//==== File 85 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
+//==== File 87 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
 public class EventNode : BaseNode
 {
     public UnityEvent RuntimeEvent = new UnityEvent();
@@ -14071,7 +14065,7 @@ public class EventNode : BaseNode
 }
 
 
-//==== File 86 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
+//==== File 88 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/ChangeChatIconNode.cs
 public class ChangeChatIconNode : BaseNode
 {
@@ -14192,7 +14186,7 @@ public class ChangeChatIconNode : BaseNode
 }
 
 
-//==== File 87 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
+//==== File 89 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/ChangeChatNameNode.cs
 public class ChangeChatNameNode : BaseNode
 {
@@ -14261,7 +14255,7 @@ public class ChangeChatNameNode : BaseNode
 }
 
 
-//==== File 88 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
+//==== File 90 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
 public class ChatSwitchNode : BaseNode
 {
     public int TargetChatIndex = 0;
@@ -14324,7 +14318,7 @@ public class ChatSwitchNode : BaseNode
 }
 
 
-//==== File 89 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
+//==== File 91 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
 public class ModifyIntNode : BaseNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -14476,7 +14470,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 }
 
 
-//==== File 90 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
+//==== File 92 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
 [System.Serializable]
 public abstract class BaseNodeData
 {
@@ -14485,7 +14479,7 @@ public abstract class BaseNodeData
 }
 
 
-//==== File 91 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
+//==== File 93 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
 [System.Serializable]
 public class ChangeChatIconNodeData : BaseNodeData
 {
@@ -14493,7 +14487,7 @@ public class ChangeChatIconNodeData : BaseNodeData
 }
 
 
-//==== File 92 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
+//==== File 94 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/Data/Node Data/ChangeChatNameNodeData.cs
 [System.Serializable]
 public class ChangeChatNameNodeData : BaseNodeData
@@ -14502,7 +14496,7 @@ public class ChangeChatNameNodeData : BaseNodeData
 }
 
 
-//==== File 93 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
+//==== File 95 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
 // File: Assets/Scripts/Runtime/DialogueSystem/Data/Node Data/CharacterButtonPressNodeData.cs
 [Serializable]
 public class CharacterButtonPressNodeData : BaseNodeData
@@ -14512,7 +14506,7 @@ public class CharacterButtonPressNodeData : BaseNodeData
 }
 
 
-//==== File 94 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
+//==== File 96 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
 [Serializable]
 public class CharacterIntConditionNodeData : BaseNodeData
 {
@@ -14523,7 +14517,7 @@ public class CharacterIntConditionNodeData : BaseNodeData
 }
 
 
-//==== File 95 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
+//==== File 97 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
 [Serializable]
 public class CharacterModifyIntNodeData : BaseNodeData
 {
@@ -14534,7 +14528,7 @@ public class CharacterModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 96 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
+//==== File 98 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
 [Serializable]
 public class ChatSwitchNodeData : BaseNodeData
 {
@@ -14542,7 +14536,7 @@ public class ChatSwitchNodeData : BaseNodeData
 }
 
 
-//==== File 97 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
+//==== File 99 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
 [Serializable]
 public class DebugErrorNodeData : BaseNodeData
 {
@@ -14550,7 +14544,7 @@ public class DebugErrorNodeData : BaseNodeData
 }
 
 
-//==== File 98 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
+//==== File 100 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
 [Serializable]
 public class DebugLogNodeData : BaseNodeData
 {
@@ -14558,7 +14552,7 @@ public class DebugLogNodeData : BaseNodeData
 }
 
 
-//==== File 99 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
+//==== File 101 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
 [Serializable]
 public class DebugWarningNodeData : BaseNodeData
 {
@@ -14566,7 +14560,7 @@ public class DebugWarningNodeData : BaseNodeData
 }
 
 
-//==== File 100 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
+//==== File 102 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
 /// <summary>
 /// ������ ��������� ����
 /// </summary>
@@ -14575,10 +14569,11 @@ public class EndNodeData : BaseNodeData
 {
     public string NextDialogueName;
     public bool ShouldEndDialogue = true;
+    public string DialogueEndName = "";
 }
 
 
-//==== File 101 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
+//==== File 103 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
 /// <summary>
 /// ������ ���������� ���� ��� ������������
 /// </summary>
@@ -14589,7 +14584,7 @@ public class EntryNodeData : BaseNodeData
 }
 
 
-//==== File 102 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
+//==== File 104 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
 [Serializable]
 public class EventNodeData : BaseNodeData
 {
@@ -14597,7 +14592,7 @@ public class EventNodeData : BaseNodeData
 }
 
 
-//==== File 103 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
+//==== File 105 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
 [Serializable]
 public class IntConditionNodeData
 {
@@ -14609,7 +14604,7 @@ public class IntConditionNodeData
 }
 
 
-//==== File 104 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
+//==== File 106 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
 [Serializable]
 public class ModifyIntNodeData : BaseNodeData
 {
@@ -14619,7 +14614,7 @@ public class ModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 105 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
+//==== File 107 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
 /// <summary>
 /// ������ ���� �������� ������ ������ ��� ������������
 /// </summary>
@@ -14636,7 +14631,7 @@ public class OptionNodeData : BaseNodeData
 }
 
 
-//==== File 106 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
+//==== File 108 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
 [Serializable]
 public class OptionNodeImageData : BaseNodeData
 {
@@ -14646,7 +14641,7 @@ public class OptionNodeImageData : BaseNodeData
 }
 
 
-//==== File 107 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
+//==== File 109 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
 [Serializable]
 public class PauseNodeData : BaseNodeData
 {
@@ -14654,7 +14649,7 @@ public class PauseNodeData : BaseNodeData
 }
 
 
-//==== File 108 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
+//==== File 110 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
 /// <summary>
 /// ������ ���� ���� NPC ��� ������������
 /// </summary>
@@ -14675,7 +14670,7 @@ public class SpeechNodeData : BaseNodeData
 }
 
 
-//==== File 109 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
+//==== File 111 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
 [Serializable]
 public class SpeechNodeImageData : BaseNodeData
 {
@@ -14688,7 +14683,7 @@ public class SpeechNodeImageData : BaseNodeData
 }
 
 
-//==== File 110 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
+//==== File 112 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
 [System.Serializable]
 public class SpeechRandNodeData : BaseNodeData
 {
@@ -14705,7 +14700,7 @@ public class SpeechVariant
 }
 
 
-//==== File 111 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
+//==== File 113 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
 [Serializable]
 public class StringConditionNodeData : BaseNodeData
 {
@@ -14715,7 +14710,22 @@ public class StringConditionNodeData : BaseNodeData
 }
 
 
-//==== File 112 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
+//==== File 114 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs ====
+namespace DialogueSystem
+{
+    [Serializable]
+    public class SubDialogueNodeData : BaseNodeData
+    {
+        [Tooltip("GUID ���������� ������� ��� �������")]
+        public string SubDialogueGuid = "";
+
+        [Tooltip("���� � ���������� (��� ��������� ��������)")]
+        public string SubDialoguePath = "";
+    }
+}
+
+
+//==== File 115 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
 [Serializable]
 public class TimerNodeData : BaseNodeData
 {
@@ -14723,7 +14733,7 @@ public class TimerNodeData : BaseNodeData
 }
 
 
-//==== File 113 of 113: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
+//==== File 116 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
 [Serializable]
 public class WireNodeData : BaseNodeData
 {
@@ -14733,10 +14743,10 @@ public class WireNodeData : BaseNodeData
 
 
 // ============ Statistics =============
-// Total Files: 113
-// Total Size: 548,99 KB
-// Total Lines: 14879
-// Classes: 148
-// Methods: 919
-// Comments (Blocks): 1266
+// Total Files: 116
+// Total Size: 553,93 KB
+// Total Lines: 14888
+// Classes: 153
+// Methods: 957
+// Comments (Blocks): 1099
 // =====================================

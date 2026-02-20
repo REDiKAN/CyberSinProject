@@ -1,4 +1,4 @@
-using UnityEditor.Experimental.GraphView;
+п»їusing UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
 using UnityEditor;
 using UnityEngine;
@@ -8,9 +8,11 @@ public class EndNode : BaseNode
 {
     public DialogueContainer NextDialogueAsset { get; set; }
     public bool ShouldEndDialogue = true;
+    public string DialogueEndName = "";
 
     private ObjectField nextDialogueField;
     private Toggle endDialogueToggle;
+    private TextField dialogueEndNameField;
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);
@@ -21,7 +23,7 @@ public class EndNode : BaseNode
         inputPort.portName = "Input";
         inputContainer.Add(inputPort);
 
-        // Toggle для управления завершением диалога
+        // Toggle РґР»СЏ Р·Р°РІРµСЂС€РµРЅРёСЏ РґРёР°Р»РѕРіР°
         endDialogueToggle = new Toggle("End Dialogue")
         {
             value = ShouldEndDialogue,
@@ -33,7 +35,19 @@ public class EndNode : BaseNode
         });
         mainContainer.Add(endDialogueToggle);
 
-        // ObjectField для drag-and-drop следующего диалога
+        // в†ђ РќРћР’РћР•: РџРѕР»Рµ РґР»СЏ РЅР°Р·РІР°РЅРёСЏ РєРѕРЅС†Р° РґРёР°Р»РѕРіР°
+        dialogueEndNameField = new TextField("Dialogue End Name")
+        {
+            value = DialogueEndName,
+            tooltip = "Enter a name/title for this dialogue ending"
+        };
+        dialogueEndNameField.RegisterValueChangedCallback(evt =>
+        {
+            DialogueEndName = evt.newValue;
+        });
+        mainContainer.Add(dialogueEndNameField);
+
+        // ObjectField РґР»СЏ drag-and-drop СЃР»РµРґСѓСЋС‰РµРіРѕ РґРёР°Р»РѕРіР°
         nextDialogueField = new ObjectField("Next Dialogue")
         {
             objectType = typeof(DialogueContainer)
@@ -54,6 +68,7 @@ public class EndNode : BaseNode
     {
         public string NextDialoguePath;
         public bool ShouldEndDialogue;
+        public string DialogueEndName;
     }
 
     public override string SerializeNodeData()
@@ -61,7 +76,8 @@ public class EndNode : BaseNode
         var data = new EndNodeSerializedData
         {
             NextDialoguePath = GetNextDialoguePath(),
-            ShouldEndDialogue = ShouldEndDialogue
+            ShouldEndDialogue = ShouldEndDialogue,
+            DialogueEndName = DialogueEndName
         };
         return JsonUtility.ToJson(data);
     }
@@ -71,15 +87,20 @@ public class EndNode : BaseNode
         var data = JsonUtility.FromJson<EndNodeSerializedData>(jsonData);
         SetNextDialogueFromPath(data.NextDialoguePath);
         ShouldEndDialogue = data.ShouldEndDialogue;
-        // Обновление UI
+        DialogueEndName = data.DialogueEndName ?? "";
+
         if (endDialogueToggle != null)
         {
             endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
         }
+        if (dialogueEndNameField != null)
+        {
+            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
+        }
     }
 
     /// <summary>
-    /// Получает путь к следующему диалогу в Resources (для .asset), или возвращает пустую строку, если файл не в Resources.
+    /// РџРѕР»СѓС‡Р°РµС‚ РїСѓС‚СЊ Рє СЃР»РµРґСѓСЋС‰РµРјСѓ РґРёР°Р»РѕРіСѓ РІ Resources (РґР»СЏ .asset), РёР»Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РїСѓСЃС‚СѓСЋ СЃС‚СЂРѕРєСѓ, РµСЃР»Рё С„Р°Р№Р» РЅРµ РІ Resources.
     /// </summary>
     public string GetNextDialoguePath()
     {
@@ -90,14 +111,14 @@ public class EndNode : BaseNode
         if (string.IsNullOrEmpty(assetPath))
             return string.Empty;
 
-        // Проверяем, что файл находится в папке Assets/Resources/
+        // РџСЂРѕРІРµСЂСЏРµРј, С‡С‚Рѕ С„Р°Р№Р» РЅР°С…РѕРґРёС‚СЃСЏ РІ РїР°РїРєРµ Assets/Resources/
         if (!assetPath.StartsWith("Assets/Resources/"))
         {
             Debug.LogWarning($"Dialogue asset '{NextDialogueAsset.name}' is not in Resources folder. It will not be loadable at runtime via Resources.Load.", NextDialogueAsset);
             return string.Empty;
         }
 
-        // Убираем "Assets/Resources/" и расширение ".asset"
+        // РЈР±РёСЂР°РµРј "Assets/Resources/" Рё СЂР°СЃС€РёСЂРµРЅРёРµ ".asset"
         string relativePath = assetPath.Substring("Assets/Resources/".Length);
         if (relativePath.EndsWith(".asset"))
             relativePath = relativePath.Substring(0, relativePath.Length - 6);
@@ -106,7 +127,7 @@ public class EndNode : BaseNode
     }
 
     /// <summary>
-    /// Устанавливает следующий диалог по пути (восстанавливает ссылку при загрузке)
+    /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ СЃР»РµРґСѓСЋС‰РёР№ РґРёР°Р»РѕРі РїРѕ РїСѓС‚Рё (РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ СЃСЃС‹Р»РєСѓ РїСЂРё Р·Р°РіСЂСѓР·РєРµ)
     /// </summary>
     public void SetNextDialogueFromPath(string path)
     {
@@ -117,7 +138,7 @@ public class EndNode : BaseNode
             return;
         }
 
-        // Пытаемся загрузить из Resources
+        // РџС‹С‚Р°РµРјСЃСЏ Р·Р°РіСЂСѓР·РёС‚СЊ РёР· Resources
         var asset = Resources.Load<DialogueContainer>(path);
         if (asset != null)
         {
@@ -126,7 +147,7 @@ public class EndNode : BaseNode
             return;
         }
 
-        // Пытаемся загрузить через AssetDatabase (для редактора)
+        // РџС‹С‚Р°РµРјСЃСЏ Р·Р°РіСЂСѓР·РёС‚СЊ С‡РµСЂРµР· AssetDatabase (РґР»СЏ СЂРµРґР°РєС‚РѕСЂР°)
         string fullPath = $"Assets/Resources/{path}.asset";
         var assetAtPath = AssetDatabase.LoadAssetAtPath<DialogueContainer>(fullPath);
         if (assetAtPath != null)

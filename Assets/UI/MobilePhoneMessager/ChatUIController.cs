@@ -379,11 +379,11 @@ namespace UI.MobilePhoneMessager
         /// </summary>
         public void StartDemo()
         {
-            if (_demoCoroutine != null)
-            {
-                StopCoroutine(_demoCoroutine);
-            }
-            _demoCoroutine = StartCoroutine(DemoRoutine());
+            //if (_demoCoroutine != null)
+            //{
+            //    StopCoroutine(_demoCoroutine);
+            //}
+            //_demoCoroutine = StartCoroutine(DemoRoutine());
         }
         
         /// <summary>

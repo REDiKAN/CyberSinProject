@@ -39,7 +39,8 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         {"DebugLogNode", "Debug Log Node"},
         {"DebugWarningNode", "Debug Warning Node"},
         {"DebugErrorNode", "Debug Error Node"},
-        {"TimerNode", "Timer Node"}
+        {"TimerNode", "Timer Node"},
+        {"SubDialogueNode", "Sub Dialogue Node"},
     };
 
     /// <summary>
@@ -102,6 +103,7 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         AddNodeEntry(entries, "WireNode", 2);
         AddNodeEntry(entries, "RandomBranchNode", 2);
         AddNodeEntry(entries, "PauseNode", 2);
+        AddNodeEntry(entries, "SubDialogueNode", 2);
 
         // Group 2: Dialogue Content (Контент диалога)
         entries.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
@@ -157,9 +159,14 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         if (favoriteNodeTypes.Contains(nodeType)) return;
         // Get the display name for this node type
         string displayName = _nodeTypeDisplayNames.TryGetValue(nodeType, out string name) ? name : nodeType;
+
+        Type resolvedType = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
+                    Type.GetType($"DialogueSystem.{nodeType}") ??
+                    Type.GetType(nodeType);
+
         entries.Add(new SearchTreeEntry(new GUIContent(displayName, indentationIcon))
         {
-            userData = Type.GetType($"DialogueSystem.{nodeType}") ?? Type.GetType(nodeType),
+            userData = resolvedType,
             level = level
         });
     }
@@ -169,24 +176,26 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
     /// </summary>
     public bool OnSelectEntry(SearchTreeEntry searchTreeEntry, SearchWindowContext context)
     {
-        // Get the mouse position in local coordinates
         var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(
             editorWindow.rootVisualElement.parent,
             context.screenMousePosition - editorWindow.position.position
         );
         var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
 
-        // Create the selected node type
         if (searchTreeEntry.userData is Type nodeType)
         {
-            // Check for attempting to create a second EntryNode
-            if (nodeType == typeof(EntryNode))
+            if (nodeType == typeof(DialogueSystem.Editor.SubDialogueNode))
+            {
+
+            }
+            // Проверка на дубликат EntryNode
+            else if (nodeType == typeof(EntryNode))
             {
                 var existingEntryNodes = graphView.nodes.ToList().Where(node => node is EntryNode);
                 if (existingEntryNodes.Any())
                 {
                     EditorUtility.DisplayDialog("Cannot Create Start Node",
-                    "Only one Start Node is allowed in the graph.", "OK");
+                        "Only one Start Node is allowed in the graph.", "OK");
                     return false;
                 }
             }
