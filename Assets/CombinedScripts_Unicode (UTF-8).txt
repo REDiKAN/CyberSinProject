@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 18.02.2026 18:15:32
+// Generation Time: 20.02.2026 16:56:18
 // Encoding: Unicode (UTF-8)
 // Total Files: 116
 // =================================
@@ -836,17 +836,18 @@ namespace DialogueSystem.Editor
 
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
+
+            EditorUtility.SetDirty(container);
             AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
 
             if (graphView != null)
             {
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
-
             Debug.Log("Диалог сохранён перед закрытием");
         }
-
         /// <summary>
         /// Корутина сохранения с прогресс-баром и очисткой памяти
         /// </summary>
@@ -4381,6 +4382,20 @@ public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
         typeof(CharacterButtonPressNode)
     });
         }
+        else if (sourceType == typeof(DialogueSystem.Editor.SubDialogueNode))
+        {
+            allowed.UnionWith(new Type[] {
+        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+        typeof(IntConditionNode), typeof(StringConditionNode),
+        typeof(CharacterIntConditionNode),
+        typeof(SubDialogueNode),
+        typeof(EndNode), typeof(EventNode),
+        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+        typeof(TimerNode), typeof(PauseNode),
+        typeof(RandomBranchNode), typeof(WireNode)
+    });
+        }
 
         return allowed;
     }
@@ -4541,9 +4556,14 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
         if (favoriteNodeTypes.Contains(nodeType)) return;
         // Get the display name for this node type
         string displayName = _nodeTypeDisplayNames.TryGetValue(nodeType, out string name) ? name : nodeType;
+
+        Type resolvedType = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
+                    Type.GetType($"DialogueSystem.{nodeType}") ??
+                    Type.GetType(nodeType);
+
         entries.Add(new SearchTreeEntry(new GUIContent(displayName, indentationIcon))
         {
-            userData = Type.GetType($"DialogueSystem.{nodeType}") ?? Type.GetType(nodeType),
+            userData = resolvedType,
             level = level
         });
     }
@@ -4553,24 +4573,26 @@ public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
     /// </summary>
     public bool OnSelectEntry(SearchTreeEntry searchTreeEntry, SearchWindowContext context)
     {
-        // Get the mouse position in local coordinates
         var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(
             editorWindow.rootVisualElement.parent,
             context.screenMousePosition - editorWindow.position.position
         );
         var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
 
-        // Create the selected node type
         if (searchTreeEntry.userData is Type nodeType)
         {
-            // Check for attempting to create a second EntryNode
-            if (nodeType == typeof(EntryNode))
+            if (nodeType == typeof(DialogueSystem.Editor.SubDialogueNode))
+            {
+
+            }
+            // Проверка на дубликат EntryNode
+            else if (nodeType == typeof(EntryNode))
             {
                 var existingEntryNodes = graphView.nodes.ToList().Where(node => node is EntryNode);
                 if (existingEntryNodes.Any())
                 {
                     EditorUtility.DisplayDialog("Cannot Create Start Node",
-                    "Only one Start Node is allowed in the graph.", "OK");
+                        "Only one Start Node is allowed in the graph.", "OK");
                     return false;
                 }
             }
@@ -7145,7 +7167,7 @@ public class GraphSaveUtility
                     NewChatName = changeChatNameNode.NewChatName
                 });
             }
-            else if (node is SubDialogueNode subDialogueNode)
+            else if (node is DialogueSystem.Editor.SubDialogueNode subDialogueNode)
             {
                 dialogueContainer.SubDialogueNodeDatas.Add(new SubDialogueNodeData
                 {
@@ -7504,6 +7526,8 @@ public class GraphSaveUtility
                 endNodeEditor.SetNextDialogueFromPath(nodeData.NextDialogueName);
                 endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue;
                 endNodeEditor.DialogueEndName = nodeData.DialogueEndName ?? "";
+
+                endNodeEditor.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -7772,21 +7796,27 @@ public class GraphSaveUtility
 
             if (tempNode is SubDialogueNode subNode)
             {
-                // Загрузка по GUID
+                // 1. Сначала загрузка по GUID (приоритет)
                 if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
                 {
                     subNode.SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(nodeData.SubDialogueGuid);
                 }
 
-                // Загрузка по пути
+                // 2. Если не получилось, загрузка по пути
                 if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
                 {
                     subNode.SubDialogueContainer = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
                 }
 
+                // 3. КРИТИЧНО: Обновить порты ПОСЛЕ загрузки контейнера
                 subNode.UpdateOutputPorts();
-            }
 
+                // 4. Обновить UI поле
+                if (subNode.containerField != null)
+                {
+                    subNode.containerField.SetValueWithoutNotify(subNode.SubDialogueContainer);
+                }
+            }
             targetGraphView.AddElement(tempNode);
         }
     }
@@ -8148,6 +8178,26 @@ public class GraphSaveUtility
                             changeChatNameNode.RefreshExpandedState();
                         }
                     }
+                    else if (nodeList[i] is SubDialogueNode subDialogueNode)
+                    {
+                        foreach (var port in subDialogueNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            // Восстанавливаем порт, если его нет
+                            outputPort = subDialogueNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            subDialogueNode.outputContainer.Add(outputPort);
+                            subDialogueNode.RefreshPorts();
+                            subDialogueNode.RefreshExpandedState();
+                        }
+                    }
 
                     // Получаем inputPort у целевого узла
                     Port inputPort = null;
@@ -8289,51 +8339,48 @@ public class GraphSaveUtility
             return;
         }
 
-        // === ПОЛНАЯ ОЧИСТКА ВСЕХ СПИСКОВ ===
         existingContainer.NodeLinks.Clear();
         existingContainer.SpeechNodeDatas.Clear();
-        existingContainer.SpeechNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Speech Image Nodes
+        existingContainer.SpeechNodeImageDatas.Clear();
         existingContainer.OptionNodeDatas.Clear();
-        existingContainer.OptionNodeImageDatas.Clear(); // ДОБАВЛЕНО: очистка Option Image Nodes
+        existingContainer.OptionNodeImageDatas.Clear();
         existingContainer.IntConditionNodeDatas.Clear();
         existingContainer.StringConditionNodeDatas.Clear();
         existingContainer.ModifyIntNodeDatas.Clear();
         existingContainer.EndNodeDatas.Clear();
         existingContainer.EventNodeDatas.Clear();
-        // Очистка всех типов нод
         existingContainer.DebugLogNodeDatas.Clear();
         existingContainer.DebugWarningNodeDatas.Clear();
         existingContainer.DebugErrorNodeDatas.Clear();
         existingContainer.CharacterIntConditionNodeDatas.Clear();
         existingContainer.CharacterModifyIntNodeDatas.Clear();
         existingContainer.CharacterButtonPressNodeDatas.Clear();
-        existingContainer.SpeechRandNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.RandomBranchNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.NoteNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.TimerNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.PauseNodeDatas.Clear(); // ДОБАВЛЕНО
-        existingContainer.WireNodeDatas.Clear(); // ДОБАВЛЕНО
+        existingContainer.SpeechRandNodeDatas.Clear();
+        existingContainer.RandomBranchNodeDatas.Clear();
+        existingContainer.NoteNodeDatas.Clear();
+        existingContainer.TimerNodeDatas.Clear();
+        existingContainer.PauseNodeDatas.Clear();
+        existingContainer.WireNodeDatas.Clear();
         existingContainer.ChatSwitchNodeDatas.Clear();
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
-        // Очистка свойств
+        existingContainer.SubDialogueNodeDatas.Clear();
         existingContainer.IntExposedProperties.Clear();
         existingContainer.StringExposedProperties.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 
-        // === Сохраняем новые данные ===
         SaveNodes(existingContainer);
         SaveExposedProperties(existingContainer);
 
         EditorUtility.SetDirty(existingContainer);
         AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
     }
 }
 
 
 //==== File 36 of 116: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
-// Assets/Scripts/Editor/DialogueGraph/Utilities/NodeFactory.cs
 public static class NodeFactory
 {
     public static BaseNode CreateNode(Type nodeType, Vector2 position)
@@ -9078,7 +9125,6 @@ namespace DialogueSystem
 
             dialogueStack.Push(context);
 
-            // === ИСПРАВЛЕНИЕ: Метод теперь существует в классе ===
             SaveOriginalCharacterStates();
 
             startDialogueEvent?.Invoke();
@@ -9197,14 +9243,10 @@ namespace DialogueSystem
             DialogueContainer subDialogue = null;
 
             if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
-            {
                 subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
-            }
 
             if (subDialogue == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
-            {
                 subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
-            }
 
             if (subDialogue == null)
             {
@@ -9230,14 +9272,13 @@ namespace DialogueSystem
             ProcessNextNode();
         }
 
-        private void ProcessPauseNode(PauseNodeData pauseNode)
-        {
-            StartCoroutine(DelayedGoToNextNode(pauseNode));
-        }
+        private void ProcessPauseNode(PauseNodeData pauseNode) 
+            => StartCoroutine(DelayedGoToNextNode(pauseNode));
 
         private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
         {
             yield return new WaitForSeconds(pauseNode.DurationSeconds);
+
             var context = CurrentContext;
             if (context != null)
             {
@@ -9247,8 +9288,7 @@ namespace DialogueSystem
                     context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
                     ProcessNextNode();
                 }
-                else
-                    context.CurrentNode = null;
+                else context.CurrentNode = null;
             }
         }
 
@@ -12237,14 +12277,7 @@ public class EndNode : BaseNode
         ShouldEndDialogue = data.ShouldEndDialogue;
         DialogueEndName = data.DialogueEndName ?? "";
 
-        if (endDialogueToggle != null)
-        {
-            endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
-        }
-        if (dialogueEndNameField != null)
-        {
-            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
-        }
+        UpdateUIFromData();
     }
 
     /// <summary>
@@ -12309,6 +12342,18 @@ public class EndNode : BaseNode
             nextDialogueField?.SetValueWithoutNotify(null);
             Debug.LogWarning($"Could not restore DialogueContainer for path: {path}");
         }
+    }
+
+    public void UpdateUIFromData()
+    {
+        if (endDialogueToggle != null)
+            endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
+
+        if (dialogueEndNameField != null)
+            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
+
+        if (nextDialogueField != null)
+            nextDialogueField.SetValueWithoutNotify(NextDialogueAsset);
     }
 }
 
@@ -12723,7 +12768,7 @@ namespace DialogueSystem.Editor
     public class SubDialogueNode : BaseNode
     {
         public DialogueContainer SubDialogueContainer;
-        private ObjectField containerField;
+        public ObjectField containerField;
         private List<Port> outputPorts = new List<Port>();
 
         public override void Initialize(Vector2 position)
@@ -12827,8 +12872,14 @@ namespace DialogueSystem.Editor
 
             if (SubDialogueContainer != null)
             {
+                // �������� GUID
                 guid = AssetDatabaseHelper.GetAssetGuid(SubDialogueContainer);
+
+                // �������� ���� ��� Resources
                 path = GetResourcePath(SubDialogueContainer);
+
+                // ����������� ��� �������
+                Debug.Log($"[SubDialogueNode] Serializing: GUID={guid}, Path={path}");
             }
 
             var data = new SubDialogueNodeSerializedData
@@ -12844,23 +12895,18 @@ namespace DialogueSystem.Editor
         {
             var data = JsonUtility.FromJson<SubDialogueNodeSerializedData>(jsonData);
 
-            // �������� �� GUID
             if (!string.IsNullOrEmpty(data.SubDialogueGuid))
             {
                 SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(data.SubDialogueGuid);
             }
-
-            // �������� �� ���� (���� GUID �� ��������)
             if (SubDialogueContainer == null && !string.IsNullOrEmpty(data.SubDialoguePath))
             {
                 SubDialogueContainer = Resources.Load<DialogueContainer>(data.SubDialoguePath);
             }
 
-            // ���������� UI
             if (containerField != null)
                 containerField.SetValueWithoutNotify(SubDialogueContainer);
 
-            // ���������� ������
             UpdateOutputPorts();
         }
 
@@ -14744,9 +14790,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 116
-// Total Size: 553,93 KB
-// Total Lines: 14888
+// Total Size: 556,06 KB
+// Total Lines: 14934
 // Classes: 153
-// Methods: 957
-// Comments (Blocks): 1099
+// Methods: 959
+// Comments (Blocks): 1093
 // =====================================

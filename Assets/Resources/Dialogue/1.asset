@@ -21,9 +21,9 @@ MonoBehaviour:
     TargetNodeGuid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
   - BaseNodeGuid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
     PortName: Next
-    TargetNodeGuid: c227e421-811d-46a2-99ed-9db9a71762ca
-  - BaseNodeGuid: c227e421-811d-46a2-99ed-9db9a71762ca
-    PortName: One
+    TargetNodeGuid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
+  - BaseNodeGuid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
+    PortName: 2
     TargetNodeGuid: 1990fb1e-5ace-4e71-b83b-31f0aeb789c1
   SpeechNodeDatas:
   - Guid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
@@ -68,7 +68,7 @@ MonoBehaviour:
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas:
-  - Guid: c227e421-811d-46a2-99ed-9db9a71762ca
-    Position: {x: 557, y: 195}
+  - Guid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
+    Position: {x: 554, y: 197}
     SubDialogueGuid: 21a2cb5de5403e04aa858f0d6b99b212
     SubDialoguePath: Dialogue/2

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+п»ї#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +15,8 @@ namespace DialogueSystem.Editor
         public DialogueContainer SubDialogueContainer;
         public ObjectField containerField;
         private List<Port> outputPorts = new List<Port>();
+        private Label _warningLabel;
+        private Button _checkPortsButton;
 
         public override void Initialize(Vector2 position)
         {
@@ -38,10 +40,33 @@ namespace DialogueSystem.Editor
             });
             mainContainer.Add(containerField);
 
-            // Info label
-            var infoLabel = new Label("Порты создаются автоматически\nна основе EndNode в контейнере")
+            _checkPortsButton = new Button(UpdateOutputPorts)
             {
-                style = {
+                text = "рџ”„ РџСЂРѕРІРµСЂРёС‚СЊ РїРѕСЂС‚С‹",
+                tooltip = "РћР±РЅРѕРІРёС‚СЊ РІС‹С…РѕРґРЅС‹Рµ РїРѕСЂС‚С‹ РЅР° РѕСЃРЅРѕРІРµ EndNode РІ РїРѕРґРґРёР°Р»РѕРіРµ"
+            };
+            _checkPortsButton.style.marginTop = 5;
+            _checkPortsButton.style.marginBottom = 5;
+            mainContainer.Add(_checkPortsButton);
+
+            _warningLabel = new Label("вљ пёЏ Р’РђР–РќРћ: РџСЂРѕРІРµСЂСЏР№С‚Рµ РїРѕСЂС‚С‹ РїРѕСЃР»Рµ РёР·РјРµРЅРµРЅРёСЏ РїРѕРґРґРёР°Р»РѕРіР°!")
+            {
+                style =
+                {
+                    fontSize = 9,
+                    color = Color.red,
+                    marginTop = 5,
+                    marginBottom = 5,
+                    unityFontStyleAndWeight = FontStyle.Bold
+                }
+            };
+            mainContainer.Add(_warningLabel);
+
+            // Info label
+            var infoLabel = new Label("РџРѕСЂС‚С‹ СЃРѕР·РґР°СЋС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё\nРЅР° РѕСЃРЅРѕРІРµ EndNode РІ РїРѕРґРґРёР°Р»РѕРіРµ")
+            {
+                style =
+                {
                     fontSize = 9,
                     color = Color.gray,
                     marginTop = 5
@@ -54,41 +79,44 @@ namespace DialogueSystem.Editor
             styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
         }
 
-        // === ИСПРАВЛЕНИЕ: Метод public для доступа из GraphSaveUtility ===
         public void UpdateOutputPorts()
         {
-            // === ИСПРАВЛЕНИЕ: Объявляем targetGraphView ОДИН РАЗ в начале метода ===
             var targetGraphView = GetFirstAncestorOfType<DialogueGraphView>();
 
-            // Удаляем старые порты
-            foreach (var port in outputPorts.ToList())
+            var existingOutputPorts = outputContainer.Children().OfType<Port>().ToList();
+            foreach (var port in existingOutputPorts)
             {
-                // Отключаем все связи перед удалением
                 var edgesToRemove = port.connections.ToList();
                 foreach (var edge in edgesToRemove)
                 {
                     edge.input?.Disconnect(edge);
                     edge.output?.Disconnect(edge);
-                    if (edge.parent != null)
+                    if (edge.parent != null && targetGraphView != null)
                     {
-                        // === ИСПРАВЛЕНИЕ: Используем уже объявленную переменную ===
-                        targetGraphView?.RemoveElement(edge);
+                        targetGraphView.RemoveElement(edge);
                     }
                 }
 
-                outputContainer.Remove(port);
-                outputPorts.Remove(port);
+
+                if (port.parent != null)
+                    outputContainer.Remove(port);
             }
 
-            // Создаем новые порты на основе EndNode в контейнере
+            outputPorts.Clear();
+
             if (SubDialogueContainer == null)
+            {
+                _warningLabel.text = "вљ пёЏ Р’РђР–РќРћ: РџСЂРѕРІРµСЂСЏР№С‚Рµ РїРѕСЂС‚С‹ РїРѕСЃР»Рµ РёР·РјРµРЅРµРЅРёСЏ РїРѕРґРґРёР°Р»РѕРіР°!";
+                _warningLabel.style.color = Color.red;
+                RefreshPorts();
                 return;
+            }
 
             foreach (var endNodeData in SubDialogueContainer.EndNodeDatas)
             {
                 var portName = !string.IsNullOrEmpty(endNodeData.DialogueEndName)
                     ? endNodeData.DialogueEndName
-                    : endNodeData.Guid.Substring(0, 8); // Первые 8 символов GUID
+                    : endNodeData.Guid.Substring(0, 8);
 
                 var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                 outputPort.portName = portName;
@@ -99,8 +127,20 @@ namespace DialogueSystem.Editor
             RefreshPorts();
             RefreshExpandedState();
 
-            // === ИСПРАВЛЕНИЕ: Используем уже объявленную переменную ===
+            // РћР±РЅРѕРІР»СЏРµРј СЃС‚Р°С‚СѓСЃ СЃРѕС…СЂР°РЅРµРЅРёСЏ
             targetGraphView?.MarkUnsavedChangeWithoutFile();
+
+            // 3. РћР‘РќРћР’Р›Р•РќРР• РџР Р•Р”РЈРџР Р•Р–Р”Р•РќРРЇ
+            if (outputPorts.Count > 0)
+            {
+                _warningLabel.text = $"вњ… РќР°Р№РґРµРЅРѕ РїРѕСЂС‚РѕРІ: {outputPorts.Count}";
+                _warningLabel.style.color = Color.green;
+            }
+            else
+            {
+                _warningLabel.text = "вљ пёЏ Р’РђР–РќРћ: РџСЂРѕРІРµСЂСЏР№С‚Рµ РїРѕСЂС‚С‹ РїРѕСЃР»Рµ РёР·РјРµРЅРµРЅРёСЏ РїРѕРґРґРёР°Р»РѕРіР°!";
+                _warningLabel.style.color = Color.red;
+            }
         }
 
         [Serializable]
@@ -114,25 +154,17 @@ namespace DialogueSystem.Editor
         {
             string guid = string.Empty;
             string path = string.Empty;
-
             if (SubDialogueContainer != null)
             {
-                // Получаем GUID
                 guid = AssetDatabaseHelper.GetAssetGuid(SubDialogueContainer);
-
-                // Получаем путь для Resources
                 path = GetResourcePath(SubDialogueContainer);
-
-                // Логирование для отладки
                 Debug.Log($"[SubDialogueNode] Serializing: GUID={guid}, Path={path}");
             }
-
             var data = new SubDialogueNodeSerializedData
             {
                 SubDialogueGuid = guid,
                 SubDialoguePath = path
             };
-
             return JsonUtility.ToJson(data);
         }
 
@@ -141,14 +173,9 @@ namespace DialogueSystem.Editor
             var data = JsonUtility.FromJson<SubDialogueNodeSerializedData>(jsonData);
 
             if (!string.IsNullOrEmpty(data.SubDialogueGuid))
-            {
                 SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(data.SubDialogueGuid);
-            }
             if (SubDialogueContainer == null && !string.IsNullOrEmpty(data.SubDialoguePath))
-            {
                 SubDialogueContainer = Resources.Load<DialogueContainer>(data.SubDialoguePath);
-            }
-
             if (containerField != null)
                 containerField.SetValueWithoutNotify(SubDialogueContainer);
 

@@ -39,10 +39,10 @@ MonoBehaviour:
   ModifyIntNodeDatas: []
   EndNodeDatas:
   - Guid: 13cbad47-612a-4a82-b68f-79758763bcba
-    Position: {x: 571, y: 200}
+    Position: {x: 558, y: 200}
     NextDialogueName: 
     ShouldEndDialogue: 0
-    DialogueEndName: 1
+    DialogueEndName: 2
   SpeechNodeImageDatas: []
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
