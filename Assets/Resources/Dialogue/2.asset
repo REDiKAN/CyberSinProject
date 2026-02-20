@@ -42,7 +42,7 @@ MonoBehaviour:
     Position: {x: 571, y: 200}
     NextDialogueName: 
     ShouldEndDialogue: 0
-    DialogueEndName: One
+    DialogueEndName: 1
   SpeechNodeImageDatas: []
   OptionNodeImageDatas: []
   BaseCharacterGuid: 

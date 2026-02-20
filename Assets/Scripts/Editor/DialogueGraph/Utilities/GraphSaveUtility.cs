@@ -744,6 +744,8 @@ public class GraphSaveUtility
                 endNodeEditor.SetNextDialogueFromPath(nodeData.NextDialogueName);
                 endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue;
                 endNodeEditor.DialogueEndName = nodeData.DialogueEndName ?? "";
+
+                endNodeEditor.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
         }

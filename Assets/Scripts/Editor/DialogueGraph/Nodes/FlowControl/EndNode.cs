@@ -89,14 +89,7 @@ public class EndNode : BaseNode
         ShouldEndDialogue = data.ShouldEndDialogue;
         DialogueEndName = data.DialogueEndName ?? "";
 
-        if (endDialogueToggle != null)
-        {
-            endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
-        }
-        if (dialogueEndNameField != null)
-        {
-            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
-        }
+        UpdateUIFromData();
     }
 
     /// <summary>
@@ -161,5 +154,17 @@ public class EndNode : BaseNode
             nextDialogueField?.SetValueWithoutNotify(null);
             Debug.LogWarning($"Could not restore DialogueContainer for path: {path}");
         }
+    }
+
+    public void UpdateUIFromData()
+    {
+        if (endDialogueToggle != null)
+            endDialogueToggle.SetValueWithoutNotify(ShouldEndDialogue);
+
+        if (dialogueEndNameField != null)
+            dialogueEndNameField.SetValueWithoutNotify(DialogueEndName);
+
+        if (nextDialogueField != null)
+            nextDialogueField.SetValueWithoutNotify(NextDialogueAsset);
     }
 }
