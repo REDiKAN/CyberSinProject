@@ -46,7 +46,12 @@ MonoBehaviour:
   SpeechNodeImageDatas: []
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
-  EventNodeDatas: []
+  EventNodeDatas:
+  - Guid: 8a45f307-fade-4ed9-960a-4f9029ef516f
+    Position: {x: 645, y: 357}
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
   CharacterIntConditionNodeDatas: []
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas: []

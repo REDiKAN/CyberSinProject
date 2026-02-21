@@ -20,7 +20,9 @@ public enum GameScreen
     MainMenu,
 
     /// <summary>Экран настроек (оверлей).</summary>
-    Settings
+    Settings,
+
+    Room
 }
 
 /// <summary>
