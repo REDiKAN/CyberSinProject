@@ -588,7 +588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIInteractionManager
   uiManager: {fileID: 1814901149}
   buttonBindings:
-  - buttonName: MainMenuButton
+  - buttonName: SettingsButton
     targetScreens: 0000000001000000
     onClick:
       m_PersistentCalls:

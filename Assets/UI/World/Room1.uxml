@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/World.uss?fileID=7433441132597879392&amp;guid=6a17ae76f6aeee34cb2a9360ab76806a&amp;type=3#World"/>
+    <ui:Image source="project://database/Assets/Resources/Sprites/Locations/room2.jpg?fileID=2800000&amp;guid=2bdf1e64aa8f5f747b1b066562fe77ce&amp;type=3#room2" scale-mode="StretchToFill" class="bgimage"/>
+    <ui:Button text="&#10;" name="Door1" class="buttonStyle" style="position: absolute; top: 539px; left: 1294px; height: 241px; width: 142px;"/>
+    <ui:Button text="&#10;" name="Door2" class="buttonStyle" style="position: absolute; top: 490px; left: 181px; height: 316px; width: 226px;"/>
+</ui:UXML>

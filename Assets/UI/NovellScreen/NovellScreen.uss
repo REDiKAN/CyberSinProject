@@ -72,4 +72,76 @@
 .Name {
     color: rgb(183, 162, 161);
     font-size: 48px;
+    margin-bottom: 0;
+    margin-top: -60px;
+    padding-bottom: 0;
+    padding-top: 0;
+}
+
+.CharacterControll {
+    left: 61%;
+    height: 85%;
+    bottom: 0;
+    position: absolute;
+    width: 15%;
+}
+
+.Character {
+    position: absolute;
+    bottom: 0;
+    height: 85%;
+    width: 25%;
+    left: 50%;
+    translate: -50% 0;
+    opacity: 0;
+}
+
+.CharActive {
+    opacity: 1;
+}
+
+.CharInactive {
+    filter: tint(rgb(159, 159, 159));
+}
+
+.SlotLeftFar {
+    left: 12%;
+}
+
+.SlotLeftMid {
+    left: 22%;
+}
+
+.SlotLeftNear {
+    left: 32%;
+}
+
+.SlotCenter {
+    left: 50%;
+}
+
+.SlotRightNear {
+    left: 68%;
+}
+
+.SlotRightMid {
+    left: 78%;
+}
+
+.SlotRightFar {
+    left: 88%;
+}
+
+.OffScreenLeft {
+    left: -15%;
+    opacity: 0;
+}
+
+.OffScreenRight {
+    left: 115%;
+    opacity: 0;
+}
+
+.Flipped {
+    scale: -1 1;
 }
