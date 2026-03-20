@@ -34,25 +34,19 @@ public class UIInteractionManager : MonoBehaviour
 
     private void Awake()
     {
-        // 1. Пытаемся найти UIManager автоматически, если он не назначен вручную
         if (uiManager == null)
         {
-            // Сначала ищем на этом же объекте
             uiManager = GetComponent<UIManager>();
-            
-            // Если не нашли, ищем на родителях или вообще в сцене (менее надежно, но работает)
             if (uiManager == null)
             {
                 uiManager = FindObjectOfType<UIManager>();
             }
         }
-
         if (uiManager == null)
         {
             Debug.LogError("UIInteractionManager: UIManager не найден!");
             return;
         }
-
         // Подписываемся на событие смены экрана и открытия оверлея
         uiManager.OnScreenChanged += HandleScreenChanged;
         uiManager.OnOverlayOpened += HandleScreenChanged;
@@ -65,8 +59,6 @@ public class UIInteractionManager : MonoBehaviour
             uiManager.OnScreenChanged -= HandleScreenChanged;
             uiManager.OnOverlayOpened -= HandleScreenChanged;
         }
-
-        // При уничтожении объекта обязательно отписываемся от всех кнопок
         UnbindAll();
     }
 
@@ -76,7 +68,6 @@ public class UIInteractionManager : MonoBehaviour
     private void HandleScreenChanged(GameScreen screenType, VisualElement screenRoot)
     {
         UnbindAll();
-
         foreach (var binding in buttonBindings)
         {
             if (IsTargetScreen(binding, screenType))
@@ -84,25 +75,21 @@ public class UIInteractionManager : MonoBehaviour
                 // Ищем элемент по имени (это может быть сама кнопка или TemplateContainer)
                 VisualElement namedElement = screenRoot.Q(binding.buttonName);
                 Button foundButton = null;
-
                 if (namedElement != null)
                 {
                     // Проверяем, является ли сам найденный элемент кнопкой
                     foundButton = namedElement as Button;
-
                     // Если сам элемент не кнопка (например, контейнер), ищем кнопку внутри него
                     if (foundButton == null)
                     {
                         foundButton = namedElement.Q<Button>();
                     }
                 }
-
                 // Если кнопку нашли — привязываем действие
                 if (foundButton != null)
                 {
                     Action action = () => binding.onClick.Invoke();
                     foundButton.clicked += action;
-                    
                     _activeSubscriptions.Add(new ButtonSubscription
                     {
                         ButtonElement = foundButton,
@@ -111,13 +98,17 @@ public class UIInteractionManager : MonoBehaviour
                 }
                 else
                 {
-                    // === НОВОЕ: Логируем ошибку если кнопка не найдена ===
-                    string screenInfo = binding.targetScreens != null && binding.targetScreens.Length > 0 
-                        ? string.Join(", ", binding.targetScreens) 
+                    string screenInfo = binding.targetScreens != null && binding.targetScreens.Length > 0
+                        ? string.Join(", ", binding.targetScreens)
                         : "все экраны (глобальная)";
-                    
-                    Debug.LogError($"UIInteractionManager: Кнопка '{binding.buttonName}' не найдена на экране '{screenType}' (целевые экраны: {screenInfo}). " +
-                                   $"Проверьте правильность имени в UXML и назначение кнопки в инспекторе.");
+
+                    Debug.LogWarning(
+                        $"[UIInteractionManager] Кнопка '{binding.buttonName}' не найдена на экране '{screenType}' " +
+                        $"(целевые экраны: {screenInfo}).\n" +
+                        $"Пожалуйста, проверьте: \n" +
+                        $"1. Имя элемента в UXML файле этого экрана.\n" +
+                        $"2. Настройки в инспекторе UIInteractionManager (удалите лишние экраны из списка Target Screens)."
+                    );
                 }
             }
         }
@@ -133,13 +124,11 @@ public class UIInteractionManager : MonoBehaviour
         {
             return true;
         }
-
         // Проверяем, есть ли текущий экран в списке разрешенных
         foreach (GameScreen screen in binding.targetScreens)
         {
             if (screen == currentScreen) return true;
         }
-
         return false;
     }
 
@@ -156,12 +145,10 @@ public class UIInteractionManager : MonoBehaviour
                 subscription.ButtonElement.clicked -= subscription.Callback;
             }
         }
-
         _activeSubscriptions.Clear();
     }
 
     #region Nested Classes (Классы для Инспектора)
-
     /// <summary>
     /// Настройка одной кнопки.
     /// </summary>
@@ -172,12 +159,11 @@ public class UIInteractionManager : MonoBehaviour
         public string buttonName;
 
         [Tooltip("На каких экранах искать эту кнопку. " +
-                 "Оставь пустым, чтобы искать на всех экранах.")]
+        "Оставь пустым, чтобы искать на всех экранах.")]
         public GameScreen[] targetScreens;
 
         [Tooltip("Действие при нажатии. Перетащи объект (GameController) и выбери функцию.")]
         public UnityEvent onClick;
     }
-
     #endregion
 }

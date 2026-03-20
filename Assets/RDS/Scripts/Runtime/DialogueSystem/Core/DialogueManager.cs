@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Assets/Scripts/Runtime/DialogueSystem/Core/DialogueManager.cs
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,26 +13,24 @@ using Random = System.Random;
 namespace DialogueSystem
 {
     /// <summary>
-    /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов
-    /// Интегрирован с ChatUIController и CharacterManager
+    /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов.
+    /// Интегрирован с ChatUIController и NovellUiController.
+    /// Поддерживает унифицированную систему ввода (Вариант Б).
     /// </summary>
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
         [SerializeField] private DialogueContainer currentDialogue;
         [SerializeField] private UIManager uiManager;
-
         [Header("ChatUIController")]
         [SerializeField] private ChatUIController chatUIController;
         [SerializeField] private NovellUiController novellUIController;
-
         [Header("Дополнительные настройки")]
         [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
         [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
         [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f;
         [SerializeField] private bool showWaitingAnimation = true;
         [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
-
         [Header("События")]
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
@@ -39,7 +38,6 @@ namespace DialogueSystem
         // === СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ ===
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
-
         private bool isWaitingForInput = false;
         private int currentChatIndex = 0;
         private readonly Random random = new Random();
@@ -47,6 +45,12 @@ namespace DialogueSystem
         private OptionNodeData _pendingOptionNode;
         private OptionNodeImageData _pendingOptionImageNode;
         private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
+
+        // === НОВОЕ: Флаги состояния ввода (Вариант Б) ===
+        private bool _isAdvanceInputActive = false;       // Активно ли прослушивание ввода сейчас
+        private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
+        private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
+        private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
 
         [Serializable]
         private class OptionData
@@ -71,10 +75,6 @@ namespace DialogueSystem
                     managerObject = new GameObject("CharacterManager");
                     managerObject.AddComponent<CharacterManager>();
                 }
-                else
-                {
-                    managerObject.AddComponent<CharacterManager>();
-                }
                 DontDestroyOnLoad(managerObject);
             }
         }
@@ -86,14 +86,19 @@ namespace DialogueSystem
                 Debug.LogError("ChatUIController не назначен в инспекторе!");
                 return;
             }
-
             chatUIController.OnOptionSelected += HandleOptionSelection;
+
+            // === НОВОЕ: Подписка на события ввода от UI контроллеров ===
+            if (chatUIController != null)
+                chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
+
+            if (novellUIController != null)
+                novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
 
             if (chatConfigurations.Count == 0)
             {
                 Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
             }
-
             if (currentDialogue != null)
             {
                 StartDialogue(currentDialogue);
@@ -105,10 +110,13 @@ namespace DialogueSystem
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
+                // === НОВОЕ: Отписка от событий ввода ===
+                chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
+            if (novellUIController != null)
+                novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
 
             RestoreOriginalCharacterStates();
-
             if (CurrentContext?.CurrentNode != null)
             {
                 endDialogueEvent?.Invoke();
@@ -118,22 +126,16 @@ namespace DialogueSystem
         public void StartDialogue(DialogueContainer dialogueContainer)
         {
             var context = new DialogueContext(dialogueContainer);
-
             foreach (var prop in dialogueContainer.IntExposedProperties)
                 context.IntVariables[prop.PropertyName] = prop.IntValue;
             foreach (var prop in dialogueContainer.StringExposedProperties)
                 context.StringVariables[prop.PropertyName] = prop.StringValue;
-
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
-
             dialogueStack.Push(context);
-
             SaveOriginalCharacterStates();
-
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
-
             ProcessNextNode();
         }
 
@@ -142,10 +144,8 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null || context.CurrentNode == null || isWaitingForInput)
                 return;
-
             if (!context.VisitedNodes.Contains(context.CurrentNode))
                 context.VisitedNodes.Add(context.CurrentNode);
-
             switch (context.CurrentNode)
             {
                 case EntryNodeData entryNode:
@@ -245,44 +245,34 @@ namespace DialogueSystem
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
         {
             DialogueContainer subDialogue = null;
-
             if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
                 subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
-
             if (subDialogue == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
                 subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
-
             if (subDialogue == null)
             {
                 Debug.LogError($"SubDialogueNode: Не удалось загрузить диалог по GUID {nodeData.SubDialogueGuid} или пути {nodeData.SubDialoguePath}");
                 GoToNextNode(nodeData.Guid);
                 return;
             }
-
             var subContext = new DialogueContext(subDialogue);
-
             foreach (var prop in subDialogue.IntExposedProperties)
                 subContext.IntVariables[prop.PropertyName] = prop.IntValue;
             foreach (var prop in subDialogue.StringExposedProperties)
                 subContext.StringVariables[prop.PropertyName] = prop.StringValue;
-
             subContext.BuildNodeCache();
             subContext.CurrentNode = subDialogue.EntryNodeData;
-
             dialogueStack.Push(subContext);
-
             Debug.Log($"[SubDialogue] Запуск поддиалога: {subDialogue.name}");
-
             ProcessNextNode();
         }
 
-        private void ProcessPauseNode(PauseNodeData pauseNode) 
+        private void ProcessPauseNode(PauseNodeData pauseNode)
             => StartCoroutine(DelayedGoToNextNode(pauseNode));
 
         private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
         {
             yield return new WaitForSeconds(pauseNode.DurationSeconds);
-
             var context = CurrentContext;
             if (context != null)
             {
@@ -315,17 +305,14 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == timerNode.Guid).ToList();
             var optionLinks = outgoingLinks.Where(link => link.PortName == "Options")
                 .Select(link => context.GetNodeByGuid(link.TargetNodeGuid))
                 .Where(node => node is OptionNodeData or OptionNodeImageData).ToList();
-
             string timeoutTargetGuid = null;
             var timeoutLink = outgoingLinks.FirstOrDefault(l => l.PortName == "Timeout");
             if (timeoutLink != null)
                 timeoutTargetGuid = timeoutLink.TargetNodeGuid;
-
             currentOptions.Clear();
             foreach (var optNode in optionLinks)
             {
@@ -345,7 +332,6 @@ namespace DialogueSystem
                 if (nextGuid != null)
                     currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
             }
-
             if (currentOptions.Count > 0)
             {
                 string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -368,17 +354,14 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             if (randomBranchNode.Variants.Count == 0)
             {
                 Debug.LogError($"RandomBranchNode {randomBranchNode.Guid} has no variants");
                 context.CurrentNode = null;
                 return;
             }
-
             float totalWeight = randomBranchNode.Variants.Sum(v => v.WeightPercent);
             string selectedPort = "";
-
             if (totalWeight <= 0f)
                 selectedPort = randomBranchNode.Variants[0].PortName;
             else
@@ -395,10 +378,8 @@ namespace DialogueSystem
                     }
                 }
             }
-
             var outgoingLinks = context.Container.NodeLinks
                 .Where(l => l.BaseNodeGuid == randomBranchNode.Guid && l.PortName == selectedPort).ToList();
-
             if (outgoingLinks.Count > 0)
             {
                 context.CurrentNode = context.GetNodeByGuid(outgoingLinks.First().TargetNodeGuid);
@@ -416,7 +397,6 @@ namespace DialogueSystem
             CharacterData speaker = null;
             if (!string.IsNullOrEmpty(speechRandNode.SpeakerName))
                 speaker = CharacterManager.Instance?.GetCharacter(speechRandNode.SpeakerName);
-
             string selectedText = "";
             if (speechRandNode.Variants.Count > 0)
             {
@@ -438,7 +418,6 @@ namespace DialogueSystem
                     }
                 }
             }
-
             Sprite avatar = speaker?.Icon;
             string senderName = speaker?.FirstName ?? "Unknown";
             chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
@@ -449,7 +428,6 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == entryNode.Guid);
             if (nextLink != null)
             {
@@ -464,15 +442,26 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             CharacterData speaker = GetCharacterByName(speechNode.SpeakerName);
             if (speaker == null)
             {
                 Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker");
                 return;
             }
-
             string messageText = speechNode.DialogueText;
+
+            // === НОВОЕ: Определение режима ввода на основе персонажа ===
+            _isAdvanceInputActive = true;
+            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+
+            // Уведомляем UI контроллеры о начале сессии ввода
+            if (chatUIController != null)
+                chatUIController.SetAdvanceInputEnabled(true);
+            if (novellUIController != null)
+                novellUIController.SetAdvanceInputEnabled(true);
+
             int delayMs = 1000 + CalculateMessageDelay(messageText);
 
             if (currentChatIndex == 0)
@@ -480,13 +469,44 @@ namespace DialogueSystem
             else if (currentChatIndex == 1)
                 novellUIController.Say(messageText, speaker.FirstName);
 
+            // Запускаем корутину ожидания с учетом нового режима
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
 
         private IEnumerator WaitForMessageDisplayThenProcessOptions(BaseNodeData node, int totalDelayMs)
         {
             float waitTime = totalDelayMs / 1000f + 0.2f;
-            yield return new WaitForSeconds(waitTime);
+            float elapsed = 0f;
+
+            // === НОВОЕ: Логика ожидания с поддержкой Skip и Blocking ===
+            if (_isAdvanceInputBlocking)
+            {
+                // Режим ожидания ввода: ждем бесконечно, пока не придет ввод
+                while (!_advanceInputReceived)
+                {
+                    yield return null;
+                }
+            }
+            else
+            {
+                // Режим авто: ждем таймер, но ввод может прервать ожидание (Skip)
+                while (elapsed < waitTime)
+                {
+                    if (_skipMessageWait || _advanceInputReceived)
+                        break;
+
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+            }
+
+            // Сброс флагов после завершения ожидания
+            _isAdvanceInputActive = false;
+            if (chatUIController != null)
+                chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null)
+                novellUIController.SetAdvanceInputEnabled(false);
+
             ProcessOptionsAfterSpeechNode(node);
         }
 
@@ -494,14 +514,12 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == node.Guid).ToList();
             var optionLinks = outgoingLinks.Where(link =>
             {
                 var target = context.GetNodeByGuid(link.TargetNodeGuid);
                 return target is OptionNodeData || target is OptionNodeImageData;
             }).ToList();
-
             if (optionLinks.Any())
             {
                 chatUIController.ClearAllOptions();
@@ -526,7 +544,6 @@ namespace DialogueSystem
                     if (nextGuid != null)
                         currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
                 }
-
                 if (currentOptions.Count > 0)
                 {
                     string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -540,20 +557,17 @@ namespace DialogueSystem
                     return;
                 }
             }
-
             var speechLinks = outgoingLinks.Where(link =>
             {
                 var target = context.GetNodeByGuid(link.TargetNodeGuid);
                 return target is SpeechNodeData || target is SpeechNodeImageData;
             }).ToList();
-
             if (speechLinks.Any())
             {
                 string nextGuid = speechLinks.First().TargetNodeGuid;
                 StartCoroutine(DelayedGoToNextNode(nextGuid));
                 return;
             }
-
             var nextLinearLink = outgoingLinks.FirstOrDefault();
             if (nextLinearLink != null)
             {
@@ -568,7 +582,6 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             CharacterData speaker = GetCharacterByName(speechImageNode.SpeakerName);
             if (speaker == null)
             {
@@ -576,10 +589,20 @@ namespace DialogueSystem
                 return;
             }
 
+            // === НОВОЕ: Определение режима ввода на основе персонажа ===
+            _isAdvanceInputActive = true;
+            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+
+            if (chatUIController != null)
+                chatUIController.SetAdvanceInputEnabled(true);
+            if (novellUIController != null)
+                novellUIController.SetAdvanceInputEnabled(true);
+
             Sprite imageSprite = null;
             if (!string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
                 imageSprite = Resources.Load<Sprite>(speechImageNode.ImageSpritePath);
-
             if (imageSprite != null)
                 chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
             else
@@ -587,7 +610,6 @@ namespace DialogueSystem
                 Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
                 chatUIController.SendIncomeMessage("Изображение не найдено", speaker.FirstName, speaker.Icon);
             }
-
             ProcessOptionsAfterSpeechImageNode(speechImageNode);
         }
 
@@ -595,14 +617,12 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == speechImageNode.Guid).ToList();
             var optionLinks = outgoingLinks.Where(link =>
             {
                 var target = context.GetNodeByGuid(link.TargetNodeGuid);
                 return target is OptionNodeData || target is OptionNodeImageData;
             }).ToList();
-
             if (optionLinks.Any())
             {
                 chatUIController.ClearAllOptions();
@@ -627,7 +647,6 @@ namespace DialogueSystem
                     if (nextGuid != null)
                         currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
                 }
-
                 if (currentOptions.Count > 0)
                 {
                     string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -641,20 +660,17 @@ namespace DialogueSystem
                     return;
                 }
             }
-
             var speechLinks = outgoingLinks.Where(link =>
             {
                 var target = context.GetNodeByGuid(link.TargetNodeGuid);
                 return target is SpeechNodeData || target is SpeechNodeImageData;
             }).ToList();
-
             if (speechLinks.Any())
             {
                 string nextGuid = speechLinks.First().TargetNodeGuid;
                 StartCoroutine(DelayedGoToNextNode(nextGuid));
                 return;
             }
-
             var nextLinearLink = outgoingLinks.FirstOrDefault();
             if (nextLinearLink != null)
             {
@@ -669,10 +685,8 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             currentOptions.Clear();
             var optionLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == optionNode.Guid).ToList();
-
             foreach (var link in optionLinks)
             {
                 var targetNode = context.GetNodeByGuid(link.TargetNodeGuid);
@@ -689,7 +703,6 @@ namespace DialogueSystem
                     currentOptions.Add(new OptionData { Text = "Изображение", NextNodeGuid = link.TargetNodeGuid });
                 }
             }
-
             if (currentOptions.Count > 0)
             {
                 string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -714,10 +727,8 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             currentOptions.Clear();
             var optionLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == optionImageNode.Guid).ToList();
-
             foreach (var link in optionLinks)
             {
                 var targetNode = context.GetNodeByGuid(link.TargetNodeGuid);
@@ -734,7 +745,6 @@ namespace DialogueSystem
                     currentOptions.Add(new OptionData { Text = "Изображение", NextNodeGuid = link.TargetNodeGuid });
                 }
             }
-
             if (currentOptions.Count > 0)
             {
                 string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -761,7 +771,6 @@ namespace DialogueSystem
                 yield return new WaitForSeconds(optionsDelay);
             else
                 yield return new WaitForSeconds(optionsDelay);
-
             chatUIController.ClearAllOptions();
             chatUIController.ShowOptions(options);
             isWaitingForInput = true;
@@ -771,10 +780,8 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             bool conditionResult = ConditionHandler.EvaluateIntCondition(intCondition, context.IntVariables);
             var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == intCondition.Guid).ToList();
-
             foreach (var link in nextLinks)
             {
                 if (link.PortName == "True" && conditionResult)
@@ -790,7 +797,6 @@ namespace DialogueSystem
                     return;
                 }
             }
-
             Debug.LogWarning($"Не найден подходящий выход для условия IntConditionNode {intCondition.Guid}");
             context.CurrentNode = null;
         }
@@ -799,10 +805,8 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             bool conditionResult = ConditionHandler.EvaluateStringCondition(stringCondition, context.StringVariables);
             var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == stringCondition.Guid).ToList();
-
             foreach (var link in nextLinks)
             {
                 if (link.PortName == "True" && conditionResult)
@@ -818,7 +822,6 @@ namespace DialogueSystem
                     return;
                 }
             }
-
             Debug.LogWarning($"Не найден подходящий выход для условия StringConditionNode {stringCondition.Guid}");
             context.CurrentNode = null;
         }
@@ -827,14 +830,12 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             if (!context.IntVariables.ContainsKey(modifyNode.SelectedProperty))
             {
                 Debug.LogError($"Переменная {modifyNode.SelectedProperty} не найдена");
                 context.CurrentNode = null;
                 return;
             }
-
             switch (modifyNode.Operator)
             {
                 case OperatorType.Set:
@@ -862,7 +863,6 @@ namespace DialogueSystem
                     context.IntVariables[modifyNode.SelectedProperty]--;
                     break;
             }
-
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modifyNode.Guid);
             if (nextLink != null)
             {
@@ -877,23 +877,18 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             if (dialogueStack.Count > 1)
             {
                 Debug.Log($"[SubDialogue] Завершение поддиалога: {context.Container.name} (End: {endNode.DialogueEndName})");
-
                 string returnPortName = !string.IsNullOrEmpty(endNode.DialogueEndName)
                     ? endNode.DialogueEndName
                     : endNode.Guid;
-
                 dialogueStack.Pop();
-
                 var parentContext = CurrentContext;
                 if (parentContext != null && parentContext.CurrentNode is SubDialogueNodeData subNode)
                 {
                     var nextLink = parentContext.Container.NodeLinks
                         .FirstOrDefault(l => l.BaseNodeGuid == subNode.Guid && l.PortName == returnPortName);
-
                     if (nextLink != null)
                     {
                         Debug.Log($"[SubDialogue] Возврат в родительский граф через порт: {returnPortName}");
@@ -910,7 +905,6 @@ namespace DialogueSystem
             else
             {
                 chatUIController.SendIncomeMessage("Диалог завершен", "System");
-
                 if (!string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
                     DialogueContainer nextDialogue = Resources.Load<DialogueContainer>(endNode.NextDialogueName);
@@ -938,11 +932,9 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null || !isWaitingForInput || index < 0 || index >= currentOptions.Count)
                 return;
-
             isWaitingForInput = false;
             chatUIController.SendUserMessage(optionText);
             chatUIController.ClearAllOptions();
-
             string nextNodeGuid = currentOptions[index].NextNodeGuid;
             context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
             ProcessNextNode();
@@ -952,7 +944,6 @@ namespace DialogueSystem
         {
             if (delay < 0f) delay = defaultMessageDelay;
             yield return new WaitForSeconds(delay);
-
             var context = CurrentContext;
             if (context != null && !isWaitingForInput)
             {
@@ -965,7 +956,6 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == currentGuid);
             if (nextLink != null)
             {
@@ -1013,7 +1003,6 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var character = CharacterManager.Instance.GetCharacter(condition.CharacterName);
             if (character == null)
             {
@@ -1021,14 +1010,12 @@ namespace DialogueSystem
                 context.CurrentNode = null;
                 return;
             }
-
             if (!character.TryGetVariable(condition.SelectedVariable, out var variable))
             {
                 Debug.LogError($"Variable '{condition.SelectedVariable}' not found");
                 context.CurrentNode = null;
                 return;
             }
-
             bool result = false;
             switch (condition.Comparison)
             {
@@ -1039,7 +1026,6 @@ namespace DialogueSystem
                 case ComparisonType.GreaterOrEqual: result = variable.Value >= condition.CompareValue; break;
                 case ComparisonType.LessOrEqual: result = variable.Value <= condition.CompareValue; break;
             }
-
             var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == condition.Guid).ToList();
             foreach (var link in nextLinks)
             {
@@ -1050,7 +1036,6 @@ namespace DialogueSystem
                     return;
                 }
             }
-
             Debug.LogWarning($"No matching output for CharacterIntConditionNode {condition.Guid}");
             context.CurrentNode = null;
         }
@@ -1059,7 +1044,6 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-
             var character = CharacterManager.Instance.GetCharacter(modify.CharacterName);
             if (character == null)
             {
@@ -1067,14 +1051,12 @@ namespace DialogueSystem
                 context.CurrentNode = null;
                 return;
             }
-
             if (!character.TryGetVariable(modify.SelectedVariable, out var variable))
             {
                 Debug.LogError($"Variable '{modify.SelectedVariable}' not found");
                 context.CurrentNode = null;
                 return;
             }
-
             switch (modify.Operator)
             {
                 case OperatorType.Set: variable.Value = modify.Value; break;
@@ -1088,7 +1070,6 @@ namespace DialogueSystem
                 case OperatorType.Increment: variable.Value++; break;
                 case OperatorType.Decrement: variable.Value--; break;
             }
-
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modify.Guid);
             if (nextLink != null)
             {
@@ -1154,7 +1135,6 @@ namespace DialogueSystem
             return (int)Mathf.Min(totalDelayMs, 5000f);
         }
 
-        // === ИСПРАВЛЕНИЕ: Добавлен отсутствующий метод ===
         private void SaveOriginalCharacterStates()
         {
             _originalButtonPressStates.Clear();
@@ -1168,6 +1148,26 @@ namespace DialogueSystem
                         _originalButtonPressStates[character.name] = character.RequireButtonPressForMessages;
                     }
                 }
+            }
+        }
+
+        // === НОВОЕ: Обработчик события ввода от UI ===
+        private void HandleDialogueAdvanceInput()
+        {
+            // Игнорируем ввод, если активен выбор опций (OptionPanel)
+            if (isWaitingForInput)
+                return;
+
+            if (_isAdvanceInputBlocking)
+            {
+                // В режиме ожидания просто сигнализируем корутине
+                _advanceInputReceived = true;
+            }
+            else
+            {
+                // В режиме авто активируем пропуск ожидания
+                _skipMessageWait = true;
+                _advanceInputReceived = true;
             }
         }
     }

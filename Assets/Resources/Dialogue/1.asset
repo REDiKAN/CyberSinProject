@@ -21,10 +21,13 @@ MonoBehaviour:
     TargetNodeGuid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
   - BaseNodeGuid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
     PortName: Next
-    TargetNodeGuid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
-  - BaseNodeGuid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
-    PortName: 2
+    TargetNodeGuid: 232594fe-fb7a-4ed1-b70f-4d92adbff8c0
+  - BaseNodeGuid: 232594fe-fb7a-4ed1-b70f-4d92adbff8c0
+    PortName: Next
     TargetNodeGuid: 1990fb1e-5ace-4e71-b83b-31f0aeb789c1
+  - BaseNodeGuid: 1990fb1e-5ace-4e71-b83b-31f0aeb789c1
+    PortName: Next
+    TargetNodeGuid: 6695c1c2-2921-4ac2-a12e-ab0faf95dff3
   SpeechNodeDatas:
   - Guid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
     Position: {x: 225, y: 197}
@@ -33,8 +36,22 @@ MonoBehaviour:
     SpeakerGuid: 9c350932098057440a0ccc790af5da30
     SpeakerName: Alise
     NodeType: SpeechNodeText
+  - Guid: 232594fe-fb7a-4ed1-b70f-4d92adbff8c0
+    Position: {x: 541, y: 197}
+    DialogueText: 1
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
   - Guid: 1990fb1e-5ace-4e71-b83b-31f0aeb789c1
     Position: {x: 885, y: 197}
+    DialogueText: 1
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: 6695c1c2-2921-4ac2-a12e-ab0faf95dff3
+    Position: {x: 1193, y: 197}
     DialogueText: 1
     AudioClipGuid: 
     SpeakerGuid: 9c350932098057440a0ccc790af5da30
@@ -67,8 +84,4 @@ MonoBehaviour:
   ChatSwitchNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
-  SubDialogueNodeDatas:
-  - Guid: 59e488ec-e3e6-4d94-8d92-d16aaeaf3081
-    Position: {x: 554, y: 197}
-    SubDialogueGuid: 21a2cb5de5403e04aa858f0d6b99b212
-    SubDialoguePath: Dialogue/2
+  SubDialogueNodeDatas: []
