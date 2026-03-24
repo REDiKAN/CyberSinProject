@@ -17,9 +17,6 @@
                 <ui:VisualElement name="SettingsPanel" template="SettingsPanel" style="flex-grow: 1; flex-direction: row-reverse; align-self: center; padding-top: 24px;">
                     <Style src="project://database/Assets/UI/SettingsPanel.uss?fileID=7433441132597879392&amp;guid=eb054ae1d414d9847b3deee25d533693&amp;type=3#SettingsPanel"/>
                     <ui:Instance template="SettingsPanel"/>
-                    <ui:Button text="Button" name="Btn_Door_1"/>
-                    <ui:Button text="Button" name="Btn_Door_2"/>
-                    <ui:Button text="Button" name="Btn_Door_3"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="MainContainer">
