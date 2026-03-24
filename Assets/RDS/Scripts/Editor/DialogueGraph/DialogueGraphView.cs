@@ -80,6 +80,16 @@ public class DialogueGraphView : GraphView
         EnsureGridIsVisible();
     }
 
+    /// <summary>
+    /// Выравнивает все узлы в графе для удобного просмотра.
+    /// </summary>
+    public void Align(AlignSettings settings = null)
+    {
+        DialogueNodeAligner.Align(this, settings);
+        MarkUnsavedChangeWithoutFile();
+        Debug.Log("[Align] Nodes aligned successfully");
+    }
+
     public void EnsureGridIsVisible()
     {
         // Проверяем, есть ли у нас настройки

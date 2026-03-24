@@ -450,6 +450,14 @@ namespace DialogueSystem.Editor
             };
             toolbar.Add(statsButton);
 
+            var alignButton = new Button(() => graphView.Align())
+            {
+                text = "📐 Align",
+                tooltip = "Автоматически выровнять все узлы графа для удобного просмотра",
+                style = { marginLeft = 10 }
+            };
+            toolbar.Add(alignButton);
+
             rootVisualElement.Add(toolbar);
         }
 
