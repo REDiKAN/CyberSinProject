@@ -1,10 +1,10 @@
-﻿// Assets/Scripts/Runtime/DialogueSystem/Core/DialogueManager.cs
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Networking;
@@ -35,7 +35,7 @@ namespace DialogueSystem
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
 
-        // === СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ ===
+        // СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
         private bool isWaitingForInput = false;
@@ -46,7 +46,6 @@ namespace DialogueSystem
         private OptionNodeImageData _pendingOptionImageNode;
         private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
 
-        // === НОВОЕ: Флаги состояния ввода (Вариант Б) ===
         private bool _isAdvanceInputActive = false;       // Активно ли прослушивание ввода сейчас
         private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
         private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
@@ -235,11 +234,88 @@ namespace DialogueSystem
                 case SubDialogueNodeData subDialogueNode:
                     ProcessSubDialogueNode(subDialogueNode);
                     break;
+                case ShowSpriteInSlotNodeData showSpriteInSlot:
+                    ProcessShowSpriteInSlot(showSpriteInSlot);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
+
             }
+        }
+
+        /// <summary>
+        /// Обрабатывает ноду ShowSpriteInSlot — отображает спрайт в указанном слоте новеллы.
+        /// </summary>
+        /// <summary>
+        /// Обрабатывает ноду ShowSpriteInSlot — отображает спрайт в указанном слоте новеллы.
+        /// </summary>
+        private void ProcessShowSpriteInSlot(ShowSpriteInSlotNodeData nodeData)
+        {
+            // Проверяем наличие NovellUiController
+            if (novellUIController == null)
+            {
+                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            // Проверяем наличие спрайта
+            if (string.IsNullOrEmpty(nodeData.SpriteGuid))
+            {
+                Debug.LogError("[ShowSpriteInSlot] Спрайт не выбран! (SpriteGuid пустой)");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            // Загружаем спрайт
+            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
+
+            if (sprite == null)
+            {
+                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            // Валидация индекса слота
+            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+
+            // Вызываем API новеллы
+            novellUIController.SetCharacterSprite(slotIndex, sprite);
+
+            Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' отображён в слоте {slotIndex}");
+
+            // Переходим к следующей ноде
+            GoToNextNode(nodeData.Guid);
+        }
+
+        /// <summary>
+        /// Загружает спрайт по GUID. В редакторе использует AssetDatabase, в билде — Resources.
+        /// </summary>
+        private Sprite LoadSpriteByGuid(string spriteGuid)
+        {
+            if (string.IsNullOrEmpty(spriteGuid))
+                return null;
+
+#if UNITY_EDITOR
+            // В редакторе: загружаем через AssetDatabase
+            string assetPath = AssetDatabase.GUIDToAssetPath(spriteGuid);
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            }
+#else
+            // В билде: нужен маппинг GUID -> Resources path
+            // Вариант 1: Использовать Addressables
+            // Вариант 2: Создать ScriptableObject с маппингом GUID -> Sprite
+            // Вариант 3: Хранить путь к Resources вместо GUID
+
+            Debug.LogWarning($"[ShowSpriteInSlot] Загрузка спрайтов в билде требует дополнительной настройки. GUID: {spriteGuid}");
+#endif
+
+            return null;
         }
 
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)

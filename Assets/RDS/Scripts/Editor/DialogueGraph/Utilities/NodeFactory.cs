@@ -67,11 +67,20 @@ public static class NodeFactory
             return CreateChangeChatNameNode(position);
         else if (nodeType == typeof(SubDialogueNode))
             return CreateSubDialogueNode(position);
+        else if (nodeType == typeof(ShowSpriteInSlot))
+            return CreateShowSpriteInSlot(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
+    }
+
+    public static ShowSpriteInSlot CreateShowSpriteInSlot(Vector2 position)
+    {
+        var node = new ShowSpriteInSlot();
+        node.Initialize(position);
+        return node;
     }
 
     public static SubDialogueNode CreateSubDialogueNode(Vector2 position)

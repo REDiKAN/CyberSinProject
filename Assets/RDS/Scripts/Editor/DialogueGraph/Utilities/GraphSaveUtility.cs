@@ -396,6 +396,26 @@ public class GraphSaveUtility
                     SubDialoguePath = GetResourcePathForContainer(subDialogueNode.SubDialogueContainer)
                 });
             }
+            else if (node is ShowSpriteInSlot showSpriteInSlot)
+            {
+                string spriteGuid = "";
+                if (showSpriteInSlot.CharacterSprite != null)
+                {
+                    string assetPath = AssetDatabase.GetAssetPath(showSpriteInSlot.CharacterSprite);
+                    if (!string.IsNullOrEmpty(assetPath))
+                    {
+                        spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
+                    }
+                }
+
+                dialogueContainer.ShowSpriteInSlotNodeDatas.Add(new ShowSpriteInSlotNodeData
+                {
+                    Guid = showSpriteInSlot.GUID,
+                    Position = node.GetPosition().position,
+                    SpriteGuid = spriteGuid,
+                    SlotIndex = showSpriteInSlot.SelectedSlotIndex
+                });
+            }
         }
     }
 
@@ -1037,6 +1057,31 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.ShowSpriteInSlotNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateShowSpriteInSlot(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            if (tempNode is ShowSpriteInSlot showSpriteNode)
+            {
+                // Загружаем спрайт по GUID
+                if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
+                {
+                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
+                    if (!string.IsNullOrEmpty(assetPath))
+                        showSpriteNode.CharacterSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                }
+
+                // Восстанавливаем индекс слота
+                showSpriteNode.SelectedSlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+
+                // Обновляем UI
+                showSpriteNode.UpdateUIFromData();
+            }
+
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1583,6 +1628,7 @@ public class GraphSaveUtility
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
         existingContainer.SubDialogueNodeDatas.Clear();
+        existingContainer.ShowSpriteInSlotNodeDatas.Clear();
         existingContainer.IntExposedProperties.Clear();
         existingContainer.StringExposedProperties.Clear();
 

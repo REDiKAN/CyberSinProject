@@ -90,4 +90,7 @@ public class DialogueContainer : ScriptableObject
 
     [Header("Sub Dialogue Nodes")]
     public List<SubDialogueNodeData> SubDialogueNodeDatas = new List<SubDialogueNodeData>();
+
+    [Header("Show Sprite In Slot Nodes")]
+    public List<ShowSpriteInSlotNodeData> ShowSpriteInSlotNodeDatas = new List<ShowSpriteInSlotNodeData>();
 }

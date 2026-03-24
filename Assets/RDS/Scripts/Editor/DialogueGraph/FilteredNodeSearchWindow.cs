@@ -43,14 +43,14 @@ namespace DialogueSystem.Editor
             tree.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
             tree.Add(new SearchTreeEntry(new GUIContent("Speech Node")) { level = 2, userData = typeof(SpeechNodeText) });
             tree.Add(new SearchTreeEntry(new GUIContent("Speech Image Node")) { level = 2, userData = typeof(SpeechNodeImage) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Speech Audio Node")) { level = 2, userData = typeof(SpeechNodeAudio) }); // ДОБАВЛЕНО
+            tree.Add(new SearchTreeEntry(new GUIContent("Speech Audio Node")) { level = 2, userData = typeof(SpeechNodeAudio) });
             tree.Add(new SearchTreeEntry(new GUIContent("Speech Random Node")) { level = 2, userData = typeof(SpeechNodeRandText) });
 
             // ===== Group 3: Player Choice (Выбор игрока) =====
             tree.Add(new SearchTreeGroupEntry(new GUIContent("Player Choice"), 1));
             tree.Add(new SearchTreeEntry(new GUIContent("Option Node")) { level = 2, userData = typeof(OptionNodeText) });
             tree.Add(new SearchTreeEntry(new GUIContent("Option Image Node")) { level = 2, userData = typeof(OptionNodeImage) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Option Audio Node")) { level = 2, userData = typeof(OptionNodeAudio) }); // ДОБАВЛЕНО
+            tree.Add(new SearchTreeEntry(new GUIContent("Option Audio Node")) { level = 2, userData = typeof(OptionNodeAudio) });
             tree.Add(new SearchTreeEntry(new GUIContent("Timer Node")) { level = 2, userData = typeof(TimerNode) });
 
             // ===== Group 4: Conditions & Logic (Условия и Логика) =====
@@ -67,6 +67,7 @@ namespace DialogueSystem.Editor
             tree.Add(new SearchTreeEntry(new GUIContent("Character Int Condition Node")) { level = 2, userData = typeof(CharacterIntConditionNode) });
             tree.Add(new SearchTreeEntry(new GUIContent("Character Modify Int Node")) { level = 2, userData = typeof(CharacterModifyIntNode) });
             tree.Add(new SearchTreeEntry(new GUIContent("Character Button Press Node")) { level = 2, userData = typeof(CharacterButtonPressNode) });
+            tree.Add(new SearchTreeEntry(new GUIContent("Show Sprite In Slot")) { level = 2, userData = typeof(ShowSpriteInSlot) });
 
             // ===== Group 7: UI & Chat Control (Управление интерфейсом) =====
             tree.Add(new SearchTreeGroupEntry(new GUIContent("UI & Chat Control"), 1));

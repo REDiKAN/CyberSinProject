@@ -20,35 +20,36 @@ namespace DialogueSystem.Editor
         // Mapping for human-readable node type names
         // ИСПРАВЛЕНО: Добавлены NoteNode, SpeechNodeAudio, OptionNodeAudio
         private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string> {
-            {"SpeechNodeText", "Speech Node"},
-            {"SpeechNodeImage", "Speech Image Node"},
-            {"SpeechNodeAudio", "Speech Audio Node"},      // ДОБАВЛЕНО
-            {"SpeechNodeRandText", "Speech Random Node"},
-            {"OptionNodeText", "Option Node"},
-            {"OptionNodeImage", "Option Image Node"},
-            {"OptionNodeAudio", "Option Audio Node"},      // ДОБАВЛЕНО
-            {"IntConditionNode", "Int Condition Node"},
-            {"StringConditionNode", "String Condition Node"},
-            {"EntryNode", "Entry Node"},
-            {"EndNode", "End Node"},
-            {"WireNode", "Wire Node"},
-            {"RandomBranchNode", "Random Branch Node"},
-            {"PauseNode", "Pause Node"},
-            {"ModifyIntNode", "Modify Int Node"},
-            {"CharacterIntConditionNode", "Character Int Condition Node"},
-            {"CharacterModifyIntNode", "Character Modify Int Node"},
-            {"CharacterButtonPressNode", "Character Button Press Node"},
-            {"ChatSwitchNode", "Chat Switch Node"},
-            {"ChangeChatNameNode", "Change Chat Name Node"},
-            {"ChangeChatIconNode", "Change Chat Icon Node"},
-            {"EventNode", "Event Node"},
-            {"DebugLogNode", "Debug Log Node"},
-            {"DebugWarningNode", "Debug Warning Node"},
-            {"DebugErrorNode", "Debug Error Node"},
-            {"TimerNode", "Timer Node"},
-            {"SubDialogueNode", "Sub Dialogue Node"},
-            {"NoteNode", "Note Node"},                     // ДОБАВЛЕНО
-        };
+    {"SpeechNodeText", "Speech Node"},
+    {"SpeechNodeImage", "Speech Image Node"},
+    {"SpeechNodeAudio", "Speech Audio Node"},
+    {"SpeechNodeRandText", "Speech Random Node"},
+    {"OptionNodeText", "Option Node"},
+    {"OptionNodeImage", "Option Image Node"},
+    {"OptionNodeAudio", "Option Audio Node"},
+    {"IntConditionNode", "Int Condition Node"},
+    {"StringConditionNode", "String Condition Node"},
+    {"EntryNode", "Entry Node"},
+    {"EndNode", "End Node"},
+    {"WireNode", "Wire Node"},
+    {"RandomBranchNode", "Random Branch Node"},
+    {"PauseNode", "Pause Node"},
+    {"ModifyIntNode", "Modify Int Node"},
+    {"CharacterIntConditionNode", "Character Int Condition Node"},
+    {"CharacterModifyIntNode", "Character Modify Int Node"},
+    {"CharacterButtonPressNode", "Character Button Press Node"},
+    {"ChatSwitchNode", "Chat Switch Node"},
+    {"ChangeChatNameNode", "Change Chat Name Node"},
+    {"ChangeChatIconNode", "Change Chat Icon Node"},
+    {"EventNode", "Event Node"},
+    {"DebugLogNode", "Debug Log Node"},
+    {"DebugWarningNode", "Debug Warning Node"},
+    {"DebugErrorNode", "Debug Error Node"},
+    {"TimerNode", "Timer Node"},
+    {"SubDialogueNode", "Sub Dialogue Node"},
+    {"NoteNode", "Note Node"},
+    {"ShowSpriteInSlot", "Show Sprite In Slot"},
+};
 
         /// <summary>
         /// Initializes the search window
@@ -78,7 +79,7 @@ namespace DialogueSystem.Editor
                     "OptionNodeText",
                     "IntConditionNode",
                     "EndNode",
-                    "NoteNode"          // ДОБАВЛЕНО: NoteNode в избранном по умолчанию
+                    "NoteNode"          
                 };
             }
 
@@ -118,14 +119,14 @@ namespace DialogueSystem.Editor
             entries.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
             AddNodeEntry(entries, "SpeechNodeText", 2);
             AddNodeEntry(entries, "SpeechNodeImage", 2);
-            AddNodeEntry(entries, "SpeechNodeAudio", 2);        // ДОБАВЛЕНО
+            AddNodeEntry(entries, "SpeechNodeAudio", 2);
             AddNodeEntry(entries, "SpeechNodeRandText", 2);
 
             // Group 3: Player Choice (Выбор игрока)
             entries.Add(new SearchTreeGroupEntry(new GUIContent("Player Choice"), 1));
             AddNodeEntry(entries, "OptionNodeText", 2);
             AddNodeEntry(entries, "OptionNodeImage", 2);
-            AddNodeEntry(entries, "OptionNodeAudio", 2);        // ДОБАВЛЕНО
+            AddNodeEntry(entries, "OptionNodeAudio", 2);
             AddNodeEntry(entries, "TimerNode", 2);
 
             // Group 4: Conditions & Logic (Условия и Логика)
@@ -142,6 +143,7 @@ namespace DialogueSystem.Editor
             AddNodeEntry(entries, "CharacterIntConditionNode", 2);
             AddNodeEntry(entries, "CharacterModifyIntNode", 2);
             AddNodeEntry(entries, "CharacterButtonPressNode", 2);
+            AddNodeEntry(entries, "ShowSpriteInSlot", 2);
 
             // Group 7: UI & Chat Control (Управление интерфейсом)
             entries.Add(new SearchTreeGroupEntry(new GUIContent("UI & Chat Control"), 1));
@@ -158,7 +160,7 @@ namespace DialogueSystem.Editor
 
             // Group 9: Utility (Утилиты) - НОВАЯ ГРУППА
             entries.Add(new SearchTreeGroupEntry(new GUIContent("Utility"), 1));
-            AddNodeEntry(entries, "NoteNode", 2);               // ДОБАВЛЕНО: NoteNode в новой группе Utility
+            AddNodeEntry(entries, "NoteNode", 2);
 
             return entries;
         }
