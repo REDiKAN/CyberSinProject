@@ -87,6 +87,7 @@ public class DialogueGraphView : GraphView
     {
         DialogueNodeAligner.Align(this, settings);
         MarkUnsavedChangeWithoutFile();
+
         Debug.Log("[Align] Nodes aligned successfully");
     }
 

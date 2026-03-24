@@ -450,7 +450,7 @@ namespace DialogueSystem.Editor
             };
             toolbar.Add(statsButton);
 
-            var alignButton = new Button(() => graphView.Align())
+            var alignButton = new Button(() => ShowAlignSettingsWindow())
             {
                 text = "📐 Align",
                 tooltip = "Автоматически выровнять все узлы графа для удобного просмотра",
@@ -459,6 +459,20 @@ namespace DialogueSystem.Editor
             toolbar.Add(alignButton);
 
             rootVisualElement.Add(toolbar);
+        }
+
+        /// <summary>
+        /// Показывает окно настроек выравнивания
+        /// </summary>
+        private void ShowAlignSettingsWindow()
+        {
+            AlignSettingsWindow.ShowWindow((settings) =>
+            {
+                if (graphView != null)
+                {
+                    graphView.Align(settings);
+                }
+            });
         }
 
         /// <summary>
