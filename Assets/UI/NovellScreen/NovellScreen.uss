@@ -1,6 +1,17 @@
 :root {
 }
 
+/* === КОНТЕЙНЕР ПЕРСОНАЖЕЙ === */
+/* Расположен поверх фона, с отступом сверху 20% */
+.CharactersContainer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20%;
+    bottom: 0;
+}
+
+/* === НИЖНЯЯ ПАНЕЛЬ === */
 .BottomBarSizes {
     flex-grow: 1;
     position: absolute;
@@ -22,6 +33,7 @@
     background-color: rgba(32, 32, 32, 0.75);
 }
 
+/* === ПАНЕЛЬ ОПЦИЙ === */
 .OptionBarStyle {
     border-left-color: rgb(185, 50, 39);
     border-right-color: rgb(185, 50, 39);
@@ -52,6 +64,7 @@
     justify-content: space-around;
 }
 
+/* === ТЕКСТ ДИАЛОГА === */
 .MainText {
     width: 100%;
     height: 100%;
@@ -78,32 +91,31 @@
     padding-top: 0;
 }
 
-.CharacterControll {
-    left: 61%;
-    height: 85%;
-    bottom: 0;
-    position: absolute;
-    width: 15%;
-}
-
+/* === ПЕРСОНАЖИ === */
+/* Базовый класс для всех персонажей */
 .Character {
     position: absolute;
     bottom: 0;
-    height: 85%;
+    height: 80%;
     width: 25%;
-    left: 50%;
-    translate: -50% 0;
+    object-fit: contain;
     opacity: 0;
+    /* Плавные переходы для анимаций */
+    transition: opacity 0.3s ease-in-out, left 0.5s ease-in-out;
 }
 
+/* Активный персонаж (полностью видим) */
 .CharActive {
     opacity: 1;
 }
 
+/* Неактивный персонаж (затемнён) */
 .CharInactive {
-    filter: tint(rgb(159, 159, 159));
+    opacity: 0.5;
+    filter: grayscale(50%) brightness(0.7);
 }
 
+/* === СЛОТЫ ПОЗИЦИОНИРОВАНИЯ === */
 .SlotLeftFar {
     left: 12%;
 }
@@ -132,6 +144,7 @@
     left: 88%;
 }
 
+/* === ПОЗИЦИИ ДЛЯ АНИМАЦИЙ ВХОДА/ВЫХОДА === */
 .OffScreenLeft {
     left: -15%;
     opacity: 0;
@@ -142,6 +155,7 @@
     opacity: 0;
 }
 
+/* Отражение спрайта по горизонтали */
 .Flipped {
     scale: -1 1;
 }
