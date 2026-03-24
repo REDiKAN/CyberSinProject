@@ -1,7 +1,8 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using System.Collections;
-using System;
 
 namespace UI.NovellScreen
 {
@@ -34,6 +35,9 @@ namespace UI.NovellScreen
         [Header("Character Slots")]
         [Tooltip("Количество слотов для персонажей.")]
         [SerializeField] private int _characterSlotsCount = 4;
+
+        private Queue<Action> _pendingCommands = new Queue<Action>();
+        private bool _isUIInitialized = false;
 
         #endregion
 
@@ -140,13 +144,11 @@ namespace UI.NovellScreen
         {
             _root = screenRoot;
             _rootVisualElement = screenRoot;
-            
-            // Основные элементы
+
             _backgroundImage = _root.Q<Image>("BG");
             _nameLabel = _root.Q<Label>("Name");
             _textLabel = _root.Q<Label>("Text");
 
-            // Инициализация слотов персонажей
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 _characterImages[i] = _root.Q<Image>($"Character{i}");
@@ -166,7 +168,19 @@ namespace UI.NovellScreen
                 _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
                 _root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
             }
+
+            // === НОВОЕ: Флаг инициализации ===
+            _isUIInitialized = true;
+
+            // === НОВОЕ: Выполняем отложенные команды ===
+            Debug.Log($"[NovellUiController] UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
+            while (_pendingCommands.Count > 0)
+            {
+                var command = _pendingCommands.Dequeue();
+                command?.Invoke();
+            }
         }
+
 
         private void Update()
         {
@@ -229,11 +243,28 @@ namespace UI.NovellScreen
         /// </summary>
         public void Say(string text, string speakerName = null, Sprite characterSprite = null)
         {
+            // === ИСПРАВЛЕНИЕ: Добавляем в очередь если UI не готов ===
+            if (!_isUIInitialized || _textLabel == null)
+            {
+                Debug.LogWarning($"[NovellUiController] Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
+                _pendingCommands.Enqueue(() =>
+                {
+                    SayInternal(text, speakerName, characterSprite);
+                });
+                return;
+            }
+
+            SayInternal(text, speakerName, characterSprite);
+        }
+
+        private void SayInternal(string text, string speakerName = null, Sprite characterSprite = null)
+        {
             if (characterSprite != null)
             {
                 SetCharacterSprite(0, characterSprite);
             }
             SetSpeakerName(speakerName);
+
             if (_typingCoroutine != null) StopCoroutine(_typingCoroutine);
             _typingCoroutine = StartCoroutine(TypeTextRoutine(text));
         }
@@ -520,9 +551,21 @@ namespace UI.NovellScreen
         private IEnumerator TypeTextRoutine(string text)
         {
             OnTextStarted?.Invoke();
-            if (_textLabel != null) _textLabel.text = "";
+
+            if (_textLabel == null)
+            {
+                Debug.LogError("[NovellUiController] _textLabel is null! Check UXML for Label with name 'Text'");
+                _typingCoroutine = null;
+                OnTextFinished?.Invoke();
+                yield break;
+            }
+
+            _textLabel.text = "";
+
             if (_startDelay > 0) yield return new WaitForSeconds(_startDelay);
+
             _isSkipping = false;
+
             foreach (char c in text)
             {
                 if (_isSkipping)
@@ -533,6 +576,7 @@ namespace UI.NovellScreen
                 _textLabel.text += c;
                 yield return new WaitForSeconds(_typingSpeed);
             }
+
             _textLabel.text = text;
             _typingCoroutine = null;
             OnTextFinished?.Invoke();

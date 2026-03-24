@@ -85,12 +85,11 @@ namespace DialogueSystem
                 Debug.LogError("ChatUIController не назначен в инспекторе!");
                 return;
             }
+
             chatUIController.OnOptionSelected += HandleOptionSelection;
 
-            // === НОВОЕ: Подписка на события ввода от UI контроллеров ===
             if (chatUIController != null)
                 chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
-
             if (novellUIController != null)
                 novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
 
@@ -98,10 +97,27 @@ namespace DialogueSystem
             {
                 Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
             }
+
             if (currentDialogue != null)
             {
-                StartDialogue(currentDialogue);
+                StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
             }
+        }
+
+        private IEnumerator StartDialogueAfterUIReady(DialogueContainer dialogueContainer)
+        {
+            // Ждём пока UIManager завершит начальную анимацию
+            if (uiManager != null && uiManager.IsTransitioning)
+            {
+                Debug.Log("[DialogueManager] Ожидание завершения UI перехода...");
+                yield return new WaitUntil(() => !uiManager.IsTransitioning);
+                Debug.Log("[DialogueManager] UI готов, запускаем диалог");
+            }
+
+            // Дополнительная задержка для гарантии инициализации контроллеров
+            yield return new WaitForSeconds(0.1f);
+
+            StartDialogue(dialogueContainer);
         }
 
         private void OnDestroy()
@@ -222,7 +238,9 @@ namespace DialogueSystem
                     ProcessCharacterButtonPressNode(characterButtonPressNode);
                     break;
                 case ChatSwitchNodeData chatSwitchNode:
-                    SwitchChat(chatSwitchNode.TargetChatIndex);
+                    int targetIndex = Mathf.Clamp(chatSwitchNode.TargetChatMode, 0, 1);
+                    SwitchChat(targetIndex);
+                    Debug.Log($"[ChatSwitch] Переключение на режим: {(targetIndex == 0 ? "Chat" : "Novell")}");
                     GoToNextNode(chatSwitchNode.Guid);
                     break;
                 case ChangeChatIconNodeData changeChatIconNode:
@@ -1158,11 +1176,30 @@ namespace DialogueSystem
 
         private void SwitchChat(int targetChatIndex)
         {
+            if (targetChatIndex < 0 || targetChatIndex > 1)
+            {
+                Debug.LogError($"[DialogueManager] Неверный индекс чата: {targetChatIndex}");
+                return;
+            }
+
+            if (uiManager == null)
+            {
+                Debug.LogError("[DialogueManager] UIManager не назначен! Не могу переключить чат");
+                return;
+            }
+
             currentChatIndex = targetChatIndex;
+
+            Debug.Log($"[DialogueManager] Переключение на чат индекс {targetChatIndex}");
+
             if (targetChatIndex == 0)
+            {
                 uiManager.ShowChatUI();
+            }
             else if (targetChatIndex == 1)
+            {
                 uiManager.ShowNovellUI();
+            }
         }
 
         private void ProcessChangeChatIconNode(ChangeChatIconNodeData nodeData)

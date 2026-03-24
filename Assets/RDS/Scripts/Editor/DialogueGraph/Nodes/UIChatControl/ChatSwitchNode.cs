@@ -1,11 +1,25 @@
-using UnityEditor.Experimental.GraphView;
+п»їusing UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
 public class ChatSwitchNode : BaseNode
 {
-    public int TargetChatIndex = 0;
-    public IntegerField chatIndexField;
+    public enum ChatMode
+    {
+        Chat = 0,      // Р РµР¶РёРј С‡Р°С‚Р° (РјРµСЃСЃРµРЅРґР¶РµСЂ)
+        Novell = 1     // Р РµР¶РёРј РЅРѕРІРµР»Р»С‹
+    }
+
+    public ChatMode TargetChatMode = ChatMode.Chat;
+    public DropdownField chatModeDropdown;
+
+    private static readonly List<string> ChatModeOptions = new List<string>
+    {
+        "рџ“± Chat (РњРµСЃСЃРµРЅРґР¶РµСЂ)",
+        "рџ“– Novell (Р’РёР·СѓР°Р»СЊРЅР°СЏ РЅРѕРІРµР»Р»Р°)"
+    };
 
     public override void Initialize(Vector2 position)
     {
@@ -22,43 +36,67 @@ public class ChatSwitchNode : BaseNode
         outputPort.portName = "Output";
         outputContainer.Add(outputPort);
 
-        // Chat index field
-        chatIndexField = new IntegerField("Target Chat Index") { value = TargetChatIndex };
-        chatIndexField.RegisterValueChangedCallback(evt => TargetChatIndex = evt.newValue);
-        mainContainer.Add(chatIndexField);
+        chatModeDropdown = new DropdownField("Display Mode", ChatModeOptions, 0);
+        chatModeDropdown.RegisterValueChangedCallback(evt =>
+        {
+            // РљРѕРЅРІРµСЂС‚РёСЂСѓРµРј РёРЅРґРµРєСЃ dropdown РІ enum
+            int selectedIndex = ChatModeOptions.IndexOf(evt.newValue);
+            if (selectedIndex >= 0 && selectedIndex <= 1)
+            {
+                TargetChatMode = (ChatMode)selectedIndex;
+            }
+        });
+        mainContainer.Add(chatModeDropdown);
+
+        var infoLabel = new Label("РџРµСЂРµРєР»СЋС‡Р°РµС‚ СЂРµР¶РёРј РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ РґРёР°Р»РѕРіР°")
+        {
+            style =
+            {
+                fontSize = 9,
+                color = Color.gray,
+                marginTop = 5
+            }
+        };
+        mainContainer.Add(infoLabel);
 
         RefreshExpandedState();
         RefreshPorts();
     }
 
+    // === РР—РњР•РќР•РќРћ: РЎРµСЂРёР°Р»РёР·Р°С†РёСЏ ===
     [System.Serializable]
     private class ChatSwitchNodeSerializedData
     {
-        public int TargetChatIndex;
+        public int TargetChatMode;
     }
 
     public override string SerializeNodeData()
     {
         var data = new ChatSwitchNodeSerializedData
         {
-            TargetChatIndex = TargetChatIndex
+            TargetChatMode = (int)TargetChatMode
         };
         return JsonUtility.ToJson(data);
     }
 
     public override void DeserializeNodeData(string jsonData)
     {
+        if (string.IsNullOrEmpty(jsonData)) return;
+
         var data = JsonUtility.FromJson<ChatSwitchNodeSerializedData>(jsonData);
-        TargetChatIndex = data.TargetChatIndex;
-        // Безопасное обновление UI
-        if (chatIndexField != null)
+
+        // Р’Р°Р»РёРґР°С†РёСЏ РґРёР°РїР°Р·РѕРЅР°
+        TargetChatMode = (ChatMode)Mathf.Clamp(data.TargetChatMode, 0, 1);
+
+        // РћР±РЅРѕРІР»РµРЅРёРµ UI
+        if (chatModeDropdown != null)
         {
-            chatIndexField.SetValueWithoutNotify(TargetChatIndex);
+            chatModeDropdown.SetValueWithoutNotify(ChatModeOptions[(int)TargetChatMode]);
         }
-        else
-        {
-            // Если UI еще не создан, сохраняем значение для последующего обновления
-            // Это может быть полезно при загрузке узла
-        }
+    }
+
+    public int GetTargetChatIndex()
+    {
+        return (int)TargetChatMode;
     }
 }

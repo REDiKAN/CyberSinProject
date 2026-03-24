@@ -364,7 +364,7 @@ public class GraphSaveUtility
                 {
                     Guid = chatSwitchNode.GUID,
                     Position = node.GetPosition().position,
-                    TargetChatIndex = chatSwitchNode.TargetChatIndex
+                    TargetChatMode = chatSwitchNode.GetTargetChatIndex()
                 });
             }
             else if (node is ChangeChatIconNode changeChatIconNode)
@@ -943,31 +943,28 @@ public class GraphSaveUtility
 
         foreach (var nodeData in containerCache.ChatSwitchNodeDatas.ToList())
         {
-            // Проверяем, существует ли уже узел с таким GUID
             var existingNode = GetNodes().FirstOrDefault(n => n.GUID == nodeData.Guid);
             BaseNode tempNode;
             if (existingNode != null)
             {
-                // Если узел уже существует, используем его
                 tempNode = existingNode;
-                // Обновляем позицию
                 tempNode.SetPosition(new Rect(nodeData.Position, targetGraphView.DefaultNodeSize));
             }
             else
             {
-                // Если не существует — создаём новый
                 tempNode = NodeFactory.CreateChatSwitchNode(nodeData.Position);
                 tempNode.GUID = nodeData.Guid;
                 targetGraphView.AddElement(tempNode);
             }
-            // Обновляем данные узла
+
             if (tempNode is ChatSwitchNode chatSwitchNode)
             {
-                chatSwitchNode.TargetChatIndex = nodeData.TargetChatIndex;
-                // Безопасное обновление UI
-                if (chatSwitchNode.chatIndexField != null)
+                chatSwitchNode.TargetChatMode = (ChatSwitchNode.ChatMode)Mathf.Clamp(nodeData.TargetChatMode, 0, 1);
+
+                if (chatSwitchNode.chatModeDropdown != null)
                 {
-                    chatSwitchNode.chatIndexField.SetValueWithoutNotify(nodeData.TargetChatIndex);
+                    var options = new List<string> { "📱 Chat (Мессенджер)", "📖 Novell (Визуальная новелла)" };
+                    chatSwitchNode.chatModeDropdown.SetValueWithoutNotify(options[(int)chatSwitchNode.TargetChatMode]);
                 }
             }
         }

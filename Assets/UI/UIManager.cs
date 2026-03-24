@@ -210,29 +210,25 @@ public class UIManager : MonoBehaviour
         // Игнорируем переключение на тот же экран (если нет открытых оверлеев)
         if (_currentScreen == screen && _overlayStack.Count == 0)
         {
-            //Debug.Log("UIManager: Попытка переключения на уже активный экран.");
             return;
         }
 
+        // === ИСПРАВЛЕНИЕ: Разрешаем прерывание текущего перехода ===
         if (_isTransitioning)
         {
-            Debug.LogWarning("UIManager: Переход уже выполняется.");
-            return;
+            Debug.LogWarning($"UIManager: Прерываем переход для переключения на {screen}");
+            StopCoroutine(TransitionCoroutine(_currentScreen));
+            _isTransitioning = false;
         }
 
-        // Проверяем: является ли целевой экран оверлеем?
         bool isOverlay = System.Array.Exists(_overlayScreens, element => element == screen);
-
         if (isOverlay)
         {
             ShowOverlay(screen);
         }
         else
         {
-            // Генерируем событие старта перехода между ОСНОВНЫМИ экранами
             OnScreenSwitchStart?.Invoke(_currentScreen, screen);
-
-            // Основной экран: закрываем все оверлеи и запускаем переход
             CloseAllOverlaysImmediate();
             StartCoroutine(TransitionCoroutine(screen));
         }

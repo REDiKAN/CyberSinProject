@@ -126,7 +126,6 @@ namespace UI.MobilePhoneMessager
                 _uiManager.OnScreenChanged -= HandleScreenChanged;
             }
 
-            // Отписка от событий UI
             if (_rootVisualElement != null)
                 _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
         }
@@ -147,7 +146,6 @@ namespace UI.MobilePhoneMessager
                 InitializeUI();
             }
 
-            // Настройка утилиты ввода
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
         }
 
@@ -155,7 +153,7 @@ namespace UI.MobilePhoneMessager
         {
             if (screen == GameScreen.Chat)
             {
-                InitializeUI();
+                InitializeUI(screenRoot);
                 if (_demoOn && !_isDemoStarted)
                 {
                     StartDemo();
@@ -164,17 +162,14 @@ namespace UI.MobilePhoneMessager
             }
         }
 
-        // === НОВОЕ: Метод Update для опроса ввода ===
         private void Update()
         {
-            // Проверяем ввод только если UI активен и виден
             if (gameObject.activeInHierarchy && _rootVisualElement != null && _isAdvanceInputEnabled)
             {
                 CheckDialogueAdvanceInput();
             }
         }
 
-        // === НОВОЕ: Логика проверки ввода ===
         private void CheckDialogueAdvanceInput()
         {
             // 1. Проверка через утилиту (Клавиатура, Геймпад, Скролл, Тач)
@@ -185,7 +180,6 @@ namespace UI.MobilePhoneMessager
             }
         }
 
-        // === НОВОЕ: Публичный метод для включения/выключения ввода ===
         public void SetAdvanceInputEnabled(bool enabled)
         {
             _isAdvanceInputEnabled = enabled;
@@ -252,15 +246,23 @@ namespace UI.MobilePhoneMessager
         #endregion
 
         #region Публичное API: Управление
-        public void InitializeUI()
+        public void InitializeUI(VisualElement screenRoot = null)
         {
-            var uidocument = GetComponent<UIDocument>();
-            if (uidocument == null)
+            VisualElement root;
+
+            // Если screenRoot передан от UIManager — используем его
+            if (screenRoot != null)
             {
-                uidocument = GetComponent<UIDocument>();
-                if (uidocument == null) return;
+                root = screenRoot;
             }
-            var root = uidocument.rootVisualElement;
+            else
+            {
+                // Fallback: берём от локального UIDocument (для обратной совместимости)
+                var uidocument = GetComponent<UIDocument>();
+                if (uidocument == null) return;
+                root = uidocument.rootVisualElement;
+            }
+
             _rootVisualElement = root;
             _messageHandler = root.Q<VisualElement>("MessageHandler");
             _optionContainer = root.Q<VisualElement>("OptionContainer");
@@ -271,7 +273,7 @@ namespace UI.MobilePhoneMessager
                 Debug.LogWarning("[ChatUIController] Не все UI элементы найдены при инициализации.");
             }
 
-            // === НОВОЕ: Регистрация клика по фону как триггер продвижения ===
+            // Регистрация клика по фону как триггер продвижения
             if (_rootVisualElement != null)
             {
                 _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
