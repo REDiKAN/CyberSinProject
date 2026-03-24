@@ -1,5 +1,4 @@
-﻿//==== File 4 of 112: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\Editor\DialogueGraph.cs ====
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -20,6 +19,7 @@ namespace DialogueSystem.Editor
 
         private DialogueStatisticsWindow _statisticsWindow;
         private VisualElement _clickMask;
+        private SelectionInfoPanel _selectionPanel;
 
         /// <summary>
         /// Открывает окно редактора диалоговых графов
@@ -143,6 +143,45 @@ namespace DialogueSystem.Editor
 
             // Случай: файл уже задан — просто сохраняем асинхронно
             SaveCurrentDialogueAsync();
+        }
+
+        /// <summary>
+        /// Обновляет позицию и состояние панели выделения каждый кадр редактора.
+        /// </summary>
+        private void UpdateSelectionPanel()
+        {
+            if (_selectionPanel == null || graphView == null) return;
+
+            // Получаем список выделенных нод (приводим к BaseNode, так как это твой базовый класс)
+            // Используем selection вместо nodes.Where(n => n.selected), так как это стандартный API GraphView
+            var selectedNodes = graphView.selection.OfType<BaseNode>().ToList();
+            int count = selectedNodes.Count;
+
+            if (count == 0)
+            {
+                _selectionPanel.UpdateState(default, 1f, 0);
+                return;
+            }
+
+            // Вычисляем Bounds (прямоугольник) для всех выделенных нод
+            Rect bounds = selectedNodes[0].GetPosition();
+            foreach (var node in selectedNodes)
+            {
+                Rect nodePos = node.GetPosition();
+                // Ручное вычисление Min/Max для Rect, так как Unity Rect не имеет метода Encapsulate
+                float xMin = Mathf.Min(bounds.xMin, nodePos.xMin);
+                float yMin = Mathf.Min(bounds.yMin, nodePos.yMin);
+                float xMax = Mathf.Max(bounds.xMax, nodePos.xMax);
+                float yMax = Mathf.Max(bounds.yMax, nodePos.yMax);
+                bounds = Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+            }
+
+            // Получаем текущий масштаб (Zoom) графа
+            // GraphView.scale доступен через свойство
+            float scale = graphView.scale;
+
+            // Обновляем панель
+            _selectionPanel.UpdateState(bounds, scale, count);
         }
 
         private void ToggleStatisticsWindow()
@@ -331,6 +370,8 @@ namespace DialogueSystem.Editor
 
         private void CleanupResources()
         {
+            EditorApplication.update -= UpdateSelectionPanel;
+
             rootVisualElement.UnregisterCallback<KeyDownEvent>(OnKeyDownEvent);
             if (graphView != null)
                 rootVisualElement.Remove(graphView);
@@ -348,6 +389,11 @@ namespace DialogueSystem.Editor
             };
             graphView.StretchToParentSize();
             rootVisualElement.Add(graphView);
+
+            _selectionPanel = new SelectionInfoPanel();
+            graphView.contentViewContainer.Add(_selectionPanel);
+
+            EditorApplication.update += UpdateSelectionPanel;
         }
 
         /// <summary>

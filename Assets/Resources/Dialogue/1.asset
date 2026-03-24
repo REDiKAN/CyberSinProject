@@ -28,6 +28,9 @@ MonoBehaviour:
   - BaseNodeGuid: 1990fb1e-5ace-4e71-b83b-31f0aeb789c1
     PortName: Next
     TargetNodeGuid: 6695c1c2-2921-4ac2-a12e-ab0faf95dff3
+  - BaseNodeGuid: 6695c1c2-2921-4ac2-a12e-ab0faf95dff3
+    PortName: Next
+    TargetNodeGuid: b57ae844-1e79-4696-be47-56cd51ab8d57
   SpeechNodeDatas:
   - Guid: e4dbcc4f-8801-4f6c-a9e9-77de4de5e0d8
     Position: {x: 225, y: 197}
@@ -68,7 +71,12 @@ MonoBehaviour:
   SpeechNodeImageDatas: []
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
-  EventNodeDatas: []
+  EventNodeDatas:
+  - Guid: b57ae844-1e79-4696-be47-56cd51ab8d57
+    Position: {x: 1561, y: 197}
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
   CharacterIntConditionNodeDatas: []
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas: []

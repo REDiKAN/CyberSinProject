@@ -21,14 +21,19 @@ MonoBehaviour:
     TargetNodeGuid: 81140ba2-5129-493b-99e6-f6bf9937a12a
   SpeechNodeDatas:
   - Guid: 81140ba2-5129-493b-99e6-f6bf9937a12a
-    Position: {x: 246, y: 218}
+    Position: {x: 313, y: 199}
     DialogueText: "\u0414\u043E\u0431\u0440\u044B\u0439 \u0432\u0435\u0447\u0435\u0440,
       \u044F \u0434\u0438\u0441\u043F\u0435\u0442\u0447\u0435\u0440."
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
     NodeType: SpeechNodeText
-  OptionNodeDatas: []
+  OptionNodeDatas:
+  - Guid: 2d190000-daee-48df-8142-b362917a4c18
+    Position: {x: 344, y: -88}
+    ResponseText: New Response\nNew Response\nNew Response\nNew Response\nNew Response\n
+    AudioClipGuid: 
+    NodeType: OptionNodeText
   ExposedProperties: []
   IntExposedProperties: []
   StringExposedProperties: []
@@ -37,12 +42,19 @@ MonoBehaviour:
   ModifyIntNodeDatas: []
   EndNodeDatas: []
   SpeechNodeImageDatas: []
-  OptionNodeImageDatas: []
+  OptionNodeImageDatas:
+  - Guid: 3e73e581-ac9f-491c-9ee9-d4f6a87e461a
+    Position: {x: 88, y: -75}
+    ImageSpriteGuid: 
+    NodeType: OptionNodeImage
   BaseCharacterGuid: 
   EventNodeDatas: []
   CharacterIntConditionNodeDatas: []
   CharacterModifyIntNodeDatas: []
-  DebugLogNodeDatas: []
+  DebugLogNodeDatas:
+  - Guid: 06c59f40-c1fe-4189-b5f0-2a1d7e07653d
+    Position: {x: 188, y: 109}
+    MessageText: 
   DebugWarningNodeDatas: []
   DebugErrorNodeDatas: []
   SpeechRandNodeDatas: []
@@ -50,8 +62,11 @@ MonoBehaviour:
   noteNodeDatas: []
   TimerNodeDatas: []
   PauseNodeDatas: []
-  WireNodeDatas: []
+  WireNodeDatas:
+  - Guid: 2bfec788-8284-4197-ab10-e9b1d38932c6
+    Position: {x: 69, y: 416}
   CharacterButtonPressNodeDatas: []
   ChatSwitchNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
