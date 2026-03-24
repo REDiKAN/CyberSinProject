@@ -1,17 +1,32 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="SettingsPanel" src="project://database/Assets/UI/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
     <Style src="project://database/Assets/UI/NovellScreen/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
+    
+    <!-- Фоновое изображение локации -->
     <ui:Image name="BG" source="project://database/Assets/Resources/Sprites/Locations/room2.jpg?fileID=7228470835234479332&amp;guid=2bdf1e64aa8f5f747b1b066562fe77ce&amp;type=3#room2_0" scale-mode="ScaleAndCrop" uv="0,0,1,1" style="flex-grow: 1; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;">
-        <ui:VisualElement name="VisualElement" style="flex-grow: 1; left: 2%; right: 2%; top: 2%; bottom: 2%; position: absolute;">
-            <ui:Image source="project://database/Assets/Resources/Sprites/testchar.png?fileID=4110652048133531338&amp;guid=74467712bb8710149800618cb6c0279d&amp;type=3#testchar_4" name="Character1" class="Character CharActive SlotLeftNear Flipped"/>
-            <ui:Image source="project://database/Assets/Resources/Sprites/testchar.png?fileID=4110652048133531338&amp;guid=74467712bb8710149800618cb6c0279d&amp;type=3#testchar_4" name="Character2" class="Character CharActive SlotRightNear CharInactive"/>
+        
+        <!-- Контейнер персонажей (20% отступ сверху, до низа) -->
+        <ui:VisualElement name="CharactersContainer" class="CharactersContainer">
+            <!-- Слот 0 - Левый дальний -->
+            <ui:Image name="Character0" class="Character SlotLeftFar"/>
+            <!-- Слот 1 - Левый ближний (по умолчанию отражён для взгляда вправо) -->
+            <ui:Image name="Character1" class="Character SlotLeftNear Flipped"/>
+            <!-- Слот 2 - Правый ближний -->
+            <ui:Image name="Character2" class="Character SlotRightNear"/>
+            <!-- Слот 3 - Правый дальний -->
+            <ui:Image name="Character3" class="Character SlotRightFar"/>
         </ui:VisualElement>
+        
     </ui:Image>
+    
+    <!-- Панель опций (справа снизу) -->
     <ui:VisualElement name="OptionBar" class="OptionBar OptionBarSizes">
         <ui:Instance template="SettingsPanel" class="vertical"/>
     </ui:VisualElement>
+    
+    <!-- Нижняя панель с текстом диалога -->
     <ui:VisualElement name="BottomBar" class="BottomBar BottomBarSizes BottomBarStyle" style="justify-content: flex-start;">
-        <ui:Label text="Пенис" name="Name" class="Name"/>
-        <ui:Label text="Ебать чо за хуйня, ватермарки видно!&#10;" name="Text" class="MainText"/>
+        <ui:Label text="" name="Name" class="Name"/>
+        <ui:Label text="" name="Text" class="MainText"/>
     </ui:VisualElement>
 </ui:UXML>
