@@ -518,5 +518,5 @@ MonoBehaviour:
   ShowSpriteInSlotNodeDatas:
   - Guid: 1719ff59-d039-4ba9-84e0-bd302f6837d4
     Position: {x: 1122, y: 204}
-    SpriteGuid: 74467712bb8710149800618cb6c0279d
+    SpriteGuid: 4ef59adaa1262194bbbc0b3bf97f462f
     SlotIndex: 1
