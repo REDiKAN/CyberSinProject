@@ -1,16 +1,17 @@
+п»ї// ===== РСЃРїСЂР°РІР»РµРЅРЅС‹Р№ DialogueNodeAligner.cs =====
 using DialogueSystem.Editor;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor.Experimental.GraphView;
+using UnityEditor.Experimental.GraphView;  // в†ђ РРЎРџР РђР’Р›Р•РќРћ: Р±С‹Р» UnityEditor.Graphs
 using UnityEngine;
 
 /// <summary>
-/// Класс для автоматического выравнивания узлов диалогового графа.
-/// Использует многоуровневый алгоритм размещения с минимизацией пересечений связей.
+/// РљР»Р°СЃСЃ РґР»СЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РІС‹СЂР°РІРЅРёРІР°РЅРёСЏ СѓР·Р»РѕРІ РґРёР°Р»РѕРіРѕРІРѕРіРѕ РіСЂР°С„Р°.
+/// РСЃРїРѕР»СЊР·СѓРµС‚ Р°Р»РіРѕСЂРёС‚Рј Sugiyama СЃ РјРёРЅРёРјРёР·Р°С†РёРµР№ РїРµСЂРµСЃРµС‡РµРЅРёР№.
 /// </summary>
 public static class DialogueNodeAligner
 {
-    // === КОНФИГУРАЦИЯ ===
+    // === РљРѕРЅСЃС‚Р°РЅС‚С‹ ===
     private const float HORIZONTAL_SPACING = 350f;
     private const float VERTICAL_SPACING = 200f;
     private const float LAYER_SPACING = 450f;
@@ -20,7 +21,7 @@ public static class DialogueNodeAligner
     private const float NODE_HEIGHT = 150f;
 
     /// <summary>
-    /// Главная функция выравнивания узлов графа.
+    /// Р“Р»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ РІС‹СЂР°РІРЅРёРІР°РЅРёСЏ РІСЃРµС… СѓР·Р»РѕРІ РіСЂР°С„Р°.
     /// </summary>
     public static void Align(DialogueGraphView graphView, AlignSettings settings = null)
     {
@@ -32,7 +33,7 @@ public static class DialogueNodeAligner
 
         var config = settings ?? new AlignSettings();
 
-        // === ИСПРАВЛЕНО: Фильтрация узлов ДО всех операций ===
+        // === РЁР°Рі 1: РџРѕРґРіРѕС‚РѕРІРєР° РґР°РЅРЅС‹С… ===
         var allNodes = graphView.nodes.ToList().Cast<BaseNode>().ToList();
         List<BaseNode> nodesToAlign;
 
@@ -47,7 +48,7 @@ public static class DialogueNodeAligner
             nodesToAlign = allNodes;
         }
 
-        var edges = graphView.edges.ToList();
+        var edges = graphView.edges.ToList();  // в†ђ РўРµРїРµСЂСЊ РїСЂР°РІРёР»СЊРЅС‹Р№ С‚РёРї Edge
 
         if (nodesToAlign.Count == 0)
         {
@@ -55,7 +56,7 @@ public static class DialogueNodeAligner
             return;
         }
 
-        // Шаг 1: Находим точку входа (EntryNode)
+        // === РЁР°Рі 2: РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ ===
         var entryNode = nodesToAlign.FirstOrDefault(n => n.EntryPoint);
         if (entryNode == null)
         {
@@ -63,26 +64,29 @@ public static class DialogueNodeAligner
             entryNode = nodesToAlign.FirstOrDefault();
         }
 
-        // Шаг 2: Строим структуру графа (только для узлов для выравнивания)
+        // === РЁР°Рі 3: Р¦РёРєР» СЂР°СЃСЃС‚Р°РЅРѕРІРєРё ===
+        // 3.1 РџРѕСЃС‚СЂРѕРµРЅРёРµ СЃС‚СЂСѓРєС‚СѓСЂС‹ РіСЂР°С„Р°
         var graphStructure = BuildGraphStructure(nodesToAlign, edges, entryNode);
 
-        // Шаг 3: Вычисляем уровни (слои) для каждого узла
+        // 3.2 Р Р°СЃС‡С‘С‚ СЃР»РѕС‘РІ (BFS)
         var layers = CalculateLayers(graphStructure, entryNode);
 
-        // Шаг 4: Оптимизируем расположение для минимизации пересечений
+        // 3.3 РњРёРЅРёРјРёР·Р°С†РёСЏ РїРµСЂРµСЃРµС‡РµРЅРёР№ (Barycenter)
         if (config.MinimizeCrossings)
         {
             MinimizeCrossings(layers, graphStructure);
         }
 
-        // Шаг 5: Вычисляем позиции узлов
+        // 3.4 Р Р°СЃС‡С‘С‚ С„РёРЅР°Р»СЊРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚
         var positions = CalculatePositions(layers, config);
 
-        // Шаг 6: Применяем позиции ТОЛЬКО к узлам для выравнивания
+        // 3.5 РџСЂРёРјРµРЅРµРЅРёРµ РїРѕР·РёС†РёР№
         ApplyPositions(nodesToAlign, positions);
 
         Debug.Log($"[DialogueNodeAligner] Aligned {nodesToAlign.Count} nodes in {layers.Count} layers");
     }
+
+    // === Р’РЎРџРћРњРћР“РђРўР•Р›Р¬РќР«Р• РњР•РўРћР”Р« ===
 
     private static GraphStructure BuildGraphStructure(List<BaseNode> nodes, List<Edge> edges, BaseNode entryNode)
     {
@@ -94,24 +98,25 @@ public static class DialogueNodeAligner
             IncomingEdges = new Dictionary<string, List<EdgeInfo>>()
         };
 
+        // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РїСѓСЃС‚С‹С… СЃРїРёСЃРєРѕРІ РґР»СЏ РєР°Р¶РґРѕРіРѕ СѓР·Р»Р°
         foreach (var node in nodes)
         {
             structure.OutgoingEdges[node.GUID] = new List<EdgeInfo>();
             structure.IncomingEdges[node.GUID] = new List<EdgeInfo>();
         }
 
+        // Р—Р°РїРѕР»РЅРµРЅРёРµ СЃР»РѕРІР°СЂРµР№ СЃРІСЏР·РµР№
         foreach (var edge in edges)
         {
-            var outputNode = edge.output?.node as BaseNode;
-            var inputNode = edge.input?.node as BaseNode;
-
+            var outputNode = edge.output?.node as BaseNode;  // в†ђ РўРµРїРµСЂСЊ СЂР°Р±РѕС‚Р°РµС‚
+            var inputNode = edge.input?.node as BaseNode;    // в†ђ РўРµРїРµСЂСЊ СЂР°Р±РѕС‚Р°РµС‚
             if (outputNode == null || inputNode == null) continue;
 
             var edgeInfo = new EdgeInfo
             {
                 SourceGuid = outputNode.GUID,
                 TargetGuid = inputNode.GUID,
-                PortName = edge.output.portName,
+                PortName = edge.output.portName,  // в†ђ РўРµРїРµСЂСЊ СЂР°Р±РѕС‚Р°РµС‚
                 Edge = edge
             };
 
@@ -127,20 +132,19 @@ public static class DialogueNodeAligner
         var layers = new List<List<BaseNode>>();
         var visited = new HashSet<string>();
         var nodeToLayer = new Dictionary<string, int>();
-
         var queue = new Queue<(BaseNode node, int layer)>();
+
         queue.Enqueue((entryNode, 0));
         visited.Add(entryNode.GUID);
         nodeToLayer[entryNode.GUID] = 0;
 
+        // BFS РѕР±С…РѕРґ
         while (queue.Count > 0)
         {
             var (currentNode, currentLayer) = queue.Dequeue();
 
             while (layers.Count <= currentLayer)
-            {
                 layers.Add(new List<BaseNode>());
-            }
 
             layers[currentLayer].Add(currentNode);
 
@@ -159,23 +163,20 @@ public static class DialogueNodeAligner
                         nodeToLayer[edge.TargetGuid] = currentLayer + 1;
                         var targetNode = structure.Nodes.FirstOrDefault(n => n.GUID == edge.TargetGuid);
                         if (targetNode != null)
-                        {
                             queue.Enqueue((targetNode, currentLayer + 1));
-                        }
                     }
                 }
             }
         }
 
+        // РћР±СЂР°Р±РѕС‚РєР° РёР·РѕР»РёСЂРѕРІР°РЅРЅС‹С… СѓР·Р»РѕРІ
         foreach (var node in structure.Nodes)
         {
             if (!visited.Contains(node.GUID))
             {
                 int layer = FindBestLayerForUnconnectedNode(node, structure, nodeToLayer, layers.Count);
                 while (layers.Count <= layer)
-                {
                     layers.Add(new List<BaseNode>());
-                }
                 layers[layer].Add(node);
                 visited.Add(node.GUID);
             }
@@ -193,14 +194,10 @@ public static class DialogueNodeAligner
             foreach (var edge in outgoing)
             {
                 if (nodeToLayer.TryGetValue(edge.TargetGuid, out int targetLayer))
-                {
                     minTargetLayer = Mathf.Min(minTargetLayer, targetLayer);
-                }
             }
             if (minTargetLayer != int.MaxValue)
-            {
                 return minTargetLayer - 1;
-            }
         }
         return maxLayer;
     }
@@ -209,13 +206,15 @@ public static class DialogueNodeAligner
     {
         if (layers.Count < 2) return;
 
+        // 3 РёС‚РµСЂР°С†РёРё РґР»СЏ СЃС‚Р°Р±РёР»РёР·Р°С†РёРё
         for (int iteration = 0; iteration < 3; iteration++)
         {
+            // РЎРІРµСЂС…Сѓ-РІРЅРёР·
             for (int i = 1; i < layers.Count; i++)
             {
                 layers[i] = OrderLayerByBarycenter(layers[i], layers[i - 1], structure, true);
             }
-
+            // РЎРЅРёР·Сѓ-РІРІРµСЂС…
             for (int i = layers.Count - 2; i >= 0; i--)
             {
                 layers[i] = OrderLayerByBarycenter(layers[i], layers[i + 1], structure, false);
@@ -241,7 +240,6 @@ public static class DialogueNodeAligner
             {
                 string connectedGuid = useIncomingEdges ? edge.SourceGuid : edge.TargetGuid;
                 int index = referenceLayer.FindIndex(n => n.GUID == connectedGuid);
-
                 if (index >= 0)
                 {
                     barycenter += index;
@@ -249,14 +247,7 @@ public static class DialogueNodeAligner
                 }
             }
 
-            if (validConnections > 0)
-            {
-                barycenter /= validConnections;
-            }
-            else
-            {
-                barycenter = float.MaxValue;
-            }
+            barycenter = validConnections > 0 ? barycenter / validConnections : float.MaxValue;
 
             nodeBarycenters.Add((node, barycenter, validConnections));
         }
@@ -272,7 +263,6 @@ public static class DialogueNodeAligner
     private static Dictionary<string, Vector2> CalculatePositions(List<List<BaseNode>> layers, AlignSettings config)
     {
         var positions = new Dictionary<string, Vector2>();
-
         float horizontalSpacing = config.HorizontalSpacing > 0 ? config.HorizontalSpacing : HORIZONTAL_SPACING;
         float verticalSpacing = config.VerticalSpacing > 0 ? config.VerticalSpacing : VERTICAL_SPACING;
         float layerSpacing = config.LayerSpacing > 0 ? config.LayerSpacing : LAYER_SPACING;
@@ -282,7 +272,6 @@ public static class DialogueNodeAligner
         for (int layerIndex = 0; layerIndex < layers.Count; layerIndex++)
         {
             var layer = layers[layerIndex];
-
             for (int nodeIndex = 0; nodeIndex < layer.Count; nodeIndex++)
             {
                 var node = layer[nodeIndex];
@@ -305,6 +294,8 @@ public static class DialogueNodeAligner
             }
         }
     }
+
+    // === Р’РЎРџРћРњРћР“РђРўР•Р›Р¬РќР«Р• РљР›РђРЎРЎР« ===
 
     private class GraphStructure
     {
