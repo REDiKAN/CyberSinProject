@@ -1,3 +1,4 @@
+using DialogueSystem.Editor;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor.Experimental.GraphView;
@@ -30,34 +31,57 @@ public static class DialogueNodeAligner
         }
 
         var config = settings ?? new AlignSettings();
-        var nodes = graphView.nodes.ToList().Cast<BaseNode>().ToList();
+
+        // === ИСПРАВЛЕНО: Фильтрация узлов ДО всех операций ===
+        var allNodes = graphView.nodes.ToList().Cast<BaseNode>().ToList();
+        List<BaseNode> nodesToAlign;
+
+        if (config.IgnoreNoteNodes)
+        {
+            nodesToAlign = allNodes.Where(n => !(n is NoteNode)).ToList();
+            int ignoredCount = allNodes.Count - nodesToAlign.Count;
+            Debug.Log($"[DialogueNodeAligner] Ignoring {ignoredCount} NoteNode(s)");
+        }
+        else
+        {
+            nodesToAlign = allNodes;
+        }
+
         var edges = graphView.edges.ToList();
 
-        if (nodes.Count == 0)
+        if (nodesToAlign.Count == 0)
         {
             Debug.Log("[DialogueNodeAligner] No nodes to align");
             return;
         }
 
-        var entryNode = nodes.FirstOrDefault(n => n.EntryPoint);
+        // Шаг 1: Находим точку входа (EntryNode)
+        var entryNode = nodesToAlign.FirstOrDefault(n => n.EntryPoint);
         if (entryNode == null)
         {
             Debug.LogWarning("[DialogueNodeAligner] EntryNode not found. Using first node as root.");
-            entryNode = nodes.FirstOrDefault();
+            entryNode = nodesToAlign.FirstOrDefault();
         }
 
-        var graphStructure = BuildGraphStructure(nodes, edges, entryNode);
+        // Шаг 2: Строим структуру графа (только для узлов для выравнивания)
+        var graphStructure = BuildGraphStructure(nodesToAlign, edges, entryNode);
+
+        // Шаг 3: Вычисляем уровни (слои) для каждого узла
         var layers = CalculateLayers(graphStructure, entryNode);
 
+        // Шаг 4: Оптимизируем расположение для минимизации пересечений
         if (config.MinimizeCrossings)
         {
             MinimizeCrossings(layers, graphStructure);
         }
 
+        // Шаг 5: Вычисляем позиции узлов
         var positions = CalculatePositions(layers, config);
-        ApplyPositions(nodes, positions);
 
-        Debug.Log($"[DialogueNodeAligner] Aligned {nodes.Count} nodes in {layers.Count} layers");
+        // Шаг 6: Применяем позиции ТОЛЬКО к узлам для выравнивания
+        ApplyPositions(nodesToAlign, positions);
+
+        Debug.Log($"[DialogueNodeAligner] Aligned {nodesToAlign.Count} nodes in {layers.Count} layers");
     }
 
     private static GraphStructure BuildGraphStructure(List<BaseNode> nodes, List<Edge> edges, BaseNode entryNode)
@@ -308,4 +332,5 @@ public class AlignSettings
     public float StartX = 100f;
     public float StartY = 100f;
     public bool MinimizeCrossings = true;
+    public bool IgnoreNoteNodes = true;
 }

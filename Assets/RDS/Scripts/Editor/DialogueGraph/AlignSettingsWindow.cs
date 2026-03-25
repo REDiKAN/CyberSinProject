@@ -1,6 +1,6 @@
-// =============================================================================
+п»ї// =============================================================================
 // AlignSettingsWindow.cs
-// Окно настроек для автоматического выравнивания узлов
+// РћРєРЅРѕ РЅР°СЃС‚СЂРѕРµРє РґР»СЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РІС‹СЂР°РІРЅРёРІР°РЅРёСЏ СѓР·Р»РѕРІ
 // =============================================================================
 using UnityEditor;
 using UnityEngine;
@@ -20,6 +20,7 @@ namespace DialogueSystem.Editor
         private FloatField _startXField;
         private FloatField _startYField;
         private Toggle _minimizeCrossingsToggle;
+        private Toggle _ignoreNoteNodesToggle; // в†ђ Р”РћР‘РђР’Р›Р•РќРћ: РѕР±СЉСЏРІР»РµРЅРёРµ РїРѕР»СЏ
 
         public static void ShowWindow(System.Action<AlignSettings> onApply, AlignSettings currentSettings = null)
         {
@@ -32,8 +33,8 @@ namespace DialogueSystem.Editor
             }
 
             window.titleContent = new GUIContent("Align Settings");
-            window.minSize = new Vector2(350, 400);
-            window.maxSize = new Vector2(350, 400);
+            window.minSize = new Vector2(350, 450);
+            window.maxSize = new Vector2(350, 450);
             window.ShowUtility();
             window.Initialize();
         }
@@ -43,8 +44,8 @@ namespace DialogueSystem.Editor
             var root = rootVisualElement;
             root.style.paddingTop = 10;
 
-            // Заголовок
-            var header = new Label("Настройки выравнивания")
+            // Р—Р°РіРѕР»РѕРІРѕРє
+            var header = new Label("РќР°СЃС‚СЂРѕР№РєРё РІС‹СЂР°РІРЅРёРІР°РЅРёСЏ")
             {
                 style = {
                     fontSize = 14,
@@ -55,7 +56,7 @@ namespace DialogueSystem.Editor
             root.Add(header);
 
             // Horizontal Spacing
-            var hSpacingLabel = new Label("Horizontal Spacing (между узлами в слое)")
+            var hSpacingLabel = new Label("Horizontal Spacing (РјРµР¶РґСѓ СѓР·Р»Р°РјРё РІ СЃР»РѕРµ)")
             {
                 style = { fontSize = 10, color = Color.gray, marginBottom = 2 }
             };
@@ -65,7 +66,7 @@ namespace DialogueSystem.Editor
             root.Add(new Spacer(10));
 
             // Vertical Spacing
-            var vSpacingLabel = new Label("Vertical Spacing (между слоями)")
+            var vSpacingLabel = new Label("Vertical Spacing (РјРµР¶РґСѓ СЃР»РѕСЏРјРё)")
             {
                 style = { fontSize = 10, color = Color.gray, marginBottom = 2 }
             };
@@ -75,7 +76,7 @@ namespace DialogueSystem.Editor
             root.Add(new Spacer(10));
 
             // Layer Spacing
-            var lSpacingLabel = new Label("Layer Spacing (отступ между уровнями)")
+            var lSpacingLabel = new Label("Layer Spacing (РѕС‚СЃС‚СѓРї РјРµР¶РґСѓ СѓСЂРѕРІРЅСЏРјРё)")
             {
                 style = { fontSize = 10, color = Color.gray, marginBottom = 2 }
             };
@@ -85,7 +86,7 @@ namespace DialogueSystem.Editor
             root.Add(new Spacer(10));
 
             // Start X
-            var startXLabel = new Label("Start X (начальная позиция X)")
+            var startXLabel = new Label("Start X (РЅР°С‡Р°Р»СЊРЅР°СЏ РїРѕР·РёС†РёСЏ X)")
             {
                 style = { fontSize = 10, color = Color.gray, marginBottom = 2 }
             };
@@ -95,7 +96,7 @@ namespace DialogueSystem.Editor
             root.Add(new Spacer(10));
 
             // Start Y
-            var startYLabel = new Label("Start Y (начальная позиция Y)")
+            var startYLabel = new Label("Start Y (РЅР°С‡Р°Р»СЊРЅР°СЏ РїРѕР·РёС†РёСЏ Y)")
             {
                 style = { fontSize = 10, color = Color.gray, marginBottom = 2 }
             };
@@ -105,15 +106,25 @@ namespace DialogueSystem.Editor
             root.Add(new Spacer(10));
 
             // Minimize Crossings
-            _minimizeCrossingsToggle = new Toggle("Minimize Crossings (минимизировать пересечения)")
+            _minimizeCrossingsToggle = new Toggle("Minimize Crossings (РјРёРЅРёРјРёР·РёСЂРѕРІР°С‚СЊ РїРµСЂРµСЃРµС‡РµРЅРёСЏ)")
             {
                 value = _settings.MinimizeCrossings,
-                style = { marginBottom = 20 }
+                style = { marginBottom = 10 }
             };
             root.Add(_minimizeCrossingsToggle);
+
+            // Ignore Note Nodes
+            _ignoreNoteNodesToggle = new Toggle("Ignore Note Nodes (РЅРµ РІС‹СЂР°РІРЅРёРІР°С‚СЊ Р·Р°РјРµС‚РєРё)")
+            {
+                value = _settings.IgnoreNoteNodes,
+                tooltip = "Р•СЃР»Рё true, СѓР·Р»С‹ NoteNode РѕСЃС‚Р°РЅСѓС‚СЃСЏ РЅР° СЃРІРѕРёС… РјРµСЃС‚Р°С…",
+                style = { marginBottom = 20 }
+            };
+            root.Add(_ignoreNoteNodesToggle);
+
             root.Add(new Spacer(10));
 
-            // Кнопки
+            // РљРЅРѕРїРєРё
             var buttonRow = new VisualElement
             {
                 style = {
@@ -135,7 +146,7 @@ namespace DialogueSystem.Editor
 
             // Help box
             var helpBox = new HelpBox(
-                "EntryNode будет размещён слева, остальные узлы распределены по уровням слева направо.",
+                "EntryNode Р±СѓРґРµС‚ СЂР°Р·РјРµС‰С‘РЅ СЃР»РµРІР°, РѕСЃС‚Р°Р»СЊРЅС‹Рµ СѓР·Р»С‹ СЂР°СЃРїСЂРµРґРµР»РµРЅС‹ РїРѕ СѓСЂРѕРІРЅСЏРј СЃР»РµРІР° РЅР°РїСЂР°РІРѕ.",
                 HelpBoxMessageType.Info
             )
             {
@@ -155,6 +166,9 @@ namespace DialogueSystem.Editor
             _settings.StartX = _startXField.value;
             _settings.StartY = _startYField.value;
             _settings.MinimizeCrossings = _minimizeCrossingsToggle.value;
+            _settings.IgnoreNoteNodes = _ignoreNoteNodesToggle.value;
+
+            Debug.Log($"[AlignSettings] IgnoreNoteNodes = {_settings.IgnoreNoteNodes}");
 
             _onApply?.Invoke(_settings);
             Close();
