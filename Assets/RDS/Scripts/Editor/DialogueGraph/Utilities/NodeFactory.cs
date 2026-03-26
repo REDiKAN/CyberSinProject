@@ -69,11 +69,29 @@ public static class NodeFactory
             return CreateSubDialogueNode(position);
         else if (nodeType == typeof(ShowSpriteInSlot))
             return CreateShowSpriteInSlot(position);
+        else if (nodeType == typeof(SetBackgroundNode))
+            return CreateSetBackgroundNode(position);
+        else if (nodeType == typeof(ClearBackgroundNode))
+            return CreateClearBackgroundNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
+    }
+
+    public static SetBackgroundNode CreateSetBackgroundNode(Vector2 position)
+    {
+        var node = new SetBackgroundNode();
+        node.Initialize(position);
+        return node;
+    }
+
+    public static ClearBackgroundNode CreateClearBackgroundNode(Vector2 position)
+    {
+        var node = new ClearBackgroundNode();
+        node.Initialize(position);
+        return node;
     }
 
     public static ShowSpriteInSlot CreateShowSpriteInSlot(Vector2 position)

@@ -416,6 +416,33 @@ public class GraphSaveUtility
                     SlotIndex = showSpriteInSlot.SelectedSlotIndex
                 });
             }
+            else if (node is SetBackgroundNode setBackgroundNode)
+            {
+                string spriteGuid = "";
+                if (setBackgroundNode.BackgroundSprite != null)
+                {
+                    string assetPath = AssetDatabase.GetAssetPath(setBackgroundNode.BackgroundSprite);
+                    if (!string.IsNullOrEmpty(assetPath))
+                    {
+                        spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
+                    }
+                }
+
+                dialogueContainer.SetBackgroundNodeDatas.Add(new SetBackgroundNodeData
+                {
+                    Guid = setBackgroundNode.GUID,
+                    Position = node.GetPosition().position,
+                    SpriteGuid = spriteGuid
+                });
+            }
+            else if (node is ClearBackgroundNode clearBackgroundNode)
+            {
+                dialogueContainer.ClearBackgroundNodeDatas.Add(new ClearBackgroundNodeData
+                {
+                    Guid = clearBackgroundNode.GUID,
+                    Position = node.GetPosition().position
+                });
+            }
         }
     }
 
@@ -1079,6 +1106,34 @@ public class GraphSaveUtility
 
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.SetBackgroundNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSetBackgroundNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            if (tempNode is SetBackgroundNode setBackgroundNode)
+            {
+                if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
+                {
+                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
+                    if (!string.IsNullOrEmpty(assetPath))
+                    {
+                        setBackgroundNode.BackgroundSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                    }
+                }
+                setBackgroundNode.UpdateUIFromData();
+            }
+
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.ClearBackgroundNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateClearBackgroundNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1458,6 +1513,63 @@ public class GraphSaveUtility
                             subDialogueNode.RefreshExpandedState();
                         }
                     }
+                    else if (nodeList[i] is ShowSpriteInSlot showSpriteInSlot)
+                    {
+                        foreach (var port in showSpriteInSlot.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = showSpriteInSlot.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
+                            outputPort.portName = "Next";
+                            showSpriteInSlot.outputContainer.Add(outputPort);
+                            showSpriteInSlot.RefreshPorts();
+                            showSpriteInSlot.RefreshExpandedState();
+                        }
+                    }
+                    else if (nodeList[i] is SetBackgroundNode setBackgroundNode)
+                    {
+                        foreach (var port in setBackgroundNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = setBackgroundNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
+                            outputPort.portName = "Next";
+                            setBackgroundNode.outputContainer.Add(outputPort);
+                            setBackgroundNode.RefreshPorts();
+                            setBackgroundNode.RefreshExpandedState();
+                        }
+                    }
+                    else if (nodeList[i] is ClearBackgroundNode clearBackgroundNode)
+                    {
+                        foreach (var port in clearBackgroundNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = clearBackgroundNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
+                            outputPort.portName = "Next";
+                            clearBackgroundNode.outputContainer.Add(outputPort);
+                            clearBackgroundNode.RefreshPorts();
+                            clearBackgroundNode.RefreshExpandedState();
+                        }
+                    }
 
                     // Получаем inputPort у целевого узла
                     Port inputPort = null;
@@ -1628,6 +1740,8 @@ public class GraphSaveUtility
         existingContainer.ShowSpriteInSlotNodeDatas.Clear();
         existingContainer.IntExposedProperties.Clear();
         existingContainer.StringExposedProperties.Clear();
+        existingContainer.SetBackgroundNodeDatas.Clear();
+        existingContainer.ClearBackgroundNodeDatas.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 

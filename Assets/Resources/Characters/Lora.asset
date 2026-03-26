@@ -19,7 +19,7 @@ MonoBehaviour:
   NameColor: {r: 0.4085675, g: 0.17661981, b: 0.46226418, a: 0.77254903}
   Variables:
   - VariableName: hp
-    Value: 0
+    Value: 1
   - VariableName: NewVariable
     Value: 0
   - VariableName: NewVariable

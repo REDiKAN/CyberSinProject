@@ -74,6 +74,8 @@ namespace DialogueSystem.Editor
             tree.Add(new SearchTreeEntry(new GUIContent("Chat Switch Node")) { level = 2, userData = typeof(ChatSwitchNode) });
             tree.Add(new SearchTreeEntry(new GUIContent("Change Chat Name Node")) { level = 2, userData = typeof(ChangeChatNameNode) });
             tree.Add(new SearchTreeEntry(new GUIContent("Change Chat Icon Node")) { level = 2, userData = typeof(ChangeChatIconNode) });
+            tree.Add(new SearchTreeEntry(new GUIContent("Set Background")) { level = 2, userData = typeof(SetBackgroundNode) });
+            tree.Add(new SearchTreeEntry(new GUIContent("Clear Background")) { level = 2, userData = typeof(ClearBackgroundNode) });
 
             // ===== Group 8: System & Events (Система и События) =====
             tree.Add(new SearchTreeGroupEntry(new GUIContent("System & Events"), 1));
@@ -277,9 +279,6 @@ namespace DialogueSystem.Editor
                     typeof(RandomBranchNode), typeof(WireNode)
                 });
             }
-            // УДАЛЕНО: Note Node блок - NoteNode теперь полностью изолирован (нет портов, не соединяется)
-            // Note Node - изолированная заметка без портов, не участвует в логике соединений
-            // Debug Nodes могут соединяться со всеми типами
             else if (sourceType == typeof(DebugLogNode) ||
                      sourceType == typeof(DebugWarningNode) ||
                      sourceType == typeof(DebugErrorNode))

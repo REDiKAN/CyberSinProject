@@ -1,5 +1,3 @@
-// Assets/Scripts/Editor/DialogueGraph/Nodes/ChangeChatIconNode.cs
-using System;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Search;

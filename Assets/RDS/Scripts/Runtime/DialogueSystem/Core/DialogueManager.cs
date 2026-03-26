@@ -255,12 +255,67 @@ namespace DialogueSystem
                 case ShowSpriteInSlotNodeData showSpriteInSlot:
                     ProcessShowSpriteInSlot(showSpriteInSlot);
                     break;
+                case SetBackgroundNodeData setBackground:
+                    ProcessSetBackground(setBackground);
+                    break;
+                case ClearBackgroundNodeData clearBackground:
+                    ProcessClearBackground(clearBackground);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        /// <summary>
+        /// Обрабатывает ноду SetBackgroundNode — устанавливает фон сцены.
+        /// </summary>
+        private void ProcessSetBackground(SetBackgroundNodeData nodeData)
+        {
+            if (novellUIController == null)
+            {
+                Debug.LogError("[SetBackground] NovellUiController не назначен в DialogueManager!");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(nodeData.SpriteGuid))
+            {
+                Debug.LogError("[SetBackground] Спрайт не выбран! (SpriteGuid пустой)");
+                return;
+            }
+
+            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
+
+            if (sprite == null)
+            {
+                Debug.LogError($"[SetBackground] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
+                return;
+            }
+
+            novellUIController.SetBackground(sprite);
+            Debug.Log($"[SetBackground] Установлен фон: '{sprite.name}'");
+
+            GoToNextNode(nodeData.Guid);
+        }
+
+        /// <summary>
+        /// Обрабатывает ноду ClearBackgroundNode — очищает фон сцены.
+        /// </summary>
+        private void ProcessClearBackground(ClearBackgroundNodeData nodeData)
+        {
+            if (novellUIController == null)
+            {
+                Debug.LogError("[ClearBackground] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            novellUIController.ClearBackground();
+            Debug.Log("[ClearBackground] Фон очищен");
+
+            GoToNextNode(nodeData.Guid);
         }
 
         /// <summary>
@@ -506,7 +561,7 @@ namespace DialogueSystem
                         current += v.WeightPercent;
                         if (pick <= current)
                         {
-                            selectedText = v.Text;
+                            selectedText = DialogueVariableProcessor.ProcessText(v.Text, speaker);
                             break;
                         }
                     }
@@ -536,21 +591,21 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
+
             CharacterData speaker = GetCharacterByName(speechNode.SpeakerName);
             if (speaker == null)
             {
                 Debug.LogError($"SpeechNode '{speechNode.Guid}' has no valid speaker");
                 return;
             }
-            string messageText = speechNode.DialogueText;
 
-            // === НОВОЕ: Определение режима ввода на основе персонажа ===
+            string messageText = DialogueVariableProcessor.ProcessText(speechNode.DialogueText, speaker);
+
             _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;
 
-            // Уведомляем UI контроллеры о начале сессии ввода
             if (chatUIController != null)
                 chatUIController.SetAdvanceInputEnabled(true);
             if (novellUIController != null)
@@ -788,7 +843,7 @@ namespace DialogueSystem
                 {
                     currentOptions.Add(new OptionData
                     {
-                        Text = !string.IsNullOrEmpty(optionTarget.ResponseText) ? optionTarget.ResponseText : "Вариант ответа",
+                        Text = !string.IsNullOrEmpty(optionNode.ResponseText) ? DialogueVariableProcessor.ProcessText(optionNode.ResponseText, null) : "Неизвестный вариант",
                         NextNodeGuid = link.TargetNodeGuid
                     });
                 }

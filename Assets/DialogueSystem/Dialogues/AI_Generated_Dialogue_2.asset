@@ -127,6 +127,9 @@ MonoBehaviour:
   - BaseNodeGuid: f622d782-d1a0-4c62-b8ae-570eb6122145
     PortName: Output
     TargetNodeGuid: debug-001
+  - BaseNodeGuid: 1719ff59-d039-4ba9-84e0-bd302f6837d4
+    PortName: Next
+    TargetNodeGuid: speech-002
   SpeechNodeDatas:
   - Guid: speech-004
     Position: {x: 1850, y: 200}
@@ -510,13 +513,15 @@ MonoBehaviour:
   CharacterButtonPressNodeDatas: []
   ChatSwitchNodeDatas:
   - Guid: f622d782-d1a0-4c62-b8ae-570eb6122145
-    Position: {x: 131, y: 326}
+    Position: {x: 216, y: 200}
     TargetChatMode: 1
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas:
   - Guid: 1719ff59-d039-4ba9-84e0-bd302f6837d4
-    Position: {x: 1122, y: 204}
+    Position: {x: 1064, y: 351}
     SpriteGuid: 4ef59adaa1262194bbbc0b3bf97f462f
-    SlotIndex: 1
+    SlotIndex: 0
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []

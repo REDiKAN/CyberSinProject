@@ -93,4 +93,11 @@ public class DialogueContainer : ScriptableObject
 
     [Header("Show Sprite In Slot Nodes")]
     public List<ShowSpriteInSlotNodeData> ShowSpriteInSlotNodeDatas = new List<ShowSpriteInSlotNodeData>();
+
+    [Header("Set Background Nodes")]
+    public List<SetBackgroundNodeData> SetBackgroundNodeDatas = new List<SetBackgroundNodeData>();
+
+    [Header("Clear Background Nodes")]
+    public List<ClearBackgroundNodeData> ClearBackgroundNodeDatas = new List<ClearBackgroundNodeData>();
+
 }

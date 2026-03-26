@@ -19,37 +19,40 @@ namespace DialogueSystem.Editor
 
         // Mapping for human-readable node type names
         // ИСПРАВЛЕНО: Добавлены NoteNode, SpeechNodeAudio, OptionNodeAudio
-        private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string> {
-    {"SpeechNodeText", "Speech Node"},
-    {"SpeechNodeImage", "Speech Image Node"},
-    {"SpeechNodeAudio", "Speech Audio Node"},
-    {"SpeechNodeRandText", "Speech Random Node"},
-    {"OptionNodeText", "Option Node"},
-    {"OptionNodeImage", "Option Image Node"},
-    {"OptionNodeAudio", "Option Audio Node"},
-    {"IntConditionNode", "Int Condition Node"},
-    {"StringConditionNode", "String Condition Node"},
-    {"EntryNode", "Entry Node"},
-    {"EndNode", "End Node"},
-    {"WireNode", "Wire Node"},
-    {"RandomBranchNode", "Random Branch Node"},
-    {"PauseNode", "Pause Node"},
-    {"ModifyIntNode", "Modify Int Node"},
-    {"CharacterIntConditionNode", "Character Int Condition Node"},
-    {"CharacterModifyIntNode", "Character Modify Int Node"},
-    {"CharacterButtonPressNode", "Character Button Press Node"},
-    {"ChatSwitchNode", "Chat Switch Node"},
-    {"ChangeChatNameNode", "Change Chat Name Node"},
-    {"ChangeChatIconNode", "Change Chat Icon Node"},
-    {"EventNode", "Event Node"},
-    {"DebugLogNode", "Debug Log Node"},
-    {"DebugWarningNode", "Debug Warning Node"},
-    {"DebugErrorNode", "Debug Error Node"},
-    {"TimerNode", "Timer Node"},
-    {"SubDialogueNode", "Sub Dialogue Node"},
-    {"NoteNode", "Note Node"},
-    {"ShowSpriteInSlot", "Show Sprite In Slot"},
-};
+        private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string> 
+        {
+            {"SpeechNodeText", "Speech Node"},
+            {"SpeechNodeImage", "Speech Image Node"},
+            {"SpeechNodeAudio", "Speech Audio Node"},
+            {"SpeechNodeRandText", "Speech Random Node"},
+            {"OptionNodeText", "Option Node"},
+            {"OptionNodeImage", "Option Image Node"},
+            {"OptionNodeAudio", "Option Audio Node"},
+            {"IntConditionNode", "Int Condition Node"},
+            {"StringConditionNode", "String Condition Node"},
+            {"EntryNode", "Entry Node"},
+            {"EndNode", "End Node"},
+            {"WireNode", "Wire Node"},
+            {"RandomBranchNode", "Random Branch Node"},
+            {"PauseNode", "Pause Node"},
+            {"ModifyIntNode", "Modify Int Node"},
+            {"CharacterIntConditionNode", "Character Int Condition Node"},
+            {"CharacterModifyIntNode", "Character Modify Int Node"},
+            {"CharacterButtonPressNode", "Character Button Press Node"},
+            {"ChatSwitchNode", "Chat Switch Node"},
+            {"ChangeChatNameNode", "Change Chat Name Node"},
+            {"ChangeChatIconNode", "Change Chat Icon Node"},
+            {"EventNode", "Event Node"},
+            {"DebugLogNode", "Debug Log Node"},
+            {"DebugWarningNode", "Debug Warning Node"},
+            {"DebugErrorNode", "Debug Error Node"},
+            {"TimerNode", "Timer Node"},
+            {"SubDialogueNode", "Sub Dialogue Node"},
+            {"NoteNode", "Note Node"},
+            {"ShowSpriteInSlot", "Show Sprite In Slot"},
+            {"SetBackgroundNode", "Set Background"},
+            {"ClearBackgroundNode", "Clear Background"},
+        };
 
         /// <summary>
         /// Initializes the search window
@@ -150,6 +153,8 @@ namespace DialogueSystem.Editor
             AddNodeEntry(entries, "ChatSwitchNode", 2);
             AddNodeEntry(entries, "ChangeChatNameNode", 2);
             AddNodeEntry(entries, "ChangeChatIconNode", 2);
+            AddNodeEntry(entries, "SetBackgroundNode", 2);
+            AddNodeEntry(entries, "ClearBackgroundNode", 2);
 
             // Group 8: System & Events (Система и События)
             entries.Add(new SearchTreeGroupEntry(new GUIContent("System & Events"), 1));
