@@ -7,7 +7,6 @@ using UI.NovellScreen;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Networking;
 using Random = System.Random;
 
 namespace DialogueSystem
@@ -321,9 +320,6 @@ namespace DialogueSystem
         /// <summary>
         /// Обрабатывает ноду ShowSpriteInSlot — отображает спрайт в указанном слоте новеллы.
         /// </summary>
-        /// <summary>
-        /// Обрабатывает ноду ShowSpriteInSlot — отображает спрайт в указанном слоте новеллы.
-        /// </summary>
         private void ProcessShowSpriteInSlot(ShowSpriteInSlotNodeData nodeData)
         {
             // Проверяем наличие NovellUiController
@@ -381,10 +377,6 @@ namespace DialogueSystem
             }
 #else
             // В билде: нужен маппинг GUID -> Resources path
-            // Вариант 1: Использовать Addressables
-            // Вариант 2: Создать ScriptableObject с маппингом GUID -> Sprite
-            // Вариант 3: Хранить путь к Resources вместо GUID
-
             Debug.LogWarning($"[ShowSpriteInSlot] Загрузка спрайтов в билде требует дополнительной настройки. GUID: {spriteGuid}");
 #endif
 
@@ -541,6 +533,9 @@ namespace DialogueSystem
             }
         }
 
+        // ═══════════════════════════════════════════════════════════════════════
+        // [CHANGED] ProcessSpeechRandNode — добавлен CurrentContext (3-й параметр)
+        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessSpeechRandNode(SpeechRandNodeData speechRandNode)
         {
             CharacterData speaker = null;
@@ -561,7 +556,7 @@ namespace DialogueSystem
                         current += v.WeightPercent;
                         if (pick <= current)
                         {
-                            selectedText = DialogueVariableProcessor.ProcessText(v.Text, speaker);
+                            selectedText = DialogueVariableProcessor.ProcessText(v.Text, speaker, CurrentContext);
                             break;
                         }
                     }
@@ -587,6 +582,9 @@ namespace DialogueSystem
                 context.CurrentNode = null;
         }
 
+        // ═══════════════════════════════════════════════════════════════════════
+        // [CHANGED] ProcessSpeechNode — добавлен CurrentContext (3-й параметр)
+        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessSpeechNode(SpeechNodeData speechNode)
         {
             var context = CurrentContext;
@@ -599,7 +597,7 @@ namespace DialogueSystem
                 return;
             }
 
-            string messageText = DialogueVariableProcessor.ProcessText(speechNode.DialogueText, speaker);
+            string messageText = DialogueVariableProcessor.ProcessText(speechNode.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
@@ -830,6 +828,9 @@ namespace DialogueSystem
                 context.CurrentNode = null;
         }
 
+        // ═══════════════════════════════════════════════════════════════════════
+        // [CHANGED] ProcessOptionNode — добавлен CurrentContext (3-й параметр)
+        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessOptionNode(OptionNodeData optionNode)
         {
             var context = CurrentContext;
@@ -843,7 +844,7 @@ namespace DialogueSystem
                 {
                     currentOptions.Add(new OptionData
                     {
-                        Text = !string.IsNullOrEmpty(optionNode.ResponseText) ? DialogueVariableProcessor.ProcessText(optionNode.ResponseText, null) : "Неизвестный вариант",
+                        Text = !string.IsNullOrEmpty(optionNode.ResponseText) ? DialogueVariableProcessor.ProcessText(optionNode.ResponseText, null, CurrentContext) : "Неизвестный вариант",
                         NextNodeGuid = link.TargetNodeGuid
                     });
                 }

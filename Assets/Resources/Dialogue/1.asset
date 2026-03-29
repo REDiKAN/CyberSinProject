@@ -62,7 +62,7 @@ MonoBehaviour:
   - Guid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
     Position: {x: 431, y: 92}
     DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 {(Lora.hp + Lora.hp) * 2:P}
-      \u041F\u0440\u0438\u0432\u0435\u0442 "
+      {$.score} | {$.name}"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
@@ -84,8 +84,14 @@ MonoBehaviour:
     AudioClipGuid: 
     NodeType: OptionNodeText
   ExposedProperties: []
-  IntExposedProperties: []
-  StringExposedProperties: []
+  IntExposedProperties:
+  - PropertyName: score
+    IntValue: 34
+    MinValue: 0
+    MaxValue: 100
+  StringExposedProperties:
+  - PropertyName: name
+    StringValue: New Value
   IntConditionNodeDatas: []
   StringConditionNodeDatas: []
   ModifyIntNodeDatas: []

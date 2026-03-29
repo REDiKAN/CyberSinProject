@@ -1,5 +1,4 @@
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -10,7 +9,14 @@ namespace DialogueSystem
         private static readonly Regex BlockRegex = new Regex(@"\{(?<content>[^}]+)\}", RegexOptions.Compiled);
         private static readonly Regex VarRegex = new Regex(@"(?<char>[a-zA-Z_][a-zA-Z0-9_]*)\.(?<var>[a-zA-Z_][a-zA-Z0-9_]*)", RegexOptions.Compiled);
 
-        public static string ProcessText(string text, CharacterData currentSpeaker = null)
+        // [NEW] Regex для переменных диалога ($.propertyName)
+        // Обязательно указываем \. (точку) после $, т.к. синтаксис: {$.varName}
+        private static readonly Regex DialogVarRegex = new Regex(
+            @"\$\.(?<var>[a-zA-Z_][a-zA-Z0-9_]*)",
+            RegexOptions.Compiled);
+
+        // [NEW] Добавлен параметр DialogueContext
+        public static string ProcessText(string text, CharacterData currentSpeaker = null, DialogueContext context = null)
         {
             if (string.IsNullOrEmpty(text)) return text;
 
@@ -21,7 +27,7 @@ namespace DialogueSystem
                     string content = match.Groups["content"].Value;
                     string format = null;
 
-                    // ���������� ������� (��������, {Var:C})
+                    // Извлекаем формат specifier (например, {Var:C})
                     int formatIndex = content.LastIndexOf(':');
                     if (formatIndex > 0)
                     {
@@ -29,16 +35,35 @@ namespace DialogueSystem
                         content = content.Substring(0, formatIndex);
                     }
 
-                    // ������ ���������� �� ��������
-                    string mathExpression = VarRegex.Replace(content, m =>
+                    // ─── [NEW] ШАГ 1: Подстановка переменных диалога ($.имя) ───
+                    string mathExpression = DialogVarRegex.Replace(content, m =>
+                    {
+                        string varName = m.Groups["var"].Value;
+
+                        // Сначала проверяем int-переменные
+                        if (context != null
+                            && context.IntVariables.TryGetValue(varName, out int intVal))
+                            return intVal.ToString();
+
+                        // Затем string-переменные
+                        if (context != null
+                            && context.StringVariables.TryGetValue(varName, out string strVal))
+                            return $"\"{strVal}\"";
+
+                        Debug.LogWarning($"[Variables] Exposed property '{varName}' не найден");
+                        return "0";
+                    });
+
+                    // ─── ШАГ 2: Подстановка переменных персонажей ───
+                    mathExpression = VarRegex.Replace(mathExpression, m =>
                     {
                         string charName = m.Groups["char"].Value;
                         string varName = m.Groups["var"].Value;
                         CharacterData charData = ResolveCharacter(charName, currentSpeaker);
 
-                        if (charData == null) return "0"; // ������ ���������� ������
+                        if (charData == null) return "0";
 
-                        // ����������� ����
+                        // Built-in свойства имени
                         if (varName.Equals("name", StringComparison.OrdinalIgnoreCase) ||
                             varName.Equals("fullname", StringComparison.OrdinalIgnoreCase))
                             return $"\"{charData.FirstName} {charData.LastName}\"";
@@ -49,21 +74,28 @@ namespace DialogueSystem
                             varName.Equals("last", StringComparison.OrdinalIgnoreCase))
                             return $"\"{charData.LastName}\"";
 
-                        // ����������
+                        // Переменные персонажа
                         if (charData.TryGetVariable(varName, out var variable))
                             return variable.Value.ToString();
 
-                        Debug.LogWarning($"[Variables] ���������� '{varName}' �� ������� � '{charName}'");
+                        Debug.LogWarning($"[Variables] Переменная '{varName}' не найдена у '{charName}'");
                         return "0";
                     });
 
-                    // ���������� ����������
+                    // ─── [NEW] ШАГ 3: Обработка чисто строковых значений ───
+                    string trimmed = mathExpression.Trim();
+                    if (trimmed.StartsWith("\"") && trimmed.EndsWith("\""))
+                    {
+                        return trimmed.Substring(1, trimmed.Length - 2);
+                    }
+
+                    // ─── ШАГ 4: Математика и форматирование ───
                     int result = MathEvaluator.Evaluate(mathExpression);
                     return FormatValue(result, format);
                 }
                 catch (Exception e)
                 {
-                    Debug.LogError($"[Variables] ������ ���������: {e.Message}");
+                    Debug.LogError($"[Variables] Ошибка вычисления: {e.Message}");
                     return "[ERROR]";
                 }
             });
