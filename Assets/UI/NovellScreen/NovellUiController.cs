@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -9,7 +10,7 @@ namespace UI.NovellScreen
     /// <summary>
     /// Контроллер интерфейса классической новеллы.
     /// Работает в связке с UIManager. Инициализируется при открытии экрана Novell.
-    /// Поддерживает систему отображения до 4 персонажей на сцене.
+    /// Поддерживает систему отображения до 4 персонажей на сцене, печать текста и выбор опций.
     /// </summary>
     public class NovellUiController : MonoBehaviour
     {
@@ -24,8 +25,10 @@ namespace UI.NovellScreen
         [Header("Настройки текста")]
         [Tooltip("Скорость печати текста (секунды на символ).")]
         [SerializeField] private float _typingSpeed = 0.05f;
+
         [Tooltip("Задержка перед началом печати текста.")]
         [SerializeField] private float _startDelay = 0.1f;
+
         [Tooltip("Включить демо-режим при первом запуске.")]
         [SerializeField] private bool _demoOn = true;
 
@@ -36,12 +39,9 @@ namespace UI.NovellScreen
         [Tooltip("Количество слотов для персонажей.")]
         [SerializeField] private int _characterSlotsCount = 4;
 
-        private Queue<Action> _pendingCommands = new Queue<Action>();
-        private bool _isUIInitialized = false;
-
         #endregion
 
-        #region События
+        #region Events
 
         public event Action OnTextFinished;
         public event Action OnTextStarted;
@@ -52,30 +52,49 @@ namespace UI.NovellScreen
         public event Action OnDemoFinished;
         public event Action OnUserAdvanceInput;
 
+        // События для кнопок выбора
+        public event Action OnOptionsShown;
+        public event Action<int, string> OnOptionSelected;
+
         #endregion
 
-        #region Приватные поля
+        #region Private Fields
 
         private VisualElement _root;
         private VisualElement _rootVisualElement;
+        
+        // Элементы интерфейса
         private Label _nameLabel;
         private Label _textLabel;
         private Image _backgroundImage;
-        
+        private VisualElement _optionContainer;
+        private VisualElement _optionBar;
+        private VisualElement _bottomBar;
+        private Button _hideBottomBarButton;
+
         // Система персонажей
-        private Image[] _characterImages;
+        private VisualElement[] _characterSlots;
         private bool[] _characterActive;
         private Sprite[] _characterSprites;
-        
+
+        // Состояния
+        private bool _isUIInitialized = false;
+        private bool _isOptionsVisible = false;
+        private bool _isBottomBarHidden = true;
+        private bool _isAdvanceInputEnabled = false;
+        private bool _isDemoStarted = false;
+        private bool _isSkipping = false;
+
+        // Корутины
         private Coroutine _typingCoroutine;
         private Coroutine _demoCoroutine;
-        private bool _isSkipping = false;
-        private bool _isDemoStarted = false;
-        private bool _isAdvanceInputEnabled = false;
+
+        // Очередь команд для инициализации
+        private Queue<Action> _pendingCommands = new Queue<Action>();
 
         #endregion
 
-        #region Инициализация
+        #region Initialization
 
         private void Awake()
         {
@@ -97,6 +116,7 @@ namespace UI.NovellScreen
             {
                 _uiManager = FindObjectOfType<UIManager>();
             }
+
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged += HandleScreenChanged;
@@ -106,11 +126,9 @@ namespace UI.NovellScreen
                 Debug.LogError("[NovellUiController] UIManager не найден на сцене!");
             }
 
-            // Настройка утилиты ввода
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
 
-            // Инициализация массивов персонажей
-            _characterImages = new Image[_characterSlotsCount];
+            _characterSlots = new VisualElement[_characterSlotsCount];
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
         }
@@ -118,6 +136,7 @@ namespace UI.NovellScreen
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+            
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged -= HandleScreenChanged;
@@ -145,16 +164,29 @@ namespace UI.NovellScreen
             _root = screenRoot;
             _rootVisualElement = screenRoot;
 
+            // Поиск основных элементов
             _backgroundImage = _root.Q<Image>("BG");
             _nameLabel = _root.Q<Label>("Name");
             _textLabel = _root.Q<Label>("Text");
+            
+            // Поиск элементов управления
+            _optionContainer = _root.Q<VisualElement>("OptionContainer");
+            _optionBar = _root.Q<VisualElement>("OptionBar");
+            _bottomBar = _root.Q<VisualElement>("BottomBar");
+            _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
 
+            if (_optionContainer == null)
+            {
+                Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
+            }
+
+            // Поиск слотов персонажей (Image1..Image4)
             for (int i = 0; i < _characterSlotsCount; i++)
             {
-                _characterImages[i] = _root.Q<Image>($"Character{i}");
-                if (_characterImages[i] == null)
+                _characterSlots[i] = _root.Q<VisualElement>($"Image{i + 1}");
+                if (_characterSlots[i] == null)
                 {
-                    Debug.LogWarning($"[NovellUiController] Слот персонажа Character{i} не найден в UXML.");
+                    Debug.LogWarning($"[NovellUiController] Слот персонажа Image{i + 1} не найден в UXML.");
                 }
             }
 
@@ -163,24 +195,22 @@ namespace UI.NovellScreen
                 Debug.LogWarning("[NovellUiController] Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
             }
 
+            // Регистрация обработчиков ввода
             if (_root != null)
             {
                 _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
                 _root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
             }
 
-            // === НОВОЕ: Флаг инициализации ===
             _isUIInitialized = true;
-
-            // === НОВОЕ: Выполняем отложенные команды ===
             Debug.Log($"[NovellUiController] UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
+
             while (_pendingCommands.Count > 0)
             {
                 var command = _pendingCommands.Dequeue();
                 command?.Invoke();
             }
         }
-
 
         private void Update()
         {
@@ -206,12 +236,8 @@ namespace UI.NovellScreen
 
         #endregion
 
-        #region Публичное API: Фон
+        #region Public API: Background
 
-        /// <summary>
-        /// Устанавливает фоновое изображение сцены.
-        /// </summary>
-        /// <param name="backgroundSprite">Спрайт фона (Location)</param>
         public void SetBackground(Sprite backgroundSprite)
         {
             if (_backgroundImage != null && backgroundSprite != null)
@@ -221,9 +247,6 @@ namespace UI.NovellScreen
             }
         }
 
-        /// <summary>
-        /// Очищает фоновое изображение.
-        /// </summary>
         public void ClearBackground()
         {
             if (_backgroundImage != null)
@@ -234,26 +257,16 @@ namespace UI.NovellScreen
 
         #endregion
 
-        #region Публичное API: Текст и говорящий
+        #region Public API: Text and Speaker
 
-        /// <summary>
-        /// Отображает реплику персонажа с опциональным спрайтом.
-        /// Примечание: спрайт в этом методе устанавливается в первый слот.
-        /// Для точного контроля используйте SetCharacterSprite().
-        /// </summary>
         public void Say(string text, string speakerName = null, Sprite characterSprite = null)
         {
-            // === ИСПРАВЛЕНИЕ: Добавляем в очередь если UI не готов ===
             if (!_isUIInitialized || _textLabel == null)
             {
                 Debug.LogWarning($"[NovellUiController] Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
-                _pendingCommands.Enqueue(() =>
-                {
-                    SayInternal(text, speakerName, characterSprite);
-                });
+                _pendingCommands.Enqueue(() => SayInternal(text, speakerName, characterSprite));
                 return;
             }
-
             SayInternal(text, speakerName, characterSprite);
         }
 
@@ -263,6 +276,7 @@ namespace UI.NovellScreen
             {
                 SetCharacterSprite(0, characterSprite);
             }
+
             SetSpeakerName(speakerName);
 
             if (_typingCoroutine != null) StopCoroutine(_typingCoroutine);
@@ -289,15 +303,8 @@ namespace UI.NovellScreen
 
         #endregion
 
-        #region Публичное API: Управление персонажами
+        #region Public API: Characters
 
-        /// <summary>
-        /// Устанавливает спрайт персонажа в указанный слот.
-        /// </summary>
-        /// <param name="slotIndex">Индекс слота (0-3)</param>
-        /// <param name="sprite">Спрайт персонажа</param>
-        /// <param name="horizontalOffset">Горизонтальный сдвиг в процентах (-50 до 50)</param>
-        /// <param name="flipped">Отзеркалить спрайт по горизонтали</param>
         public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false)
         {
             if (!IsValidSlot(slotIndex))
@@ -306,87 +313,60 @@ namespace UI.NovellScreen
                 return;
             }
 
-            var img = _characterImages[slotIndex];
-            if (img == null)
+            var slot = _characterSlots[slotIndex];
+            if (slot == null)
             {
                 Debug.LogWarning($"[NovellUiController] Слот {slotIndex} не инициализирован.");
                 return;
             }
 
-            img.sprite = sprite;
+            slot.style.backgroundImage = Background.FromSprite(sprite);
             _characterSprites[slotIndex] = sprite;
 
-            // Применяем сдвиг
-            ApplyHorizontalOffset(img, horizontalOffset);
+            ApplyHorizontalOffset(slot, horizontalOffset);
+            ApplyFlip(slot, flipped);
 
-            // Применяем отражение
-            ApplyFlip(img, flipped);
-
-            // Делаем видимым
-            img.AddToClassList("CharActive");
-            img.RemoveFromClassList("CharInactive");
+            slot.RemoveFromClassList("CharInactive");
+            slot.AddToClassList("CharActive");
             _characterActive[slotIndex] = true;
 
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
 
-        /// <summary>
-        /// Удаляет персонажа из указанного слота.
-        /// </summary>
-        /// <param name="slotIndex">Индекс слота (0-3)</param>
         public void ClearCharacterSlot(int slotIndex)
         {
             if (!IsValidSlot(slotIndex)) return;
+            var slot = _characterSlots[slotIndex];
+            if (slot == null) return;
 
-            var img = _characterImages[slotIndex];
-            if (img == null) return;
-
-            img.sprite = null;
+            slot.style.backgroundImage = StyleKeyword.Null;
             _characterSprites[slotIndex] = null;
             _characterActive[slotIndex] = false;
 
-            // Сбрасываем стили
-            img.RemoveFromClassList("CharActive");
-            img.RemoveFromClassList("CharInactive");
-            img.RemoveFromClassList("Flipped");
+            slot.RemoveFromClassList("CharActive");
+            slot.RemoveFromClassList("CharInactive");
+            slot.RemoveFromClassList("CharFlipped");
 
             OnCharacterHidden?.Invoke(slotIndex);
         }
 
-        /// <summary>
-        /// Активирует слот персонажа (делает его полностью видимым).
-        /// Используется для выделения говорящего персонажа.
-        /// </summary>
-        /// <param name="slotIndex">Индекс слота (0-3)</param>
         public void ActivateSlot(int slotIndex)
         {
-            if (!IsValidSlot(slotIndex) || _characterImages[slotIndex] == null) return;
-
-            var img = _characterImages[slotIndex];
-            img.RemoveFromClassList("CharInactive");
-            img.AddToClassList("CharActive");
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            var slot = _characterSlots[slotIndex];
+            slot.RemoveFromClassList("CharInactive");
+            slot.AddToClassList("CharActive");
             _characterActive[slotIndex] = true;
         }
 
-        /// <summary>
-        /// Деактивирует слот персонажа (затемняет его).
-        /// Используется для визуального отделения неактивных персонажей.
-        /// </summary>
-        /// <param name="slotIndex">Индекс слота (0-3)</param>
         public void DeactivateSlot(int slotIndex)
         {
-            if (!IsValidSlot(slotIndex) || _characterImages[slotIndex] == null) return;
-
-            var img = _characterImages[slotIndex];
-            img.RemoveFromClassList("CharActive");
-            img.AddToClassList("CharInactive");
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            var slot = _characterSlots[slotIndex];
+            slot.RemoveFromClassList("CharActive");
+            slot.AddToClassList("CharInactive");
         }
 
-        /// <summary>
-        /// "Внимание на персонаже" — затемняет всех персонажей, кроме указанного.
-        /// Полезно для моментального фокуса на говорящем.
-        /// </summary>
-        /// <param name="activeSlotIndex">Индекс слота, который останется активным</param>
         public void FocusOnCharacter(int activeSlotIndex)
         {
             if (!IsValidSlot(activeSlotIndex))
@@ -401,16 +381,13 @@ namespace UI.NovellScreen
                 {
                     ActivateSlot(i);
                 }
-                else if (_characterSprites[i] != null) // Только если там есть спрайт
+                else if (_characterSprites[i] != null)
                 {
                     DeactivateSlot(i);
                 }
             }
         }
 
-        /// <summary>
-        /// Активирует все слоты с персонажами (снимает затемнение).
-        /// </summary>
         public void ActivateAllCharacters()
         {
             for (int i = 0; i < _characterSlotsCount; i++)
@@ -422,9 +399,6 @@ namespace UI.NovellScreen
             }
         }
 
-        /// <summary>
-        /// Очищает все слоты персонажей.
-        /// </summary>
         public void ClearAllCharacters()
         {
             for (int i = 0; i < _characterSlotsCount; i++)
@@ -433,38 +407,86 @@ namespace UI.NovellScreen
             }
         }
 
-        /// <summary>
-        /// Проверяет, есть ли персонаж в указанном слоте.
-        /// </summary>
         public bool HasCharacter(int slotIndex)
         {
             if (!IsValidSlot(slotIndex)) return false;
             return _characterSprites[slotIndex] != null;
         }
 
-        /// <summary>
-        /// Устанавливает горизонтальный сдвиг для персонажа.
-        /// </summary>
-        /// <param name="slotIndex">Индекс слота (0-3)</param>
-        /// <param name="offsetPercent">Сдвиг в процентах (-50 до 50)</param>
         public void SetCharacterOffset(int slotIndex, int offsetPercent)
         {
-            if (!IsValidSlot(slotIndex) || _characterImages[slotIndex] == null) return;
-            ApplyHorizontalOffset(_characterImages[slotIndex], offsetPercent);
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            ApplyHorizontalOffset(_characterSlots[slotIndex], offsetPercent);
         }
 
-        /// <summary>
-        /// Устанавливает или снимает отражение персонажа.
-        /// </summary>
         public void SetCharacterFlip(int slotIndex, bool flipped)
         {
-            if (!IsValidSlot(slotIndex) || _characterImages[slotIndex] == null) return;
-            ApplyFlip(_characterImages[slotIndex], flipped);
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            ApplyFlip(_characterSlots[slotIndex], flipped);
         }
 
         #endregion
 
-        #region Публичное API: Демо
+        #region Public API: Options
+
+        /// <summary>
+        /// Показывает кнопки выбора опций.
+        /// </summary>
+        public void ShowOptions(params string[] options)
+        {
+            StartCoroutine(ShowOptionsRoutine(options));
+        }
+
+        /// <summary>
+        /// Показывает кнопки и ждёт выбора игрока (для корутин).
+        /// </summary>
+        public WaitForNovellInput WaitForInput(params string[] options)
+        {
+            ShowOptions(options);
+            return new WaitForNovellInput(this);
+        }
+
+        /// <summary>
+        /// Скрывает панель опций (визуально).
+        /// </summary>
+        public void HideOptionsPanel()
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.RemoveFromClassList("OptionBarVisible");
+                _optionContainer.AddToClassList("OptionBarHidden");
+            }
+
+            ShowText();
+            _isOptionsVisible = false;
+        }
+
+        /// <summary>
+        /// Очищает все кнопки опций внутри контейнера.
+        /// Сам контейнер остаётся на месте.
+        /// </summary>
+        public void ClearAllOptions()
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Включает/выключает ввод выбора опций.
+        /// </summary>
+        public void SetOptionsInputEnabled(bool enabled)
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.SetEnabled(enabled);
+            }
+        }
+
+        #endregion
+
+        #region Public API: Demo
 
         public void StartDemo()
         {
@@ -485,68 +507,226 @@ namespace UI.NovellScreen
         private IEnumerator DemoRoutine()
         {
             OnDemoStarted?.Invoke();
-            var testSprite = Resources.Load<Sprite>("Characters/Shasha/Avatars/01");
+
+            // Загрузка тестовых спрайтов
+            var sprite1 = Resources.Load<Sprite>("Characters/Alise/Basic");
+            var sprite2 = Resources.Load<Sprite>("Characters/Alise/Flush");
+
+            // 1. Показываем первого персонажа
             yield return new WaitForSeconds(1f);
-            Say("Это режим визуальной новеллы.", "Система");
+            SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            Say("Привет! Я первый персонаж.", "Персонаж 1");
             while (_typingCoroutine != null) yield return null;
+
+            // 2. Показываем второго персонажа
+            yield return new WaitForSeconds(0.5f);
+            SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            Say("А я второй! Нас теперь двое.", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+
+            // 3. Диалог 1: Фокус на первом
+            yield return new WaitForSeconds(0.5f);
+            Say("Слушай, а давай я сейчас буду главным?", "Персонаж 1");
+            while (_typingCoroutine != null) yield return null;
+            
+            yield return new WaitForSeconds(0.3f);
+            FocusOnCharacter(0);
+            Say("Вот так! Теперь я в центре внимания.", "Персонаж 1");
+            while (_typingCoroutine != null) yield return null;
+
+            // 4. Диалог 2: Фокус на втором
+            yield return new WaitForSeconds(0.5f);
+            Say("Эй, а как же я?!", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+            
+            yield return new WaitForSeconds(0.3f);
+            FocusOnCharacter(1);
+            Say("Теперь моя очередь!", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+
+            // 5. Возвращаем активность обоим
+            yield return new WaitForSeconds(0.5f);
+            ActivateAllCharacters();
+            Say("Ладно, хватит ссориться!", "Система");
+            while (_typingCoroutine != null) yield return null;
+
+            // 6. Панель выбора опций
+            yield return new WaitForSeconds(0.5f);
+            Say("А теперь сделай выбор, игрок:", "Система");
+            while (_typingCoroutine != null) yield return null;
+
+            // 7. Ожидание выбора игрока
+            var waitForInput = WaitForInput("Поддержать Первого", "Поддержать Второго", "Не вмешиваться");
+            yield return waitForInput;
+
+            int selectedIndex = waitForInput.SelectedIndex;
+            string selectedText = waitForInput.SelectedText;
+
+            // 8. Реакция на выбор
+            yield return new WaitForSeconds(0.3f);
+            if (selectedIndex == 0)
+            {
+                FocusOnCharacter(0);
+                Say($"Ты выбрал: \"{selectedText}\". Первый персонаж доволен!", "Система");
+            }
+            else if (selectedIndex == 1)
+            {
+                FocusOnCharacter(1);
+                Say($"Ты выбрал: \"{selectedText}\". Второй персонаж рад!", "Система");
+            }
+            else
+            {
+                ActivateAllCharacters();
+                Say($"Ты выбрал: \"{selectedText}\". Оба персонажа в недоумении.", "Система");
+            }
+            while (_typingCoroutine != null) yield return null;
+
+            // 9. Завершение демо
             yield return new WaitForSeconds(1f);
-            Say("Здесь нет истории сообщений. Только текущая реплика.", "Дизайнер", testSprite);
+            Say("Демо завершено. Архитектура готова к работе!", "Система");
             while (_typingCoroutine != null) yield return null;
-            yield return new WaitForSeconds(1f);
-            Say("Но архитектура управления UI такая же, как и в чате!", "Программист");
-            while (_typingCoroutine != null) yield return null;
+
             OnDemoFinished?.Invoke();
         }
 
         #endregion
 
-        #region Приватные методы
+        #region Private Methods: Options Logic
 
-        private bool IsValidSlot(int slotIndex)
+        /// <summary>
+        /// Корутина создания и показа опций.
+        /// </summary>
+        private IEnumerator ShowOptionsRoutine(string[] options)
         {
-            return slotIndex >= 0 && slotIndex < _characterSlotsCount;
+            // 1. Очищаем старые кнопки
+            ClearAllOptions();
+
+            // 2. Создаем новые кнопки
+            for (int i = 0; i < options.Length; i++)
+            {
+                int index = i;
+                string optionText = options[i];
+
+                CreateOptionButton(optionText, () =>
+                {
+                    HideOptionsPanel();
+                    OnOptionSelected?.Invoke(index, optionText);
+                });
+            }
+
+            // 3. Показываем контейнер
+            ShowOptionsPanel();
+            OnOptionsShown?.Invoke();
+
+            yield break;
         }
 
-        private void ApplyHorizontalOffset(Image img, int offsetPercent)
+        /// <summary>
+        /// Фабрика создания одной кнопки.
+        /// </summary>
+        private OptionButton CreateOptionButton(string buttonText, Action onClick)
         {
-            // Ограничиваем диапазон
+            var button = new OptionButton
+            {
+                ButtonText = buttonText
+            };
+
+            // Добавляем стиль для корректного отображения (flex-grow, padding)
+            // Класс должен соответствовать имени в NovellScreen.uss (.OpitonButtonStyle)
+            button.AddToClassList("OpitonButtonStyle");
+
+            button.OnClick += onClick;
+            _optionContainer?.Add(button);
+            return button;
+        }
+
+        /// <summary>
+        /// Включает видимость контейнера опций.
+        /// </summary>
+        private void ShowOptionsPanel()
+        {
+            HideText();
+
+            if (_optionContainer != null)
+            {
+                _optionContainer.RemoveFromClassList("OptionBarHidden");
+                _optionContainer.AddToClassList("OptionBarVisible");
+            }
+            _isOptionsVisible = true;
+        }
+
+        #endregion
+
+        #region Private Methods: Visual Helpers
+
+        /// <summary>
+        /// Прячет текст диалога.
+        /// </summary>
+        public void HideText()
+        {
+            if (_textLabel != null)
+            {
+                _textLabel.AddToClassList("TextHidden");
+            }
+        }
+
+        /// <summary>
+        /// Показывает текст диалога.
+        /// </summary>
+        public void ShowText()
+        {
+            if (_textLabel != null)
+            {
+                _textLabel.RemoveFromClassList("TextHidden");
+            }
+        }
+
+        private bool IsValidSlot(int slotIndex) => slotIndex >= 0 && slotIndex < _characterSlotsCount;
+
+        private void ApplyHorizontalOffset(VisualElement slot, int offsetPercent)
+        {
             offsetPercent = Mathf.Clamp(offsetPercent, -50, 50);
-            
-            // Получаем текущий left из USS класса или используем дефолт
-            float baseLeft = GetBaseLeftForSlot(img);
-            float newLeft = baseLeft + offsetPercent;
-            
-            img.style.left = new Length(newLeft, LengthUnit.Percent);
+            slot.style.translate = new Translate(
+                new Length(offsetPercent, LengthUnit.Percent),
+                Length.Auto()
+            );
         }
 
-        private float GetBaseLeftForSlot(Image img)
-        {
-            // Определяем базовую позицию по классам слотов
-            if (img.ClassListContains("SlotLeftFar")) return 12f;
-            if (img.ClassListContains("SlotLeftMid")) return 22f;
-            if (img.ClassListContains("SlotLeftNear")) return 32f;
-            if (img.ClassListContains("SlotCenter")) return 50f;
-            if (img.ClassListContains("SlotRightNear")) return 68f;
-            if (img.ClassListContains("SlotRightMid")) return 78f;
-            if (img.ClassListContains("SlotRightFar")) return 88f;
-            return 50f; // Дефолт
-        }
-
-        private void ApplyFlip(Image img, bool flipped)
+        private void ApplyFlip(VisualElement slot, bool flipped)
         {
             if (flipped)
             {
-                img.AddToClassList("Flipped");
+                slot.AddToClassList("CharFlipped");
             }
             else
             {
-                img.RemoveFromClassList("Flipped");
+                slot.RemoveFromClassList("CharFlipped");
+            }
+        }
+
+        private void ToggleBottomBar()
+        {
+            if (_bottomBar == null || _hideBottomBarButton == null) return;
+
+            _isBottomBarHidden = !_isBottomBarHidden;
+
+            if (_isBottomBarHidden)
+            {
+                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _hideBottomBarButton.AddToClassList("HideBottomBarButtonFlipped");
+                if (_nameLabel != null) _nameLabel.AddToClassList("NameHidden");
+            }
+            else
+            {
+                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _hideBottomBarButton.RemoveFromClassList("HideBottomBarButtonFlipped");
+                if (_nameLabel != null) _nameLabel.RemoveFromClassList("NameHidden");
             }
         }
 
         #endregion
 
-        #region Корутины
+        #region Coroutines
 
         private IEnumerator TypeTextRoutine(string text)
         {
@@ -595,6 +775,41 @@ namespace UI.NovellScreen
             {
                 OnUserAdvanceInput?.Invoke();
             }
+        }
+
+        #endregion
+
+        #region Helper Classes
+
+        /// <summary>
+        /// CustomYieldInstruction для ожидания выбора опции в новелле.
+        /// </summary>
+        public class WaitForNovellInput : CustomYieldInstruction
+        {
+            private readonly NovellUiController _controller;
+            private bool _inputReceived;
+            private Action<int, string> _handler;
+
+            public int SelectedIndex { get; private set; } = -1;
+            public string SelectedText { get; private set; } = "";
+
+            public WaitForNovellInput(NovellUiController controller)
+            {
+                _controller = controller;
+                _inputReceived = false;
+
+                _handler = (index, text) =>
+                {
+                    _inputReceived = true;
+                    SelectedIndex = index;
+                    SelectedText = text;
+                    _controller.OnOptionSelected -= _handler;
+                };
+
+                _controller.OnOptionSelected += _handler;
+            }
+
+            public override bool keepWaiting => !_inputReceived;
         }
 
         #endregion
