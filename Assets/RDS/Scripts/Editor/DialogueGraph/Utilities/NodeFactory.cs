@@ -1,6 +1,7 @@
 ﻿using DialogueSystem.Editor;
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public static class NodeFactory
@@ -73,12 +74,30 @@ public static class NodeFactory
             return CreateSetBackgroundNode(position);
         else if (nodeType == typeof(ClearBackgroundNode))
             return CreateClearBackgroundNode(position);
+        else if (nodeType == typeof(CharacterStringConditionNode)) return CreateCharacterStringConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyStringNode)) return CreateCharacterModifyStringNode(position);
+        else if (nodeType == typeof(CharacterFloatConditionNode)) return CreateCharacterFloatConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyFloatNode)) return CreateCharacterModifyFloatNode(position);
+        else if (nodeType == typeof(CharacterBoolConditionNode)) return CreateCharacterBoolConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyBoolNode)) return CreateCharacterModifyBoolNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
     }
+    public static CharacterStringConditionNode CreateCharacterStringConditionNode(Vector2 position) 
+    { var node = new CharacterStringConditionNode(); node.Initialize(position); return node; }
+    public static CharacterModifyStringNode CreateCharacterModifyStringNode(Vector2 position) 
+    { var node = new CharacterModifyStringNode(); node.Initialize(position); return node; }
+    public static CharacterFloatConditionNode CreateCharacterFloatConditionNode(Vector2 position) 
+    { var node = new CharacterFloatConditionNode(); node.Initialize(position); return node; }
+    public static CharacterModifyFloatNode CreateCharacterModifyFloatNode(Vector2 position) 
+    { var node = new CharacterModifyFloatNode(); node.Initialize(position); return node; }
+    public static CharacterBoolConditionNode CreateCharacterBoolConditionNode(Vector2 position) 
+    { var node = new CharacterBoolConditionNode(); node.Initialize(position); return node; }
+    public static CharacterModifyBoolNode CreateCharacterModifyBoolNode(Vector2 position) 
+    { var node = new CharacterModifyBoolNode(); node.Initialize(position); return node; }
 
     public static SetBackgroundNode CreateSetBackgroundNode(Vector2 position)
     {

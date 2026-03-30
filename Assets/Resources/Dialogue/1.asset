@@ -19,70 +19,34 @@ MonoBehaviour:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
     TargetNodeGuid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
-  - BaseNodeGuid: 40083988-b26a-427d-b2f3-a0bb8dc73c3b
-    PortName: Next
-    TargetNodeGuid: a57d217a-927a-4724-8323-d92d02789615
-  - BaseNodeGuid: 40083988-b26a-427d-b2f3-a0bb8dc73c3b
-    PortName: Next
-    TargetNodeGuid: 07f67716-4cd4-4313-a38c-f599c7176623
   - BaseNodeGuid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
     PortName: Next
-    TargetNodeGuid: bd3cf9cd-c17e-4966-8839-2361265552ac
-  - BaseNodeGuid: 07f67716-4cd4-4313-a38c-f599c7176623
-    PortName: Next
-    TargetNodeGuid: cdd6eb10-3445-4aeb-9346-01d7f40b54b8
-  - BaseNodeGuid: a57d217a-927a-4724-8323-d92d02789615
-    PortName: Next
-    TargetNodeGuid: 85a3eea5-4c90-4def-9135-3446e8c59566
-  - BaseNodeGuid: bd3cf9cd-c17e-4966-8839-2361265552ac
-    PortName: Next
-    TargetNodeGuid: 40083988-b26a-427d-b2f3-a0bb8dc73c3b
+    TargetNodeGuid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
+  - BaseNodeGuid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
+    PortName: True
+    TargetNodeGuid: 2168bb7b-9246-42bf-a9c7-b26cfa765f41
+  - BaseNodeGuid: 2168bb7b-9246-42bf-a9c7-b26cfa765f41
+    PortName: Output
+    TargetNodeGuid: ff0f0181-7a90-4aa3-95ac-c3f772a4c0ae
+  - BaseNodeGuid: ff0f0181-7a90-4aa3-95ac-c3f772a4c0ae
+    PortName: True
+    TargetNodeGuid: f260f920-4e87-4151-bba4-72c0054690cb
+  - BaseNodeGuid: f260f920-4e87-4151-bba4-72c0054690cb
+    PortName: Output
+    TargetNodeGuid: cf7e3869-3621-4928-ad8b-551a919740f0
+  - BaseNodeGuid: cf7e3869-3621-4928-ad8b-551a919740f0
+    PortName: True
+    TargetNodeGuid: 3d1c078f-d07f-4ca6-b22b-ffaa6f1c3d43
   SpeechNodeDatas:
-  - Guid: cdd6eb10-3445-4aeb-9346-01d7f40b54b8
-    Position: {x: 2800, y: 100}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: 85a3eea5-4c90-4def-9135-3446e8c59566
-    Position: {x: 2800, y: 300}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: 40083988-b26a-427d-b2f3-a0bb8dc73c3b
-    Position: {x: 1900, y: 100}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
   - Guid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
-    Position: {x: 431, y: 92}
+    Position: {x: 229, y: 97}
     DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 {(Lora.hp + Lora.hp) * 2:P}
       {$.score} | {$.name}"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
     NodeType: SpeechNodeText
-  OptionNodeDatas:
-  - Guid: 07f67716-4cd4-4313-a38c-f599c7176623
-    Position: {x: 2350, y: 100}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: a57d217a-927a-4724-8323-d92d02789615
-    Position: {x: 2350, y: 300}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: ad0e7ba8-25a3-4376-beda-3da477a50669
-    Position: {x: 3151, y: 320}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
+  OptionNodeDatas: []
   ExposedProperties: []
   IntExposedProperties:
   - PropertyName: score
@@ -117,8 +81,46 @@ MonoBehaviour:
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas: []
-  SetBackgroundNodeDatas:
-  - Guid: bd3cf9cd-c17e-4966-8839-2361265552ac
-    Position: {x: 1282, y: 109}
-    SpriteGuid: 4ef59adaa1262194bbbc0b3bf97f462f
+  SetBackgroundNodeDatas: []
   ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas:
+  - Guid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
+    Position: {x: 571, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Comparison: 0
+    CompareValue: "\u0432\u044B\u0430"
+  CharacterModifyStringNodeDatas:
+  - Guid: 2168bb7b-9246-42bf-a9c7-b26cfa765f41
+    Position: {x: 888, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Operator: 0
+    Value: "\u044B\u0432\u0430"
+  CharacterFloatConditionNodeDatas:
+  - Guid: ff0f0181-7a90-4aa3-95ac-c3f772a4c0ae
+    Position: {x: 1215, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Comparison: 0
+    CompareValue: 0.87
+  CharacterModifyFloatNodeDatas:
+  - Guid: f260f920-4e87-4151-bba4-72c0054690cb
+    Position: {x: 1532, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Operator: 0
+    Value: 0.3
+  CharacterBoolConditionNodeDatas:
+  - Guid: cf7e3869-3621-4928-ad8b-551a919740f0
+    Position: {x: 1854, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Comparison: 0
+    CompareValue: 0
+  CharacterModifyBoolNodeDatas:
+  - Guid: 3d1c078f-d07f-4ca6-b22b-ffaa6f1c3d43
+    Position: {x: 2152, y: 97}
+    CharacterName: Lora
+    SelectedVariable: NewVariable
+    Operator: 0

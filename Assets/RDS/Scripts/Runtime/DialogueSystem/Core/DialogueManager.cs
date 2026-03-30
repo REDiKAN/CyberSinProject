@@ -260,12 +260,119 @@ namespace DialogueSystem
                 case ClearBackgroundNodeData clearBackground:
                     ProcessClearBackground(clearBackground);
                     break;
+                case CharacterStringConditionNodeData stringCond: ProcessCharacterStringCondition(stringCond); break;
+                case CharacterModifyStringNodeData stringMod: ProcessCharacterModifyString(stringMod); break;
+                case CharacterFloatConditionNodeData floatCond: ProcessCharacterFloatCondition(floatCond); break;
+                case CharacterModifyFloatNodeData floatMod: ProcessCharacterModifyFloat(floatMod); break;
+                case CharacterBoolConditionNodeData boolCond: ProcessCharacterBoolCondition(boolCond); break;
+                case CharacterModifyBoolNodeData boolMod: ProcessCharacterModifyBool(boolMod); break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessCharacterStringCondition(CharacterStringConditionNodeData cond)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
+            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            bool result = cond.Comparison switch
+            {
+                StringComparisonType.Equal => v.StringValue == cond.CompareValue,
+                StringComparisonType.NotEqual => v.StringValue != cond.CompareValue,
+                StringComparisonType.IsNullOrEmpty => string.IsNullOrEmpty(v.StringValue),
+                _ => false
+            };
+            NavigateToConditionResult(context, cond.Guid, result);
+        }
+
+        private void ProcessCharacterModifyString(CharacterModifyStringNodeData mod)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
+            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            switch (mod.Operator)
+            {
+                case StringOperatorType.Set: v.StringValue = mod.Value; break;
+                case StringOperatorType.Append: v.StringValue += mod.Value; break;
+                case StringOperatorType.Prepend: v.StringValue = mod.Value + v.StringValue; break;
+                case StringOperatorType.Clear: v.StringValue = ""; break;
+            }
+            GoToNextNode(mod.Guid);
+        }
+
+        private void ProcessCharacterFloatCondition(CharacterFloatConditionNodeData cond)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
+            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            bool result = cond.Comparison switch
+            {
+                ComparisonType.Equal => Math.Abs(v.FloatValue - cond.CompareValue) < 0.0001f,
+                ComparisonType.NotEqual => Math.Abs(v.FloatValue - cond.CompareValue) >= 0.0001f,
+                ComparisonType.Greater => v.FloatValue > cond.CompareValue,
+                ComparisonType.Less => v.FloatValue < cond.CompareValue,
+                ComparisonType.GreaterOrEqual => v.FloatValue >= cond.CompareValue,
+                ComparisonType.LessOrEqual => v.FloatValue <= cond.CompareValue,
+                _ => false
+            };
+            NavigateToConditionResult(context, cond.Guid, result);
+        }
+
+        private void ProcessCharacterModifyFloat(CharacterModifyFloatNodeData mod)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
+            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            switch (mod.Operator)
+            {
+                case FloatOperatorType.Set: v.FloatValue = mod.Value; break;
+                case FloatOperatorType.Add: v.FloatValue += mod.Value; break;
+                case FloatOperatorType.Subtract: v.FloatValue -= mod.Value; break;
+                case FloatOperatorType.Multiply: v.FloatValue *= mod.Value; break;
+                case FloatOperatorType.Divide: if (mod.Value != 0) v.FloatValue /= mod.Value; break;
+            }
+            GoToNextNode(mod.Guid);
+        }
+
+        private void ProcessCharacterBoolCondition(CharacterBoolConditionNodeData cond)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
+            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            bool result = cond.Comparison == BoolComparisonType.IsTrue ? v.BoolValue : !v.BoolValue;
+            NavigateToConditionResult(context, cond.Guid, result);
+        }
+
+        private void ProcessCharacterModifyBool(CharacterModifyBoolNodeData mod)
+        {
+            var context = CurrentContext; if (context == null) return;
+            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
+            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            switch (mod.Operator)
+            {
+                case BoolOperatorType.SetTrue: v.BoolValue = true; break;
+                case BoolOperatorType.SetFalse: v.BoolValue = false; break;
+                case BoolOperatorType.Toggle: v.BoolValue = !v.BoolValue; break;
+            }
+            GoToNextNode(mod.Guid);
+        }
+
+        private void NavigateToConditionResult(DialogueContext context, string nodeGuid, bool result)
+        {
+            var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == nodeGuid).ToList();
+            foreach (var link in nextLinks)
+            {
+                if ((link.PortName == "True" && result) || (link.PortName == "False" && !result))
+                {
+                    context.CurrentNode = context.GetNodeByGuid(link.TargetNodeGuid);
+                    ProcessNextNode(); return;
+                }
+            }
+            context.CurrentNode = null;
         }
 
         /// <summary>

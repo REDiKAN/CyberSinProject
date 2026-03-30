@@ -1,7 +1,6 @@
-// Assets/Scripts/Runtime/Characters/CharacterData.cs
-
-using UnityEngine;
+using DialogueSystem;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewCharacter", menuName = "Dialogue System/Character Data")]
 public class CharacterData : ScriptableObject
@@ -22,18 +21,14 @@ public class CharacterData : ScriptableObject
     public GameObject SpeechAudioMessagePrefab;
 
     [Header("Message Sending Settings")]
-    public bool RequireButtonPressForMessages = false; // false = time delay, true = button press
+    public bool RequireButtonPressForMessages = false;
 
-    public void AddVariable(string variableName = "NewVariable", int initialValue = 0)
-    {
-        Variables.Add(new CharacterVariable(variableName, initialValue));
-    }
+    public void AddVariable(string variableName = "NewVariable", int initialValue = 0) => Variables.Add(new CharacterVariable(variableName, initialValue));
+    public void AddVariable(string variableName, string initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
+    public void AddVariable(string variableName, float initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
+    public void AddVariable(string variableName, bool initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
 
-    public void RemoveVariable(int index)
-    {
-        if (index >= 0 && index < Variables.Count)
-            Variables.RemoveAt(index);
-    }
+    public void RemoveVariable(int index) { if (index >= 0 && index < Variables.Count) Variables.RemoveAt(index); }
 
     public bool TryGetVariable(string variableName, out CharacterVariable variable)
     {
@@ -46,11 +41,40 @@ public class CharacterData : ScriptableObject
 public class CharacterVariable
 {
     public string VariableName = "NewVariable";
-    public int Value = 0;
+    public VariableType Type = VariableType.Int;
+
+    public int IntValue = 0;
+    public string StringValue = "";
+    public float FloatValue = 0f;
+    public bool BoolValue = false;
+
+    public int Value { get => IntValue; set => IntValue = value; }
 
     public CharacterVariable(string name, int value)
     {
         VariableName = name;
-        Value = value;
+        Type = VariableType.Int;
+        IntValue = value;
+    }
+
+    public CharacterVariable(string name, string value)
+    {
+        VariableName = name;
+        Type = VariableType.String;
+        StringValue = value;
+    }
+
+    public CharacterVariable(string name, float value)
+    {
+        VariableName = name;
+        Type = VariableType.Float;
+        FloatValue = value;
+    }
+
+    public CharacterVariable(string name, bool value)
+    {
+        VariableName = name;
+        Type = VariableType.Bool;
+        BoolValue = value;
     }
 }

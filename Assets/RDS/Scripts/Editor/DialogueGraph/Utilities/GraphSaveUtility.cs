@@ -443,6 +443,80 @@ public class GraphSaveUtility
                     Position = node.GetPosition().position
                 });
             }
+            // String Nodes
+            else if (node is CharacterStringConditionNode stringCond)
+            {
+                dialogueContainer.CharacterStringConditionNodeDatas.Add(new CharacterStringConditionNodeData
+                {
+                    Guid = stringCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = stringCond.CharacterAsset ? stringCond.CharacterAsset.name : "",
+                    SelectedVariable = stringCond.SelectedVariable,
+                    Comparison = stringCond.Comparison,
+                    CompareValue = stringCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyStringNode stringMod)
+            {
+                dialogueContainer.CharacterModifyStringNodeDatas.Add(new CharacterModifyStringNodeData
+                {
+                    Guid = stringMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = stringMod.CharacterAsset ? stringMod.CharacterAsset.name : "",
+                    SelectedVariable = stringMod.SelectedVariable,
+                    Operator = stringMod.Operator,
+                    Value = stringMod.Value
+                });
+            }
+            // Float Nodes
+            else if (node is CharacterFloatConditionNode floatCond)
+            {
+                dialogueContainer.CharacterFloatConditionNodeDatas.Add(new CharacterFloatConditionNodeData
+                {
+                    Guid = floatCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = floatCond.CharacterAsset ? floatCond.CharacterAsset.name : "",
+                    SelectedVariable = floatCond.SelectedVariable,
+                    Comparison = floatCond.Comparison,
+                    CompareValue = floatCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyFloatNode floatMod)
+            {
+                dialogueContainer.CharacterModifyFloatNodeDatas.Add(new CharacterModifyFloatNodeData
+                {
+                    Guid = floatMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = floatMod.CharacterAsset ? floatMod.CharacterAsset.name : "",
+                    SelectedVariable = floatMod.SelectedVariable,
+                    Operator = floatMod.Operator,
+                    Value = floatMod.Value
+                });
+            }
+            // Bool Nodes
+            else if (node is CharacterBoolConditionNode boolCond)
+            {
+                dialogueContainer.CharacterBoolConditionNodeDatas.Add(new CharacterBoolConditionNodeData
+                {
+                    Guid = boolCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = boolCond.CharacterAsset ? boolCond.CharacterAsset.name : "",
+                    SelectedVariable = boolCond.SelectedVariable,
+                    Comparison = boolCond.Comparison,
+                    CompareValue = boolCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyBoolNode boolMod)
+            {
+                dialogueContainer.CharacterModifyBoolNodeDatas.Add(new CharacterModifyBoolNodeData
+                {
+                    Guid = boolMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterName = boolMod.CharacterAsset ? boolMod.CharacterAsset.name : "",
+                    SelectedVariable = boolMod.SelectedVariable,
+                    Operator = boolMod.Operator
+                });
+            }
         }
     }
 
@@ -1134,6 +1208,93 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             targetGraphView.AddElement(tempNode);
         }
+
+        // String Nodes
+        foreach (var nodeData in containerCache.CharacterStringConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterStringConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterStringConditionNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = nodeData.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        foreach (var nodeData in containerCache.CharacterModifyStringNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyStringNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyStringNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = n.Operator; // Requires enum parse logic in node usually
+                n.Value = nodeData.Value;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        // Float Nodes
+        foreach (var nodeData in containerCache.CharacterFloatConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterFloatConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterFloatConditionNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = nodeData.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        foreach (var nodeData in containerCache.CharacterModifyFloatNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyFloatNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyFloatNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = nodeData.Operator;
+                n.Value = nodeData.Value;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        // Bool Nodes
+        foreach (var nodeData in containerCache.CharacterBoolConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterBoolConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterBoolConditionNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = nodeData.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        foreach (var nodeData in containerCache.CharacterModifyBoolNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyBoolNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyBoolNode n)
+            {
+                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = nodeData.Operator;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1143,7 +1304,7 @@ public class GraphSaveUtility
     {
         try
         {
-            var nodeList = GetNodes().ToList(); // Используем GetNodes() вместо this.targetGraphView.nodes
+            var nodeList = GetNodes().ToList();
             for (int i = 0; i < nodeList.Count; i++)
             {
                 var connections = containerCache.NodeLinks.Where(x => x.BaseNodeGuid == nodeList[i].GUID).ToList();
@@ -1156,7 +1317,6 @@ public class GraphSaveUtility
                         Debug.LogWarning($"Target node not found for GUID: {targetNodeGuid}");
                         continue;
                     }
-
                     Port outputPort = null;
                     // Определяем outputPort в зависимости от типа узла
                     if (nodeList[i] is SpeechNode speechNode)
@@ -1190,7 +1350,6 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = speechRandNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
                             outputPort.portName = connection.PortName;
                             speechRandNode.outputContainer.Add(outputPort);
@@ -1233,12 +1392,131 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = charIntCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                             outputPort.portName = connection.PortName;
                             charIntCondNode.outputContainer.Add(outputPort);
                             charIntCondNode.RefreshPorts();
                             charIntCondNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character String Condition Node ===
+                    else if (nodeList[i] is CharacterStringConditionNode charStringCondNode)
+                    {
+                        foreach (var port in charStringCondNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charStringCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charStringCondNode.outputContainer.Add(outputPort);
+                            charStringCondNode.RefreshPorts();
+                            charStringCondNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character Float Condition Node ===
+                    else if (nodeList[i] is CharacterFloatConditionNode charFloatCondNode)
+                    {
+                        foreach (var port in charFloatCondNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charFloatCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charFloatCondNode.outputContainer.Add(outputPort);
+                            charFloatCondNode.RefreshPorts();
+                            charFloatCondNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character Bool Condition Node ===
+                    else if (nodeList[i] is CharacterBoolConditionNode charBoolCondNode)
+                    {
+                        foreach (var port in charBoolCondNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charBoolCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charBoolCondNode.outputContainer.Add(outputPort);
+                            charBoolCondNode.RefreshPorts();
+                            charBoolCondNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character Modify String Node ===
+                    else if (nodeList[i] is CharacterModifyStringNode charModStringNode)
+                    {
+                        foreach (var port in charModStringNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charModStringNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charModStringNode.outputContainer.Add(outputPort);
+                            charModStringNode.RefreshPorts();
+                            charModStringNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character Modify Float Node ===
+                    else if (nodeList[i] is CharacterModifyFloatNode charModFloatNode)
+                    {
+                        foreach (var port in charModFloatNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charModFloatNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charModFloatNode.outputContainer.Add(outputPort);
+                            charModFloatNode.RefreshPorts();
+                            charModFloatNode.RefreshExpandedState();
+                        }
+                    }
+                    // === Character Modify Bool Node ===
+                    else if (nodeList[i] is CharacterModifyBoolNode charModBoolNode)
+                    {
+                        foreach (var port in charModBoolNode.outputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.PortName)
+                            {
+                                outputPort = portElement;
+                                break;
+                            }
+                        }
+                        if (outputPort == null)
+                        {
+                            outputPort = charModBoolNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
+                            outputPort.portName = connection.PortName;
+                            charModBoolNode.outputContainer.Add(outputPort);
+                            charModBoolNode.RefreshPorts();
+                            charModBoolNode.RefreshExpandedState();
                         }
                     }
                     else if (nodeList[i] is TimerNode timerNode)
@@ -1253,7 +1531,6 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = timerNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                             outputPort.portName = connection.PortName;
                             timerNode.outputContainer.Add(outputPort);
@@ -1273,7 +1550,6 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = pauseNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                             outputPort.portName = connection.PortName;
                             pauseNode.outputContainer.Add(outputPort);
@@ -1293,7 +1569,6 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = randomBranchNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                             outputPort.portName = connection.PortName;
                             randomBranchNode.outputContainer.Add(outputPort);
@@ -1317,9 +1592,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = charModifyNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            outputPort.portName = connection.PortName;
                             charModifyNode.outputContainer.Add(outputPort);
                             charModifyNode.RefreshPorts();
                             charModifyNode.RefreshExpandedState();
@@ -1341,9 +1615,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = debugLogNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            outputPort.portName = connection.PortName;
                             debugLogNode.outputContainer.Add(outputPort);
                             debugLogNode.RefreshPorts();
                             debugLogNode.RefreshExpandedState();
@@ -1361,9 +1634,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = debugWarningNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Next"
+                            outputPort.portName = connection.PortName;
                             debugWarningNode.outputContainer.Add(outputPort);
                             debugWarningNode.RefreshPorts();
                             debugWarningNode.RefreshExpandedState();
@@ -1381,9 +1653,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет (например, после загрузки)
                             outputPort = debugErrorNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Next"
+                            outputPort.portName = connection.PortName;
                             debugErrorNode.outputContainer.Add(outputPort);
                             debugErrorNode.RefreshPorts();
                             debugErrorNode.RefreshExpandedState();
@@ -1405,9 +1676,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = wireNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            outputPort.portName = connection.PortName;
                             wireNode.outputContainer.Add(outputPort);
                             wireNode.RefreshPorts();
                             wireNode.RefreshExpandedState();
@@ -1425,9 +1695,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = charButtonPressNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName; // Должно быть "Output"
+                            outputPort.portName = connection.PortName;
                             charButtonPressNode.outputContainer.Add(outputPort);
                             charButtonPressNode.RefreshPorts();
                             charButtonPressNode.RefreshExpandedState();
@@ -1445,9 +1714,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = chatSwitchNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Output"; // ВСЕГДА используем "Output" для ChatSwitchNode
+                            outputPort.portName = "Output";
                             chatSwitchNode.outputContainer.Add(outputPort);
                             chatSwitchNode.RefreshPorts();
                             chatSwitchNode.RefreshExpandedState();
@@ -1465,9 +1733,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = changeChatIconNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Next"; // ВСЕГДА используем "Next" как имя порта
+                            outputPort.portName = "Next";
                             changeChatIconNode.outputContainer.Add(outputPort);
                             changeChatIconNode.RefreshPorts();
                             changeChatIconNode.RefreshExpandedState();
@@ -1485,9 +1752,8 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = changeChatNameNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Next"; // ВСЕГДА используем "Next" как имя порта
+                            outputPort.portName = "Next";
                             changeChatNameNode.outputContainer.Add(outputPort);
                             changeChatNameNode.RefreshPorts();
                             changeChatNameNode.RefreshExpandedState();
@@ -1505,7 +1771,6 @@ public class GraphSaveUtility
                         }
                         if (outputPort == null)
                         {
-                            // Восстанавливаем порт, если его нет
                             outputPort = subDialogueNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
                             outputPort.portName = connection.PortName;
                             subDialogueNode.outputContainer.Add(outputPort);
@@ -1570,14 +1835,12 @@ public class GraphSaveUtility
                             clearBackgroundNode.RefreshExpandedState();
                         }
                     }
-
                     // Получаем inputPort у целевого узла
                     Port inputPort = null;
                     if (targetNode.inputContainer.childCount > 0)
                     {
                         inputPort = targetNode.inputContainer[0] as Port;
                     }
-
                     // Соединяем порты
                     if (outputPort != null && inputPort != null)
                     {
@@ -1742,6 +2005,12 @@ public class GraphSaveUtility
         existingContainer.StringExposedProperties.Clear();
         existingContainer.SetBackgroundNodeDatas.Clear();
         existingContainer.ClearBackgroundNodeDatas.Clear();
+        existingContainer.CharacterStringConditionNodeDatas.Clear();
+        existingContainer.CharacterModifyStringNodeDatas.Clear();
+        existingContainer.CharacterFloatConditionNodeDatas.Clear();
+        existingContainer.CharacterModifyFloatNodeDatas.Clear();
+        existingContainer.CharacterBoolConditionNodeDatas.Clear();
+        existingContainer.CharacterModifyBoolNodeDatas.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 

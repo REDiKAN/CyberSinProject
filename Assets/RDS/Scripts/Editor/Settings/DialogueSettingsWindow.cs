@@ -145,7 +145,9 @@ public class DialogueSettingsWindow : EditorWindow
         "ModifyIntNode"
     });
         AddNodeCategoryToPanel(scrollView, "Characters", new[] {
-        "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode"
+        "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode",
+        "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode",
+        "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode"
     });
         AddNodeCategoryToPanel(scrollView, "UI & Chat Control", new[] {
         "ChatSwitchNode", "ChangeChatNameNode", "ChangeChatIconNode"
@@ -185,7 +187,13 @@ public class DialogueSettingsWindow : EditorWindow
         {"DebugLogNode", "Debug Log Node"},
         {"DebugWarningNode", "Debug Warning Node"},
         {"DebugErrorNode", "Debug Error Node"},
-        {"TimerNode", "Timer Node"}
+        {"TimerNode", "Timer Node"},
+        {"CharacterStringConditionNode", "Character String Condition"},
+        {"CharacterModifyStringNode", "Character Modify String"},
+        {"CharacterFloatConditionNode", "Character Float Condition"},
+        {"CharacterModifyFloatNode", "Character Modify Float"},
+        {"CharacterBoolConditionNode", "Character Bool Condition"},
+        {"CharacterModifyBoolNode", "Character Modify Bool"}
     };
         return displayNames.TryGetValue(nodeType, out string displayName) ? displayName : nodeType;
     }

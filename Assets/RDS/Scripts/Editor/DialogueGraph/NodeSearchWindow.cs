@@ -52,7 +52,13 @@ namespace DialogueSystem.Editor
             {"ShowSpriteInSlot", "Show Sprite In Slot"},
             {"SetBackgroundNode", "Set Background"},
             {"ClearBackgroundNode", "Clear Background"},
-        };
+            {"CharacterStringConditionNode", "Character String Condition"},
+            {"CharacterModifyStringNode", "Character Modify String"},
+            {"CharacterFloatConditionNode", "Character Float Condition"},
+            {"CharacterModifyFloatNode", "Character Modify Float"},
+            {"CharacterBoolConditionNode", "Character Bool Condition"},
+            {"CharacterModifyBoolNode", "Character Modify Bool"}
+    };
 
         /// <summary>
         /// Initializes the search window
@@ -147,6 +153,12 @@ namespace DialogueSystem.Editor
             AddNodeEntry(entries, "CharacterModifyIntNode", 2);
             AddNodeEntry(entries, "CharacterButtonPressNode", 2);
             AddNodeEntry(entries, "ShowSpriteInSlot", 2);
+            AddNodeEntry(entries, "CharacterStringConditionNode", 2);
+            AddNodeEntry(entries, "CharacterModifyStringNode", 2);
+            AddNodeEntry(entries, "CharacterFloatConditionNode", 2);
+            AddNodeEntry(entries, "CharacterModifyFloatNode", 2);
+            AddNodeEntry(entries, "CharacterBoolConditionNode", 2);
+            AddNodeEntry(entries, "CharacterModifyBoolNode", 2);
 
             // Group 7: UI & Chat Control (Управление интерфейсом)
             entries.Add(new SearchTreeGroupEntry(new GUIContent("UI & Chat Control"), 1));

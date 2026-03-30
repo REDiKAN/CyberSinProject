@@ -24,7 +24,9 @@ MonoBehaviour:
     EnableEntryNodeMovement: 1
   UI:
     UseCustomBackgroundColor: 0
-    CustomBackgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+    CustomBackgroundColor: {r: 0.49934062, g: 0.4693396, b: 0.5, a: 1}
+  Statistics:
+    ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
   - DebugLogNode
   - DebugWarningNode

@@ -100,4 +100,16 @@ public class DialogueContainer : ScriptableObject
     [Header("Clear Background Nodes")]
     public List<ClearBackgroundNodeData> ClearBackgroundNodeDatas = new List<ClearBackgroundNodeData>();
 
+    [Header("Character String Nodes")]
+    public List<CharacterStringConditionNodeData> CharacterStringConditionNodeDatas = new();
+    public List<CharacterModifyStringNodeData> CharacterModifyStringNodeDatas = new();
+
+    [Header("Character Float Nodes")]
+    public List<CharacterFloatConditionNodeData> CharacterFloatConditionNodeDatas = new();
+    public List<CharacterModifyFloatNodeData> CharacterModifyFloatNodeDatas = new();
+
+    [Header("Character Bool Nodes")]
+    public List<CharacterBoolConditionNodeData> CharacterBoolConditionNodeDatas = new();
+    public List<CharacterModifyBoolNodeData> CharacterModifyBoolNodeDatas = new();
+
 }
