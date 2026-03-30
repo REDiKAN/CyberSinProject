@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 using System.Collections;
 using UnityEngine;
 using System;
+using DialogueSystem.Editor.UI;
 
 namespace UI.MobilePhoneMessager
 {
@@ -402,7 +403,7 @@ namespace UI.MobilePhoneMessager
             ClearAllMessages();
             var avatarAlise = LoadAvatar("Alise", "01");
             yield return SendIncomeMessageImageRoutine(testImage, "Алиса", avatarAlise, 1000);
-            yield return SendIncomeMessageRoutine("Привет! Я собака - ты собака.", "Алиса", avatarAlise, 1000);
+            yield return SendIncomeMessageRoutine("Привет! Я собака - ты собака. 🐷", "Алиса", avatarAlise, 1000);
             yield return SendUserMessageRoutine("Ну дарова", 1000);
             yield return new WaitForSeconds(1.0f);
             int selectedIndex = -1;

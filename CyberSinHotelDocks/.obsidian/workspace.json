@@ -1,0 +1,227 @@
+{
+  "main": {
+    "id": "29ec8043ad747845",
+    "type": "split",
+    "children": [
+      {
+        "id": "60e0c4c6b2c26ef6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cce07efa8893920a",
+            "type": "leaf",
+            "state": {
+              "type": "kanban",
+              "state": {
+                "file": "01_Management/To-Do List.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "board",
+                  "list-collapse": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "To-Do List"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "48e36af74f32db3a",
+    "type": "split",
+    "children": [
+      {
+        "id": "734ad1c9903c94ac",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "917ed4244cc72ad5",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "becd56d6b98eac17",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "7a7a8691c8e64f81",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "71ad5bd1029877d0",
+    "type": "split",
+    "children": [
+      {
+        "id": "a6bb5fa653cfc500",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "25709c66df48a96b",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01_Management/To-Do List.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки для To-Do List"
+            }
+          },
+          {
+            "id": "a506711a6cf03d90",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01_Management/To-Do List.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки из To-Do List"
+            }
+          },
+          {
+            "id": "91b3bf5adb3ee60b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "50b49f48e1c4e651",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Все свойства"
+            }
+          },
+          {
+            "id": "e7282b1536af0e6d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01_Management/To-Do List.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура To-Do List"
+            }
+          },
+          {
+            "id": "38df43e3a8e07f10",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "01_Management/To-Do List.md"
+              },
+              "icon": "lucide-info",
+              "title": "Свойства файла для To-Do List"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "bases:Создать новую базу": false,
+      "obsidian-kanban:Создать новую доску": false
+    }
+  },
+  "active": "cce07efa8893920a",
+  "lastOpenFiles": [
+    "01_Management/Roadmap.md",
+    "01_Management/To-Do List.md",
+    "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
+    "00_Inbox/00_Тут хранятся всякие заметки.md",
+    "03_Content/Characters/Без названия",
+    "03_Content/02_Lore",
+    "03_Content/03_Scenes",
+    "03_Content/01_Characters",
+    "03_Content",
+    "01_Management/Канбан заметки/Добавить опенворлд режим.md",
+    "01_Management/Canban_Tasks",
+    "99_System/Шаблон канбан заметки.md",
+    "99_System",
+    "02_GameDesign",
+    "01_Management",
+    "Добро пожаловать.md",
+    "00_Inbox"
+  ]
+}

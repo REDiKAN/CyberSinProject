@@ -1,9 +1,10 @@
+using DialogueSystem.Editor.UI;
 using UnityEngine.UIElements;
 using UnityEngine;
 
 /// <summary>
-/// Контроллер UI для экрана комнат
-/// Работает в связке с RoomManager
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ RoomManager
 /// </summary>
 public class RoomUIController : MonoBehaviour
 {
@@ -41,7 +42,7 @@ public class RoomUIController : MonoBehaviour
 
     private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
     {
-        // Инициализация UI при переключении на экран с комнатами
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         _root = screenRoot;
         SetupUI();
     }
@@ -50,8 +51,8 @@ public class RoomUIController : MonoBehaviour
     {
         if (_root == null) return;
 
-        // Настройка кнопок через UIInteractionManager
-        // Кнопки должны быть названы в соответствии с RoomTransitionData.ButtonName
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ UIInteractionManager
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ RoomTransitionData.ButtonName
     }
 
     private void OnDestroy()
