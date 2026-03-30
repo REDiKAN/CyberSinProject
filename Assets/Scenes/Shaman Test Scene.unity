@@ -798,15 +798,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   _mainDocument: {fileID: 1814901143}
-  _chatUxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
-  _novellUxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
-  _mainMenuUxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
-  _settingsUxml: {fileID: 9197481963319205126, guid: f70e3a8084ffbd94b9d7096eb7ec5468, type: 3}
+  _screenMappings:
+  - Type: 0
+    Uxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
+    IsOverlay: 0
+  - Type: 1
+    Uxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
+    IsOverlay: 0
+  - Type: 2
+    Uxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
+    IsOverlay: 1
+  - Type: 5
+    Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
+    IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 1
   _allowSkipFade: 1
-  _overlayScreens: 02000000
 --- !u!114 &1814901150
 MonoBehaviour:
   m_ObjectHideFlags: 0

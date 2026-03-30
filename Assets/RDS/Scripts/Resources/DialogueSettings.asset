@@ -31,3 +31,4 @@ MonoBehaviour:
   - DebugLogNode
   - DebugWarningNode
   - DebugErrorNode
+  - SpeechNodeText
