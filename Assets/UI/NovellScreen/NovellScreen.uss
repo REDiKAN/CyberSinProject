@@ -1,17 +1,6 @@
 :root {
 }
 
-/* === КОНТЕЙНЕР ПЕРСОНАЖЕЙ === */
-/* Расположен поверх фона, с отступом сверху 20% */
-.CharactersContainer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 20%;
-    bottom: 0;
-}
-
-/* === НИЖНЯЯ ПАНЕЛЬ === */
 .BottomBarSizes {
     flex-grow: 1;
     position: absolute;
@@ -19,6 +8,43 @@
     left: 10%;
     right: 10%;
     height: 25%;
+    transition-property: translate;
+    transition-duration: 300ms;
+}
+
+.BottomBarSizesHidden {
+    translate: 0% 100%;
+}
+
+.HideBottomBarButton {
+    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/BGPatternAsset/BottomRight.svg?fileID=7388822144124034973&guid=cb6b1a31f87a45e419d6a31c8dd69814&type=3#BottomRight");
+    background-color: rgba(255, 255, 255, 0);
+    width: 20px;
+    height: 20px;
+    translate: -24% -31px;
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    background-size: 16px 16px;
+    -unity-background-scale-mode: stretch-to-fill;
+    rotate: 45deg;
+}
+
+.HideBottomBarButtonFlipped {
+    rotate: -135deg;
 }
 
 .BottomBarStyle {
@@ -33,7 +59,6 @@
     background-color: rgba(32, 32, 32, 0.75);
 }
 
-/* === ПАНЕЛЬ ОПЦИЙ === */
 .OptionBarStyle {
     border-left-color: rgb(185, 50, 39);
     border-right-color: rgb(185, 50, 39);
@@ -50,21 +75,13 @@
     flex-grow: 1;
     position: absolute;
     height: 25%;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
     flex-direction: column;
-    bottom: 0;
-    right: 24px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
+    bottom: 8px;
+    right: 18px;
     justify-content: space-around;
+    margin-right: 2px;
 }
 
-/* === ТЕКСТ ДИАЛОГА === */
 .MainText {
     width: 100%;
     height: 100%;
@@ -89,73 +106,83 @@
     margin-top: -60px;
     padding-bottom: 0;
     padding-top: 0;
+    transition-property: opacity;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+    transition-delay: 0s;
 }
 
-/* === ПЕРСОНАЖИ === */
-/* Базовый класс для всех персонажей */
-.Character {
-    position: absolute;
-    bottom: 0;
-    height: 80%;
-    width: 25%;
-    object-fit: contain;
+.NameHidden {
     opacity: 0;
-    /* Плавные переходы для анимаций */
-    transition: opacity 0.3s ease-in-out, left 0.5s ease-in-out;
 }
 
-/* Активный персонаж (полностью видим) */
-.CharActive {
+.SlotsContainer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10%;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-grow: 0;
+    padding-left: 1%;
+    padding-right: 1px;
+}
+
+.SpryteSlot {
+    height: 100%;
+    width: 25%;
+    min-height: 100px;
+    justify-content: flex-start;
+    align-content: flex-start;
+    padding-left: 1%;
+    padding-right: 1%;
+}
+
+.image {
+    max-height: 100%;
+    max-width: 100%;
+    align-self: flex-start;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    align-items: flex-start;
+    align-content: flex-start;
+    left: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    background-position-y: bottom 0;
+}
+
+.CharFlipped {
+    scale: -1 1;
+}
+
+.CharInactive {
+    filter: tint(rgb(166, 166, 166));
+}
+
+.OpitonButtonStyle {
+    padding-bottom: 1%;
+    flex-grow: 1;
+    padding-right: 1%;
+    padding-top: 1%;
+    padding-left: 1%;
+}
+
+.OptionBarVisible {
+    translate: 0% 0%;
     opacity: 1;
 }
 
-/* Неактивный персонаж (затемнён) */
-.CharInactive {
-    opacity: 0.5;
-    filter: grayscale(50%) brightness(0.7);
-}
-
-/* === СЛОТЫ ПОЗИЦИОНИРОВАНИЯ === */
-.SlotLeftFar {
-    left: 12%;
-}
-
-.SlotLeftMid {
-    left: 22%;
-}
-
-.SlotLeftNear {
-    left: 32%;
-}
-
-.SlotCenter {
-    left: 50%;
-}
-
-.SlotRightNear {
-    left: 68%;
-}
-
-.SlotRightMid {
-    left: 78%;
-}
-
-.SlotRightFar {
-    left: 88%;
-}
-
-/* === ПОЗИЦИИ ДЛЯ АНИМАЦИЙ ВХОДА/ВЫХОДА === */
-.OffScreenLeft {
-    left: -15%;
+.OptionBarHidden {
+    translate: 0% 100%;
     opacity: 0;
+    pointer-events: none;
 }
 
-.OffScreenRight {
-    left: 115%;
-    opacity: 0;
-}
-
-/* Отражение спрайта по горизонтали */
-.Flipped {
-    scale: -1 1;
+.TextHidden {
+    display: none;
+    visibility: hidden;
 }
