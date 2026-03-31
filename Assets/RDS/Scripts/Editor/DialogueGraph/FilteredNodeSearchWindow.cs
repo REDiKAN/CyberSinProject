@@ -1,19 +1,61 @@
-﻿using UnityEngine;
-using UnityEditor;
-using UnityEditor.Experimental.GraphView;
-using UnityEngine.UIElements;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace DialogueSystem.Editor
+﻿namespace DialogueSystem.Editor
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using UnityEditor;
+    using UnityEditor.Experimental.GraphView;
+    using UnityEngine;
+    using UnityEngine.UIElements;
+
     public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
     {
         private EditorWindow _editorWindow;
         private DialogueGraphView _graphView;
         private BaseNode _sourceNode;
         private Action<Type> _onSelect;
+
+        private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string>
+        {
+            {"SpeechNodeText", "Speech Node"},
+            {"SpeechNodeImage", "Speech Image Node"},
+            {"SpeechNodeAudio", "Speech Audio Node"},
+            {"SpeechNodeRandText", "Speech Random Node"},
+            {"OptionNodeText", "Option Node"},
+            {"OptionNodeImage", "Option Image Node"},
+            {"OptionNodeAudio", "Option Audio Node"},
+            {"IntConditionNode", "Int Condition Node"},
+            {"StringConditionNode", "String Condition Node"},
+            {"EntryNode", "Entry Node"},
+            {"EndNode", "End Node"},
+            {"WireNode", "Wire Node"},
+            {"RandomBranchNode", "Random Branch Node"},
+            {"PauseNode", "Pause Node"},
+            {"ModifyIntNode", "Modify Int Node"},
+            {"CharacterIntConditionNode", "Character Int Condition Node"},
+            {"CharacterModifyIntNode", "Character Modify Int Node"},
+            {"CharacterButtonPressNode", "Character Button Press Node"},
+            {"ChatSwitchNode", "Chat Switch Node"},
+            {"ChangeChatNameNode", "Change Chat Name Node"},
+            {"ChangeChatIconNode", "Change Chat Icon Node"},
+            {"EventNode", "Event Node"},
+            {"DebugLogNode", "Debug Log Node"},
+            {"DebugWarningNode", "Debug Warning Node"},
+            {"DebugErrorNode", "Debug Error Node"},
+            {"TimerNode", "Timer Node"},
+            {"SubDialogueNode", "Sub Dialogue Node"},
+            {"NoteNode", "Note Node"},
+            {"ShowSpriteInSlot", "Show Sprite In Slot"},
+            {"SetBackgroundNode", "Set Background"},
+            {"ClearBackgroundNode", "Clear Background"},
+            {"CharacterStringConditionNode", "Character String Condition"},
+            {"CharacterModifyStringNode", "Character Modify String"},
+            {"CharacterFloatConditionNode", "Character Float Condition"},
+            {"CharacterModifyFloatNode", "Character Modify Float"},
+            {"CharacterBoolConditionNode", "Character Bool Condition"},
+            {"CharacterModifyBoolNode", "Character Modify Bool"}
+        };
+
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)
         {
             _editorWindow = editorWindow;
@@ -21,78 +63,133 @@ namespace DialogueSystem.Editor
             _sourceNode = sourceNode;
             _onSelect = onSelect;
         }
+
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
             List<SearchTreeEntry> tree = new List<SearchTreeEntry>();
-            // Корневая папка
             tree.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Nodes"), 0));
-            // ===== Group 1: Flow Control (Управление потоком) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Flow Control"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Entry Node")) { level = 2, userData = typeof(EntryNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("End Node")) { level = 2, userData = typeof(EndNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Wire Node")) { level = 2, userData = typeof(WireNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Random Branch Node")) { level = 2, userData = typeof(RandomBranchNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Pause Node")) { level = 2, userData = typeof(PauseNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Sub Dialogue Node")) { level = 2, userData = typeof(SubDialogueNode) });
-            // ===== Group 2: Dialogue Content (Контент диалога) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Speech Node")) { level = 2, userData = typeof(SpeechNodeText) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Speech Image Node")) { level = 2, userData = typeof(SpeechNodeImage) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Speech Audio Node")) { level = 2, userData = typeof(SpeechNodeAudio) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Speech Random Node")) { level = 2, userData = typeof(SpeechNodeRandText) });
-            // ===== Group 3: Player Choice (Выбор игрока) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Player Choice"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Option Node")) { level = 2, userData = typeof(OptionNodeText) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Option Image Node")) { level = 2, userData = typeof(OptionNodeImage) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Option Audio Node")) { level = 2, userData = typeof(OptionNodeAudio) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Timer Node")) { level = 2, userData = typeof(TimerNode) });
-            // ===== Group 4: Conditions & Logic (Условия и Логика) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Conditions & Logic"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Int Condition Node")) { level = 2, userData = typeof(IntConditionNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("String Condition Node")) { level = 2, userData = typeof(StringConditionNode) });
-            // ===== Group 5: Variables (Переменные) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Variables"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Modify Int Node")) { level = 2, userData = typeof(ModifyIntNode) });
-            // ===== Group 6: Characters (Персонажи) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Characters"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Int Condition Node")) { level = 2, userData = typeof(CharacterIntConditionNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Modify Int Node")) { level = 2, userData = typeof(CharacterModifyIntNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Button Press Node")) { level = 2, userData = typeof(CharacterButtonPressNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Show Sprite In Slot")) { level = 2, userData = typeof(ShowSpriteInSlot) });
-            // === ДОБАВЛЕНО: String/Float/Bool Condition и Modify узлы ===
-            tree.Add(new SearchTreeEntry(new GUIContent("Character String Condition Node")) { level = 2, userData = typeof(CharacterStringConditionNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Modify String Node")) { level = 2, userData = typeof(CharacterModifyStringNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Float Condition Node")) { level = 2, userData = typeof(CharacterFloatConditionNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Modify Float Node")) { level = 2, userData = typeof(CharacterModifyFloatNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Bool Condition Node")) { level = 2, userData = typeof(CharacterBoolConditionNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Character Modify Bool Node")) { level = 2, userData = typeof(CharacterModifyBoolNode) });
-            // ===== Group 7: UI & Chat Control (Управление интерфейсом) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("UI & Chat Control"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Chat Switch Node")) { level = 2, userData = typeof(ChatSwitchNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Change Chat Name Node")) { level = 2, userData = typeof(ChangeChatNameNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Change Chat Icon Node")) { level = 2, userData = typeof(ChangeChatIconNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Set Background")) { level = 2, userData = typeof(SetBackgroundNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Clear Background")) { level = 2, userData = typeof(ClearBackgroundNode) });
-            // ===== Group 8: System & Events (Система и События) =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("System & Events"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Event Node")) { level = 2, userData = typeof(EventNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Debug Log Node")) { level = 2, userData = typeof(DebugLogNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Debug Warning Node")) { level = 2, userData = typeof(DebugWarningNode) });
-            tree.Add(new SearchTreeEntry(new GUIContent("Debug Error Node")) { level = 2, userData = typeof(DebugErrorNode) });
-            // ===== Group 9: Utility (Утилиты) - НОВАЯ ГРУППА =====
-            tree.Add(new SearchTreeGroupEntry(new GUIContent("Utility"), 1));
-            tree.Add(new SearchTreeEntry(new GUIContent("Note Node")) { level = 2, userData = typeof(NoteNode) }); // ДОБАВЛЕНО
+
+            // === Логика Favorite Nodes ===
+            var allowedTypes = GetAllowedNodeTypes(_sourceNode);
+            var settings = LoadDialogueSettings();
+            var favorites = settings?.FavoriteNodeTypes ?? new List<string>();
+
+            if (favorites.Count > 0)
+            {
+                tree.Add(new SearchTreeGroupEntry(new GUIContent("Favorite Nodes"), 1));
+                bool hasValidFavorites = false;
+
+                foreach (var nodeType in favorites)
+                {
+                    if (_nodeTypeDisplayNames.TryGetValue(nodeType, out string displayName))
+                    {
+                        Type type = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
+                                    Type.GetType($"DialogueSystem.{nodeType}") ??
+                                    Type.GetType(nodeType);
+
+                        // Показываем только если узел совместим с текущим портом
+                        if (type != null && allowedTypes.Contains(type))
+                        {
+                            tree.Add(new SearchTreeEntry(new GUIContent(displayName)) { level = 2, userData = type });
+                            hasValidFavorites = true;
+                        }
+                    }
+                }
+
+                // Если есть хоть одно избранное, добавляем разделитель
+                if (hasValidFavorites)
+                {
+                    tree.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
+                }
+            }
+            // === КОНЕЦ логики Favorite Nodes ===
+
+            // ===== Group 1: Flow Control =====
+            AddGroupIfHasEntries(tree, "Flow Control", 1, new[] {
+                (typeof(EntryNode), "Entry Node"),
+                (typeof(EndNode), "End Node"),
+                (typeof(WireNode), "Wire Node"),
+                (typeof(RandomBranchNode), "Random Branch Node"),
+                (typeof(PauseNode), "Pause Node"),
+                (typeof(SubDialogueNode), "Sub Dialogue Node")
+            }, allowedTypes);
+
+            // ===== Group 2: Dialogue Content =====
+            AddGroupIfHasEntries(tree, "Dialogue Content", 1, new[] {
+                (typeof(SpeechNodeText), "Speech Node"),
+                (typeof(SpeechNodeImage), "Speech Image Node"),
+                (typeof(SpeechNodeAudio), "Speech Audio Node"),
+                (typeof(SpeechNodeRandText), "Speech Random Node")
+            }, allowedTypes);
+
+            // ===== Group 3: Player Choice =====
+            AddGroupIfHasEntries(tree, "Player Choice", 1, new[] {
+                (typeof(OptionNodeText), "Option Node"),
+                (typeof(OptionNodeImage), "Option Image Node"),
+                (typeof(OptionNodeAudio), "Option Audio Node"),
+                (typeof(TimerNode), "Timer Node")
+            }, allowedTypes);
+
+            // ===== Group 4: Conditions & Logic =====
+            AddGroupIfHasEntries(tree, "Conditions & Logic", 1, new[] {
+                (typeof(IntConditionNode), "Int Condition Node"),
+                (typeof(StringConditionNode), "String Condition Node")
+            }, allowedTypes);
+
+            // ===== Group 5: Variables =====
+            AddGroupIfHasEntries(tree, "Variables", 1, new[] {
+                (typeof(ModifyIntNode), "Modify Int Node")
+            }, allowedTypes);
+
+            // ===== Group 6: Characters =====
+            AddGroupIfHasEntries(tree, "Characters", 1, new[] {
+                (typeof(CharacterIntConditionNode), "Character Int Condition Node"),
+                (typeof(CharacterModifyIntNode), "Character Modify Int Node"),
+                (typeof(CharacterButtonPressNode), "Character Button Press Node"),
+                (typeof(ShowSpriteInSlot), "Show Sprite In Slot"),
+                (typeof(CharacterStringConditionNode), "Character String Condition Node"),
+                (typeof(CharacterModifyStringNode), "Character Modify String Node"),
+                (typeof(CharacterFloatConditionNode), "Character Float Condition Node"),
+                (typeof(CharacterModifyFloatNode), "Character Modify Float Node"),
+                (typeof(CharacterBoolConditionNode), "Character Bool Condition Node"),
+                (typeof(CharacterModifyBoolNode), "Character Modify Bool Node")
+            }, allowedTypes);
+
+            // ===== Group 7: UI & Chat Control =====
+            AddGroupIfHasEntries(tree, "UI & Chat Control", 1, new[] {
+                (typeof(ChatSwitchNode), "Chat Switch Node"),
+                (typeof(ChangeChatNameNode), "Change Chat Name Node"),
+                (typeof(ChangeChatIconNode), "Change Chat Icon Node"),
+                (typeof(SetBackgroundNode), "Set Background"),
+                (typeof(ClearBackgroundNode), "Clear Background")
+            }, allowedTypes);
+
+            // ===== Group 8: System & Events =====
+            AddGroupIfHasEntries(tree, "System & Events", 1, new[] {
+                (typeof(EventNode), "Event Node"),
+                (typeof(DebugLogNode), "Debug Log Node"),
+                (typeof(DebugWarningNode), "Debug Warning Node"),
+                (typeof(DebugErrorNode), "Debug Error Node")
+            }, allowedTypes);
+
+            // ===== Group 9: Utility =====
+            AddGroupIfHasEntries(tree, "Utility", 1, new[] {
+                (typeof(NoteNode), "Note Node")
+            }, allowedTypes);
+
             return tree;
         }
+
         private void AddGroupIfHasEntries(
-        List<SearchTreeEntry> entries,
-        string groupName,
-        int level,
-        (Type type, string label)[] candidates,
-        HashSet<Type> allowed)
+            List<SearchTreeEntry> entries,
+            string groupName,
+            int level,
+            (Type type, string label)[] candidates,
+            HashSet<Type> allowed)
         {
             var valid = candidates.Where(c => allowed.Contains(c.type)).ToArray();
             if (valid.Length == 0) return;
+
             entries.Add(new SearchTreeGroupEntry(new GUIContent(groupName), level));
             foreach (var (type, label) in valid)
             {
@@ -103,6 +200,7 @@ namespace DialogueSystem.Editor
                 });
             }
         }
+
         public bool OnSelectEntry(SearchTreeEntry entry, SearchWindowContext context)
         {
             if (entry.userData is Type nodeType)
@@ -112,294 +210,221 @@ namespace DialogueSystem.Editor
             }
             return false;
         }
+
+        private DialogueSettingsData LoadDialogueSettings()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length == 0) return null;
+            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+            return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+        }
+
         private HashSet<Type> GetAllowedNodeTypes(BaseNode source)
         {
             var allowed = new HashSet<Type>();
             Type sourceType = source.GetType();
+
             // ===== Speech Node =====
             if (sourceType == typeof(SpeechNodeText) ||
-            sourceType == typeof(SpeechNodeAudio) ||
-            sourceType == typeof(SpeechNodeImage) ||
-            sourceType == typeof(SpeechNodeRandText))
+                sourceType == typeof(SpeechNodeAudio) ||
+                sourceType == typeof(SpeechNodeImage) ||
+                sourceType == typeof(SpeechNodeRandText))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Option Node =====
             else if (sourceType == typeof(OptionNodeText) ||
-            sourceType == typeof(OptionNodeAudio) ||
-            sourceType == typeof(OptionNodeImage))
+                     sourceType == typeof(OptionNodeAudio) ||
+                     sourceType == typeof(OptionNodeImage))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Condition Node =====
             else if (sourceType == typeof(IntConditionNode) ||
-            sourceType == typeof(StringConditionNode) ||
-            sourceType == typeof(CharacterIntConditionNode))
+                     sourceType == typeof(StringConditionNode) ||
+                     sourceType == typeof(CharacterIntConditionNode) ||
+                     sourceType == typeof(CharacterStringConditionNode) ||
+                     sourceType == typeof(CharacterFloatConditionNode) ||
+                     sourceType == typeof(CharacterBoolConditionNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Modify Node =====
             else if (sourceType == typeof(ModifyIntNode) ||
-            sourceType == typeof(CharacterModifyIntNode))
+                     sourceType == typeof(CharacterModifyIntNode) ||
+                     sourceType == typeof(CharacterModifyStringNode) ||
+                     sourceType == typeof(CharacterModifyFloatNode) ||
+                     sourceType == typeof(CharacterModifyBoolNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Timer Node =====
             else if (sourceType == typeof(TimerNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Pause Node =====
             else if (sourceType == typeof(PauseNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== RandomBranch Node =====
             else if (sourceType == typeof(RandomBranchNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(WireNode)
+                });
             }
             // ===== Wire Node =====
             else if (sourceType == typeof(WireNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode)
+                });
             }
             // ===== Entry Node =====
             else if (sourceType == typeof(EntryNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText)
-});
-            }
-            // ===== End Node =====
-            else if (sourceType == typeof(EndNode))
-            {
-                // Ничего не добавляем
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText)
+                });
             }
             // ===== Event Node =====
             else if (sourceType == typeof(EventNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== Debug Nodes =====
             else if (sourceType == typeof(DebugLogNode) ||
-            sourceType == typeof(DebugWarningNode) ||
-            sourceType == typeof(DebugErrorNode))
+                     sourceType == typeof(DebugWarningNode) ||
+                     sourceType == typeof(DebugErrorNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
             // ===== CharacterButtonPress Node =====
             else if (sourceType == typeof(CharacterButtonPressNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-typeof(CharacterButtonPressNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode),
+                    typeof(CharacterButtonPressNode)
+                });
             }
             // ===== SubDialogue Node =====
-            else if (sourceType == typeof(DialogueSystem.Editor.SubDialogueNode))
+            else if (sourceType == typeof(SubDialogueNode))
             {
                 allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode),
-// ✅ ДОБАВЛЕНО
-typeof(CharacterStringConditionNode), typeof(CharacterModifyStringNode),
-typeof(CharacterFloatConditionNode), typeof(CharacterModifyFloatNode),
-typeof(CharacterBoolConditionNode), typeof(CharacterModifyBoolNode)
-});
+                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+                    typeof(IntConditionNode), typeof(StringConditionNode),
+                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+                });
             }
-            // ===== Character String/Float/Bool Condition Nodes =====
-            else if (sourceType == typeof(CharacterStringConditionNode) ||
-            sourceType == typeof(CharacterFloatConditionNode) ||
-            sourceType == typeof(CharacterBoolConditionNode))
-            {
-                allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(CharacterStringConditionNode), typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode)
-});
-            }
-            // ===== Character Modify String/Float/Bool Nodes =====
-            else if (sourceType == typeof(CharacterModifyStringNode) ||
-            sourceType == typeof(CharacterModifyFloatNode) ||
-            sourceType == typeof(CharacterModifyBoolNode))
-            {
-                allowed.UnionWith(new Type[] {
-typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-typeof(IntConditionNode), typeof(StringConditionNode),
-typeof(CharacterIntConditionNode),
-typeof(CharacterStringConditionNode), typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-typeof(SubDialogueNode),
-typeof(EndNode), typeof(EventNode),
-typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-typeof(TimerNode), typeof(PauseNode),
-typeof(RandomBranchNode), typeof(WireNode)
-});
-            }
+
             return allowed;
         }
     }

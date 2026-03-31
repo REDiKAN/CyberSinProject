@@ -19,9 +19,6 @@ MonoBehaviour:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
     TargetNodeGuid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
-  - BaseNodeGuid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
-    PortName: Next
-    TargetNodeGuid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
   - BaseNodeGuid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
     PortName: True
     TargetNodeGuid: 2168bb7b-9246-42bf-a9c7-b26cfa765f41
@@ -37,6 +34,9 @@ MonoBehaviour:
   - BaseNodeGuid: cf7e3869-3621-4928-ad8b-551a919740f0
     PortName: True
     TargetNodeGuid: 3d1c078f-d07f-4ca6-b22b-ffaa6f1c3d43
+  - BaseNodeGuid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
+    PortName: Next
+    TargetNodeGuid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
   SpeechNodeDatas:
   - Guid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
     Position: {x: 229, y: 97}

@@ -201,7 +201,7 @@
       "templates:Вставить шаблон": false,
       "command-palette:Открыть палитру команд": false,
       "bases:Создать новую базу": false,
-      "obsidian-kanban:Создать новую доску": false
+      "obsidian-kanban:Create new board": false
     }
   },
   "active": "cce07efa8893920a",

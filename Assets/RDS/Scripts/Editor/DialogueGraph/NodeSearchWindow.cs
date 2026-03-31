@@ -8,66 +8,40 @@ using System.Linq;
 
 namespace DialogueSystem.Editor
 {
-    /// <summary>
-    /// Window for searching and creating nodes in the dialogue graph
-    /// </summary>
     public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
     {
         private DialogueGraphView graphView;
         private EditorWindow editorWindow;
         private Texture2D indentationIcon;
 
-        // Mapping for human-readable node type names
-        // ИСПРАВЛЕНО: Добавлены NoteNode, SpeechNodeAudio, OptionNodeAudio
-        private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string> 
+        private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string>
         {
-            {"SpeechNodeText", "Speech Node"},
-            {"SpeechNodeImage", "Speech Image Node"},
-            {"SpeechNodeAudio", "Speech Audio Node"},
-            {"SpeechNodeRandText", "Speech Random Node"},
-            {"OptionNodeText", "Option Node"},
-            {"OptionNodeImage", "Option Image Node"},
-            {"OptionNodeAudio", "Option Audio Node"},
-            {"IntConditionNode", "Int Condition Node"},
-            {"StringConditionNode", "String Condition Node"},
-            {"EntryNode", "Entry Node"},
-            {"EndNode", "End Node"},
-            {"WireNode", "Wire Node"},
-            {"RandomBranchNode", "Random Branch Node"},
-            {"PauseNode", "Pause Node"},
-            {"ModifyIntNode", "Modify Int Node"},
+            {"SpeechNodeText", "Speech Node"}, {"SpeechNodeImage", "Speech Image Node"},
+            {"SpeechNodeAudio", "Speech Audio Node"}, {"SpeechNodeRandText", "Speech Random Node"},
+            {"OptionNodeText", "Option Node"}, {"OptionNodeImage", "Option Image Node"},
+            {"OptionNodeAudio", "Option Audio Node"}, {"IntConditionNode", "Int Condition Node"},
+            {"StringConditionNode", "String Condition Node"}, {"EntryNode", "Entry Node"},
+            {"EndNode", "End Node"}, {"WireNode", "Wire Node"}, {"RandomBranchNode", "Random Branch Node"},
+            {"PauseNode", "Pause Node"}, {"ModifyIntNode", "Modify Int Node"},
             {"CharacterIntConditionNode", "Character Int Condition Node"},
             {"CharacterModifyIntNode", "Character Modify Int Node"},
             {"CharacterButtonPressNode", "Character Button Press Node"},
-            {"ChatSwitchNode", "Chat Switch Node"},
-            {"ChangeChatNameNode", "Change Chat Name Node"},
-            {"ChangeChatIconNode", "Change Chat Icon Node"},
-            {"EventNode", "Event Node"},
-            {"DebugLogNode", "Debug Log Node"},
-            {"DebugWarningNode", "Debug Warning Node"},
-            {"DebugErrorNode", "Debug Error Node"},
-            {"TimerNode", "Timer Node"},
-            {"SubDialogueNode", "Sub Dialogue Node"},
-            {"NoteNode", "Note Node"},
-            {"ShowSpriteInSlot", "Show Sprite In Slot"},
-            {"SetBackgroundNode", "Set Background"},
-            {"ClearBackgroundNode", "Clear Background"},
-            {"CharacterStringConditionNode", "Character String Condition"},
-            {"CharacterModifyStringNode", "Character Modify String"},
-            {"CharacterFloatConditionNode", "Character Float Condition"},
-            {"CharacterModifyFloatNode", "Character Modify Float"},
-            {"CharacterBoolConditionNode", "Character Bool Condition"},
+            {"ChatSwitchNode", "Chat Switch Node"}, {"ChangeChatNameNode", "Change Chat Name Node"},
+            {"ChangeChatIconNode", "Change Chat Icon Node"}, {"EventNode", "Event Node"},
+            {"DebugLogNode", "Debug Log Node"}, {"DebugWarningNode", "Debug Warning Node"},
+            {"DebugErrorNode", "Debug Error Node"}, {"TimerNode", "Timer Node"},
+            {"SubDialogueNode", "Sub Dialogue Node"}, {"NoteNode", "Note Node"},
+            {"ShowSpriteInSlot", "Show Sprite In Slot"}, {"SetBackgroundNode", "Set Background"},
+            {"ClearBackgroundNode", "Clear Background"}, {"CharacterStringConditionNode", "Character String Condition"},
+            {"CharacterModifyStringNode", "Character Modify String"}, {"CharacterFloatConditionNode", "Character Float Condition"},
+            {"CharacterModifyFloatNode", "Character Modify Float"}, {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"}
-    };
+        };
 
-        /// <summary>
-        /// Initializes the search window
-        /// </summary>
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)
         {
             this.graphView = graphView;
             this.editorWindow = editorWindow;
-            // Create a transparent icon for indentation
             indentationIcon = new Texture2D(1, 1);
             indentationIcon.SetPixel(0, 0, new Color(0, 0, 0, 0));
             indentationIcon.Apply();
@@ -75,35 +49,20 @@ namespace DialogueSystem.Editor
 
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
-            // Get favorite node types from settings
             var settings = LoadDialogueSettings();
             List<string> favoriteNodeTypes = settings?.FavoriteNodeTypes ?? new List<string>();
-
-            // Default favorite node types if settings are null or empty
-            // ИСПРАВЛЕНО: Добавлен NoteNode в избранные по умолчанию
             if (favoriteNodeTypes.Count == 0)
             {
-                favoriteNodeTypes = new List<string> {
-                    "SpeechNodeText",
-                    "OptionNodeText",
-                    "IntConditionNode",
-                    "EndNode",
-                    "NoteNode"          
-                };
+                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode" };
             }
 
-            var entries = new List<SearchTreeEntry>
-            {
-                new SearchTreeGroupEntry(new GUIContent("Create Node"), 0)
-            };
+            var entries = new List<SearchTreeEntry> { new SearchTreeGroupEntry(new GUIContent("Create Node"), 0) };
 
-            // Add favorite nodes section if there are favorites
             if (favoriteNodeTypes.Count > 0)
             {
                 entries.Add(new SearchTreeGroupEntry(new GUIContent("Favorite Nodes"), 1));
                 foreach (var nodeType in favoriteNodeTypes)
                 {
-                    // Skip if node type not in our mapping
                     if (!_nodeTypeDisplayNames.ContainsKey(nodeType)) continue;
                     entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[nodeType], indentationIcon))
                     {
@@ -111,125 +70,48 @@ namespace DialogueSystem.Editor
                         level = 2
                     });
                 }
-                // Add separator between favorites and other nodes
                 entries.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
             }
 
-            // Group 1: Flow Control (Управление потоком)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Flow Control"), 1));
-            AddNodeEntry(entries, "EntryNode", 2);
-            AddNodeEntry(entries, "EndNode", 2);
-            AddNodeEntry(entries, "WireNode", 2);
-            AddNodeEntry(entries, "RandomBranchNode", 2);
-            AddNodeEntry(entries, "PauseNode", 2);
-            AddNodeEntry(entries, "SubDialogueNode", 2);
-
-            // Group 2: Dialogue Content (Контент диалога)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Dialogue Content"), 1));
-            AddNodeEntry(entries, "SpeechNodeText", 2);
-            AddNodeEntry(entries, "SpeechNodeImage", 2);
-            AddNodeEntry(entries, "SpeechNodeAudio", 2);
-            AddNodeEntry(entries, "SpeechNodeRandText", 2);
-
-            // Group 3: Player Choice (Выбор игрока)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Player Choice"), 1));
-            AddNodeEntry(entries, "OptionNodeText", 2);
-            AddNodeEntry(entries, "OptionNodeImage", 2);
-            AddNodeEntry(entries, "OptionNodeAudio", 2);
-            AddNodeEntry(entries, "TimerNode", 2);
-
-            // Group 4: Conditions & Logic (Условия и Логика)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Conditions & Logic"), 1));
-            AddNodeEntry(entries, "IntConditionNode", 2);
-            AddNodeEntry(entries, "StringConditionNode", 2);
-
-            // Group 5: Variables (Переменные)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Variables"), 1));
-            AddNodeEntry(entries, "ModifyIntNode", 2);
-
-            // Group 6: Characters (Персонажи)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Characters"), 1));
-            AddNodeEntry(entries, "CharacterIntConditionNode", 2);
-            AddNodeEntry(entries, "CharacterModifyIntNode", 2);
-            AddNodeEntry(entries, "CharacterButtonPressNode", 2);
-            AddNodeEntry(entries, "ShowSpriteInSlot", 2);
-            AddNodeEntry(entries, "CharacterStringConditionNode", 2);
-            AddNodeEntry(entries, "CharacterModifyStringNode", 2);
-            AddNodeEntry(entries, "CharacterFloatConditionNode", 2);
-            AddNodeEntry(entries, "CharacterModifyFloatNode", 2);
-            AddNodeEntry(entries, "CharacterBoolConditionNode", 2);
-            AddNodeEntry(entries, "CharacterModifyBoolNode", 2);
-
-            // Group 7: UI & Chat Control (Управление интерфейсом)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("UI & Chat Control"), 1));
-            AddNodeEntry(entries, "ChatSwitchNode", 2);
-            AddNodeEntry(entries, "ChangeChatNameNode", 2);
-            AddNodeEntry(entries, "ChangeChatIconNode", 2);
-            AddNodeEntry(entries, "SetBackgroundNode", 2);
-            AddNodeEntry(entries, "ClearBackgroundNode", 2);
-
-            // Group 8: System & Events (Система и События)
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("System & Events"), 1));
-            AddNodeEntry(entries, "EventNode", 2);
-            AddNodeEntry(entries, "DebugLogNode", 2);
-            AddNodeEntry(entries, "DebugWarningNode", 2);
-            AddNodeEntry(entries, "DebugErrorNode", 2);
-
-            // Group 9: Utility (Утилиты) - НОВАЯ ГРУППА
-            entries.Add(new SearchTreeGroupEntry(new GUIContent("Utility"), 1));
-            AddNodeEntry(entries, "NoteNode", 2);
+            AddGroup(entries, "Flow Control", 1, new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode" }, favoriteNodeTypes);
+            AddGroup(entries, "Dialogue Content", 1, new[] { "SpeechNodeText", "SpeechNodeImage", "SpeechNodeAudio", "SpeechNodeRandText" }, favoriteNodeTypes);
+            AddGroup(entries, "Player Choice", 1, new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }, favoriteNodeTypes);
+            AddGroup(entries, "Conditions & Logic", 1, new[] { "IntConditionNode", "StringConditionNode" }, favoriteNodeTypes);
+            AddGroup(entries, "Variables", 1, new[] { "ModifyIntNode" }, favoriteNodeTypes);
+            AddGroup(entries, "Characters", 1, new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }, favoriteNodeTypes);
+            AddGroup(entries, "UI & Chat Control", 1, new[] { "ChatSwitchNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode" }, favoriteNodeTypes);
+            AddGroup(entries, "System & Events", 1, new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }, favoriteNodeTypes);
+            AddGroup(entries, "Utility", 1, new[] { "NoteNode" }, favoriteNodeTypes);
 
             return entries;
         }
 
-        /// <summary>
-        /// Helper method to add a node entry to the search tree if it's not a favorite
-        /// </summary>
-        private void AddNodeEntry(List<SearchTreeEntry> entries, string nodeType, int level)
+        private void AddGroup(List<SearchTreeEntry> entries, string groupName, int level, string[] nodeTypes, List<string> favorites)
         {
-            var settings = LoadDialogueSettings();
-            List<string> favoriteNodeTypes = settings?.FavoriteNodeTypes ?? new List<string>();
-            // Skip if this node type is already in favorites
-            if (favoriteNodeTypes.Contains(nodeType)) return;
-            // Get the display name for this node type
-            string displayName = _nodeTypeDisplayNames.TryGetValue(nodeType, out string name) ? name : nodeType;
-
-            Type resolvedType = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
-                        Type.GetType($"DialogueSystem.{nodeType}") ??
-                        Type.GetType(nodeType);
-
-            entries.Add(new SearchTreeEntry(new GUIContent(displayName, indentationIcon))
+            var valid = nodeTypes.Where(t => !favorites.Contains(t) && _nodeTypeDisplayNames.ContainsKey(t)).ToArray();
+            if (valid.Length == 0) return;
+            entries.Add(new SearchTreeGroupEntry(new GUIContent(groupName), level));
+            foreach (var type in valid)
             {
-                userData = resolvedType,
-                level = level
-            });
+                entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[type], indentationIcon))
+                {
+                    userData = Type.GetType($"DialogueSystem.{type}") ?? Type.GetType(type),
+                    level = level + 1
+                });
+            }
         }
 
-        /// <summary>
-        /// Handles selection of an entry in the search tree
-        /// </summary>
         public bool OnSelectEntry(SearchTreeEntry searchTreeEntry, SearchWindowContext context)
         {
-            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(
-                editorWindow.rootVisualElement.parent,
-                context.screenMousePosition - editorWindow.position.position
-            );
+            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(editorWindow.rootVisualElement.parent, context.screenMousePosition - editorWindow.position.position);
             var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
-
             if (searchTreeEntry.userData is Type nodeType)
             {
-                if (nodeType == typeof(DialogueSystem.Editor.SubDialogueNode))
+                if (nodeType == typeof(EntryNode))
                 {
-
-                }
-                // Проверка на дубликат EntryNode
-                else if (nodeType == typeof(EntryNode))
-                {
-                    var existingEntryNodes = graphView.nodes.ToList().Where(node => node is EntryNode);
-                    if (existingEntryNodes.Any())
+                    if (graphView.nodes.ToList().Any(n => n is EntryNode))
                     {
-                        EditorUtility.DisplayDialog("Cannot Create Start Node",
-                            "Only one Start Node is allowed in the graph.", "OK");
+                        EditorUtility.DisplayDialog("Cannot Create Start Node", "Only one Start Node is allowed.", "OK");
                         return false;
                     }
                 }
@@ -239,17 +121,11 @@ namespace DialogueSystem.Editor
             return false;
         }
 
-        /// <summary>
-        /// Loads the dialogue settings
-        /// </summary>
         private DialogueSettingsData LoadDialogueSettings()
         {
             string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
-            if (guids.Length == 0)
-                return null;
-            // Take the first found settings file
-            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
-            return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            if (guids.Length == 0) return null;
+            return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(AssetDatabase.GUIDToAssetPath(guids[0]));
         }
     }
 }
