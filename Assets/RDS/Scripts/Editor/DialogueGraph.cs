@@ -390,9 +390,6 @@ namespace DialogueSystem.Editor
         /// <summary>
         /// Генерация тулбара с новыми элементами управления
         /// </summary>
-        /// <summary>
-        /// Генерация тулбара с новыми элементами управления
-        /// </summary>
         private void GenerateToolbar()
         {
             var toolbar = new Toolbar();
@@ -403,7 +400,7 @@ namespace DialogueSystem.Editor
                 objectType = typeof(DialogueContainer),
                 value = null
             };
-            dialogueAssetField.name = "Dialogue File"; // важно для поиска через Q
+            dialogueAssetField.name = "Dialogue File";
             dialogueAssetField.RegisterValueChangedCallback(evt =>
             {
                 if (evt.newValue is DialogueContainer container)
@@ -425,14 +422,32 @@ namespace DialogueSystem.Editor
                 objectType = typeof(CharacterData),
                 value = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid)
             };
+
+            // Кнопка массового заполнения
+            var applyButton = new Button(() => FillEmptyCharacterFields(baseCharacterField))
+            {
+                text = "⬇ Apply",
+                tooltip = "Применить Base Character ко всем пустым полям Speaker/Character",
+                enabledSelf = false
+            };
+            applyButton.name = "BaseCharacterApplyButton";
+
             baseCharacterField.RegisterValueChangedCallback(evt =>
             {
                 var character = evt.newValue as CharacterData;
                 graphView.BaseCharacterGuid = AssetDatabaseHelper.GetAssetGuid(character);
-                UpdateAllSpeechNodesSpeaker(character);
+
                 graphView.MarkUnsavedChangeWithoutFile();
+
+                // Обновляем состояние кнопки
+                if (applyButton != null)
+                {
+                    applyButton.SetEnabled(character != null);
+                }
             });
+
             toolbar.Add(baseCharacterField);
+            toolbar.Add(applyButton);
 
             var statsButton = new Button(ToggleStatisticsWindow)
             {
@@ -450,6 +465,128 @@ namespace DialogueSystem.Editor
             toolbar.Add(alignButton);
 
             rootVisualElement.Add(toolbar);
+        }
+
+
+        /// <summary>
+        /// Заполняет поля Speaker/Character только в пустых узлах
+        /// </summary>
+        private void FillEmptyCharacterFields(ObjectField baseCharacterField)
+        {
+            var character = baseCharacterField.value as CharacterData;
+            if (character == null)
+            {
+                Debug.LogWarning("[Base Character] No character selected");
+                return;
+            }
+
+            int updatedCount = 0;
+            int speakerCount = 0;
+            int characterCount = 0;
+
+            foreach (var node in graphView.nodes)
+            {
+                bool wasUpdated = false;
+
+                // === Проверка поля Speaker ===
+                if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                {
+                    speechNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
+                {
+                    speechTextNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
+                {
+                    speechImageNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
+                {
+                    speechRandNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                // === Проверка поля CharacterAsset ===
+                else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
+                {
+                    charIntCond.CharacterAsset = character;
+                    charIntCond.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterModifyIntNode charModifyInt && charModifyInt.CharacterAsset == null)
+                {
+                    charModifyInt.CharacterAsset = character;
+                    charModifyInt.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterStringConditionNode charStringCond && charStringCond.CharacterAsset == null)
+                {
+                    charStringCond.CharacterAsset = character;
+                    charStringCond.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterModifyStringNode charModifyString && charModifyString.CharacterAsset == null)
+                {
+                    charModifyString.CharacterAsset = character;
+                    charModifyString.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterFloatConditionNode charFloatCond && charFloatCond.CharacterAsset == null)
+                {
+                    charFloatCond.CharacterAsset = character;
+                    charFloatCond.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterModifyFloatNode charModifyFloat && charModifyFloat.CharacterAsset == null)
+                {
+                    charModifyFloat.CharacterAsset = character;
+                    charModifyFloat.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterBoolConditionNode charBoolCond && charBoolCond.CharacterAsset == null)
+                {
+                    charBoolCond.CharacterAsset = character;
+                    charBoolCond.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterModifyBoolNode charModifyBool && charModifyBool.CharacterAsset == null)
+                {
+                    charModifyBool.CharacterAsset = character;
+                    charModifyBool.UpdateUIFromData();
+                    wasUpdated = true;
+                    characterCount++;
+                }
+                else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
+                {
+                    charButtonPress.CharacterAsset = character;
+                    if (charButtonPress.characterField != null)
+                        charButtonPress.characterField.SetValueWithoutNotify(character);
+                    wasUpdated = true;
+                    characterCount++;
+                }
+
+                if (wasUpdated)
+                    updatedCount++;
+            }
+
+            Debug.Log($"[Base Character] Updated {updatedCount} nodes (Speaker: {speakerCount}, Character: {characterCount}) with '{character.name}'");
+
+            if (updatedCount > 0)
+                graphView.MarkUnsavedChangeWithoutFile();
         }
 
         /// <summary>

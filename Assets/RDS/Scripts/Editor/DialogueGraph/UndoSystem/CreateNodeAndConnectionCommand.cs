@@ -1,3 +1,4 @@
+using DialogueSystem.Editor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,19 +26,17 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 
     public override void Execute()
     {
-        // Определяем тип создаваемого узла
+        // === Логика удаления конфликтующих соединений (без изменений) ===
         bool isCreatingOptionNode = IsOptionNodeType(_nodeType);
         bool isCreatingSpeechNode = IsSpeechNodeType(_nodeType);
 
-        // Собираем все существующие соединения порта
         var existingConnections = _outputPort.connections.ToList();
 
-        // Для портов с Single capacity удаляем все соединения
         if (_outputPort.capacity == Port.Capacity.Single)
         {
             _edgesToRemove.AddRange(existingConnections);
         }
-        else // Для Multi capacity обрабатываем конфликты по типам узлов
+        else
         {
             foreach (var edge in existingConnections)
             {
@@ -47,25 +46,15 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 bool isExistingOptionNode = IsOptionNode(targetNode);
                 bool isExistingSpeechNode = IsSpeechNode(targetNode);
 
-                // Если создаем Speech node, а существующее соединение с Option node - удаляем
                 if (isCreatingSpeechNode && isExistingOptionNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
-                // Если создаем Option node, а существующее соединение с Speech node - удаляем
                 else if (isCreatingOptionNode && isExistingSpeechNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
-                // Если создаем Speech node, а существующее соединение уже с другим Speech - удаляем
                 else if (isCreatingSpeechNode && isExistingSpeechNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
             }
         }
 
-        // Удаляем все конфликтующие соединения
         foreach (var edge in _edgesToRemove.Distinct().ToList())
         {
             if (edge != null)
@@ -73,19 +62,21 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 _outputPort.Disconnect(edge);
                 edge.input?.Disconnect(edge);
                 if (edge.parent != null)
-                {
                     graphView.RemoveElement(edge);
-                }
             }
         }
 
-        // Создаем новый узел
+        // === Создание узла ===
         _createdNode = NodeFactory.CreateNode(_nodeType, _position);
         if (_createdNode == null) return;
+
         _createdNode.GUID = _newGuid;
         graphView.AddElement(_createdNode);
 
-        // Создаем соединение
+        // === НОВОЕ: Авто-заполнение Base Character (как в CreateNodeCommand) ===
+        TryApplyBaseCharacterToNode(_createdNode);
+
+        // === Создание соединения ===
         if (_createdNode.inputContainer.childCount > 0)
         {
             Port inputPort = _createdNode.inputContainer[0] as Port;
@@ -101,9 +92,112 @@ public class CreateNodeAndConnectionCommand : GraphCommand
         graphView.MarkUnsavedChangeWithoutFile();
     }
 
+    /// <summary>
+    /// Применяет Base Character к узлу, если это узел с Character/Speaker и поле пусто
+    /// </summary>
+    private void TryApplyBaseCharacterToNode(BaseNode node)
+    {
+        // Проверяем, выбран ли Base Character
+        if (string.IsNullOrEmpty(graphView.BaseCharacterGuid))
+            return;
+
+        // Загружаем персонажа по GUID
+        var character = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid);
+        if (character == null)
+            return;
+
+        bool wasApplied = false;
+
+        // === Узлы с полем Speaker (Сначала конкретные типы, потом базовые!) ===
+        if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
+        {
+            speechTextNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
+        {
+            speechImageNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
+        {
+            speechRandNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+        {
+            speechAudioNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+        {
+            speechNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        // === Узлы с полем CharacterAsset ===
+        else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
+        {
+            charIntCond.CharacterAsset = character;
+            charIntCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyIntNode charModifyInt && charModifyInt.CharacterAsset == null)
+        {
+            charModifyInt.CharacterAsset = character;
+            charModifyInt.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterStringConditionNode charStringCond && charStringCond.CharacterAsset == null)
+        {
+            charStringCond.CharacterAsset = character;
+            charStringCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyStringNode charModifyString && charModifyString.CharacterAsset == null)
+        {
+            charModifyString.CharacterAsset = character;
+            charModifyString.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterFloatConditionNode charFloatCond && charFloatCond.CharacterAsset == null)
+        {
+            charFloatCond.CharacterAsset = character;
+            charFloatCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyFloatNode charModifyFloat && charModifyFloat.CharacterAsset == null)
+        {
+            charModifyFloat.CharacterAsset = character;
+            charModifyFloat.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterBoolConditionNode charBoolCond && charBoolCond.CharacterAsset == null)
+        {
+            charBoolCond.CharacterAsset = character;
+            charBoolCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyBoolNode charModifyBool && charModifyBool.CharacterAsset == null)
+        {
+            charModifyBool.CharacterAsset = character;
+            charModifyBool.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
+        {
+            charButtonPress.CharacterAsset = character;
+            if (charButtonPress.characterField != null)
+                charButtonPress.characterField.SetValueWithoutNotify(character);
+            wasApplied = true;
+        }
+
+        if (wasApplied)
+            graphView.MarkUnsavedChangeWithoutFile();
+    }
+
     public override void Undo()
     {
-        // Удаляем соединение
+        // Удаление соединения
         if (_createdEdge != null && _createdEdge.parent != null)
         {
             _createdEdge.output?.Disconnect(_createdEdge);
@@ -111,21 +205,20 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             graphView.RemoveElement(_createdEdge);
         }
 
-        // Удаляем узел
+        // Удаление узла
         if (_createdNode != null && _createdNode.parent != null)
         {
-            // Удаляем все соединения узла
             var edgesToRemove = graphView.edges
                 .Where(e => e.input.node == _createdNode || e.output.node == _createdNode)
                 .ToList();
+
             foreach (var edge in edgesToRemove)
-            {
                 graphView.RemoveElement(edge);
-            }
+
             graphView.RemoveElement(_createdNode);
         }
 
-        // Восстанавливаем удаленные соединения
+        // Восстановление удалённых соединений
         foreach (var edge in _edgesToRemove)
         {
             if (edge != null && edge.output != null && edge.input != null)
@@ -133,16 +226,14 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 edge.output.Connect(edge);
                 edge.input.Connect(edge);
                 if (edge.parent == null)
-                {
                     graphView.Add(edge);
-                }
             }
         }
 
         graphView.MarkUnsavedChangeWithoutFile();
     }
 
-    // Вспомогательные методы для определения типов узлов
+    // === Вспомогательные методы (без изменений) ===
     private static bool IsSpeechNodeType(Type nodeType)
     {
         return nodeType == typeof(SpeechNode) ||
