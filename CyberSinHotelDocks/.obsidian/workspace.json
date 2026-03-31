@@ -201,14 +201,16 @@
       "templates:Вставить шаблон": false,
       "command-palette:Открыть палитру команд": false,
       "bases:Создать новую базу": false,
-      "obsidian-kanban:Create new board": false
+      "obsidian-kanban:Создать новую доску": false
     }
   },
-  "active": "917ed4244cc72ad5",
+  "active": "cce07efa8893920a",
   "lastOpenFiles": [
+    "03_Content/03_Scenes/Вступление.md",
     "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
-    "01_Management/To-Do List Gameplay.md",
+    "02_GameDesign/Без названия.md",
     "01_Management/To-Do List.md",
+    "01_Management/To-Do List Gameplay.md",
     "01_Management/Roadmap.md",
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "00_Inbox/00_Тут хранятся всякие заметки.md",
