@@ -11,22 +11,14 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "markdown",
               "state": {
-                "file": "01_Management/To-Do List.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
+                "file": "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-trello",
-              "title": "To-Do List"
+              "icon": "lucide-file",
+              "title": "Загрузка моделей Stable Diffusion для SD Forge"
             }
           }
         ]
@@ -179,10 +171,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "01_Management/To-Do List.md"
+                "file": "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md"
               },
               "icon": "lucide-info",
-              "title": "Свойства файла для To-Do List"
+              "title": "Свойства файла для Загрузка моделей Stable Diffusion для SD Forge"
             }
           }
         ],
@@ -206,8 +198,9 @@
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
-    "01_Management/To-Do List Gameplay.md",
     "01_Management/To-Do List.md",
+    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
+    "01_Management/To-Do List Gameplay.md",
     "01_Management/Roadmap.md",
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "00_Inbox/00_Тут хранятся всякие заметки.md",
