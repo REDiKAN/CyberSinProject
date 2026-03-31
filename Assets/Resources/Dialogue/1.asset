@@ -40,8 +40,8 @@ MonoBehaviour:
   SpeechNodeDatas:
   - Guid: 61556dcc-7b61-4df6-9f5f-fb7204579be0
     Position: {x: 229, y: 97}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 {(Lora.hp + Lora.hp) * 2:P}
-      {$.score} | {$.name}"
+    DialogueText: "<size=800%>\U0001F602\U0001F923\u2764</size>\u041F\u0440\u0438\u0432\u0435\u0442
+      {(Lora.hp + Lora.hp) * 2:P} {$.score} | {$.name} \U0001F602\U0001F923\u2764\uFE0F"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
@@ -86,41 +86,41 @@ MonoBehaviour:
   CharacterStringConditionNodeDatas:
   - Guid: 2546eea6-00a0-4aea-9400-f6f2ae4a56dc
     Position: {x: 571, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Comparison: 0
     CompareValue: "\u0432\u044B\u0430"
   CharacterModifyStringNodeDatas:
   - Guid: 2168bb7b-9246-42bf-a9c7-b26cfa765f41
     Position: {x: 888, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Operator: 0
     Value: "\u044B\u0432\u0430"
   CharacterFloatConditionNodeDatas:
   - Guid: ff0f0181-7a90-4aa3-95ac-c3f772a4c0ae
     Position: {x: 1215, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Comparison: 0
     CompareValue: 0.87
   CharacterModifyFloatNodeDatas:
   - Guid: f260f920-4e87-4151-bba4-72c0054690cb
     Position: {x: 1532, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Operator: 0
     Value: 0.3
   CharacterBoolConditionNodeDatas:
   - Guid: cf7e3869-3621-4928-ad8b-551a919740f0
     Position: {x: 1854, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Comparison: 0
     CompareValue: 0
   CharacterModifyBoolNodeDatas:
   - Guid: 3d1c078f-d07f-4ca6-b22b-ffaa6f1c3d43
     Position: {x: 2152, y: 97}
-    CharacterName: Lora
+    CharacterName: 
     SelectedVariable: NewVariable
     Operator: 0
