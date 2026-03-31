@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DialogueSystem.Editor.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;

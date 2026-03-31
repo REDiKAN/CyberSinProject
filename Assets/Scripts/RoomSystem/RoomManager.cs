@@ -4,48 +4,49 @@ using UnityEngine.UIElements;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DialogueSystem.Editor.UI;
 
 /// <summary>
-/// Основной менеджер системы комнат
-/// Интегрируется с UIManager и DialogueSystem
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ UIManager пїЅ DialogueSystem
 /// </summary>
 public class RoomManager : MonoBehaviour
 {
     public static RoomManager Instance { get; private set; }
 
-    [Header("Ссылки на системы")]
-    [Tooltip("Ссылка на UIManager для переключения экранов")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+    [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ UIManager пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private UIManager _uiManager;
 
-    [Tooltip("Ссылка на DialogueManager для диалогов в комнатах")]
+    [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ DialogueManager пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private DialogueSystem.DialogueManager _dialogueManager;
 
-    [Header("Настройки")]
-    [Tooltip("Стартовая комната при запуске игры")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+    [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ")]
     [SerializeField] private string _startRoomId = "Corridor";
 
-    [Tooltip("Использовать анимацию перехода между комнатами")]
+    [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private bool _useTransitionAnimation = true;
 
-    [Tooltip("Время анимации перехода (сек)")]
+    [Tooltip("пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ)")]
     [SerializeField] private float _transitionDuration = 1.0f;
 
-    // === События ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅ ===
     public event Action<RoomData> OnRoomEntered;
     public event Action<RoomData, RoomData> OnRoomChanged;
     public event Action<string> OnTransitionClicked;
 
-    // === Приватные поля ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ ===
     private RoomData _currentRoom;
     private Dictionary<string, RoomData> _roomCache = new Dictionary<string, RoomData>();
     private VisualElement _roomScreenRoot;
     private VisualElement _backgroundContainer;
     private bool _isTransitioning = false;
 
-    // === Инициализация ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ ===
     private void Awake()
     {
-        // Синглтон
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (Instance == null)
         {
             Instance = this;
@@ -57,25 +58,25 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // Кэшируем все комнаты из Resources
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ Resources
         LoadAllRooms();
     }
 
     private void Start()
     {
-        // Автопоиск UIManager если не назначен
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UIManager пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (_uiManager == null)
             _uiManager = FindObjectOfType<UIManager>();
 
         if (_dialogueManager == null)
             _dialogueManager = FindObjectOfType<DialogueSystem.DialogueManager>();
 
-        // Подписка на события UIManager
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ UIManager
         if (_uiManager != null)
             _uiManager.OnScreenChanged += HandleScreenChanged;
 
-        // Инициализация стартовой комнаты
-        // ? ИСПРАВЛЕНО: вызываем корутину с правильным именем
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+        // ? пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         StartCoroutine(EnterRoomDelayedCoroutine(_startRoomId, 0.5f));
     }
 
@@ -85,22 +86,22 @@ public class RoomManager : MonoBehaviour
             _uiManager.OnScreenChanged -= HandleScreenChanged;
     }
 
-    // === Публичные методы ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ ===
 
     /// <summary>
-    /// Войти в комнату по ID
+    /// пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ ID
     /// </summary>
     public void EnterRoom(string roomId)
     {
         if (_isTransitioning)
         {
-            Debug.LogWarning("RoomManager: Переход уже выполняется");
+            Debug.LogWarning("RoomManager: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
             return;
         }
 
         if (!_roomCache.TryGetValue(roomId, out RoomData roomData))
         {
-            Debug.LogError($"RoomManager: Комната '{roomId}' не найдена!");
+            Debug.LogError($"RoomManager: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ '{roomId}' пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ!");
             return;
         }
 
@@ -108,21 +109,21 @@ public class RoomManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Войти в комнату с задержкой
+    /// пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public void EnterRoomDelayed(string roomId, float delay)
     {
-        // ? ИСПРАВЛЕНО: вызываем корутину с правильным именем
+        // ? пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         StartCoroutine(EnterRoomDelayedCoroutine(roomId, delay));
     }
 
     /// <summary>
-    /// Получить текущую комнату
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public RoomData GetCurrentRoom() => _currentRoom;
 
     /// <summary>
-    /// Проверить доступен ли переход
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public bool IsTransitionAvailable(string buttonName)
     {
@@ -133,15 +134,15 @@ public class RoomManager : MonoBehaviour
             if (transition.ButtonName == buttonName)
             {
                 if (!transition.RequiresItem) return true;
-                // Здесь можно добавить проверку инвентаря
+                // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 // return InventoryManager.Instance.HasItem(transition.RequiredItemId);
-                return true; // Заглушка
+                return true; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             }
         }
         return false;
     }
 
-    // === Приватные методы ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ ===
 
     private void LoadAllRooms()
     {
@@ -151,16 +152,16 @@ public class RoomManager : MonoBehaviour
             if (!_roomCache.ContainsKey(room.RoomId))
                 _roomCache[room.RoomId] = room;
         }
-        Debug.Log($"RoomManager: Загружено {rooms.Length} комнат");
+        Debug.Log($"RoomManager: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ {rooms.Length} пїЅпїЅпїЅпїЅпїЅпїЅ");
     }
 
     private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
     {
-        // Инициализация UI только для экрана комнат
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         _roomScreenRoot = screenRoot;
     }
 
-    // ? ИСПРАВЛЕНО: корутина переименована чтобы избежать конфликта имён
+    // ? пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ
     private IEnumerator EnterRoomDelayedCoroutine(string roomId, float delay)
     {
         yield return new WaitForSeconds(delay);
@@ -173,44 +174,44 @@ public class RoomManager : MonoBehaviour
 
         RoomData previousRoom = _currentRoom;
 
-        // Событие начала перехода
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         OnRoomChanged?.Invoke(previousRoom, newRoom);
 
-        // Затемнение (если есть UIManager)
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ UIManager)
         if (_useTransitionAnimation && _uiManager != null)
         {
             _uiManager.StartLoading();
             yield return new WaitForSeconds(_transitionDuration / 2);
         }
 
-        // Смена данных
+        // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         _currentRoom = newRoom;
 
-        // Обновление UI
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI
         UpdateRoomUI(newRoom);
 
-        // Задержка входа
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         if (newRoom.EnterDelay > 0)
             yield return new WaitForSeconds(newRoom.EnterDelay);
 
-        // Затемнение (конец)
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ)
         if (_useTransitionAnimation && _uiManager != null)
         {
             yield return new WaitForSeconds(_transitionDuration / 2);
             _uiManager.EndLoading();
         }
 
-        // Событие завершения
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         OnRoomEntered?.Invoke(newRoom);
 
         _isTransitioning = false;
 
-        Debug.Log($"RoomManager: Переход в комнату '{newRoom.RoomName}' завершен");
+        Debug.Log($"RoomManager: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ '{newRoom.RoomName}' пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
     }
 
     private void UpdateRoomUI(RoomData room)
     {
-        // Обновление фона через UIManager или напрямую
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ UIManager пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (_uiManager != null)
         {
             var screenElement = _uiManager.GetCurrentScreenElement();
@@ -224,13 +225,13 @@ public class RoomManager : MonoBehaviour
             }
         }
 
-        // Обновление названия комнаты
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         UpdateRoomName(room.RoomName);
 
-        // Настройка кнопок переходов
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         SetupTransitionButtons(room.Transitions);
 
-        // Музыка (опционально)
+        // пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
         if (room.RoomMusic != null)
         {
             // AudioManager.Instance.PlayMusic(room.RoomMusic);
@@ -258,14 +259,14 @@ public class RoomManager : MonoBehaviour
         var screenElement = _uiManager.GetCurrentScreenElement();
         if (screenElement == null) return;
 
-        // Сначала скрываем все кнопки переходов
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         var allButtons = screenElement.Query<Button>(className: "room-transition-btn").ToList();
         foreach (var btn in allButtons)
         {
             btn.style.display = DisplayStyle.None;
         }
 
-        // Показываем только доступные переходы
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         foreach (var transition in transitions)
         {
             var button = screenElement.Q<Button>(transition.ButtonName);
@@ -273,7 +274,7 @@ public class RoomManager : MonoBehaviour
             {
                 button.style.display = DisplayStyle.Flex;
 
-                // Обновляем текст кнопки
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
                 if (!string.IsNullOrEmpty(transition.ButtonText))
                 {
                     var label = button.Q<Label>();
@@ -281,11 +282,11 @@ public class RoomManager : MonoBehaviour
                         label.text = transition.ButtonText;
                 }
 
-                // Проверка доступности
-                bool isLocked = transition.RequiresItem; // Здесь проверка инвентаря
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+                bool isLocked = transition.RequiresItem; // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 button.SetEnabled(!isLocked);
 
-                // Подписка на клик (если ещё не подписана)
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
                 button.clicked -= () => HandleTransitionClick(transition);
                 button.clicked += () => HandleTransitionClick(transition);
             }
@@ -298,7 +299,7 @@ public class RoomManager : MonoBehaviour
 
         if (transition.RequiresItem)
         {
-            // Проверка предмета (заглушка)
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
             // if (!InventoryManager.Instance.HasItem(transition.RequiredItemId))
             // {
             //     ShowLockedMessage(transition.LockedMessage);
@@ -313,12 +314,12 @@ public class RoomManager : MonoBehaviour
     {
         if (_dialogueManager != null)
         {
-            // Можно показать сообщение через DialogueSystem
+            // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ DialogueSystem
             // _dialogueManager.ShowSystemMessage(message);
         }
         else
         {
-            Debug.Log($"[Заперто] {message}");
+            Debug.Log($"[пїЅпїЅпїЅпїЅпїЅпїЅпїЅ] {message}");
         }
     }
 }

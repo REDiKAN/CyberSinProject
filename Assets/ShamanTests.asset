@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: ShamanTests
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: 5b30e80a-b723-4200-b7ab-8c2d7e784532
+    Position: {x: 100, y: 200}
+  NodeLinks:
+  - BaseNodeGuid: 5b30e80a-b723-4200-b7ab-8c2d7e784532
+    PortName: Next
+    TargetNodeGuid: 3229f99d-fa3f-4956-ba83-23d01c1ae8fa
+  - BaseNodeGuid: 3229f99d-fa3f-4956-ba83-23d01c1ae8fa
+    PortName: Next
+    TargetNodeGuid: 05a315dd-b952-4883-b2ac-3c1f3d67aabe
+  - BaseNodeGuid: 05a315dd-b952-4883-b2ac-3c1f3d67aabe
+    PortName: Next
+    TargetNodeGuid: a9562af0-e63e-41de-8b3b-b0678de07126
+  SpeechNodeDatas:
+  - Guid: a9562af0-e63e-41de-8b3b-b0678de07126
+    Position: {x: 959, y: 201}
+    DialogueText: "\u041A\u0430\u043A \u0434\u0435\u043B\u0430?"
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+    NodeType: SpeechNodeText
+  - Guid: 3229f99d-fa3f-4956-ba83-23d01c1ae8fa
+    Position: {x: 260, y: 201}
+    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442"
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+    NodeType: SpeechNodeText
+  - Guid: 05a315dd-b952-4883-b2ac-3c1f3d67aabe
+    Position: {x: 621, y: 201}
+    DialogueText: "\u041D\u0443 \u043F\u0440\u0438\u0432\u0435\u0442"
+    AudioClipGuid: 
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  OptionNodeDatas: []
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas: []
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: 40abae04ede9e9248aeafdd2bbdb2371
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  noteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  ChatSwitchNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
