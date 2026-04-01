@@ -1,9 +1,11 @@
-﻿using UnityEngine;
-using UnityEngine.UIElements;
-using UnityEditor;
-using UnityEditor.UIElements;
-using System;
+﻿// Assets/RDS/Scripts/Editor/DialogueGraph/TextEditorModalWindow.cs
+using DialogueSystem.Editor;
 using System.Collections.Generic;
+using System;
+using UnityEditor.UIElements;
+using UnityEditor;
+using UnityEngine.UIElements;
+using UnityEngine;
 
 public class TextEditorModalWindow : VisualElement
 {
@@ -15,9 +17,8 @@ public class TextEditorModalWindow : VisualElement
     private string _nodeGuid;
     private Action<string> _onTextChanged;
     private DialogueGraphView _graphView;
-
-    // === НОВОЕ: Кэш для настроек ===
     private bool _hotkeysEnabled;
+    private ResizeHandle _resizeHandle;
 
     // === Undo/Redo система ===
     private readonly int _maxHistorySteps = 50;
@@ -28,12 +29,11 @@ public class TextEditorModalWindow : VisualElement
     public TextEditorModalWindow(DialogueGraphView graphView, string initialText, string nodeGuid, Action<string> onTextChanged)
     {
         _graphView = graphView;
-        // === ИСПРАВЛЕНО: Удалено дублирование присваиваний ===
         _text = initialText ?? "";
         _nodeGuid = nodeGuid;
         _onTextChanged = onTextChanged;
 
-        // === ИСПРАВЛЕНО: Кэширование настроек при создании (1 раз) ===
+        // === Кэширование настроек при создании (1 раз) ===
         var settings = LoadDialogueSettings();
         _hotkeysEnabled = settings == null || settings.General.EnableHotkeyUndoRedo;
 
@@ -43,15 +43,36 @@ public class TextEditorModalWindow : VisualElement
         style.borderTopColor = style.borderBottomColor = style.borderLeftColor = style.borderRightColor = new StyleColor(new Color(0.3f, 0.3f, 0.3f));
         style.paddingTop = style.paddingBottom = 8;
         style.paddingLeft = style.paddingRight = 8;
+
+        // === Размеры окна (увеличены в 1.5 раза) ===
         style.minWidth = 400;
-        style.maxWidth = 700;
+        style.maxWidth = 1050;   // Было 700
         style.minHeight = 300;
-        style.maxHeight = 600;
+        style.maxHeight = 900;   // Было 600
 
         // Заголовок окна
-        var header = new VisualElement { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.SpaceBetween, alignItems = Align.Center, marginBottom = 5 } };
-        var title = new Label("Edit Text") { style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold } };
-        var closeButton = new Button(() => Close()) { text = "×" };
+        var header = new VisualElement
+        {
+            style =
+            {
+                flexDirection = FlexDirection.Row,
+                justifyContent = Justify.SpaceBetween,
+                alignItems = Align.Center,
+                marginBottom = 5
+            }
+        };
+        var title = new Label("Edit Text")
+        {
+            style =
+            {
+                fontSize = 12,
+                unityFontStyleAndWeight = FontStyle.Bold
+            }
+        };
+        var closeButton = new Button(() => Close())
+        {
+            text = "×"
+        };
         closeButton.style.width = 24;
         closeButton.style.height = 20;
         closeButton.style.marginLeft = 10;
@@ -62,18 +83,38 @@ public class TextEditorModalWindow : VisualElement
         // === Панель форматирования ===
         var formatHeader = new Label("Formatting Tools")
         {
-            style = { fontSize = 10, color = Color.gray, alignSelf = Align.FlexStart, marginBottom = 4 }
+            style =
+            {
+                fontSize = 10,
+                color = Color.gray,
+                alignSelf = Align.FlexStart,
+                marginBottom = 4
+            }
         };
         Add(formatHeader);
+
         var formattingGroup = new VisualElement
         {
-            style = { paddingTop = 8, paddingBottom = 8, paddingLeft = 8, paddingRight = 8, marginBottom = 8, flexWrap = Wrap.Wrap, flexDirection = FlexDirection.Row, alignItems = Align.FlexStart, justifyContent = Justify.FlexStart, minHeight = 36 }
+            style =
+            {
+                paddingTop = 8,
+                paddingBottom = 8,
+                paddingLeft = 8,
+                paddingRight = 8,
+                marginBottom = 8,
+                flexWrap = Wrap.Wrap,
+                flexDirection = FlexDirection.Row,
+                alignItems = Align.FlexStart,
+                justifyContent = Justify.FlexStart,
+                minHeight = 36
+            }
         };
         formattingGroup.style.flexGrow = 0;
         AddButton(formattingGroup, "B", "<b>", "</b>", "жирный текст");
         AddButton(formattingGroup, "I", "<i>", "</i>", "курсив");
         AddButton(formattingGroup, "S", "<s>", "</s>", "зачёркнутый");
         AddButton(formattingGroup, "U", "<u>", "</u>", "подчёркнутый");
+
         var btnColor = new Button(OpenColorPicker) { text = "Цвет" };
         var btnSize = new Button(OpenSizePicker) { text = "Размер" };
         var btnSprite = new Button(OpenSpritePicker) { text = "Спрайт" };
@@ -82,6 +123,7 @@ public class TextEditorModalWindow : VisualElement
         var btnGradient = new Button(() => WrapSelection("<gradient>", "</gradient>", "градиент")) { text = "Град." };
         var btnOutline = new Button(() => WrapSelection("<outline>", "</outline>", "обводка")) { text = "Outline" };
         var btnSoftShadow = new Button(() => WrapSelection("<soft-shadow>", "</soft-shadow>", "тень")) { text = "Shadow" };
+
         var advancedButtons = new[] { btnColor, btnSize, btnSprite, btnLink, btnAlign, btnGradient, btnOutline, btnSoftShadow };
         foreach (var btn in advancedButtons)
         {
@@ -93,7 +135,14 @@ public class TextEditorModalWindow : VisualElement
         Add(formattingGroup);
 
         // --- Кнопки конвертации ---
-        var convertToolbar = new VisualElement { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.FlexEnd } };
+        var convertToolbar = new VisualElement
+        {
+            style =
+            {
+                flexDirection = FlexDirection.Row,
+                justifyContent = Justify.FlexEnd
+            }
+        };
         var btnToTMP = new Button(ConvertToTMP) { text = "→ TMP" };
         btnToTMP.style.backgroundColor = new StyleColor(new Color(0.2f, 0.4f, 0.6f));
         btnToTMP.style.color = Color.white;
@@ -113,7 +162,7 @@ public class TextEditorModalWindow : VisualElement
             var rect = GUILayoutUtility.GetRect(0, 1000, 200, 600);
             var newText = EditorGUI.TextArea(rect, _text);
 
-            // === ИСПРАВЛЕНО: Используем кэшированное значение вместо LoadDialogueSettings() ===
+            // === Используем кэшированное значение вместо LoadDialogueSettings() ===
             if (_hotkeysEnabled && Event.current.type == EventType.KeyDown && Event.current.control)
             {
                 if (Event.current.keyCode == KeyCode.Z && !_isUndoRedoOperation)
@@ -131,12 +180,14 @@ public class TextEditorModalWindow : VisualElement
                     return;
                 }
             }
+
             if (Event.current.type == EventType.Repaint)
             {
                 var editor = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
                 _selectionStart = editor.cursorIndex;
                 _selectionEnd = editor.selectIndex;
             }
+
             if (EditorGUI.EndChangeCheck() && !_isUndoRedoOperation)
             {
                 PushToUndoStack(_text);
@@ -149,7 +200,14 @@ public class TextEditorModalWindow : VisualElement
         Add(_imguiContainer);
 
         // Кнопки Copy / Paste / Clear + Undo / Redo
-        var buttonRow = new VisualElement { style = { flexDirection = FlexDirection.Row, justifyContent = Justify.SpaceBetween } };
+        var buttonRow = new VisualElement
+        {
+            style =
+            {
+                flexDirection = FlexDirection.Row,
+                justifyContent = Justify.SpaceBetween
+            }
+        };
         var undoBtn = new Button(PerformUndo) { text = "Undo" };
         var redoBtn = new Button(PerformRedo) { text = "Redo" };
         _imguiContainer.RegisterCallback<GeometryChangedEvent>(_ =>
@@ -159,6 +217,7 @@ public class TextEditorModalWindow : VisualElement
         });
         buttonRow.Add(undoBtn);
         buttonRow.Add(redoBtn);
+
         var copyBtn = new Button(() => EditorGUIUtility.systemCopyBuffer = _text) { text = "Copy" };
         var pasteBtn = new Button(() =>
         {
@@ -185,8 +244,20 @@ public class TextEditorModalWindow : VisualElement
         Add(buttonRow);
 
         // GUID узла
-        _guidLabel = new Label($"Node GUID: {_nodeGuid}") { style = { fontSize = 9, color = Color.gray, marginTop = 8 } };
+        _guidLabel = new Label($"Node GUID: {_nodeGuid}")
+        {
+            style =
+            {
+                fontSize = 9,
+                color = Color.gray,
+                marginTop = 8
+            }
+        };
         Add(_guidLabel);
+
+        // === НОВОЕ: Создание ручки изменения размера ===
+        _resizeHandle = new ResizeHandle(this);
+        Add(_resizeHandle);
     }
 
     private DialogueSettingsData LoadDialogueSettings()
@@ -378,7 +449,16 @@ public class TextEditorModalWindow : VisualElement
         _graphView?.ClearNodeHighlight();
         _undoStack.Clear();
         _redoStack.Clear();
+
+        // === Очистка resize handle ===
+        if (_resizeHandle != null)
+        {
+            _resizeHandle.Cleanup();
+            _resizeHandle = null;
+        }
+
         this.RemoveFromHierarchy();
+
         if (_graphView != null)
             _graphView._activeTextEditorWindow = null;
         if (_graphView != null)
