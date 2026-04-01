@@ -5,6 +5,7 @@
 
 
 https://civitai.com/models/24350/perfectdeliberate
+https://civitai.com/models/934764?modelVersionId=2673989
 
 https://github.com/zixaphir/Stable-Diffusion-Webui-Civitai-Helper.git
 https://github.com/zanllp/sd-webui-infinite-image-browsing.git

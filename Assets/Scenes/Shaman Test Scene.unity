@@ -813,7 +813,7 @@ MonoBehaviour:
     IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 1
+  _startScreen: 0
   _allowSkipFade: 1
 --- !u!114 &1814901150
 MonoBehaviour:
