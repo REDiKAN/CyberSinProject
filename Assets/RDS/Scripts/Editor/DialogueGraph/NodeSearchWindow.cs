@@ -53,7 +53,7 @@ namespace DialogueSystem.Editor
             List<string> favoriteNodeTypes = settings?.FavoriteNodeTypes ?? new List<string>();
             if (favoriteNodeTypes.Count == 0)
             {
-                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode" };
+                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode"};
             }
 
             var entries = new List<SearchTreeEntry> { new SearchTreeGroupEntry(new GUIContent("Create Node"), 0) };
@@ -64,13 +64,22 @@ namespace DialogueSystem.Editor
                 foreach (var nodeType in favoriteNodeTypes)
                 {
                     if (!_nodeTypeDisplayNames.ContainsKey(nodeType)) continue;
+
+                    Type type = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
+                               Type.GetType($"DialogueSystem.{nodeType}") ??
+                               Type.GetType(nodeType);
+
                     entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[nodeType], indentationIcon))
                     {
-                        userData = Type.GetType($"DialogueSystem.{nodeType}") ?? Type.GetType(nodeType),
+                        userData = type,  // ← Используем найденный тип
                         level = 2
                     });
                 }
-                entries.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
+                entries.Add(new SearchTreeEntry(new GUIContent("────────────────────"))
+                {
+                    level = 1,
+                    userData = null
+                });
             }
 
             AddGroup(entries, "Flow Control", 1, new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode" }, favoriteNodeTypes);
@@ -88,14 +97,21 @@ namespace DialogueSystem.Editor
 
         private void AddGroup(List<SearchTreeEntry> entries, string groupName, int level, string[] nodeTypes, List<string> favorites)
         {
-            var valid = nodeTypes.Where(t => !favorites.Contains(t) && _nodeTypeDisplayNames.ContainsKey(t)).ToArray();
+            var valid = nodeTypes.Where(t => !favorites.Contains(t) &&
+                _nodeTypeDisplayNames.ContainsKey(t)).ToArray();
             if (valid.Length == 0) return;
+
             entries.Add(new SearchTreeGroupEntry(new GUIContent(groupName), level));
             foreach (var type in valid)
             {
+                // ✅ ИСПРАВЛЕНИЕ: Проверяем оба namespace
+                Type nodeType = Type.GetType($"DialogueSystem.Editor.{type}") ??
+                               Type.GetType($"DialogueSystem.{type}") ??
+                               Type.GetType(type);
+
                 entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[type], indentationIcon))
                 {
-                    userData = Type.GetType($"DialogueSystem.{type}") ?? Type.GetType(type),
+                    userData = nodeType,  // ← Используем найденный тип
                     level = level + 1
                 });
             }
@@ -103,15 +119,20 @@ namespace DialogueSystem.Editor
 
         public bool OnSelectEntry(SearchTreeEntry searchTreeEntry, SearchWindowContext context)
         {
-            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(editorWindow.rootVisualElement.parent, context.screenMousePosition - editorWindow.position.position);
+            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(
+                editorWindow.rootVisualElement.parent,
+                context.screenMousePosition - editorWindow.position.position
+            );
             var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
+
             if (searchTreeEntry.userData is Type nodeType)
             {
                 if (nodeType == typeof(EntryNode))
                 {
                     if (graphView.nodes.ToList().Any(n => n is EntryNode))
                     {
-                        EditorUtility.DisplayDialog("Cannot Create Start Node", "Only one Start Node is allowed.", "OK");
+                        EditorUtility.DisplayDialog("Cannot Create Start Node",
+                            "Only one Start Node is allowed.", "OK");
                         return false;
                     }
                 }

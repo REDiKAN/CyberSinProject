@@ -86,7 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 200
   },
   "right": {
     "id": "71ad5bd1029877d0",
@@ -190,7 +190,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 200,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -204,14 +205,18 @@
       "obsidian-kanban:Create new board": false
     }
   },
-  "active": "917ed4244cc72ad5",
+  "active": "cce07efa8893920a",
   "lastOpenFiles": [
+    "00_Inbox/00_Тут хранятся всякие заметки.md",
+    "Без названия.base",
+    "Untitled Kanban.md",
+    "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
+    "01_Management/To-Do List.md",
+    "Без названия",
     "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
     "01_Management/To-Do List Gameplay.md",
-    "01_Management/To-Do List.md",
     "01_Management/Roadmap.md",
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
-    "00_Inbox/00_Тут хранятся всякие заметки.md",
     "03_Content/Characters/Без названия",
     "03_Content/02_Lore",
     "03_Content/03_Scenes",
@@ -222,8 +227,6 @@
     "99_System/Шаблон канбан заметки.md",
     "99_System",
     "02_GameDesign",
-    "01_Management",
-    "Добро пожаловать.md",
-    "00_Inbox"
+    "Добро пожаловать.md"
   ]
 }

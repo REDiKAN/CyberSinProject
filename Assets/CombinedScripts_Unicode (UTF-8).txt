@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 31.03.2026 19:12:38
+// Generation Time: 01.04.2026 20:29:25
 // Encoding: Unicode (UTF-8)
 // Total Files: 140
 // =================================
@@ -5447,15 +5447,20 @@ namespace DialogueSystem.Editor
 
         public bool OnSelectEntry(SearchTreeEntry searchTreeEntry, SearchWindowContext context)
         {
-            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(editorWindow.rootVisualElement.parent, context.screenMousePosition - editorWindow.position.position);
+            var worldMousePosition = editorWindow.rootVisualElement.ChangeCoordinatesTo(
+                editorWindow.rootVisualElement.parent,
+                context.screenMousePosition - editorWindow.position.position
+            );
             var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
+
             if (searchTreeEntry.userData is Type nodeType)
             {
                 if (nodeType == typeof(EntryNode))
                 {
                     if (graphView.nodes.ToList().Any(n => n is EntryNode))
                     {
-                        EditorUtility.DisplayDialog("Cannot Create Start Node", "Only one Start Node is allowed.", "OK");
+                        EditorUtility.DisplayDialog("Cannot Create Start Node",
+                            "Only one Start Node is allowed.", "OK");
                         return false;
                     }
                 }
@@ -7320,19 +7325,17 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 
     public override void Execute()
     {
-        // ���������� ��� ������������ ����
+        // === ������ �������� ������������� ���������� (��� ���������) ===
         bool isCreatingOptionNode = IsOptionNodeType(_nodeType);
         bool isCreatingSpeechNode = IsSpeechNodeType(_nodeType);
 
-        // �������� ��� ������������ ���������� �����
         var existingConnections = _outputPort.connections.ToList();
 
-        // ��� ������ � Single capacity ������� ��� ����������
         if (_outputPort.capacity == Port.Capacity.Single)
         {
             _edgesToRemove.AddRange(existingConnections);
         }
-        else // ��� Multi capacity ������������ ��������� �� ����� �����
+        else
         {
             foreach (var edge in existingConnections)
             {
@@ -7342,25 +7345,15 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 bool isExistingOptionNode = IsOptionNode(targetNode);
                 bool isExistingSpeechNode = IsSpeechNode(targetNode);
 
-                // ���� ������� Speech node, � ������������ ���������� � Option node - �������
                 if (isCreatingSpeechNode && isExistingOptionNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
-                // ���� ������� Option node, � ������������ ���������� � Speech node - �������
                 else if (isCreatingOptionNode && isExistingSpeechNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
-                // ���� ������� Speech node, � ������������ ���������� ��� � ������ Speech - �������
                 else if (isCreatingSpeechNode && isExistingSpeechNode)
-                {
                     _edgesToRemove.Add(edge);
-                }
             }
         }
 
-        // ������� ��� ������������� ����������
         foreach (var edge in _edgesToRemove.Distinct().ToList())
         {
             if (edge != null)
@@ -7368,19 +7361,21 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 _outputPort.Disconnect(edge);
                 edge.input?.Disconnect(edge);
                 if (edge.parent != null)
-                {
                     graphView.RemoveElement(edge);
-                }
             }
         }
 
-        // ������� ����� ����
+        // === �������� ���� ===
         _createdNode = NodeFactory.CreateNode(_nodeType, _position);
         if (_createdNode == null) return;
+
         _createdNode.GUID = _newGuid;
         graphView.AddElement(_createdNode);
 
-        // ������� ����������
+        // === �����: ����-���������� Base Character (��� � CreateNodeCommand) ===
+        TryApplyBaseCharacterToNode(_createdNode);
+
+        // === �������� ���������� ===
         if (_createdNode.inputContainer.childCount > 0)
         {
             Port inputPort = _createdNode.inputContainer[0] as Port;
@@ -7396,9 +7391,112 @@ public class CreateNodeAndConnectionCommand : GraphCommand
         graphView.MarkUnsavedChangeWithoutFile();
     }
 
+    /// <summary>
+    /// ��������� Base Character � ����, ���� ��� ���� � Character/Speaker � ���� �����
+    /// </summary>
+    private void TryApplyBaseCharacterToNode(BaseNode node)
+    {
+        // ���������, ������ �� Base Character
+        if (string.IsNullOrEmpty(graphView.BaseCharacterGuid))
+            return;
+
+        // ��������� ��������� �� GUID
+        var character = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid);
+        if (character == null)
+            return;
+
+        bool wasApplied = false;
+
+        // === ���� � ����� Speaker (������� ���������� ����, ����� �������!) ===
+        if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
+        {
+            speechTextNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
+        {
+            speechImageNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
+        {
+            speechRandNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+        {
+            speechAudioNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+        {
+            speechNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        // === ���� � ����� CharacterAsset ===
+        else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
+        {
+            charIntCond.CharacterAsset = character;
+            charIntCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyIntNode charModifyInt && charModifyInt.CharacterAsset == null)
+        {
+            charModifyInt.CharacterAsset = character;
+            charModifyInt.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterStringConditionNode charStringCond && charStringCond.CharacterAsset == null)
+        {
+            charStringCond.CharacterAsset = character;
+            charStringCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyStringNode charModifyString && charModifyString.CharacterAsset == null)
+        {
+            charModifyString.CharacterAsset = character;
+            charModifyString.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterFloatConditionNode charFloatCond && charFloatCond.CharacterAsset == null)
+        {
+            charFloatCond.CharacterAsset = character;
+            charFloatCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyFloatNode charModifyFloat && charModifyFloat.CharacterAsset == null)
+        {
+            charModifyFloat.CharacterAsset = character;
+            charModifyFloat.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterBoolConditionNode charBoolCond && charBoolCond.CharacterAsset == null)
+        {
+            charBoolCond.CharacterAsset = character;
+            charBoolCond.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterModifyBoolNode charModifyBool && charModifyBool.CharacterAsset == null)
+        {
+            charModifyBool.CharacterAsset = character;
+            charModifyBool.UpdateUIFromData();
+            wasApplied = true;
+        }
+        else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
+        {
+            charButtonPress.CharacterAsset = character;
+            if (charButtonPress.characterField != null)
+                charButtonPress.characterField.SetValueWithoutNotify(character);
+            wasApplied = true;
+        }
+
+        if (wasApplied)
+            graphView.MarkUnsavedChangeWithoutFile();
+    }
+
     public override void Undo()
     {
-        // ������� ����������
+        // �������� ����������
         if (_createdEdge != null && _createdEdge.parent != null)
         {
             _createdEdge.output?.Disconnect(_createdEdge);
@@ -7406,21 +7504,20 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             graphView.RemoveElement(_createdEdge);
         }
 
-        // ������� ����
+        // �������� ����
         if (_createdNode != null && _createdNode.parent != null)
         {
-            // ������� ��� ���������� ����
             var edgesToRemove = graphView.edges
                 .Where(e => e.input.node == _createdNode || e.output.node == _createdNode)
                 .ToList();
+
             foreach (var edge in edgesToRemove)
-            {
                 graphView.RemoveElement(edge);
-            }
+
             graphView.RemoveElement(_createdNode);
         }
 
-        // ��������������� ��������� ����������
+        // �������������� �������� ����������
         foreach (var edge in _edgesToRemove)
         {
             if (edge != null && edge.output != null && edge.input != null)
@@ -7428,16 +7525,14 @@ public class CreateNodeAndConnectionCommand : GraphCommand
                 edge.output.Connect(edge);
                 edge.input.Connect(edge);
                 if (edge.parent == null)
-                {
                     graphView.Add(edge);
-                }
             }
         }
 
         graphView.MarkUnsavedChangeWithoutFile();
     }
 
-    // ��������������� ������ ��� ����������� ����� �����
+    // === ��������������� ������ (��� ���������) ===
     private static bool IsSpeechNodeType(Type nodeType)
     {
         return nodeType == typeof(SpeechNode) ||
@@ -7506,39 +7601,62 @@ public class CreateNodeCommand : GraphCommand
     /// </summary>
     private void TryApplyBaseCharacterToNode(BaseNode node)
     {
-        // ���������, ������ �� Base Character
+        // Debug: ��������� GUID
         if (string.IsNullOrEmpty(graphView.BaseCharacterGuid))
+        {
+            Debug.LogWarning($"[CreateNodeCommand] BaseCharacterGuid ������ ��� ���� {node.GetType().Name}");
             return;
+        }
 
         // ��������� ��������� �� GUID
         var character = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid);
         if (character == null)
+        {
+            Debug.LogWarning($"[CreateNodeCommand] �� ������� ��������� ��������� �� GUID: {graphView.BaseCharacterGuid}");
             return;
+        }
 
         bool wasApplied = false;
 
-        // === ���� � ����� Speaker ===
-        if (node is SpeechNode speechNode && speechNode.Speaker == null)
-        {
-            speechNode.SetSpeaker(character);
-            wasApplied = true;
-        }
-        else if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
+        // === �����: ������� ��������� ���������� ����, ����� �������! ===
+
+        // --- SpeechNodeText (����������� �� SpeechNode) ---
+        if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
         {
             speechTextNode.SetSpeaker(character);
             wasApplied = true;
+            Debug.Log($"[BaseCharacter] Applied to SpeechNodeText: {character.name}");
         }
+        // --- SpeechNodeImage (����������� �� SpeechNode) ---
         else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
         {
             speechImageNode.SetSpeaker(character);
             wasApplied = true;
+            Debug.Log($"[BaseCharacter] Applied to SpeechNodeImage: {character.name}");
         }
+        // --- SpeechNodeRandText (����������� �� BaseNode) ---
         else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
         {
             speechRandNode.SetSpeaker(character);
             wasApplied = true;
+            Debug.Log($"[BaseCharacter] Applied to SpeechNodeRandText: {character.name}");
         }
-        // === ���� � ����� CharacterAsset ===
+        // --- SpeechNodeAudio (����������� �� SpeechNode) ---
+        else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+        {
+            speechAudioNode.SetSpeaker(character);
+            wasApplied = true;
+            Debug.Log($"[BaseCharacter] Applied to SpeechNodeAudio: {character.name}");
+        }
+        // --- SpeechNode (������� ��� - ��������� ���������!) ---
+        else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+        {
+            speechNode.SetSpeaker(character);
+            wasApplied = true;
+            Debug.Log($"[BaseCharacter] Applied to SpeechNode: {character.name}");
+        }
+
+        // --- Character ���� � ����� CharacterAsset ---
         else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
         {
             charIntCond.CharacterAsset = character;
@@ -7596,9 +7714,11 @@ public class CreateNodeCommand : GraphCommand
         }
 
         if (wasApplied)
+        {
             graphView.MarkUnsavedChangeWithoutFile();
+            Debug.Log($"[BaseCharacter] Successfully applied '{character.name}' to {node.GetType().Name}");
+        }
     }
-
 
     public override void Undo()
     {
@@ -7607,12 +7727,10 @@ public class CreateNodeCommand : GraphCommand
             createdEdges = graphView.edges
                 .Where(e => e.input.node == node || e.output.node == node)
                 .ToList();
-
             foreach (var edge in createdEdges.ToList())
             {
                 graphView.RemoveElement(edge);
             }
-
             graphView.RemoveElement(node);
         }
     }
@@ -18184,9 +18302,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 140
-// Total Size: 703,76 KB
-// Total Lines: 18326
+// Total Size: 708,68 KB
+// Total Lines: 18445
 // Classes: 191
-// Methods: 1209
-// Comments (Blocks): 1253
+// Methods: 1211
+// Comments (Blocks): 1259
 // =====================================
