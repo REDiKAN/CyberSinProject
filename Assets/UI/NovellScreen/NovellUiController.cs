@@ -510,8 +510,8 @@ namespace UI.NovellScreen
             OnDemoStarted?.Invoke();
 
             // Загрузка тестовых спрайтов
-            var sprite1 = Resources.Load<Sprite>("Characters/Alise/Basic");
-            var sprite2 = Resources.Load<Sprite>("Characters/Alise/Flush");
+            var sprite1 = Resources.Load<Sprite>("Characters/Alise/Sprites/1");
+            var sprite2 = Resources.Load<Sprite>("Characters/Alise/Sprites/2");
 
             // 1. Показываем первого персонажа
             yield return new WaitForSeconds(1f);

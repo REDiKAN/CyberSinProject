@@ -755,7 +755,7 @@ MonoBehaviour:
   _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
   _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
   testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
-  _demoOn: 1
+  _demoOn: 0
   _scrollDebounceMs: 250
 --- !u!114 &1814901147
 MonoBehaviour:
@@ -813,7 +813,7 @@ MonoBehaviour:
     IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 0
+  _startScreen: 1
   _allowSkipFade: 1
 --- !u!114 &1814901150
 MonoBehaviour:
@@ -830,7 +830,7 @@ MonoBehaviour:
   _uiManager: {fileID: 1814901149}
   _typingSpeed: 0.05
   _startDelay: 0.1
-  _demoOn: 0
+  _demoOn: 1
   _scrollDebounceMs: 250
   _characterSlotsCount: 4
 --- !u!1 &2049304403
