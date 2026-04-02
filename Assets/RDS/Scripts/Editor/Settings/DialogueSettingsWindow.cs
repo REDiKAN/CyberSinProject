@@ -451,9 +451,20 @@ public class DialogueSettingsWindow : EditorWindow
         var customBgField = new ColorField("Custom Background Color") { value = _settings.UI.CustomBackgroundColor };
         customBgField.RegisterValueChangedCallback(evt => _settings.UI.CustomBackgroundColor = evt.newValue);
         customBgField.SetEnabled(_settings.UI.UseCustomBackgroundColor);
-
         useCustomBgToggle.RegisterValueChangedCallback(evt => customBgField.SetEnabled(evt.newValue));
         _rightPanel.Add(customBgField);
+
+        var editorFontSizeField = new IntegerField("Editor Text Font Size")
+        {
+            value = _settings.UI.EditorTextFontSize,
+            tooltip = "Font size for the in-editor text panel only (8-24)."
+        };
+        editorFontSizeField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.EditorTextFontSize = Mathf.Clamp(evt.newValue, 8, 24);
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(editorFontSizeField);
     }
 
     private void DrawAudioSettings()

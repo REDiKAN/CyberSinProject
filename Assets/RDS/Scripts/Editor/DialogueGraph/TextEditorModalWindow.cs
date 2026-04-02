@@ -19,6 +19,7 @@ public class TextEditorModalWindow : VisualElement
     private DialogueGraphView _graphView;
     private bool _hotkeysEnabled;
     private ResizeHandle _resizeHandle;
+    private int _cachedEditorFontSize = 14;
 
     // === Undo/Redo система ===
     private readonly int _maxHistorySteps = 50;
@@ -33,9 +34,9 @@ public class TextEditorModalWindow : VisualElement
         _nodeGuid = nodeGuid;
         _onTextChanged = onTextChanged;
 
-        // === Кэширование настроек при создании (1 раз) ===
         var settings = LoadDialogueSettings();
         _hotkeysEnabled = settings == null || settings.General.EnableHotkeyUndoRedo;
+        _cachedEditorFontSize = settings?.UI.EditorTextFontSize ?? 14;
 
         style.flexDirection = FlexDirection.Column;
         style.backgroundColor = new StyleColor(new Color(0.15f, 0.15f, 0.15f));
@@ -158,11 +159,19 @@ public class TextEditorModalWindow : VisualElement
         // IMGUI Container для текстового поля
         _imguiContainer = new IMGUIContainer(() =>
         {
+            GUIStyle editorStyle = new GUIStyle(EditorStyles.textArea)
+            {
+                fontSize = _cachedEditorFontSize,
+                wordWrap = true,
+                richText = false
+            };
+
             EditorGUI.BeginChangeCheck();
             var rect = GUILayoutUtility.GetRect(0, 1000, 200, 600);
-            var newText = EditorGUI.TextArea(rect, _text);
 
-            // === Используем кэшированное значение вместо LoadDialogueSettings() ===
+            // Используем GUI.TextArea с кастомным стилем вместо EditorGUI.TextArea
+            var newText = GUI.TextArea(rect, _text, editorStyle);
+
             if (_hotkeysEnabled && Event.current.type == EventType.KeyDown && Event.current.control)
             {
                 if (Event.current.keyCode == KeyCode.Z && !_isUndoRedoOperation)
@@ -187,7 +196,6 @@ public class TextEditorModalWindow : VisualElement
                 _selectionStart = editor.cursorIndex;
                 _selectionEnd = editor.selectIndex;
             }
-
             if (EditorGUI.EndChangeCheck() && !_isUndoRedoOperation)
             {
                 PushToUndoStack(_text);

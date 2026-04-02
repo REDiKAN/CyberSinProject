@@ -36,6 +36,10 @@ public class DialogueSettingsData : ScriptableObject
     {
         public bool UseCustomBackgroundColor = false;
         public Color CustomBackgroundColor = new Color(0.15f, 0.15f, 0.15f, 1f);
+
+        [Tooltip("Font size for the Text Editor window (does not affect in-game runtime text)")]
+        [Range(8, 24)]
+        public int EditorTextFontSize = 14;
     }
     [System.Serializable]
     public class AudioSettings

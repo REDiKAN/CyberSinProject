@@ -25,6 +25,7 @@ MonoBehaviour:
   UI:
     UseCustomBackgroundColor: 0
     CustomBackgroundColor: {r: 0.49934062, g: 0.4693396, b: 0.5, a: 1}
+    EditorTextFontSize: 24
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
