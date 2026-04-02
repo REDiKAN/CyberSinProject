@@ -24,10 +24,15 @@ public class CreateNodeCommand : GraphCommand
     public override void Execute()
     {
         node = NodeFactory.CreateNode(nodeType, position);
+
+        if (node == null)
+        {
+            Debug.LogError($"[CreateNodeCommand] Factory returned null for type: {nodeType.Name}. Check NodeFactory routing.");
+            return;
+        }
+
         node.GUID = guid;
         graphView.AddElement(node);
-
-        // === юбрн-гюонкмемхе BASE CHARACTER ===
         TryApplyBaseCharacterToNode(node);
     }
 

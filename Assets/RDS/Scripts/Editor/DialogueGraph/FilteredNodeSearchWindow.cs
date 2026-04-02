@@ -6,7 +6,6 @@
     using UnityEditor;
     using UnityEditor.Experimental.GraphView;
     using UnityEngine;
-    using UnityEngine.UIElements;
 
     public class FilteredNodeSearchWindow : ScriptableObject, ISearchWindowProvider
     {
@@ -53,7 +52,9 @@
             {"CharacterFloatConditionNode", "Character Float Condition"},
             {"CharacterModifyFloatNode", "Character Modify Float"},
             {"CharacterBoolConditionNode", "Character Bool Condition"},
-            {"CharacterModifyBoolNode", "Character Modify Bool"}
+            {"CharacterModifyBoolNode", "Character Modify Bool"},
+            {"SpeechMessageNode", "Speech Message (Text)"},
+            {"SpeechNovellNode", "Speech Novell (Text)"}
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)
@@ -87,7 +88,6 @@
                                     Type.GetType($"DialogueSystem.{nodeType}") ??
                                     Type.GetType(nodeType);
 
-                        // Показываем только если узел совместим с текущим портом
                         if (type != null && allowedTypes.Contains(type))
                         {
                             tree.Add(new SearchTreeEntry(new GUIContent(displayName)) { level = 2, userData = type });
@@ -96,11 +96,8 @@
                     }
                 }
 
-                // Если есть хоть одно избранное, добавляем разделитель
                 if (hasValidFavorites)
-                {
                     tree.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
-                }
             }
             // === КОНЕЦ логики Favorite Nodes ===
 
@@ -119,7 +116,9 @@
                 (typeof(SpeechNodeText), "Speech Node"),
                 (typeof(SpeechNodeImage), "Speech Image Node"),
                 (typeof(SpeechNodeAudio), "Speech Audio Node"),
-                (typeof(SpeechNodeRandText), "Speech Random Node")
+                (typeof(SpeechNodeRandText), "Speech Random Node"),
+                (typeof(SpeechMessageNode), "Speech Message (Text)"),
+                (typeof(SpeechNovellNode), "Speech Novell (Text)")
             }, allowedTypes);
 
             // ===== Group 3: Player Choice =====
@@ -227,7 +226,7 @@
             allowed.UnionWith(new Type[] 
             {
                 // Dialogue Content
-                typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+                typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText), typeof(SpeechMessageNode), typeof(SpeechNovellNode),
 
                 // Player Choice
                 typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),

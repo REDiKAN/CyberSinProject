@@ -266,12 +266,75 @@ namespace DialogueSystem
                 case CharacterModifyFloatNodeData floatMod: ProcessCharacterModifyFloat(floatMod); break;
                 case CharacterBoolConditionNodeData boolCond: ProcessCharacterBoolCondition(boolCond); break;
                 case CharacterModifyBoolNodeData boolMod: ProcessCharacterModifyBool(boolMod); break;
+                case SpeechMessageNodeData msgNode:
+                    ProcessSpeechMessageNode(msgNode);
+                    break;
+                case SpeechNovellNodeData novNode:
+                    ProcessSpeechNovellNode(novNode);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
+        {
+            // Fail-fast: если активен режим Novell, мгновенно переходим дальше
+            if (currentChatIndex != 0) { GoToNextNode(node.Guid); return; }
+
+            CharacterData speaker = GetCharacterByName(node.SpeakerName);
+            if (speaker == null) { Debug.LogError($"Speaker not found for MessageNode {node.Guid}"); GoToNextNode(node.Guid); return; }
+
+            string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
+
+            // Логика ввода и задержки (копируем из ProcessSpeechNode для консистентности)
+            _isAdvanceInputActive = true;
+            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+            chatUIController?.SetAdvanceInputEnabled(true);
+            novellUIController?.SetAdvanceInputEnabled(false);
+
+            int delayMs = 1000 + CalculateMessageDelay(messageText);
+            chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
+
+            StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
+        }
+
+        private void ProcessSpeechNovellNode(SpeechNovellNodeData node)
+        {
+            // Fail-fast: если активен режим Chat, мгновенно переходим дальше
+            if (currentChatIndex != 1) { GoToNextNode(node.Guid); return; }
+
+            CharacterData speaker = GetCharacterByName(node.SpeakerName);
+            if (speaker == null) { Debug.LogError($"Speaker not found for NovellNode {node.Guid}"); GoToNextNode(node.Guid); return; }
+
+            string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
+
+            _isAdvanceInputActive = true;
+            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+            novellUIController?.SetAdvanceInputEnabled(true);
+            chatUIController?.SetAdvanceInputEnabled(false);
+
+            novellUIController.Say(messageText, speaker.FirstName);
+
+            // В Novell режиме опции обрабатываются через отдельный механизм, 
+            // но для совместимости вызываем стандартный переход после завершения печати
+            StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
+        }
+
+        private IEnumerator WaitForNovellTextThenContinue(BaseNodeData node, string text)
+        {
+            // Ожидание завершения печати в NovellUI или принудительный скип
+            yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
+            _isAdvanceInputActive = false;
+            novellUIController?.SetAdvanceInputEnabled(false);
+            GoToNextNode(node.Guid);
         }
 
         private void ProcessCharacterStringCondition(CharacterStringConditionNodeData cond)
@@ -697,6 +760,12 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null) return;
 
+            if (speechNode.NodeType == "SpeechNodeAudio" && currentChatIndex != 0)
+            {
+                GoToNextNode(speechNode.Guid);
+                return;
+            }
+
             CharacterData speaker = GetCharacterByName(speechNode.SpeakerName);
             if (speaker == null)
             {
@@ -834,6 +903,12 @@ namespace DialogueSystem
 
         private void ProcessSpeechImageNode(SpeechNodeImageData speechImageNode)
         {
+            if (currentChatIndex != 0)
+            {
+                GoToNextNode(speechImageNode.Guid);
+                return;
+            }
+
             var context = CurrentContext;
             if (context == null) return;
             CharacterData speaker = GetCharacterByName(speechImageNode.SpeakerName);

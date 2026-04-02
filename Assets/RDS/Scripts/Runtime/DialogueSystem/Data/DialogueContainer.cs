@@ -112,4 +112,10 @@ public class DialogueContainer : ScriptableObject
     public List<CharacterBoolConditionNodeData> CharacterBoolConditionNodeDatas = new();
     public List<CharacterModifyBoolNodeData> CharacterModifyBoolNodeDatas = new();
 
+    [Header("Speech Message Nodes (Chat Only)")]
+    public List<SpeechMessageNodeData> SpeechMessageNodeDatas = new();
+
+    [Header("Speech Novell Nodes (Novell Only)")]
+    public List<SpeechNovellNodeData> SpeechNovellNodeDatas = new();
+
 }

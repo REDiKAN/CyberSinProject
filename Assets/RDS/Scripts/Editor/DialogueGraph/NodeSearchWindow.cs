@@ -35,7 +35,8 @@ namespace DialogueSystem.Editor
             {"ClearBackgroundNode", "Clear Background"}, {"CharacterStringConditionNode", "Character String Condition"},
             {"CharacterModifyStringNode", "Character Modify String"}, {"CharacterFloatConditionNode", "Character Float Condition"},
             {"CharacterModifyFloatNode", "Character Modify Float"}, {"CharacterBoolConditionNode", "Character Bool Condition"},
-            {"CharacterModifyBoolNode", "Character Modify Bool"}
+            {"CharacterModifyBoolNode", "Character Modify Bool"},
+            {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)
@@ -51,10 +52,9 @@ namespace DialogueSystem.Editor
         {
             var settings = LoadDialogueSettings();
             List<string> favoriteNodeTypes = settings?.FavoriteNodeTypes ?? new List<string>();
+
             if (favoriteNodeTypes.Count == 0)
-            {
-                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode"};
-            }
+                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode" };
 
             var entries = new List<SearchTreeEntry> { new SearchTreeGroupEntry(new GUIContent("Create Node"), 0) };
 
@@ -71,7 +71,7 @@ namespace DialogueSystem.Editor
 
                     entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[nodeType], indentationIcon))
                     {
-                        userData = type,  // ← Используем найденный тип
+                        userData = type,
                         level = 2
                     });
                 }
@@ -83,7 +83,7 @@ namespace DialogueSystem.Editor
             }
 
             AddGroup(entries, "Flow Control", 1, new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Dialogue Content", 1, new[] { "SpeechNodeText", "SpeechNodeImage", "SpeechNodeAudio", "SpeechNodeRandText" }, favoriteNodeTypes);
+            AddGroup(entries, "Dialogue Content", 1, new[] { "SpeechNodeText", "SpeechNodeImage", "SpeechNodeAudio", "SpeechNodeRandText", "SpeechMessageNode", "SpeechNovellNode" }, favoriteNodeTypes);
             AddGroup(entries, "Player Choice", 1, new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }, favoriteNodeTypes);
             AddGroup(entries, "Conditions & Logic", 1, new[] { "IntConditionNode", "StringConditionNode" }, favoriteNodeTypes);
             AddGroup(entries, "Variables", 1, new[] { "ModifyIntNode" }, favoriteNodeTypes);
@@ -104,7 +104,6 @@ namespace DialogueSystem.Editor
             entries.Add(new SearchTreeGroupEntry(new GUIContent(groupName), level));
             foreach (var type in valid)
             {
-                // ✅ ИСПРАВЛЕНИЕ: Проверяем оба namespace
                 Type nodeType = Type.GetType($"DialogueSystem.Editor.{type}") ??
                                Type.GetType($"DialogueSystem.{type}") ??
                                Type.GetType(type);

@@ -74,18 +74,34 @@ public static class NodeFactory
             return CreateSetBackgroundNode(position);
         else if (nodeType == typeof(ClearBackgroundNode))
             return CreateClearBackgroundNode(position);
-        else if (nodeType == typeof(CharacterStringConditionNode)) return CreateCharacterStringConditionNode(position);
-        else if (nodeType == typeof(CharacterModifyStringNode)) return CreateCharacterModifyStringNode(position);
-        else if (nodeType == typeof(CharacterFloatConditionNode)) return CreateCharacterFloatConditionNode(position);
-        else if (nodeType == typeof(CharacterModifyFloatNode)) return CreateCharacterModifyFloatNode(position);
-        else if (nodeType == typeof(CharacterBoolConditionNode)) return CreateCharacterBoolConditionNode(position);
-        else if (nodeType == typeof(CharacterModifyBoolNode)) return CreateCharacterModifyBoolNode(position);
+        else if (nodeType == typeof(CharacterStringConditionNode)) 
+            return CreateCharacterStringConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyStringNode)) 
+            return CreateCharacterModifyStringNode(position);
+        else if (nodeType == typeof(CharacterFloatConditionNode)) 
+            return CreateCharacterFloatConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyFloatNode)) 
+            return CreateCharacterModifyFloatNode(position);
+        else if (nodeType == typeof(CharacterBoolConditionNode)) 
+            return CreateCharacterBoolConditionNode(position);
+        else if (nodeType == typeof(CharacterModifyBoolNode)) 
+            return CreateCharacterModifyBoolNode(position);
+        else if (nodeType == typeof(SpeechMessageNode))
+            return CreateSpeechMessageNode(position);
+        else if (nodeType == typeof(SpeechNovellNode))
+            return CreateSpeechNovellNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
     }
+
+
+    public static SpeechMessageNode CreateSpeechMessageNode(Vector2 position)
+    { var node = new SpeechMessageNode(); node.Initialize(position); return node; }
+    public static SpeechNovellNode CreateSpeechNovellNode(Vector2 position)
+    { var node = new SpeechNovellNode(); node.Initialize(position); return node; }
     public static CharacterStringConditionNode CreateCharacterStringConditionNode(Vector2 position) 
     { var node = new CharacterStringConditionNode(); node.Initialize(position); return node; }
     public static CharacterModifyStringNode CreateCharacterModifyStringNode(Vector2 position) 

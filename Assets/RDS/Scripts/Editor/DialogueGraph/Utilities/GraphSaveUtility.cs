@@ -517,6 +517,30 @@ public class GraphSaveUtility
                     Operator = boolMod.Operator
                 });
             }
+            else if (node is SpeechMessageNode msgNode)
+            {
+                dialogueContainer.SpeechMessageNodeDatas.Add(new SpeechMessageNodeData
+                {
+                    Guid = msgNode.GUID,
+                    DialogueText = msgNode.DialogueText,
+                    Position = node.GetPosition().position,
+                    AudioClipGuid = msgNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(msgNode.AudioClip)) : "",
+                    SpeakerGuid = msgNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(msgNode.Speaker) : "",
+                    SpeakerName = msgNode.Speaker ? msgNode.Speaker.name : ""
+                });
+            }
+            else if (node is SpeechNovellNode novNode)
+            {
+                dialogueContainer.SpeechNovellNodeDatas.Add(new SpeechNovellNodeData
+                {
+                    Guid = novNode.GUID,
+                    DialogueText = novNode.DialogueText,
+                    Position = node.GetPosition().position,
+                    AudioClipGuid = novNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(novNode.AudioClip)) : "",
+                    SpeakerGuid = novNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(novNode.Speaker) : "",
+                    SpeakerName = novNode.Speaker ? novNode.Speaker.name : ""
+                });
+            }
         }
     }
 
@@ -1295,6 +1319,36 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+        foreach (var nodeData in containerCache.SpeechMessageNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSpeechMessageNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is SpeechMessageNode msgNode)
+            {
+                msgNode.SetDialogueText(nodeData.DialogueText);
+                if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
+                {
+                    var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
+                    msgNode.SetSpeaker(speaker);
+                }
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+        foreach (var nodeData in containerCache.SpeechNovellNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSpeechNovellNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is SpeechNovellNode novNode)
+            {
+                novNode.SetDialogueText(nodeData.DialogueText);
+                if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
+                {
+                    var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
+                    novNode.SetSpeaker(speaker);
+                }
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -2011,6 +2065,8 @@ public class GraphSaveUtility
         existingContainer.CharacterModifyFloatNodeDatas.Clear();
         existingContainer.CharacterBoolConditionNodeDatas.Clear();
         existingContainer.CharacterModifyBoolNodeDatas.Clear();
+        existingContainer.SpeechMessageNodeDatas.Clear();
+        existingContainer.SpeechNovellNodeDatas.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 

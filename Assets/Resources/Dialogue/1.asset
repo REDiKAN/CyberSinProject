@@ -18,15 +18,23 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
-    TargetNodeGuid: 39ebe0e7-70a1-44ee-a976-221132b90d08
-  SpeechNodeDatas:
-  - Guid: 39ebe0e7-70a1-44ee-a976-221132b90d08
-    Position: {x: 206, y: 100}
-    DialogueText: "New Test \u2116 1"
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
+    TargetNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+  - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+    PortName: Output
+    TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
+  - BaseNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
+    PortName: Output
+    TargetNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+  - BaseNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
+    PortName: Next
+    TargetNodeGuid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
+  - BaseNodeGuid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
+    PortName: Next
+    TargetNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
+  - BaseNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+    PortName: Next
+    TargetNodeGuid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
+  SpeechNodeDatas: []
   OptionNodeDatas: []
   ExposedProperties: []
   IntExposedProperties: []
@@ -51,7 +59,13 @@ MonoBehaviour:
   PauseNodeDatas: []
   WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
-  ChatSwitchNodeDatas: []
+  ChatSwitchNodeDatas:
+  - Guid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+    Position: {x: 192, y: 100}
+    TargetChatMode: 0
+  - Guid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
+    Position: {x: 1227, y: 100}
+    TargetChatMode: 1
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
@@ -64,3 +78,29 @@ MonoBehaviour:
   CharacterModifyFloatNodeDatas: []
   CharacterBoolConditionNodeDatas: []
   CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas:
+  - Guid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
+    Position: {x: 532, y: 100}
+    DialogueText: 1
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+  - Guid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
+    Position: {x: 822, y: 100}
+    DialogueText: 2
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+  SpeechNovellNodeDatas:
+  - Guid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+    Position: {x: 1664, y: 100}
+    DialogueText: New Dialogue
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+  - Guid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
+    Position: {x: 1964, y: 100}
+    DialogueText: New Dialogue1
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
