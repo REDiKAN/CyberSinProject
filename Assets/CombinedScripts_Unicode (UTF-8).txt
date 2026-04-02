@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 02.04.2026 15:45:45
+// Generation Time: 02.04.2026 19:37:24
 // Encoding: Unicode (UTF-8)
 // Total Files: 141
 // =================================
@@ -5497,7 +5497,6 @@ namespace DialogueSystem.Editor
 
 
 //==== File 19 of 141: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
-// Assets/RDS/Scripts/Editor/DialogueGraph/TextEditorModalWindow.cs
 public class TextEditorModalWindow : VisualElement
 {
     private IMGUIContainer _imguiContainer;
@@ -5659,8 +5658,6 @@ public class TextEditorModalWindow : VisualElement
 
             EditorGUI.BeginChangeCheck();
             var rect = GUILayoutUtility.GetRect(0, 1000, 200, 600);
-
-            // Используем GUI.TextArea с кастомным стилем вместо EditorGUI.TextArea
             var newText = GUI.TextArea(rect, _text, editorStyle);
 
             if (_hotkeysEnabled && Event.current.type == EventType.KeyDown && Event.current.control)
@@ -18606,9 +18603,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 141
-// Total Size: 717,02 KB
-// Total Lines: 18750
+// Total Size: 716,84 KB
+// Total Lines: 18747
 // Classes: 192
 // Methods: 1224
-// Comments (Blocks): 1270
+// Comments (Blocks): 1268
 // =====================================
