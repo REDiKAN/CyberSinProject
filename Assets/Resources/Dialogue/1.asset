@@ -15,8 +15,20 @@ MonoBehaviour:
   EntryNodeData:
     Guid: 4604be4c-bd18-488d-8444-1485779d5874
     Position: {x: 100, y: 100}
-  NodeLinks: []
-  SpeechNodeDatas: []
+  NodeLinks:
+  - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
+    PortName: Next
+    TargetNodeGuid: 96322ae7-6cb5-4e6d-aa19-649c662d94e1
+  SpeechNodeDatas:
+  - Guid: 96322ae7-6cb5-4e6d-aa19-649c662d94e1
+    Position: {x: 277, y: 157}
+    DialogueText: 'New Dialogue1122222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+
+'
+    AudioClipGuid: 
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
   OptionNodeDatas: []
   ExposedProperties: []
   IntExposedProperties:

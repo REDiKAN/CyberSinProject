@@ -1,5 +1,4 @@
-﻿// Assets/RDS/Scripts/Editor/DialogueGraph/TextEditorModalWindow.cs
-using DialogueSystem.Editor;
+﻿using DialogueSystem.Editor;
 using System.Collections.Generic;
 using System;
 using UnityEditor.UIElements;
@@ -168,8 +167,6 @@ public class TextEditorModalWindow : VisualElement
 
             EditorGUI.BeginChangeCheck();
             var rect = GUILayoutUtility.GetRect(0, 1000, 200, 600);
-
-            // Используем GUI.TextArea с кастомным стилем вместо EditorGUI.TextArea
             var newText = GUI.TextArea(rect, _text, editorStyle);
 
             if (_hotkeysEnabled && Event.current.type == EventType.KeyDown && Event.current.control)
