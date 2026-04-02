@@ -224,206 +224,237 @@
             var allowed = new HashSet<Type>();
             Type sourceType = source.GetType();
 
+            allowed.UnionWith(new Type[] 
+            {
+                // Dialogue Content
+                typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+
+                // Player Choice
+                typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+
+                // Logic & Conditions
+                typeof(IntConditionNode), typeof(StringConditionNode),
+                typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+                typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+
+                // Flow Control
+                typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+                typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode),
+
+                // Variables & Characters
+                typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+                typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+                typeof(CharacterButtonPressNode),
+
+                // UI & Environment
+                typeof(ChatSwitchNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
+                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot),
+
+                // Debug
+                typeof(DebugLogNode), typeof(DebugWarningNode), typeof(DebugErrorNode)
+        
+            });
+
             // ===== Speech Node =====
-            if (sourceType == typeof(SpeechNodeText) ||
-                sourceType == typeof(SpeechNodeAudio) ||
-                sourceType == typeof(SpeechNodeImage) ||
-                sourceType == typeof(SpeechNodeRandText))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Option Node =====
-            else if (sourceType == typeof(OptionNodeText) ||
-                     sourceType == typeof(OptionNodeAudio) ||
-                     sourceType == typeof(OptionNodeImage))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Condition Node =====
-            else if (sourceType == typeof(IntConditionNode) ||
-                     sourceType == typeof(StringConditionNode) ||
-                     sourceType == typeof(CharacterIntConditionNode) ||
-                     sourceType == typeof(CharacterStringConditionNode) ||
-                     sourceType == typeof(CharacterFloatConditionNode) ||
-                     sourceType == typeof(CharacterBoolConditionNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Modify Node =====
-            else if (sourceType == typeof(ModifyIntNode) ||
-                     sourceType == typeof(CharacterModifyIntNode) ||
-                     sourceType == typeof(CharacterModifyStringNode) ||
-                     sourceType == typeof(CharacterModifyFloatNode) ||
-                     sourceType == typeof(CharacterModifyBoolNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Timer Node =====
-            else if (sourceType == typeof(TimerNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Pause Node =====
-            else if (sourceType == typeof(PauseNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== RandomBranch Node =====
-            else if (sourceType == typeof(RandomBranchNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(WireNode)
-                });
-            }
-            // ===== Wire Node =====
-            else if (sourceType == typeof(WireNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode)
-                });
-            }
-            // ===== Entry Node =====
-            else if (sourceType == typeof(EntryNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText)
-                });
-            }
-            // ===== Event Node =====
-            else if (sourceType == typeof(EventNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== Debug Nodes =====
-            else if (sourceType == typeof(DebugLogNode) ||
-                     sourceType == typeof(DebugWarningNode) ||
-                     sourceType == typeof(DebugErrorNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
-            // ===== CharacterButtonPress Node =====
-            else if (sourceType == typeof(CharacterButtonPressNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode),
-                    typeof(CharacterButtonPressNode)
-                });
-            }
-            // ===== SubDialogue Node =====
-            else if (sourceType == typeof(SubDialogueNode))
-            {
-                allowed.UnionWith(new Type[] {
-                    typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
-                    typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
-                    typeof(IntConditionNode), typeof(StringConditionNode),
-                    typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
-                    typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
-                    typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                    typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
-                    typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
-                    typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
-                });
-            }
+            //if (sourceType == typeof(SpeechNodeText) ||
+            //    sourceType == typeof(SpeechNodeAudio) ||
+            //    sourceType == typeof(SpeechNodeImage) ||
+            //    sourceType == typeof(SpeechNodeRandText))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Option Node =====
+            //else if (sourceType == typeof(OptionNodeText) ||
+            //         sourceType == typeof(OptionNodeAudio) ||
+            //         sourceType == typeof(OptionNodeImage))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Condition Node =====
+            //else if (sourceType == typeof(IntConditionNode) ||
+            //         sourceType == typeof(StringConditionNode) ||
+            //         sourceType == typeof(CharacterIntConditionNode) ||
+            //         sourceType == typeof(CharacterStringConditionNode) ||
+            //         sourceType == typeof(CharacterFloatConditionNode) ||
+            //         sourceType == typeof(CharacterBoolConditionNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Modify Node =====
+            //else if (sourceType == typeof(ModifyIntNode) ||
+            //         sourceType == typeof(CharacterModifyIntNode) ||
+            //         sourceType == typeof(CharacterModifyStringNode) ||
+            //         sourceType == typeof(CharacterModifyFloatNode) ||
+            //         sourceType == typeof(CharacterModifyBoolNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Timer Node =====
+            //else if (sourceType == typeof(TimerNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Pause Node =====
+            //else if (sourceType == typeof(PauseNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== RandomBranch Node =====
+            //else if (sourceType == typeof(RandomBranchNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Wire Node =====
+            //else if (sourceType == typeof(WireNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode)
+            //    });
+            //}
+            //// ===== Entry Node =====
+            //else if (sourceType == typeof(EntryNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText)
+            //    });
+            //}
+            //// ===== Event Node =====
+            //else if (sourceType == typeof(EventNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== Debug Nodes =====
+            //else if (sourceType == typeof(DebugLogNode) ||
+            //         sourceType == typeof(DebugWarningNode) ||
+            //         sourceType == typeof(DebugErrorNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
+            //// ===== CharacterButtonPress Node =====
+            //else if (sourceType == typeof(CharacterButtonPressNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode),
+            //        typeof(CharacterButtonPressNode)
+            //    });
+            //}
+            //// ===== SubDialogue Node =====
+            //else if (sourceType == typeof(SubDialogueNode))
+            //{
+            //    allowed.UnionWith(new Type[] {
+            //        typeof(SpeechNodeText), typeof(SpeechNodeAudio), typeof(SpeechNodeImage), typeof(SpeechNodeRandText),
+            //        typeof(OptionNodeText), typeof(OptionNodeAudio), typeof(OptionNodeImage),
+            //        typeof(IntConditionNode), typeof(StringConditionNode),
+            //        typeof(CharacterIntConditionNode), typeof(CharacterStringConditionNode),
+            //        typeof(CharacterFloatConditionNode), typeof(CharacterBoolConditionNode),
+            //        typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
+            //        typeof(ModifyIntNode), typeof(CharacterModifyIntNode),
+            //        typeof(CharacterModifyStringNode), typeof(CharacterModifyFloatNode), typeof(CharacterModifyBoolNode),
+            //        typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode)
+            //    });
+            //}
 
             return allowed;
         }

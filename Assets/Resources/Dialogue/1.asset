@@ -18,36 +18,18 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
-    TargetNodeGuid: 96322ae7-6cb5-4e6d-aa19-649c662d94e1
-  - BaseNodeGuid: 96322ae7-6cb5-4e6d-aa19-649c662d94e1
-    PortName: Next
-    TargetNodeGuid: 398eaf42-c5c0-4f93-8d00-f740c4cd024b
+    TargetNodeGuid: 39ebe0e7-70a1-44ee-a976-221132b90d08
   SpeechNodeDatas:
-  - Guid: 96322ae7-6cb5-4e6d-aa19-649c662d94e1
-    Position: {x: 275, y: 113}
-    DialogueText: 'New Dialogue1122222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
-
-'
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: 398eaf42-c5c0-4f93-8d00-f740c4cd024b
-    Position: {x: 590, y: 113}
-    DialogueText: 'New Dialogue1122222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
-
-'
+  - Guid: 39ebe0e7-70a1-44ee-a976-221132b90d08
+    Position: {x: 206, y: 100}
+    DialogueText: "New Test \u2116 1"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
     NodeType: SpeechNodeText
   OptionNodeDatas: []
   ExposedProperties: []
-  IntExposedProperties:
-  - PropertyName: New Int Property
-    IntValue: 64
-    MinValue: 17
-    MaxValue: 88
+  IntExposedProperties: []
   StringExposedProperties: []
   IntConditionNodeDatas: []
   StringConditionNodeDatas: []
