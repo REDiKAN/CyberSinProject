@@ -1,10 +1,11 @@
 ﻿using DialogueSystem.Editor;
-using System.Collections.Generic;
+using DialogueSystem.Editor.UI;
 using System;
-using UnityEditor.UIElements;
+using System.Collections.Generic;
 using UnityEditor;
-using UnityEngine.UIElements;
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class TextEditorModalWindow : VisualElement
 {
@@ -19,6 +20,10 @@ public class TextEditorModalWindow : VisualElement
     private bool _hotkeysEnabled;
     private ResizeHandle _resizeHandle;
     private int _cachedEditorFontSize = 14;
+
+    private Button _emojiToggleButton;
+    private EmojiPickerPanel _emojiPickerPanel;
+    private bool _isEmojiPanelVisible = false;
 
     // === Undo/Redo система ===
     private readonly int _maxHistorySteps = 50;
@@ -260,9 +265,48 @@ public class TextEditorModalWindow : VisualElement
         };
         Add(_guidLabel);
 
-        // === НОВОЕ: Создание ручки изменения размера ===
         _resizeHandle = new ResizeHandle(this);
         Add(_resizeHandle);
+
+        _emojiToggleButton = new Button(ToggleEmojiPanelVisibility)
+        {
+            text = "😀",
+            tooltip = "Toggle Emoji Panel",
+            style = {
+        width = 32, height = 24, fontSize = 14,
+        marginRight = 4, marginBottom = 4
+    }
+        };
+        formattingGroup.Add(_emojiToggleButton);
+
+        // [EMOJI INTEGRATION] Создание панели (скрыта по умолчанию)
+        _emojiPickerPanel = new EmojiPickerPanel();
+        _emojiPickerPanel.OnEmojiSelected += InsertEmojiAtCursor;
+        _emojiPickerPanel.style.display = DisplayStyle.None;
+        _emojiPickerPanel.style.position = Position.Absolute;
+        _emojiPickerPanel.style.bottom = 0;
+        _emojiPickerPanel.style.right = 0;
+        Add(_emojiPickerPanel);
+    }
+
+    private void ToggleEmojiPanelVisibility()
+    {
+        _isEmojiPanelVisible = !_isEmojiPanelVisible;
+        _emojiPickerPanel.style.display = _isEmojiPanelVisible ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    private void InsertEmojiAtCursor(string emoji)
+    {
+        if (string.IsNullOrEmpty(emoji)) return;
+
+        PushToUndoStack(_text);
+
+        _text += emoji;
+        _selectionStart = _selectionEnd = _text.Length;
+        _onTextChanged?.Invoke(_text);
+        _imguiContainer.MarkDirtyRepaint();
+
+        _imguiContainer.Focus();
     }
 
     private DialogueSettingsData LoadDialogueSettings()

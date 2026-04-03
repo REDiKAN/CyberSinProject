@@ -81,26 +81,26 @@ MonoBehaviour:
   SpeechMessageNodeDatas:
   - Guid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
     Position: {x: 532, y: 100}
-    DialogueText: 1
+    DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
   - Guid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
-    Position: {x: 822, y: 100}
-    DialogueText: 2
+    Position: {x: 845, y: 100}
+    DialogueText: "<size=220%>\U0001F44Btest </size> "
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
   SpeechNovellNodeDatas:
-  - Guid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
-    Position: {x: 1664, y: 100}
-    DialogueText: New Dialogue
+  - Guid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
+    Position: {x: 1982, y: 100}
+    DialogueText: New Dialogue1
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
-  - Guid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
-    Position: {x: 1964, y: 100}
-    DialogueText: New Dialogue1
+  - Guid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+    Position: {x: 1635, y: 100}
+    DialogueText: New Dialogue
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora

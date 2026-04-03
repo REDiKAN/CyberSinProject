@@ -177,26 +177,18 @@ namespace UI.NovellScreen
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
 
             if (_optionContainer == null)
-            {
                 Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
-            }
 
-            // Поиск слотов персонажей (Image1..Image4)
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 _characterSlots[i] = _root.Q<VisualElement>($"Image{i + 1}");
                 if (_characterSlots[i] == null)
-                {
                     Debug.LogWarning($"[NovellUiController] Слот персонажа Image{i + 1} не найден в UXML.");
-                }
             }
 
             if (_nameLabel == null || _textLabel == null || _backgroundImage == null)
-            {
                 Debug.LogWarning("[NovellUiController] Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
-            }
 
-            // Регистрация обработчиков ввода
             if (_root != null)
             {
                 _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
@@ -216,17 +208,13 @@ namespace UI.NovellScreen
         private void Update()
         {
             if (gameObject.activeInHierarchy && _rootVisualElement != null && _isAdvanceInputEnabled)
-            {
                 CheckDialogueAdvanceInput();
-            }
         }
 
         private void CheckDialogueAdvanceInput()
         {
             if (DialogueInputUtility.CheckAdvanceInput())
-            {
                 OnUserAdvanceInput?.Invoke();
-            }
         }
 
         public void SetAdvanceInputEnabled(bool enabled)

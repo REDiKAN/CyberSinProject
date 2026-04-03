@@ -34,9 +34,6 @@ MonoBehaviour:
   - BaseNodeGuid: 74a3d5e0-0ed4-4786-b89e-ad8bf9ae33b8
     PortName: Next
     TargetNodeGuid: aa2748cc-d27f-4518-93f8-13d576c8c3c1
-  - BaseNodeGuid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
-    PortName: Next
-    TargetNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
   - BaseNodeGuid: 4513ec7c-a7a0-4f24-b4b5-0ad54e714942
     PortName: Next
     TargetNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
@@ -47,11 +44,20 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 74a3d5e0-0ed4-4786-b89e-ad8bf9ae33b8
   - BaseNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-    PortName: Variant 1
-    TargetNodeGuid: f4aaed1e-7e96-461c-9f38-5e5c650e0c15
-  - BaseNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
     PortName: Variant 2
     TargetNodeGuid: 948f61b8-0a9b-4837-9cbe-b9056f3634f1
+  - BaseNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
+    PortName: Variant 1
+    TargetNodeGuid: be009090-c875-4dc2-859e-af7acaa1403c
+  - BaseNodeGuid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
+    PortName: Next
+    TargetNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
+  - BaseNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
+    PortName: Next
+    TargetNodeGuid: 944c7acd-5847-45de-bd3c-20632eace2d6
+  - BaseNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
+    PortName: Next
+    TargetNodeGuid: 8c3dfd36-514d-4a74-9075-96a612f53184
   SpeechNodeDatas:
   - Guid: 7d71036d-8839-4d50-811a-d3637b686904
     Position: {x: 550, y: 100}
@@ -67,26 +73,35 @@ MonoBehaviour:
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
     NodeType: SpeechNodeText
-  - Guid: f4aaed1e-7e96-461c-9f38-5e5c650e0c15
-    Position: {x: 1414, y: -164}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
   - Guid: 948f61b8-0a9b-4837-9cbe-b9056f3634f1
-    Position: {x: 1415, y: -22}
+    Position: {x: 1415, y: 149}
     DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
     NodeType: SpeechNodeText
-  OptionNodeDatas:
-  - Guid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
-    Position: {x: 864, y: -2}
-    ResponseText: New Response
+  - Guid: f4aaed1e-7e96-461c-9f38-5e5c650e0c15
+    Position: {x: 1415, y: 27}
+    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
     AudioClipGuid: 
-    NodeType: OptionNodeText
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: be009090-c875-4dc2-859e-af7acaa1403c
+    Position: {x: 1414, y: -91}
+    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+    NodeType: SpeechNodeText
+  - Guid: 4c77797e-5c65-4a45-bb71-d607b7b62059
+    Position: {x: 1415, y: -315}
+    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
+    AudioClipGuid: 
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  OptionNodeDatas:
   - Guid: 4513ec7c-a7a0-4f24-b4b5-0ad54e714942
     Position: {x: 864, y: 100}
     ResponseText: New Response
@@ -99,6 +114,21 @@ MonoBehaviour:
     NodeType: OptionNodeText
   - Guid: 89742cc6-1f5d-4866-ba43-5dd7ff4d4586
     Position: {x: 864, y: 339}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
+    Position: {x: 864, y: -315}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 944c7acd-5847-45de-bd3c-20632eace2d6
+    Position: {x: 1800, y: -417}
+    ResponseText: New Response
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 8c3dfd36-514d-4a74-9075-96a612f53184
+    Position: {x: 1800, y: -315}
     ResponseText: New Response
     AudioClipGuid: 
     NodeType: OptionNodeText
@@ -149,3 +179,11 @@ MonoBehaviour:
   ShowSpriteInSlotNodeDatas: []
   SetBackgroundNodeDatas: []
   ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas: []
