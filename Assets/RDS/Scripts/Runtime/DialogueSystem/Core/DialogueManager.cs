@@ -298,7 +298,8 @@ namespace DialogueSystem
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
-            int delayMs = 1000 + CalculateMessageDelay(messageText);
+            int delayMs = _isAdvanceInputBlocking ? 0 : (1000 + CalculateMessageDelay(messageText));
+
             chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
 
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
@@ -330,8 +331,12 @@ namespace DialogueSystem
 
         private IEnumerator WaitForNovellTextThenContinue(BaseNodeData node, string text)
         {
-            // Ожидание завершения печати в NovellUI или принудительный скип
-            yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
+
+            if (_isAdvanceInputBlocking)
+                while (!_advanceInputReceived) yield return null;
+            else
+                yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
+
             _isAdvanceInputActive = false;
             novellUIController?.SetAdvanceInputEnabled(false);
             GoToNextNode(node.Guid);
@@ -713,9 +718,6 @@ namespace DialogueSystem
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════════════
-        // [CHANGED] ProcessSpeechRandNode — добавлен CurrentContext (3-й параметр)
-        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessSpeechRandNode(SpeechRandNodeData speechRandNode)
         {
             CharacterData speaker = null;
@@ -762,9 +764,6 @@ namespace DialogueSystem
                 context.CurrentNode = null;
         }
 
-        // ═══════════════════════════════════════════════════════════════════════
-        // [CHANGED] ProcessSpeechNode — добавлен CurrentContext (3-й параметр)
-        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessSpeechNode(SpeechNodeData speechNode)
         {
             var context = CurrentContext;
@@ -795,7 +794,7 @@ namespace DialogueSystem
             if (novellUIController != null)
                 novellUIController.SetAdvanceInputEnabled(true);
 
-            int delayMs = 1000 + CalculateMessageDelay(messageText);
+            int delayMs = _isAdvanceInputBlocking ? 0 : (1000 + CalculateMessageDelay(messageText));
 
             if (currentChatIndex == 0)
                 chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
@@ -811,18 +810,13 @@ namespace DialogueSystem
             float waitTime = totalDelayMs / 1000f + 0.2f;
             float elapsed = 0f;
 
-            // === НОВОЕ: Логика ожидания с поддержкой Skip и Blocking ===
             if (_isAdvanceInputBlocking)
             {
-                // Режим ожидания ввода: ждем бесконечно, пока не придет ввод
                 while (!_advanceInputReceived)
-                {
                     yield return null;
-                }
             }
             else
             {
-                // Режим авто: ждем таймер, но ввод может прервать ожидание (Skip)
                 while (elapsed < waitTime)
                 {
                     if (_skipMessageWait || _advanceInputReceived)

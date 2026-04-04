@@ -1,13 +1,14 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 04.04.2026 14:24:58
+// Generation Time: 04.04.2026 15:25:23
 // Encoding: Unicode (UTF-8)
-// Total Files: 148
+// Total Files: 169
 // =================================
 
 // ===== Consolidated Usings =====
 using DialogueSystem.Editor.UI;
 using DialogueSystem.Editor;
 using DialogueSystem;
+using MobilePhoneMessager.Components;
 using Random = System.Random;
 using static UnityEngine.Rendering.DebugUI.MessageBox;
 using System.Collections.Generic;
@@ -17,6 +18,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System;
 using TMPro;
+using UI.MobilePhoneMessager.Components.Buttons;
+using UI.MobilePhoneMessager.Components.Messages;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using Unity.VisualScripting;
@@ -25,12 +28,13 @@ using UnityEditor.Search;
 using UnityEditor.UIElements;
 using UnityEditor;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine;
 // =================================
 
-//==== File 1 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\AIDialogueImporter\AIDialogueImporter.cs ====
+//==== File 1 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\AIDialogueImporter\AIDialogueImporter.cs ====
 namespace DialogueSystem.Editor
 {
     public class AIDialogueImporter : EditorWindow
@@ -562,7 +566,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 2 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\AsyncOperationManager.cs ====
+//==== File 2 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\AsyncOperationManager.cs ====
 public class AsyncOperationManager : MonoBehaviour
 {
     private static AsyncOperationManager _instance;
@@ -613,7 +617,7 @@ public class AsyncOperationManager : MonoBehaviour
 }
 
 
-//==== File 3 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\ChatPanel.cs ====
+//==== File 3 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\ChatPanel.cs ====
 public class ChatPanel : MonoBehaviour
 {
     private Dictionary<(CharacterData, MessageTypeDialogue), bool> _prefabValidationCache = new();
@@ -681,7 +685,7 @@ public class ChatPanel : MonoBehaviour
 }
 
 
-//==== File 4 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\ProgressDialog.cs ====
+//==== File 4 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\ProgressDialog.cs ====
 public class ProgressDialog : EditorWindow
 {
     private VisualElement _root;
@@ -791,7 +795,7 @@ public class ProgressDialog : EditorWindow
 }
 
 
-//==== File 5 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph.cs ====
+//==== File 5 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -1664,7 +1668,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 6 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueNodeAligner.cs ====
+//==== File 6 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueNodeAligner.cs ====
 // ===== Исправленный DialogueNodeAligner.cs =====
 /// <summary>
 /// Класс для автоматического выравнивания узлов диалогового графа.
@@ -1988,7 +1992,7 @@ public class AlignSettings
 }
 
 
-//==== File 7 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DuplicateNodesCommand.cs ====
+//==== File 7 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DuplicateNodesCommand.cs ====
 [System.Serializable]
 public class SerializedConnection
 {
@@ -2173,7 +2177,7 @@ public class DuplicateNodesCommand : GraphCommand
 }
 
 
-//==== File 8 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\PasteNodesCommand.cs ====
+//==== File 8 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\PasteNodesCommand.cs ====
 [System.Serializable]
 public class ClipboardData
 {
@@ -2335,7 +2339,7 @@ public class PasteNodesCommand : GraphCommand
 }
 
 
-//==== File 9 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\SelectionInfoPanel.cs ====
+//==== File 9 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\SelectionInfoPanel.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -2417,7 +2421,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 10 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\TMPToMarkdown.cs ====
+//==== File 10 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\TMPToMarkdown.cs ====
 // Assets/Scripts/Editor/TMPToMarkdown.cs
 public static class TMPToMarkdown
 {
@@ -2439,7 +2443,7 @@ public static class TMPToMarkdown
 }
 
 
-//==== File 11 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
+//==== File 11 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
 public class CharacterEditorWindow : EditorWindow
 {
     private List<CharacterData> characters = new List<CharacterData>();
@@ -2925,7 +2929,7 @@ public class CharacterEditorWindow : EditorWindow
 }
 
 
-//==== File 12 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\AlignSettingsWindow.cs ====
+//==== File 12 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\AlignSettingsWindow.cs ====
 // =============================================================================
 // AlignSettingsWindow.cs
 // Окно настроек для автоматического выравнивания узлов
@@ -3109,7 +3113,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 13 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
+//==== File 13 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
 /// <summary>
 /// ���������� ��������������� ���������� ���� �������� ���� Dialogue Graph ��� �������� Unity
 /// </summary>
@@ -3197,7 +3201,7 @@ public static class AutoSaveHandler
 }
 
 
-//==== File 14 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
+//==== File 14 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
 /// <summary>
 /// Граф для редактирования диалогов с новой логикой соединений
 /// </summary>
@@ -4453,7 +4457,7 @@ public class DialogueGraphView : GraphView
 }
 
 
-//==== File 15 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
+//==== File 15 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
 public class DialogueNode : BaseNode
 {
     public string DialogueText { get; set; }
@@ -4492,7 +4496,7 @@ public class DialogueNode : BaseNode
 }
 
 
-//==== File 16 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
+//==== File 16 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class DialogueStatisticsWindow : VisualElement
@@ -5414,7 +5418,7 @@ backgroundColor = new StyleColor(displayColor),
 }
 
 
-//==== File 17 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
+//==== File 17 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
 public static class EditorCoroutineUtility
 {
     private class Runner : EditorWindow
@@ -5449,7 +5453,7 @@ public static class EditorCoroutineUtility
 }
 
 
-//==== File 18 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
+//==== File 18 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
 namespace DialogueSystem.Editor
 {
     using System;
@@ -5913,7 +5917,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 19 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
+//==== File 19 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
@@ -6059,7 +6063,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 20 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
+//==== File 20 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
 public class TextEditorModalWindow : VisualElement
 {
     private IMGUIContainer _imguiContainer;
@@ -6620,7 +6624,7 @@ public class TextEditorModalWindow : VisualElement
 }
 
 
-//==== File 21 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Settings\DialogueSettingsData.cs ====
+//==== File 21 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Settings\DialogueSettingsData.cs ====
 [CreateAssetMenu(fileName = "DialogueSettings", menuName = "Dialogue System/Settings Data")]
 public class DialogueSettingsData : ScriptableObject
 {
@@ -6786,7 +6790,7 @@ public class DialogueSettingsData : ScriptableObject
 }
 
 
-//==== File 22 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
+//==== File 22 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
 public class DialogueSettingsWindow : EditorWindow
 {
     private DialogueSettingsData _settings;
@@ -7274,7 +7278,7 @@ public class DialogueSettingsWindow : EditorWindow
 }
 
 
-//==== File 23 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterData.cs ====
+//==== File 23 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterData.cs ====
 [CreateAssetMenu(fileName = "NewCharacter", menuName = "Dialogue System/Character Data")]
 public class CharacterData : ScriptableObject
 {
@@ -7353,7 +7357,7 @@ public class CharacterVariable
 }
 
 
-//==== File 24 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs ====
+//==== File 24 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs ====
 public static class CharacterDataExtensions
 {
     // Int (������������)
@@ -7384,7 +7388,7 @@ public static class CharacterDataExtensions
 }
 
 
-//==== File 25 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterManager.cs ====
+//==== File 25 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\Characters\CharacterManager.cs ====
 public class CharacterManager : MonoBehaviour
 {
     private static CharacterManager _instance;
@@ -7435,7 +7439,7 @@ public class CharacterManager : MonoBehaviour
 }
 
 
-//==== File 26 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\DialogueVariableProcessor.cs ====
+//==== File 26 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\DialogueVariableProcessor.cs ====
 namespace DialogueSystem
 {
     public static class DialogueVariableProcessor
@@ -7626,7 +7630,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 27 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
+//==== File 27 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
 [System.Serializable]
 public class NoteNodeData : BaseNodeData
 {
@@ -7636,7 +7640,7 @@ public class NoteNodeData : BaseNodeData
 }
 
 
-//==== File 28 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
+//==== File 28 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/RandomBranchNodeData.cs
 [System.Serializable]
 public class RandomBranchNodeData : BaseNodeData
@@ -7652,11 +7656,11 @@ public class RandomBranchVariant
 }
 
 
-//==== File 29 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
+//==== File 29 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
 public class EventNodeHelperSO : ScriptableObject { public UnityEvent Event = new UnityEvent(); }
 
 
-//==== File 30 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UI\EmojiData.cs ====
+//==== File 30 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UI\EmojiData.cs ====
 namespace DialogueSystem.Editor.UI
 {
     /// <summary>
@@ -7705,7 +7709,7 @@ namespace DialogueSystem.Editor.UI
 }
 
 
-//==== File 31 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UI\EmojiPickerPanel.cs ====
+//==== File 31 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UI\EmojiPickerPanel.cs ====
 namespace DialogueSystem.Editor.UI
 {
     /// <summary>
@@ -7853,7 +7857,7 @@ namespace DialogueSystem.Editor.UI
 }
 
 
-//==== File 32 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
+//==== File 32 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
 public class ContextualDeleteCommand : GraphCommand
 {
     private List<ISelectable> _nodesToDelete;
@@ -8183,7 +8187,7 @@ public class ContextualDeleteCommand : GraphCommand
 }
 
 
-//==== File 33 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
+//==== File 33 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
 public class CreateConnectionCommand : GraphCommand
 {
     private Edge edge;
@@ -8221,7 +8225,7 @@ public class CreateConnectionCommand : GraphCommand
 }
 
 
-//==== File 34 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
+//==== File 34 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
 public class CreateNodeAndConnectionCommand : GraphCommand
 {
     private Type _nodeType;
@@ -8487,7 +8491,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 }
 
 
-//==== File 35 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
+//==== File 35 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
 public class CreateNodeCommand : GraphCommand
 {
     private BaseNode node;
@@ -8660,7 +8664,7 @@ public class CreateNodeCommand : GraphCommand
 }
 
 
-//==== File 36 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
+//==== File 36 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
 public class DeleteEdgeCommand : GraphCommand
 {
     private Edge edge;
@@ -8697,7 +8701,7 @@ public class DeleteEdgeCommand : GraphCommand
 }
 
 
-//==== File 37 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
+//==== File 37 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
 public class DeleteElementCommand : GraphCommand
 {
     private ISelectable element;
@@ -8821,7 +8825,7 @@ public class DeleteElementCommand : GraphCommand
 }
 
 
-//==== File 38 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
+//==== File 38 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
 public abstract class GraphCommand : ICommand
 {
     protected DialogueGraphView graphView;
@@ -8837,7 +8841,7 @@ public abstract class GraphCommand : ICommand
 }
 
 
-//==== File 39 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
+//==== File 39 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
 public interface ICommand
 {
     void Execute();
@@ -8845,7 +8849,7 @@ public interface ICommand
 }
 
 
-//==== File 40 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
+//==== File 40 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
 /// <summary>
 /// ��������� ����������� ������ ������/������� � ����� �������
 /// </summary>
@@ -8962,7 +8966,7 @@ public class UndoManager
 }
 
 
-//==== File 41 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
+//==== File 41 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
 public static class AssetDatabaseHelper
 {
     public static string GetAssetGuid(Object asset)
@@ -8987,7 +8991,7 @@ public static class AssetDatabaseHelper
 }
 
 
-//==== File 42 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
+//==== File 42 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
 public static class DialogueValidator
 {
     public static void ValidateSpeechNodes(DialogueContainer container)
@@ -9004,7 +9008,7 @@ public static class DialogueValidator
 }
 
 
-//==== File 43 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
+//==== File 43 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
 /// <summary>
 /// Утилита для сохранения и загрузки диалоговых графов
 /// </summary>
@@ -11077,7 +11081,7 @@ public class GraphSaveUtility
 }
 
 
-//==== File 44 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
+//==== File 44 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
 public static class NodeFactory
 {
     public static BaseNode CreateNode(Type nodeType, Vector2 position)
@@ -11423,7 +11427,7 @@ public static class NodeFactory
 }
 
 
-//==== File 45 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\ResizeHandle.cs ====
+//==== File 45 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Utilities\ResizeHandle.cs ====
 // Assets/RDS/Scripts/Editor/DialogueGraph/Utilities/ResizeHandle.cs
 namespace DialogueSystem.Editor
 {
@@ -11609,7 +11613,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 46 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
+//==== File 46 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
 /// <summary>
 /// ����������� ���������� ����, ������������ ��� ���������� ����������
 /// </summary>
@@ -11696,7 +11700,7 @@ public class ChatHandler : MonoBehaviour
 
 
 
-//==== File 47 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
+//==== File 47 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
 public class ChatMessengerPanel : ChatPanel
 {
     [SerializeField] private ScrollRect scrollRect;
@@ -11763,7 +11767,7 @@ public class ChatMessengerPanel : ChatPanel
 }
 
 
-//==== File 48 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
+//==== File 48 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
 public class ChatStandardPanel : ChatPanel
 {
     [Header("Chat Components")]
@@ -11789,7 +11793,7 @@ public class ChatStandardPanel : ChatPanel
 }
 
 
-//==== File 49 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
+//==== File 49 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
 /// <summary>
 /// ���������� ������� ��� ���������� �����
 /// </summary>
@@ -11857,7 +11861,7 @@ public static class ConditionHandler
 }
 
 
-//==== File 50 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs ====
+//==== File 50 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs ====
 namespace DialogueSystem
 {
     public class DialogueContext
@@ -11959,7 +11963,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 51 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
+//==== File 51 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -13486,7 +13490,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 52 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
+//==== File 52 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
 public class OptionPanel : MonoBehaviour
 {
     [SerializeField] private GameObject optionButtonPrefab;
@@ -13539,7 +13543,7 @@ public class OptionPanel : MonoBehaviour
 }
 
 
-//==== File 53 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
+//==== File 53 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
 public class TimerDisplayController : MonoBehaviour
 {
     //[SerializeField] private TMP_Text _timerText;
@@ -13587,7 +13591,7 @@ public class TimerDisplayController : MonoBehaviour
 }
 
 
-//==== File 54 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
+//==== File 54 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
 /// <summary>
 /// ��������� ��� �������� ������ ����������� ����
 /// </summary>
@@ -13706,7 +13710,7 @@ public class DialogueContainer : ScriptableObject
 }
 
 
-//==== File 55 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
+//==== File 55 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
 /// <summary>
 /// �������� ��� ������ ����� - ����������, ������� ����� ������������ � ��������
 /// </summary>
@@ -13718,7 +13722,7 @@ public class ExposedProperty
 }
 
 
-//==== File 56 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
+//==== File 56 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
 [System.Serializable]
 public class IntExposedProperty
 {
@@ -13729,7 +13733,7 @@ public class IntExposedProperty
 }
 
 
-//==== File 57 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
+//==== File 57 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
 [System.Serializable]
 public class NodeLinkData
 {
@@ -13739,7 +13743,7 @@ public class NodeLinkData
 }
 
 
-//==== File 58 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
+//==== File 58 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
 [System.Serializable]
 public class StringExposedProperty
 {
@@ -13748,7 +13752,7 @@ public class StringExposedProperty
 }
 
 
-//==== File 59 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
+//==== File 59 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
 namespace DialogueSystem
 {
     public enum ComparisonType { Equal, NotEqual, Greater, Less, GreaterOrEqual, LessOrEqual }
@@ -13768,7 +13772,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 60 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
+//==== File 60 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
 /// <summary>
 /// ������ ������ ��� ��������� � ����
 /// </summary>
@@ -13821,7 +13825,7 @@ public enum MessageTypeDialogue
 
 
 
-//==== File 61 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
+//==== File 61 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
 public interface IMessageObject
 {
     void InitializationContent(Message contentMessage);
@@ -13830,7 +13834,7 @@ public interface IMessageObject
 }
 
 
-//==== File 62 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
+//==== File 62 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
 /// <summary>
 /// ������ �������� ������
 /// </summary>
@@ -13842,7 +13846,7 @@ public class Option
 }
 
 
-//==== File 63 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
+//==== File 63 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
 public class OptionTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Message Data")]
@@ -13869,7 +13873,7 @@ public class OptionTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 64 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
+//==== File 64 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
 // Assets/Scripts/SpeechAudioMessage.cs
 /// <summary>
 /// ������ ��������� � ����� �� ��������� (��� ������/�����������)
@@ -13914,7 +13918,7 @@ public class SpeechAudioMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 65 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
+//==== File 65 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
 // Assets/Scripts/SpeechImageMessage.cs
 /// <summary>
 /// ��������� ��� ����������� ��������� � ���� ����������� �� ���������
@@ -14004,7 +14008,7 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 66 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
+//==== File 66 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
 public class SpeechTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Character Data")]
@@ -14078,7 +14082,7 @@ public class SpeechTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 67 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Utility\DialogueInputUtility.cs ====
+//==== File 67 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Utility\DialogueInputUtility.cs ====
 /// <summary>
 /// ������� ��� ���������������� ������������ ����� ����������� �������.
 /// ������������: ���� (���), ������, ����������, ���, �������.
@@ -14160,7 +14164,7 @@ public static class DialogueInputUtility
 }
 
 
-//==== File 68 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
+//==== File 68 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
 // Assets/Scripts/Editor/MarkdownToTMP.cs
 public static class MarkdownToTMP
 {
@@ -14225,7 +14229,7 @@ public static class MarkdownToTMP
 }
 
 
-//==== File 69 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
+//==== File 69 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -14253,7 +14257,7 @@ public abstract class BaseConditionNode : BaseNode
 }
 
 
-//==== File 70 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
+//==== File 70 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -14295,14 +14299,14 @@ UnityEngine.Object
 }
 
 
-//==== File 71 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
+//==== File 71 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
 public interface IPropertyNode
 {
     void RefreshPropertyDropdown();
 }
 
 
-//==== File 72 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterBoolConditionNode.cs ====
+//==== File 72 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterBoolConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -14412,7 +14416,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 73 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
+//==== File 73 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
 // File: Assets/Scripts/Editor/DialogueGraph/Nodes/CharacterButtonPressNode.cs
 public class CharacterButtonPressNode : BaseNode
 {
@@ -14514,7 +14518,7 @@ public class CharacterButtonPressNode : BaseNode
 }
 
 
-//==== File 74 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterFloatConditionNode.cs ====
+//==== File 74 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterFloatConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -14630,7 +14634,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 75 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
+//==== File 75 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
 public class CharacterIntConditionNode : BaseConditionNode
 {
     public CharacterData CharacterAsset;
@@ -14746,7 +14750,7 @@ public class CharacterIntConditionNode : BaseConditionNode
 }
 
 
-//==== File 76 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyBoolNode.cs ====
+//==== File 76 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyBoolNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -14860,7 +14864,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 77 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyFloatNode.cs ====
+//==== File 77 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyFloatNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -14993,7 +14997,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 78 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
+//==== File 78 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
 public class CharacterModifyIntNode : BaseNode
 {
     public CharacterData CharacterAsset;
@@ -15126,7 +15130,7 @@ public class CharacterModifyIntNode : BaseNode
 }
 
 
-//==== File 79 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyStringNode.cs ====
+//==== File 79 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyStringNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -15259,7 +15263,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 80 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterStringConditionNode.cs ====
+//==== File 80 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterStringConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -15375,7 +15379,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 81 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ClearBackgroundNode.cs ====
+//==== File 81 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ClearBackgroundNode.cs ====
 // File: Assets/RDS/Scripts/Editor/DialogueGraph/Nodes/Characters/ClearBackgroundNode.cs
 // ���� ��� ������� �������� ����������� � �������
 namespace DialogueSystem.Editor
@@ -15475,7 +15479,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 82 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\SetBackgroundNode.cs ====
+//==== File 82 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\SetBackgroundNode.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -15676,7 +15680,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 83 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs ====
+//==== File 83 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -15925,7 +15929,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 84 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
+//==== File 84 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
 public class IntConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -16050,7 +16054,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 85 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
+//==== File 85 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
 public class StringConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -16196,7 +16200,7 @@ public class StringConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 86 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechMessageNode.cs ====
+//==== File 86 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechMessageNode.cs ====
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16249,7 +16253,28 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
 
-            styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeText"));
+            // === ФИКС: Программное применение стилей вместо Resources.Load ===
+            // Базовый стиль узла (если требуется наследование от DefNode)
+            // styleSheets.Add(Resources.Load<StyleSheet>("DefNode")); 
+
+            // Фиолетовый контур (Purple Outline)
+            // Цвет: #8A2BE2 -> RGB(0.54, 0.17, 0.89)
+            mainContainer.style.borderTopWidth = 1.5f;
+            mainContainer.style.borderTopColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderBottomWidth = 1.5f;
+            mainContainer.style.borderBottomColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderLeftWidth = 1.5f;
+            mainContainer.style.borderLeftColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderRightWidth = 1.5f;
+            mainContainer.style.borderRightColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderTopLeftRadius = 4f;
+            mainContainer.style.borderTopRightRadius = 4f;
+            mainContainer.style.borderBottomLeftRadius = 4f;
+            mainContainer.style.borderBottomRightRadius = 4f;
 
             // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
@@ -16360,7 +16385,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 87 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
+//==== File 87 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNode.cs
 /// <summary>
 /// Базовый узел речи NPC — позволяет выбирать спикера из выпадающего списка персонажей из Resources/Characters
@@ -16436,7 +16461,7 @@ public class SpeechNode : BaseNode
 }
 
 
-//==== File 88 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
+//==== File 88 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
 public class SpeechNodeAudio : SpeechNode
 {
     public override void Initialize(Vector2 position)
@@ -16458,7 +16483,7 @@ public class SpeechNodeAudio : SpeechNode
 }
 
 
-//==== File 89 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
+//==== File 89 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeImage.cs
 public class SpeechNodeImage : SpeechNode
 {
@@ -16497,7 +16522,7 @@ public class SpeechNodeImage : SpeechNode
 }
 
 
-//==== File 90 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
+//==== File 90 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
 public class SpeechNodeRandText : BaseNode
 {
     public CharacterData Speaker;
@@ -16847,7 +16872,7 @@ public class SpeechNodeRandText : BaseNode
 }
 
 
-//==== File 91 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
+//==== File 91 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
 public class SpeechNodeText : SpeechNode
 {
     private Label _previewLabel;
@@ -16991,7 +17016,7 @@ public class SpeechNodeText : SpeechNode
 }
 
 
-//==== File 92 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNovellNode.cs ====
+//==== File 92 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNovellNode.cs ====
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17044,13 +17069,30 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
 
-            styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeText"));
+            // === ПРИМЕНЕНИЕ СТИЛЕЙ (УМЕНЬШЕНА ТОЛЩИНА) ===
+            mainContainer.style.borderTopWidth = 1.5f;
+            mainContainer.style.borderTopColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderBottomWidth = 1.5f;
+            mainContainer.style.borderBottomColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderLeftWidth = 1.5f;
+            mainContainer.style.borderLeftColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderRightWidth = 1.5f;
+            mainContainer.style.borderRightColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderTopLeftRadius = 4f;
+            mainContainer.style.borderTopRightRadius = 4f;
+            mainContainer.style.borderBottomLeftRadius = 4f;
+            mainContainer.style.borderBottomRightRadius = 4f;
+
+            // ... остальной код (регистрация событий и т.д.) ...
 
             // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
             SetupDoubleClickHandler();
         }
-
         private void SetupDoubleClickHandler()
         {
             this.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
@@ -17155,7 +17197,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 93 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
+//==== File 93 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
 public class EndNode : BaseNode
 {
     public DialogueContainer NextDialogueAsset { get; set; }
@@ -17322,7 +17364,7 @@ public class EndNode : BaseNode
 }
 
 
-//==== File 94 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
+//==== File 94 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
 /// <summary>
 /// ��������� ���� - ����� ����� � ���������� ����
 /// �� ����� ���� ������ ��� ���������
@@ -17385,7 +17427,7 @@ public class EntryNode : BaseNode
 }
 
 
-//==== File 95 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
+//==== File 95 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/RandomBranchNode.cs
 public class RandomBranchNode : BaseNode
 {
@@ -17716,7 +17758,7 @@ public class RandomBranchNode : BaseNode
 }
 
 
-//==== File 96 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs ====
+//==== File 96 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -17918,7 +17960,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 97 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
+//==== File 97 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
 public class WireNode : BaseNode
 {
     public override void Initialize(Vector2 position)
@@ -17958,7 +18000,7 @@ public class WireNode : BaseNode
 }
 
 
-//==== File 98 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
+//==== File 98 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
 /// <summary>
 /// ���� �������� ������ ������ - �������� ����� ������ � �������
 /// ����� ���� ��������� ������ � SpeechNode
@@ -18037,7 +18079,7 @@ public class OptionNode : BaseNode
 }
 
 
-//==== File 99 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
+//==== File 99 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
 public class OptionNodeAudio : OptionNode
 {
     public override void Initialize(Vector2 position)
@@ -18059,7 +18101,7 @@ public class OptionNodeAudio : OptionNode
 }
 
 
-//==== File 100 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
+//==== File 100 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
 public class OptionNodeImage : OptionNode
 {
     public Sprite ImageSprite { get; set; }
@@ -18149,7 +18191,7 @@ public class OptionNodeImage : OptionNode
 }
 
 
-//==== File 101 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
+//==== File 101 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
 public class OptionNodeText : OptionNode
 {
     private Label _previewLabel;
@@ -18295,7 +18337,7 @@ public class OptionNodeText : OptionNode
 }
 
 
-//==== File 102 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
+//==== File 102 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -18516,7 +18558,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 103 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
+//==== File 103 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
 public class PauseNode : BaseNode
 {
     public float DurationSeconds = 1.0f;
@@ -18595,7 +18637,7 @@ public class PauseNode : BaseNode
 }
 
 
-//==== File 104 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
+//==== File 104 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/TimerNode.cs
 public class TimerNode : BaseNode
 {
@@ -18680,7 +18722,7 @@ public class TimerNode : BaseNode
 }
 
 
-//==== File 105 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
+//==== File 105 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
 public class DebugErrorNode : BaseNode
 {
     public Label _previewLabel;
@@ -18775,7 +18817,7 @@ public class DebugErrorNode : BaseNode
 }
 
 
-//==== File 106 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
+//==== File 106 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
 public class DebugLogNode : BaseNode
 {
     public Label _previewLabel;
@@ -18941,7 +18983,7 @@ public class DebugLogNode : BaseNode
 }
 
 
-//==== File 107 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
+//==== File 107 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
 public class DebugWarningNode : BaseNode
 {
     public Label _previewLabel;
@@ -19036,7 +19078,7 @@ public class DebugWarningNode : BaseNode
 }
 
 
-//==== File 108 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
+//==== File 108 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
 public class EventNode : BaseNode
 {
     public UnityEvent RuntimeEvent = new UnityEvent();
@@ -19093,7 +19135,7 @@ public class EventNode : BaseNode
 }
 
 
-//==== File 109 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
+//==== File 109 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
 public class ChangeChatIconNode : BaseNode
 {
     public Sprite ChatIconSprite;
@@ -19213,7 +19255,7 @@ public class ChangeChatIconNode : BaseNode
 }
 
 
-//==== File 110 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
+//==== File 110 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/ChangeChatNameNode.cs
 public class ChangeChatNameNode : BaseNode
 {
@@ -19282,7 +19324,7 @@ public class ChangeChatNameNode : BaseNode
 }
 
 
-//==== File 111 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
+//==== File 111 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
 public class ChatSwitchNode : BaseNode
 {
     public enum ChatMode
@@ -19381,7 +19423,7 @@ public class ChatSwitchNode : BaseNode
 }
 
 
-//==== File 112 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
+//==== File 112 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
 public class ModifyIntNode : BaseNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -19533,7 +19575,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 }
 
 
-//==== File 113 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
+//==== File 113 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
 [System.Serializable]
 public abstract class BaseNodeData
 {
@@ -19542,7 +19584,7 @@ public abstract class BaseNodeData
 }
 
 
-//==== File 114 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
+//==== File 114 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
 [System.Serializable]
 public class ChangeChatIconNodeData : BaseNodeData
 {
@@ -19550,7 +19592,7 @@ public class ChangeChatIconNodeData : BaseNodeData
 }
 
 
-//==== File 115 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
+//==== File 115 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/Data/Node Data/ChangeChatNameNodeData.cs
 [System.Serializable]
 public class ChangeChatNameNodeData : BaseNodeData
@@ -19559,7 +19601,7 @@ public class ChangeChatNameNodeData : BaseNodeData
 }
 
 
-//==== File 116 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterBoolConditionNodeData.cs ====
+//==== File 116 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterBoolConditionNodeData.cs ====
 [Serializable]
 public class CharacterBoolConditionNodeData : BaseNodeData
 {
@@ -19570,7 +19612,7 @@ public class CharacterBoolConditionNodeData : BaseNodeData
 }
 
 
-//==== File 117 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
+//==== File 117 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
 // File: Assets/Scripts/Runtime/DialogueSystem/Data/Node Data/CharacterButtonPressNodeData.cs
 [Serializable]
 public class CharacterButtonPressNodeData : BaseNodeData
@@ -19580,7 +19622,7 @@ public class CharacterButtonPressNodeData : BaseNodeData
 }
 
 
-//==== File 118 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterFloatConditionNodeData.cs ====
+//==== File 118 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterFloatConditionNodeData.cs ====
 [Serializable]
 public class CharacterFloatConditionNodeData : BaseNodeData
 {
@@ -19591,7 +19633,7 @@ public class CharacterFloatConditionNodeData : BaseNodeData
 }
 
 
-//==== File 119 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
+//==== File 119 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
 [Serializable]
 public class CharacterIntConditionNodeData : BaseNodeData
 {
@@ -19602,7 +19644,7 @@ public class CharacterIntConditionNodeData : BaseNodeData
 }
 
 
-//==== File 120 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyBoolNodeData.cs ====
+//==== File 120 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyBoolNodeData.cs ====
 [Serializable]
 public class CharacterModifyBoolNodeData : BaseNodeData
 {
@@ -19612,7 +19654,7 @@ public class CharacterModifyBoolNodeData : BaseNodeData
 }
 
 
-//==== File 121 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyFloatNodeData.cs ====
+//==== File 121 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyFloatNodeData.cs ====
 [Serializable]
 public class CharacterModifyFloatNodeData : BaseNodeData
 {
@@ -19623,7 +19665,7 @@ public class CharacterModifyFloatNodeData : BaseNodeData
 }
 
 
-//==== File 122 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
+//==== File 122 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
 [Serializable]
 public class CharacterModifyIntNodeData : BaseNodeData
 {
@@ -19634,7 +19676,7 @@ public class CharacterModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 123 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyStringNodeData.cs ====
+//==== File 123 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyStringNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -19648,7 +19690,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 124 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterStringConditionNodeData.cs ====
+//==== File 124 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterStringConditionNodeData.cs ====
 [Serializable]
 public class CharacterStringConditionNodeData : BaseNodeData
 {
@@ -19659,7 +19701,7 @@ public class CharacterStringConditionNodeData : BaseNodeData
 }
 
 
-//==== File 125 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
+//==== File 125 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
 [Serializable]
 public class ChatSwitchNodeData : BaseNodeData
 {
@@ -19668,7 +19710,7 @@ public class ChatSwitchNodeData : BaseNodeData
 }
 
 
-//==== File 126 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ClearBackgroundNodeData.cs ====
+//==== File 126 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ClearBackgroundNodeData.cs ====
 [Serializable]
 public class ClearBackgroundNodeData : BaseNodeData
 {
@@ -19676,7 +19718,7 @@ public class ClearBackgroundNodeData : BaseNodeData
 }
 
 
-//==== File 127 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
+//==== File 127 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
 [Serializable]
 public class DebugErrorNodeData : BaseNodeData
 {
@@ -19684,7 +19726,7 @@ public class DebugErrorNodeData : BaseNodeData
 }
 
 
-//==== File 128 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
+//==== File 128 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
 [Serializable]
 public class DebugLogNodeData : BaseNodeData
 {
@@ -19692,7 +19734,7 @@ public class DebugLogNodeData : BaseNodeData
 }
 
 
-//==== File 129 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
+//==== File 129 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
 [Serializable]
 public class DebugWarningNodeData : BaseNodeData
 {
@@ -19700,7 +19742,7 @@ public class DebugWarningNodeData : BaseNodeData
 }
 
 
-//==== File 130 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
+//==== File 130 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
 /// <summary>
 /// ������ ��������� ����
 /// </summary>
@@ -19713,7 +19755,7 @@ public class EndNodeData : BaseNodeData
 }
 
 
-//==== File 131 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
+//==== File 131 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
 /// <summary>
 /// ������ ���������� ���� ��� ������������
 /// </summary>
@@ -19724,7 +19766,7 @@ public class EntryNodeData : BaseNodeData
 }
 
 
-//==== File 132 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
+//==== File 132 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
 [Serializable]
 public class EventNodeData : BaseNodeData
 {
@@ -19732,7 +19774,7 @@ public class EventNodeData : BaseNodeData
 }
 
 
-//==== File 133 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
+//==== File 133 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
 [Serializable]
 public class IntConditionNodeData
 {
@@ -19744,7 +19786,7 @@ public class IntConditionNodeData
 }
 
 
-//==== File 134 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
+//==== File 134 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
 [Serializable]
 public class ModifyIntNodeData : BaseNodeData
 {
@@ -19754,7 +19796,7 @@ public class ModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 135 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
+//==== File 135 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
 /// <summary>
 /// ������ ���� �������� ������ ������ ��� ������������
 /// </summary>
@@ -19771,7 +19813,7 @@ public class OptionNodeData : BaseNodeData
 }
 
 
-//==== File 136 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
+//==== File 136 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
 [Serializable]
 public class OptionNodeImageData : BaseNodeData
 {
@@ -19781,7 +19823,7 @@ public class OptionNodeImageData : BaseNodeData
 }
 
 
-//==== File 137 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
+//==== File 137 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
 [Serializable]
 public class PauseNodeData : BaseNodeData
 {
@@ -19789,7 +19831,7 @@ public class PauseNodeData : BaseNodeData
 }
 
 
-//==== File 138 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs ====
+//==== File 138 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs ====
 [Serializable]
 public class SetBackgroundNodeData : BaseNodeData
 {
@@ -19798,7 +19840,7 @@ public class SetBackgroundNodeData : BaseNodeData
 }
 
 
-//==== File 139 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs ====
+//==== File 139 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -19817,7 +19859,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 140 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechMessageNodeData.cs ====
+//==== File 140 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechMessageNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -19831,7 +19873,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 141 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
+//==== File 141 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
 /// <summary>
 /// ������ ���� ���� NPC ��� ������������
 /// </summary>
@@ -19852,7 +19894,7 @@ public class SpeechNodeData : BaseNodeData
 }
 
 
-//==== File 142 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
+//==== File 142 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
 [Serializable]
 public class SpeechNodeImageData : BaseNodeData
 {
@@ -19865,7 +19907,7 @@ public class SpeechNodeImageData : BaseNodeData
 }
 
 
-//==== File 143 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNovellNodeData.cs ====
+//==== File 143 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNovellNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -19879,7 +19921,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 144 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
+//==== File 144 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
 [System.Serializable]
 public class SpeechRandNodeData : BaseNodeData
 {
@@ -19896,7 +19938,7 @@ public class SpeechVariant
 }
 
 
-//==== File 145 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
+//==== File 145 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
 [Serializable]
 public class StringConditionNodeData : BaseNodeData
 {
@@ -19906,7 +19948,7 @@ public class StringConditionNodeData : BaseNodeData
 }
 
 
-//==== File 146 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs ====
+//==== File 146 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -19921,7 +19963,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 147 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
+//==== File 147 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
 [Serializable]
 public class TimerNodeData : BaseNodeData
 {
@@ -19929,7 +19971,7 @@ public class TimerNodeData : BaseNodeData
 }
 
 
-//==== File 148 of 148: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
+//==== File 148 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
 [Serializable]
 public class WireNodeData : BaseNodeData
 {
@@ -19937,12 +19979,3840 @@ public class WireNodeData : BaseNodeData
 }
 
 
+//==== File 149 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\GameScreen.cs ====
+namespace DialogueSystem.Editor.UI
+{
+    public enum GameScreen
+    {
+        /// <summary>Экран чата (основной игровой экран).</summary>
+        Chat,
+
+        /// <summary>Экран новеллы (альтернативный режим отображения).</summary>
+        Novell,
+
+        /// <summary>Главное меню игры.</summary>
+        PauseMenu,
+
+        /// <summary>Экран настроек (оверлей).</summary>
+        Settings,
+
+        Room,
+    
+        MainMenu
+    }
+}
+
+
+//==== File 150 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MenuController.cs ====
+/// <summary>
+/// Простой контроллер для управления главным меню.
+/// Содержит методы для вызова через UIInteractionManager.
+/// </summary>
+public class MenuController : MonoBehaviour
+{
+    private UIManager _uiManager;
+
+    private void Awake()
+    {
+        // Автоматически находим UIManager на сцене (на том же объекте или через Find)
+        _uiManager = GetComponent<UIManager>();
+        if (_uiManager == null)
+        {
+            _uiManager = FindObjectOfType<UIManager>();
+        }
+
+        if (_uiManager == null)
+        {
+            Debug.LogError("MenuController: UIManager не найден!");
+        }
+    }
+
+    /// <summary>
+    /// Открывает главное меню как оверлей.
+    /// </summary>
+    public void OpenMainMenu()
+    {
+        if (_uiManager != null)
+        {
+            _uiManager.SwitchScreen(GameScreen.MainMenu);
+        }
+    }
+
+    /// <summary>
+    /// Закрывает главное меню (верхний оверлей).
+    /// </summary>
+    /// <summary>
+    /// Закрывает главное меню (верхний оверлей).
+    /// </summary>
+    public void CloseMainMenu()
+    {
+        if (_uiManager != null)
+        {
+            _uiManager.CloseOverlay();
+        }
+    }
+}
+
+
+//==== File 151 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\UIInteractionManager.cs ====
+/// <summary>
+/// Универсальный контроллер для автоматической привязки кнопок к функциям через инспектор.
+/// Позволяет настроить UI логику без написания кода.
+/// </summary>
+public class UIInteractionManager : MonoBehaviour
+{
+    [Header("Ссылки")]
+    [Tooltip("Ссылка на UIManager для отслеживания смены экранов.")]
+    [SerializeField] private UIManager uiManager;
+
+    [Header("Настройки кнопок")]
+    [Tooltip("Список кнопок и действий для них.")]
+    [SerializeField] private List<ButtonBinding> buttonBindings = new List<ButtonBinding>();
+
+    /// <summary>
+    /// Структура для хранения информации о привязке (чтобы потом корректно отписаться).
+    /// </summary>
+    private struct ButtonSubscription
+    {
+        public Button ButtonElement;
+        public Action Callback;
+    }
+
+    /// <summary>
+    /// Список активных подписок. Нужен для отписки при смене экрана.
+    /// </summary>
+    private List<ButtonSubscription> _activeSubscriptions = new List<ButtonSubscription>();
+
+    private void Awake()
+    {
+        if (uiManager == null)
+        {
+            uiManager = GetComponent<UIManager>();
+            if (uiManager == null)
+            {
+                uiManager = FindObjectOfType<UIManager>();
+            }
+        }
+        if (uiManager == null)
+        {
+            Debug.LogError("UIInteractionManager: UIManager не найден!");
+            return;
+        }
+        // Подписываемся на событие смены экрана и открытия оверлея
+        uiManager.OnScreenChanged += HandleScreenChanged;
+        uiManager.OnOverlayOpened += HandleScreenChanged;
+    }
+
+    private void OnDestroy()
+    {
+        if (uiManager != null)
+        {
+            uiManager.OnScreenChanged -= HandleScreenChanged;
+            uiManager.OnOverlayOpened -= HandleScreenChanged;
+        }
+        UnbindAll();
+    }
+
+    /// <summary>
+    /// Основной метод: вызывается UIManager'ом каждый раз, когда меняется экран.
+    /// </summary>
+    private void HandleScreenChanged(GameScreen screenType, VisualElement screenRoot)
+    {
+        UnbindAll();
+        foreach (var binding in buttonBindings)
+        {
+            if (IsTargetScreen(binding, screenType))
+            {
+                // Ищем элемент по имени (это может быть сама кнопка или TemplateContainer)
+                VisualElement namedElement = screenRoot.Q(binding.buttonName);
+                Button foundButton = null;
+                if (namedElement != null)
+                {
+                    // Проверяем, является ли сам найденный элемент кнопкой
+                    foundButton = namedElement as Button;
+                    // Если сам элемент не кнопка (например, контейнер), ищем кнопку внутри него
+                    if (foundButton == null)
+                    {
+                        foundButton = namedElement.Q<Button>();
+                    }
+                }
+                // Если кнопку нашли — привязываем действие
+                if (foundButton != null)
+                {
+                    Action action = () => binding.onClick.Invoke();
+                    foundButton.clicked += action;
+                    _activeSubscriptions.Add(new ButtonSubscription
+                    {
+                        ButtonElement = foundButton,
+                        Callback = action
+                    });
+                }
+                else
+                {
+                    string screenInfo = binding.targetScreens != null && binding.targetScreens.Length > 0
+                        ? string.Join(", ", binding.targetScreens)
+                        : "все экраны (глобальная)";
+
+                    Debug.LogWarning(
+                        $"[UIInteractionManager] Кнопка '{binding.buttonName}' не найдена на экране '{screenType}' " +
+                        $"(целевые экраны: {screenInfo}).\n" +
+                        $"Пожалуйста, проверьте: \n" +
+                        $"1. Имя элемента в UXML файле этого экрана.\n" +
+                        $"2. Настройки в инспекторе UIInteractionManager (удалите лишние экраны из списка Target Screens)."
+                    );
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Проверяет, должен ли этот биндинг работать на указанном экране.
+    /// </summary>
+    private bool IsTargetScreen(ButtonBinding binding, GameScreen currentScreen)
+    {
+        // Если список экранов пуст, считаем, что кнопка глобальная (ищем везде)
+        if (binding.targetScreens == null || binding.targetScreens.Length == 0)
+        {
+            return true;
+        }
+        // Проверяем, есть ли текущий экран в списке разрешенных
+        foreach (GameScreen screen in binding.targetScreens)
+        {
+            if (screen == currentScreen) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Отписывает все активные кнопки и очищает список подписок.
+    /// </summary>
+    private void UnbindAll()
+    {
+        foreach (var subscription in _activeSubscriptions)
+        {
+            // Проверяем на null на случай, если UI был уничтожен отдельно
+            if (subscription.ButtonElement != null && subscription.Callback != null)
+            {
+                subscription.ButtonElement.clicked -= subscription.Callback;
+            }
+        }
+        _activeSubscriptions.Clear();
+    }
+
+    #region Nested Classes (Классы для Инспектора)
+    /// <summary>
+    /// Настройка одной кнопки.
+    /// </summary>
+    [Serializable]
+    public class ButtonBinding
+    {
+        [Tooltip("Имя кнопки в UXML (поле Name в VisualElement).")]
+        public string buttonName;
+
+        [Tooltip("На каких экранах искать эту кнопку. " +
+        "Оставь пустым, чтобы искать на всех экранах.")]
+        public GameScreen[] targetScreens;
+
+        [Tooltip("Действие при нажатии. Перетащи объект (GameController) и выбери функцию.")]
+        public UnityEvent onClick;
+    }
+    #endregion
+}
+
+
+//==== File 152 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\UIManager.cs ====
+/// <summary>
+/// Класс для связки типа экрана (Enum) с его UXML ассетом и поведением.
+/// Позволяет гибко настраивать экраны в инспекторе Unity.
+/// </summary>
+[System.Serializable]
+public class ScreenMapping
+{
+    [Tooltip("Тип экрана из перечисления.")]
+    public GameScreen Type;
+    
+    [Tooltip("UXML ассет этого экрана.")]
+    public VisualTreeAsset Uxml;
+    
+    [Tooltip("Является ли этот экран оверлеем (поверх основного экрана, ставит игру на паузу)?")]
+    public bool IsOverlay = false;
+}
+
+/// <summary>
+/// Система управления пользовательским интерфейсом.
+/// Обеспечивает предзагрузку всех экранов, переключение с анимацией затемнения
+/// для основных экранов и работу оверлеев для всплывающих окон.
+/// Генерирует события для всех изменений состояния UI.
+/// </summary>
+public class UIManager : MonoBehaviour
+{
+    #region Константы
+    /// <summary>Имя элемента черной шторки в UXML.</summary>
+    private const string BLACK_SCREEN_NAME = "BlackScreen";
+    #endregion
+
+    #region Сериализуемые поля (Inspector)
+
+    [FormerlySerializedAs("Main Document")]
+    [Header("UI Documents")]
+    [Tooltip("Основной компонент UIDocument на сцене.")]
+    [SerializeField] private UIDocument _mainDocument;
+
+    [Header("Screen Assets")]
+    [Tooltip("Список всех экранов: укажите UXML, тип экрана и является ли он оверлеем.")]
+    [SerializeField] private List<ScreenMapping> _screenMappings = new List<ScreenMapping>();
+
+    [FormerlySerializedAs("Black Screen Uxml")]
+    [Header("Transition Settings")]
+    [Tooltip("UXML ассет черной шторки для анимации переходов.")]
+    [SerializeField] private VisualTreeAsset _blackScreenUxml;
+    
+    [Tooltip("Цвет шторки для затемнения экрана.")]
+    [SerializeField] private Color _fadeColor = Color.black;
+
+    [FormerlySerializedAs("Starting Screen")]
+    [Header("Settings")]
+    [Tooltip("Экран, отображаемый при старте игры.")]
+    [SerializeField] private GameScreen _startScreen = GameScreen.Chat;
+    
+    [Tooltip("Разрешить игроку пропустить затемнение (Fade) кликом мыши.")]
+    [SerializeField] private bool _allowSkipFade = true;
+
+    #endregion
+
+    #region Приватные поля
+
+    /// <summary>Словарь загруженных экранов: ключ - тип экрана, значение - корневой VisualElement.</summary>
+    private Dictionary<GameScreen, VisualElement> _screens;
+
+    /// <summary>Словарь настроек экранов для быстрого доступа к флагам (например, isOverlay).</summary>
+    private Dictionary<GameScreen, ScreenMapping> _screenConfigs;
+
+    /// <summary>Ссылка на элемент черной шторки для анимации переходов.</summary>
+    private VisualElement _blackScreen;
+
+    /// <summary>Текущий активный экран (из списка основных).</summary>
+    private GameScreen _currentScreen;
+
+    /// <summary>Признак выполнения анимации перехода (для предотвращения повторных переключений).</summary>
+    private bool _isTransitioning;
+
+    /// <summary>Стек открытых оверлеев (для правильного закрытия).</summary>
+    private Stack<GameScreen> _overlayStack = new Stack<GameScreen>();
+
+    /// <summary>Ссылка на слой основных экранов.</summary>
+    private VisualElement _mainLayer;
+
+    /// <summary>Ссылка на слой оверлеев (поверх основных).</summary>
+    private VisualElement _overlayLayer;
+    
+    /// <summary>Флаг: идет ли сейчас загрузка ресурсов?</summary>
+    private bool _isLoadingResources = false;
+
+    #endregion
+
+    #region Свойства
+
+    /// <summary>Текущий активный экран (только для чтения).</summary>
+    public GameScreen CurrentScreen => _currentScreen;
+
+    /// <summary>Проверка, выполняется ли в данный момент анимация перехода.</summary>
+    public bool IsTransitioning => _isTransitioning;
+
+    #endregion
+
+    #region События (Events)
+
+    public event Action<GameScreen, GameScreen> OnScreenSwitchStart;
+    public event Action<GameScreen, VisualElement> OnScreenChanged;
+    public event Action<GameScreen, VisualElement> OnOverlayOpened;
+    public event Action<GameScreen> OnOverlayClosed;
+    public event Action<bool> OnGamePauseChanged;
+    public event Action<GameScreen> OnTransitionBlackout;
+
+    #endregion
+
+    #region Unity Lifecycle
+
+    private void Awake()
+    {
+        InitializeUIManager();
+    }
+
+    #endregion
+
+    #region Публичные методы API
+
+    public void ShowChatUI() => SwitchScreen(GameScreen.Chat);
+    public void ShowNovellUI() => SwitchScreen(GameScreen.Novell);
+    public void ShowMainMenuUI() => SwitchScreen(GameScreen.MainMenu);
+    public void ShowSettingsUI() => SwitchScreen(GameScreen.Settings);
+    public void CloseCurrentOverlay() => CloseOverlay();
+
+    public void SwitchScreen(GameScreen screen)
+    {
+        if (_currentScreen == screen && _overlayStack.Count == 0) return;
+
+        if (_isTransitioning)
+        {
+            Debug.LogWarning($"UIManager: Прерываем переход для переключения на {screen}");
+            StopCoroutine(TransitionCoroutine(_currentScreen));
+            _isTransitioning = false;
+        }
+
+        bool isOverlay = IsScreenOverlay(screen);
+        
+        if (isOverlay)
+        {
+            ShowOverlay(screen);
+        }
+        else
+        {
+            OnScreenSwitchStart?.Invoke(_currentScreen, screen);
+            CloseAllOverlaysImmediate();
+            StartCoroutine(TransitionCoroutine(screen));
+        }
+    }
+
+    public void CloseOverlay()
+    {
+        if (_overlayStack.Count == 0) return;
+
+        GameScreen screenToClose = _overlayStack.Pop();
+        if (_screens.TryGetValue(screenToClose, out VisualElement screenElement))
+        {
+            screenElement.style.display = DisplayStyle.None;
+        }
+
+        if (_overlayStack.Count == 0)
+        {
+            _overlayLayer.pickingMode = PickingMode.Ignore;
+            SetGamePause(false);
+            OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
+        }
+        else
+        {
+            GameScreen revealedScreen = _overlayStack.Peek();
+            if (_screens.TryGetValue(revealedScreen, out VisualElement revealedElement))
+            {
+                OnOverlayOpened?.Invoke(revealedScreen, revealedElement);
+            }
+        }
+
+        Debug.Log($"UIManager: Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
+        OnOverlayClosed?.Invoke(screenToClose);
+    }
+
+    public VisualElement GetScreenElement(GameScreen screen)
+    {
+        if (_screens == null) return null;
+        if (_screens.TryGetValue(screen, out VisualElement element)) return element;
+        
+        Debug.LogWarning($"UIManager: Экран {screen} не найден в словаре.");
+        return null;
+    }
+
+    public VisualElement GetCurrentScreenElement() => GetScreenElement(_currentScreen);
+    
+    public void StartLoading()
+    {
+        _isLoadingResources = true;
+        Debug.Log("UIManager: Началась загрузка. Переход приостановлен.");
+    }
+
+    public void EndLoading()
+    {
+        _isLoadingResources = false;
+        Debug.Log("UIManager: Загрузка завершена. Переход продолжается.");
+    }
+
+    #endregion
+
+    #region Приватные методы
+
+    private void SetGamePause(bool isPaused)
+    {
+        Time.timeScale = isPaused ? 0f : 1f;
+        OnGamePauseChanged?.Invoke(isPaused);
+    }
+
+    private void InitializeUIManager()
+    {
+        if (_mainDocument == null)
+        {
+            Debug.LogError("UIManager: mainDocument не назначен! Назначьте UIDocument в Inspector.");
+            return;
+        }
+
+        _screens = new Dictionary<GameScreen, VisualElement>();
+        _screenConfigs = new Dictionary<GameScreen, ScreenMapping>();
+        
+        VisualElement root = _mainDocument.rootVisualElement;
+        root.Clear();
+
+        _mainLayer = new VisualElement { name = "MainLayer" };
+        _mainLayer.style.flexGrow = 1;
+        root.Add(_mainLayer);
+
+        _overlayLayer = new VisualElement { name = "OverlayLayer" };
+        _overlayLayer.style.position = Position.Absolute;
+        _overlayLayer.style.top = 0;
+        _overlayLayer.style.left = 0;
+        _overlayLayer.style.width = new Length(100, LengthUnit.Percent);
+        _overlayLayer.style.height = new Length(100, LengthUnit.Percent);
+        _overlayLayer.pickingMode = PickingMode.Ignore;
+        root.Add(_overlayLayer);
+
+        LoadBlackScreen(root);
+        LoadAllScreens();
+        HideAllScreens();
+
+        _currentScreen = (GameScreen)(-1);
+        SwitchScreen(_startScreen);
+
+        Debug.Log("UIManager: Система UI успешно инициализирована.");
+    }
+
+    private void LoadBlackScreen(VisualElement container)
+    {
+        if (_blackScreenUxml == null)
+        {
+            Debug.LogError("UIManager: blackScreenUxml не назначен!");
+            return;
+        }
+
+        _blackScreen = _blackScreenUxml.Instantiate();
+        VisualElement blackScreenElement = _blackScreen.Q<VisualElement>(BLACK_SCREEN_NAME);
+        if (blackScreenElement != null) _blackScreen = blackScreenElement;
+
+        _blackScreen.name = BLACK_SCREEN_NAME;
+        _blackScreen.style.position = Position.Absolute;
+        _blackScreen.style.left = 0;
+        _blackScreen.style.top = 0;
+        _blackScreen.style.width = new Length(100, LengthUnit.Percent);
+        _blackScreen.style.height = new Length(100, LengthUnit.Percent);
+        _blackScreen.style.backgroundColor = _fadeColor;
+        _blackScreen.style.opacity = 0f;
+        _blackScreen.style.display = DisplayStyle.Flex;
+
+        container.Add(_blackScreen);
+    }
+    
+    private IEnumerator WaitForSecondsOrClick(float seconds)
+    {
+        float elapsed = 0f;
+        while (elapsed < seconds)
+        {
+            if (_allowSkipFade && Input.GetMouseButtonUp(0))
+            {
+                yield return null;
+                break;
+            }
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+    }
+
+    /// <summary>
+    /// Загружает экраны динамически на основе списка _screenMappings.
+    /// </summary>
+    private void LoadAllScreens()
+    {
+        foreach (var mapping in _screenMappings)
+        {
+            if (mapping.Uxml == null)
+            {
+                Debug.LogWarning($"UIManager: Пропущен экран {mapping.Type}, так как UXML не назначен.");
+                continue;
+            }
+
+            VisualElement screen = mapping.Uxml.Instantiate();
+            screen.name = mapping.Type.ToString();
+            ApplyScreenStyles(screen);
+
+            if (mapping.IsOverlay)
+            {
+                _overlayLayer.Add(screen);
+                screen.style.position = Position.Absolute;
+            }
+            else
+            {
+                _mainLayer.Add(screen);
+            }
+
+            _screens[mapping.Type] = screen;
+            _screenConfigs[mapping.Type] = mapping;
+        }
+
+        Debug.Log($"UIManager: Загружено экранов: {_screens.Count}");
+    }
+
+    /// <summary>
+    /// Проверяет, является ли экран оверлеем, используя конфигурацию.
+    /// </summary>
+    private bool IsScreenOverlay(GameScreen screen)
+    {
+        if (_screenConfigs != null && _screenConfigs.TryGetValue(screen, out ScreenMapping config))
+        {
+            return config.IsOverlay;
+        }
+        return false;
+    }
+
+    private void ApplyScreenStyles(VisualElement screenElement)
+    {
+        if (screenElement == null) return;
+        screenElement.style.flexGrow = 1;
+        screenElement.style.width = new Length(100, LengthUnit.Percent);
+        screenElement.style.height = new Length(100, LengthUnit.Percent);
+    }
+
+    private void HideAllScreens()
+    {
+        foreach (var screen in _screens.Values)
+        {
+            if (screen != null) screen.style.display = DisplayStyle.None;
+        }
+    }
+
+    #endregion
+
+    #region Управление Оверлеями
+
+    private void ShowOverlay(GameScreen screen)
+    {
+        if (!_screens.TryGetValue(screen, out VisualElement screenElement)) return;
+        
+        _overlayLayer.pickingMode = PickingMode.Position;
+        _overlayStack.Push(screen);
+        screenElement.style.display = DisplayStyle.Flex;
+        SetGamePause(true);
+
+        Debug.Log($"UIManager: Открыт оверлей {screen}. Стек: {_overlayStack.Count}");
+        OnOverlayOpened?.Invoke(screen, screenElement);
+    }
+
+    private void CloseAllOverlaysImmediate()
+    {
+        while (_overlayStack.Count > 0)
+        {
+            GameScreen screen = _overlayStack.Pop();
+            if (_screens.TryGetValue(screen, out VisualElement element))
+            {
+                element.style.display = DisplayStyle.None;
+                OnOverlayClosed?.Invoke(screen);
+            }
+        }
+        _overlayLayer.pickingMode = PickingMode.Ignore;
+        SetGamePause(false);
+    }
+
+    #endregion
+
+    #region Корутина перехода
+
+    private IEnumerator TransitionCoroutine(GameScreen nextScreen)
+    {
+        _isTransitioning = true;
+
+        yield return StartCoroutine(AnimateOpacity(1.0f, 1.0f));
+        OnTransitionBlackout?.Invoke(nextScreen);
+
+        while (_isLoadingResources) yield return null;
+
+        if (_screens.ContainsKey(_currentScreen)) _screens[_currentScreen].style.display = DisplayStyle.None;
+        if (_screens.ContainsKey(nextScreen)) _screens[nextScreen].style.display = DisplayStyle.Flex;
+        
+        _currentScreen = nextScreen;
+
+        yield return StartCoroutine(AnimateOpacity(0.0f, 1.0f));
+
+        _blackScreen.style.display = DisplayStyle.None;
+        _isTransitioning = false;
+
+        OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
+    }
+    
+    private IEnumerator AnimateOpacity(float targetOpacity, float duration)
+    {
+        float startOpacity = _blackScreen.style.opacity.value;
+        float timer = 0f;
+
+        if (_blackScreen.style.display == DisplayStyle.None) _blackScreen.style.display = DisplayStyle.Flex;
+
+        while (timer < duration)
+        {
+            if (_allowSkipFade && Input.GetMouseButtonUp(0))
+            {
+                _blackScreen.style.opacity = targetOpacity;
+                yield return null;
+                yield break;
+            }
+
+            timer += Time.unscaledDeltaTime;
+            _blackScreen.style.opacity = Mathf.Lerp(startOpacity, targetOpacity, timer / duration);
+            yield return null;
+        }
+
+        _blackScreen.style.opacity = targetOpacity;
+    }
+
+    #endregion
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (_mainDocument == null) _mainDocument = GetComponent<UIDocument>();
+    }
+#endif
+}
+
+
+//==== File 153 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\ChatScrollDrag.cs ====
+[RequireComponent(typeof(UIDocument))]
+public class ChatScrollDrag : MonoBehaviour
+{
+    private const string ScrollViewName = "ChatMessagesSrollView";
+    private const string MessageBoxName = "MessageBox";
+    private const string ImageElementClass = "message-image";
+
+    [Header("Скорость скролла")]
+    [Tooltip("Множитель скорости прокрутки при drag")]
+    [SerializeField] private float scrollSpeed = 3f;
+
+    [Header("Инерция (после отпускания)")]
+    [Tooltip("Начальная скорость инерции при отпускании")]
+    [SerializeField] private float inertiaStrength = 100f;
+
+    [Tooltip("Замедление инерции")]
+    [SerializeField] private float inertiaDrag = 5f;
+
+    [Header("Эластичность")]
+    [Tooltip("Сила отскока при выходе за границы")]
+    [SerializeField] private float elasticityStrength = 800f;
+
+    [Tooltip("Замедление отскока")]
+    [SerializeField] private float elasticityDrag = 20f;
+
+    [Header("Поведение кликов")]
+    [Tooltip("Максимальное время в секундах для определения короткого клика")]
+    [SerializeField] private float shortClickTimeThreshold = 0.25f;
+
+    [Tooltip("Максимальное смещение в пикселях для определения клика")]
+    [SerializeField] private float clickMovementThreshold = 10f;
+
+    private ScrollView _scrollView;
+    private VisualElement _viewport;
+    private VisualElement _contentContainer;
+    private VisualElement _verticalScroller;
+    private VisualElement _messageBox;
+
+    private bool _isDragging;
+    private bool _isPointerDown;
+    private Vector2 _lastMousePosition;
+    private float _lastDragVelocity;
+    private Vector2 _dragStartPosition;
+    private float _dragStartTime;
+    private bool _isClickOnImage;
+    private VisualElement _clickedImageElement;
+
+    private enum ScrollState { Idle, Dragging, Inertia, Elasticity }
+    private ScrollState _currentState = ScrollState.Idle;
+
+    private float _inertiaVelocity;
+    private float _elasticVelocity;
+    private float _elasticTarget;
+
+    private float MaxScrollY { get; set; }
+
+    public delegate void OnNewMessageRequested();
+    public event OnNewMessageRequested NewMessageRequested;
+
+    public delegate void OnImageZoomRequested(VisualElement imageElement);
+    public event OnImageZoomRequested ImageZoomRequested;
+
+    private void Start()
+    {
+        var uidocument = GetComponent<UIDocument>();
+        var root = uidocument.rootVisualElement;
+
+        _scrollView = root.Q<ScrollView>(ScrollViewName);
+
+        if (_scrollView == null)
+        {
+            Debug.LogWarning($"[ChatScrollDrag] Не найден ScrollView '{ScrollViewName}'");
+            return;
+        }
+
+        _viewport = _scrollView.Q(className: "unity-scroll-view__content-viewport");
+        _contentContainer = _scrollView.contentContainer;
+        _verticalScroller = _scrollView.Q(className: "unity-scroller");
+        _verticalScroller.pickingMode = PickingMode.Position;
+
+        _messageBox = root.Q(MessageBoxName);
+
+        _scrollView.scrollDecelerationRate = 0f;
+        _scrollView.elasticAnimationIntervalMs = 0;
+
+        _viewport.RegisterCallback<MouseDownEvent>(OnMouseDown);
+        _viewport.RegisterCallback<MouseMoveEvent>(OnMouseMove);
+        _viewport.RegisterCallback<MouseUpEvent>(OnMouseUp);
+        _viewport.RegisterCallback<PointerDownEvent>(OnPointerDown);
+        _viewport.RegisterCallback<PointerUpEvent>(OnPointerUp);
+
+        RecalculateMaxScroll();
+
+        Debug.Log($"[ChatScrollDrag] Drag-прокрутка активирована для {ScrollViewName}");
+        Debug.Log($"[ChatScrollDrag] Threshold settings - Time: {shortClickTimeThreshold}s, Movement: {clickMovementThreshold}px");
+    }
+
+    private bool IsImageElement(VisualElement element)
+    {
+        if (element == null) return false;
+
+        var current = element;
+        while (current != null)
+        {
+            if (current.ClassListContains(ImageElementClass))
+                return true;
+            if (current == _messageBox)
+                return false;
+            current = current.parent;
+        }
+
+        return false;
+    }
+
+    private bool IsScrollerElement(VisualElement element)
+    {
+        if (element == null) return false;
+
+        var current = element;
+        while (current != null)
+        {
+            if (current == _verticalScroller)
+                return true;
+            current = current.parent;
+        }
+
+        return element.ClassListContains("unity-scroller") ||
+               element.ClassListContains("unity-scroller__track") ||
+               element.ClassListContains("unity-scroller__thumb");
+    }
+
+    private void OnPointerDown(PointerDownEvent evt)
+    {
+        _isPointerDown = true;
+
+        if (evt.button != 0) return;
+
+        var targetElement = evt.target as VisualElement;
+        bool isImage = IsImageElement(targetElement);
+
+        if (isImage)
+        {
+            _isClickOnImage = true;
+            _clickedImageElement = targetElement;
+            _dragStartPosition = evt.localPosition;
+            _dragStartTime = Time.time;
+        }
+        else
+        {
+            _isClickOnImage = false;
+            _clickedImageElement = null;
+        }
+    }
+
+    private void OnMouseDown(MouseDownEvent evt)
+    {
+        if (evt.button != 0) return;
+
+        if (IsScrollerElement(evt.target as VisualElement))
+        {
+            return;
+        }
+
+        if (_isClickOnImage)
+        {
+            return;
+        }
+
+        _currentState = ScrollState.Idle;
+        _inertiaVelocity = 0;
+        _elasticVelocity = 0;
+
+        _isDragging = false;
+        _lastMousePosition = evt.mousePosition;
+        _dragStartPosition = evt.mousePosition;
+        _dragStartTime = Time.time;
+        _lastDragVelocity = 0;
+    }
+
+    private void OnPointerUp(PointerUpEvent evt)
+    {
+        _isPointerDown = false;
+
+        if (_isClickOnImage && _clickedImageElement != null)
+        {
+            float pressDuration = Time.time - _dragStartTime;
+            float movementDistance = Vector2.Distance(_dragStartPosition, evt.localPosition);
+
+            bool isShortClick = pressDuration < shortClickTimeThreshold &&
+                                movementDistance < clickMovementThreshold;
+
+            if (isShortClick)
+            {
+                ImageZoomRequested?.Invoke(_clickedImageElement);
+            }
+
+            _isClickOnImage = false;
+            _clickedImageElement = null;
+        }
+    }
+
+    private void OnMouseMove(MouseMoveEvent evt)
+    {
+        if (!_isPointerDown)
+        {
+            return;
+        }
+
+        if (_isDragging && _viewport.HasMouseCapture())
+        {
+            float deltaY = evt.mousePosition.y - _lastMousePosition.y;
+            _lastMousePosition = evt.mousePosition;
+
+            if (Mathf.Abs(deltaY) < 0.1f) return;
+
+            _lastDragVelocity = deltaY * scrollSpeed;
+            float newScrollY = _scrollView.scrollOffset.y + _lastDragVelocity;
+            _scrollView.scrollOffset = new Vector2(_scrollView.scrollOffset.x, newScrollY);
+
+            evt.StopPropagation();
+            return;
+        }
+
+        float pressDuration = Time.time - _dragStartTime;
+        float totalMovement = Vector2.Distance(_dragStartPosition, evt.mousePosition);
+
+        if (pressDuration >= 1.0f && totalMovement >= clickMovementThreshold)
+        {
+            _isDragging = true;
+            _lastMousePosition = evt.mousePosition;
+            _lastDragVelocity = 0;
+
+            _scrollView.touchScrollBehavior = ScrollView.TouchScrollBehavior.Elastic;
+            _viewport.CaptureMouse();
+            evt.StopPropagation();
+        }
+    }
+
+    private void OnMouseUp(MouseUpEvent evt)
+    {
+        _isPointerDown = false;
+
+        if (evt.button != 0) return;
+
+        if (_isDragging)
+        {
+            _scrollView.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
+            _isDragging = false;
+            _viewport.ReleaseMouse();
+            evt.StopPropagation();
+
+            _currentState = ScrollState.Inertia;
+            float currentScrollY = _scrollView.scrollOffset.y;
+
+            if (currentScrollY < 0 || currentScrollY > MaxScrollY)
+            {
+                ApplyElasticity(currentScrollY);
+            }
+            else if (Mathf.Abs(_lastDragVelocity) > 1f)
+            {
+                _inertiaVelocity = _lastDragVelocity;
+            }
+            else
+            {
+                _currentState = ScrollState.Idle;
+            }
+        }
+        else
+        {
+            NewMessageRequested?.Invoke();
+        }
+    }
+
+    private void RecalculateMaxScroll()
+    {
+        if (_viewport == null || _contentContainer == null) return;
+
+        float contentHeight = _contentContainer.resolvedStyle.height;
+        float viewportHeight = _viewport.resolvedStyle.height;
+
+        MaxScrollY = Mathf.Max(0, contentHeight - viewportHeight);
+    }
+
+    private void ApplyElasticity(float currentScrollY)
+    {
+        _currentState = ScrollState.Elasticity;
+
+        if (currentScrollY < 0)
+        {
+            _elasticVelocity = elasticityStrength;
+            _elasticTarget = 0;
+        }
+        else
+        {
+            _elasticVelocity = -elasticityStrength;
+            _elasticTarget = MaxScrollY;
+        }
+    }
+
+    private void AnimateInertia()
+    {
+        float currentScrollY = _scrollView.scrollOffset.y;
+        float newScrollY = currentScrollY + (_inertiaVelocity * Time.deltaTime);
+
+        if (newScrollY < 0 || newScrollY > MaxScrollY)
+        {
+            ApplyElasticity(newScrollY);
+            return;
+        }
+
+        _inertiaVelocity -= Mathf.Sign(_inertiaVelocity) * inertiaDrag * Time.deltaTime;
+
+        if (Mathf.Abs(_inertiaVelocity) < 0.5f)
+        {
+            _currentState = ScrollState.Idle;
+            newScrollY = currentScrollY;
+        }
+
+        _scrollView.scrollOffset = new Vector2(_scrollView.scrollOffset.x, newScrollY);
+    }
+
+    private void AnimateElasticity()
+    {
+        float currentScrollY = _scrollView.scrollOffset.y;
+        float newScrollY = currentScrollY + (_elasticVelocity * Time.deltaTime);
+
+        bool reachedTarget = false;
+
+        if (_elasticTarget == 0 && newScrollY >= 0)
+        {
+            newScrollY = 0;
+            reachedTarget = true;
+        }
+        else if (_elasticTarget == MaxScrollY && newScrollY <= MaxScrollY)
+        {
+            newScrollY = MaxScrollY;
+            reachedTarget = true;
+        }
+
+        if (!reachedTarget)
+        {
+            _elasticVelocity -= Mathf.Sign(_elasticVelocity) * elasticityDrag * Time.deltaTime;
+
+            if (Mathf.Abs(_elasticVelocity) < 0.5f)
+            {
+                newScrollY = _elasticTarget;
+                reachedTarget = true;
+            }
+        }
+
+        _scrollView.scrollOffset = new Vector2(_scrollView.scrollOffset.x, newScrollY);
+
+        if (reachedTarget)
+        {
+            _currentState = ScrollState.Idle;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (_contentContainer != null)
+        {
+            RecalculateMaxScroll();
+        }
+
+        switch (_currentState)
+        {
+            case ScrollState.Inertia:
+                AnimateInertia();
+                break;
+            case ScrollState.Elasticity:
+                AnimateElasticity();
+                break;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (_viewport != null)
+        {
+            _viewport.UnregisterCallback<MouseDownEvent>(OnMouseDown);
+            _viewport.UnregisterCallback<MouseMoveEvent>(OnMouseMove);
+            _viewport.UnregisterCallback<MouseUpEvent>(OnMouseUp);
+            _viewport.UnregisterCallback<PointerDownEvent>(OnPointerDown);
+            _viewport.UnregisterCallback<PointerUpEvent>(OnPointerUp);
+        }
+    }
+}
+
+
+//==== File 154 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\ChatUIController.cs ====
+// Assets/UI/MobilePhoneMessager/ChatUIController.cs
+namespace UI.MobilePhoneMessager
+{
+    /// <summary>
+    /// Публичный контроллер чат-интерфейса с поддержкой событий и синглтон-архитектуры.
+    /// Предоставляет API для управления сообщениями, опциями и диалоговыми сценариями.
+    /// Интегрирован с системой унифицированного ввода (DialogueInputUtility).
+    /// </summary>
+    public class ChatUIController : MonoBehaviour
+    {
+        public static ChatUIController Instance { get; private set; }
+
+        [Header("Links")]
+        [Tooltip("Ссылка на UIManager для отслеживания смены экранов.")]
+        [SerializeField] private UIManager _uiManager;
+
+        [Header("Задержки")]
+        [Tooltip("Задержка между сообщениями в секундах.")]
+        [SerializeField] private float _defaultDelayBetweenMessages = 1.0f;
+        [Tooltip("Использовать динамическую задержку (зависит от длины текста).")]
+        [SerializeField] private bool _useDynamicTypingDelay = true;
+        [Tooltip("Скорость набора текста: секунд на символ (для динамической задержки).")]
+        [SerializeField] private float _typingSpeedFactor = 0.05f;
+        [Tooltip("Фиксированная задержка набора (если динамическая отключена).")]
+        [SerializeField] private float _fixedTypingDelay = 1.5f;
+        [Tooltip("Задержка перед появлением сообщения пользователя.")]
+        [SerializeField] private float _userMessageDelay = 0.3f;
+
+        [Space(20)]
+        [Header("Настройки чата")]
+        [SerializeField] private int _maxMessages = 50;
+
+        [Header("Default Message Settings")]
+        [SerializeField] private string _defaultIncomeSenderName = "Отправитель";
+        [SerializeField] private string _defaultUserSenderName = "Пользователь";
+        [SerializeField] private Sprite _defaultAvatar;
+        [SerializeField] private Sprite testImage;
+        [Tooltip("Включить демку")]
+        [SerializeField] private bool _demoOn = true;
+
+        [Header("Input Settings")]
+        [Tooltip("Задержка между срабатываниями скролла для продвижения диалога (мс)")]
+        [SerializeField] private float _scrollDebounceMs = 250f;
+
+        #region События
+        public event Action<Sprite, string> OnIncomeImageSent;
+        public event Action<string, string> OnIncomeMessageSent;
+        public event Action<string> OnUserMessageSent;
+        public event Action OnOptionsShown;
+        public event Action<int, string> OnOptionSelected;
+        public event Action OnMessagesCleared;
+        public event Action OnDemoStarted;
+        public event Action OnDemoFinished;
+
+        // === НОВОЕ: Событие для DialogueManager (продвижение диалога) ===
+        public event Action OnUserAdvanceInput;
+        #endregion
+
+        #region Публичные свойства
+        public float DefaultDelayBetweenMessages
+        {
+            get => _defaultDelayBetweenMessages;
+            set => _defaultDelayBetweenMessages = value;
+        }
+        public bool UseDynamicTypingDelay
+        {
+            get => _useDynamicTypingDelay;
+            set => _useDynamicTypingDelay = value;
+        }
+        public float TypingSpeedFactor
+        {
+            get => _typingSpeedFactor;
+            set => _typingSpeedFactor = value;
+        }
+        public float FixedTypingDelay
+        {
+            get => _fixedTypingDelay;
+            set => _fixedTypingDelay = value;
+        }
+        #endregion
+
+        #region Приватные поля
+        private VisualElement _messageHandler;
+        private VisualElement _optionContainer;
+        private VisualElement _contentContainer;
+        private VisualElement _rootVisualElement;
+        private int _messageCount = 0;
+        private bool _inputReceived = false;
+        private Coroutine _demoCoroutine;
+        private bool _isDemoStarted = false;
+
+        // === НОВОЕ: Поле для отслеживания состояния ввода ===
+        private bool _isAdvanceInputEnabled = false;
+        #endregion
+
+        #region Инициализация
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else if (Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged -= HandleScreenChanged;
+            }
+
+            if (_rootVisualElement != null)
+                _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
+        }
+
+        private void Start()
+        {
+            if (_uiManager == null)
+            {
+                _uiManager = FindObjectOfType<UIManager>();
+            }
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged += HandleScreenChanged;
+            }
+            else
+            {
+                Debug.LogWarning("ChatUIController: UIManager не найден! Запуск в fallback режиме.");
+                InitializeUI();
+            }
+
+            DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
+        }
+
+        private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
+        {
+            if (screen == GameScreen.Chat)
+            {
+                InitializeUI(screenRoot);
+                if (_demoOn && !_isDemoStarted)
+                {
+                    StartDemo();
+                    _isDemoStarted = true;
+                }
+            }
+        }
+
+        private void Update()
+        {
+            if (gameObject.activeInHierarchy && _rootVisualElement != null && _isAdvanceInputEnabled)
+            {
+                CheckDialogueAdvanceInput();
+            }
+        }
+
+        private void CheckDialogueAdvanceInput()
+        {
+            // 1. Проверка через утилиту (Клавиатура, Геймпад, Скролл, Тач)
+            if (DialogueInputUtility.CheckAdvanceInput())
+            {
+                OnUserAdvanceInput?.Invoke();
+                return;
+            }
+        }
+
+        public void SetAdvanceInputEnabled(bool enabled)
+        {
+            _isAdvanceInputEnabled = enabled;
+            DialogueInputUtility.SetInputEnabled(enabled);
+        }
+        #endregion
+
+        #region Публичное API: Сообщения
+        public void SendIncomeMessageImage(
+            Sprite image,
+            string senderName = null,
+            Sprite avatar = null,
+            int? delayMs = null)
+        {
+            StartCoroutine(SendIncomeMessageImageRoutine(image, senderName, avatar, delayMs));
+        }
+
+        public void SendIncomeMessage(
+            string text,
+            string senderName = null,
+            Sprite avatar = null,
+            int? delayMs = null)
+        {
+            StartCoroutine(SendIncomeMessageRoutine(text, senderName, avatar, delayMs));
+        }
+
+        public void SendUserMessage(string text, int? delayMs = null)
+        {
+            StartCoroutine(SendUserMessageRoutine(text, delayMs));
+        }
+
+        public void SendIncomeMessageWithDelay(string text, float delaySeconds)
+        {
+            StartCoroutine(SendIncomeMessageRoutine(text, null, null, (int)(delaySeconds * 1000)));
+        }
+
+        private void EnforceMessageLimit()
+        {
+            if (_maxMessages <= 0 || _messageHandler == null) return;
+            while (_messageCount > _maxMessages && _messageHandler.childCount > 0)
+            {
+                _messageHandler.RemoveAt(0);
+                _messageCount--;
+            }
+        }
+        #endregion
+
+        #region Публичное API: Опции
+        public void ShowOptions(params string[] options)
+        {
+            StartCoroutine(ShowOptionsRoutine(options));
+        }
+
+        public WaitForChatInput WaitForInput(params string[] options)
+        {
+            ShowOptions(options);
+            return new WaitForChatInput(this);
+        }
+
+        public void HideOptionsPanel()
+        {
+            _contentContainer?.RemoveFromClassList("UserMessageSelect");
+        }
+        #endregion
+
+        #region Публичное API: Управление
+        public void InitializeUI(VisualElement screenRoot = null)
+        {
+            VisualElement root;
+
+            // Если screenRoot передан от UIManager — используем его
+            if (screenRoot != null)
+            {
+                root = screenRoot;
+            }
+            else
+            {
+                // Fallback: берём от локального UIDocument (для обратной совместимости)
+                var uidocument = GetComponent<UIDocument>();
+                if (uidocument == null) return;
+                root = uidocument.rootVisualElement;
+            }
+
+            _rootVisualElement = root;
+            _messageHandler = root.Q<VisualElement>("MessageHandler");
+            _optionContainer = root.Q<VisualElement>("OptionContainer");
+            _contentContainer = root.Q<VisualElement>("ContentContainer");
+
+            if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
+            {
+                Debug.LogWarning("[ChatUIController] Не все UI элементы найдены при инициализации.");
+            }
+
+            // Регистрация клика по фону как триггер продвижения
+            if (_rootVisualElement != null)
+            {
+                _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
+                _rootVisualElement.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
+            }
+        }
+
+        public void ClearAllMessages()
+        {
+            _messageHandler?.Clear();
+            _messageCount = 0;
+            OnMessagesCleared?.Invoke();
+        }
+
+        public Sprite LoadAvatar(string characterName, string avatarId)
+        {
+            var path = $"Characters/{characterName}/Avatars/{avatarId}";
+            return Resources.Load<Sprite>(path);
+        }
+        #endregion
+
+        #region Публичное API: Демо
+        public void StartDemo()
+        {
+            if (_demoCoroutine != null)
+            {
+                StopCoroutine(_demoCoroutine);
+            }
+            _demoCoroutine = StartCoroutine(DemoRoutine());
+        }
+
+        public void StopDemo()
+        {
+            if (_demoCoroutine != null)
+            {
+                StopCoroutine(_demoCoroutine);
+                _demoCoroutine = null;
+                OnDemoFinished?.Invoke();
+            }
+        }
+        #endregion
+
+        #region Корутины реализации
+        private IEnumerator SendIncomeMessageRoutine(
+            string text,
+            string senderName,
+            Sprite avatar,
+            int? delayMs)
+        {
+            float delay = CalculateDelay(delayMs, text);
+            if (delay > 0)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+            var payload = new MessagePayload(text, senderName, avatar)
+            {
+                Text = text,
+                SenderName = senderName ?? _defaultIncomeSenderName,
+                Avatar = avatar ?? _defaultAvatar
+            };
+            CreateIncomeMessage(payload);
+            OnIncomeMessageSent?.Invoke(text, payload.SenderName);
+        }
+
+        private IEnumerator SendIncomeMessageImageRoutine(
+            Sprite image,
+            string senderName,
+            Sprite avatar,
+            int? delayMs)
+        {
+            float delay = delayMs.HasValue
+                ? delayMs.Value / 1000f
+                : _defaultDelayBetweenMessages;
+            if (delay > 0)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+            var payload = new ImageMessagePayload(senderName, avatar, image)
+            {
+                SenderName = senderName ?? _defaultIncomeSenderName,
+                Avatar = avatar ?? _defaultAvatar,
+                Image = image
+            };
+            CreateIncomeMessageImage(payload);
+            OnIncomeImageSent?.Invoke(image, payload.SenderName);
+        }
+
+        private IEnumerator SendUserMessageRoutine(string text, int? delayMs)
+        {
+            float delay = delayMs.HasValue
+                ? delayMs.Value / 1000f
+                : _userMessageDelay;
+            if (delay > 0)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+            var payload = new MessagePayload(text)
+            {
+                Text = text,
+                SenderName = _defaultUserSenderName,
+                Avatar = _defaultAvatar
+            };
+            CreateUserMessage(payload);
+            OnUserMessageSent?.Invoke(text);
+        }
+
+        private IEnumerator ShowOptionsRoutine(string[] options)
+        {
+            for (int i = 0; i < options.Length; i++)
+            {
+                int index = i;
+                CreateOptionButton(options[i], () =>
+                {
+                    HideOptionsPanel();
+                    OnOptionSelected?.Invoke(index, options[index]);
+                });
+            }
+            ShowOptionsPanel();
+            OnOptionsShown?.Invoke();
+            yield break;
+        }
+
+        private IEnumerator DemoRoutine()
+        {
+            OnDemoStarted?.Invoke();
+            ClearAllMessages();
+            var avatarAlise = LoadAvatar("Alise", "01");
+            yield return SendIncomeMessageImageRoutine(testImage, "Алиса", avatarAlise, 1000);
+            yield return SendIncomeMessageRoutine("Привет! Я собака - ты собака. 🐷", "Алиса", avatarAlise, 1000);
+            yield return SendUserMessageRoutine("Ну дарова", 1000);
+            yield return new WaitForSeconds(1.0f);
+            int selectedIndex = -1;
+            Action<int, string> handler = (index, text) =>
+            {
+                selectedIndex = index;
+            };
+            OnOptionSelected += handler;
+            ClearAllOptions();
+            ShowOptions("Что как?", "Как настроение?");
+            yield return new WaitForChatInput(this);
+            if (selectedIndex == 0)
+            {
+                HideOptionsPanel();
+                yield return SendUserMessageRoutine("Что как?", 1000);
+                yield return HideOptionsPanelWithDelay(1000);
+            }
+            else
+            {
+                yield return HideOptionsPanelWithDelay(1000);
+                yield return SendUserMessageRoutine("Как настроение?", 2100);
+            }
+            OnOptionSelected -= handler;
+            yield return SendIncomeMessageRoutine("У меня всё хорошо", "Алиса", avatarAlise, 1000);
+            yield return SendIncomeMessageRoutine("О, и у меня тоже!", "Кошатина", null, 1000);
+            OnDemoFinished?.Invoke();
+        }
+
+        private IEnumerator HideOptionsPanelWithDelay(int milliseconds)
+        {
+            yield return new WaitForSeconds(milliseconds / 1000f);
+            _contentContainer?.RemoveFromClassList("UserMessageSelect");
+        }
+        #endregion
+
+        #region Вспомогательные методы
+        private float CalculateDelay(int? manualDelayMs, string text)
+        {
+            if (manualDelayMs.HasValue)
+            {
+                return manualDelayMs.Value / 1000f;
+            }
+            if (_useDynamicTypingDelay)
+            {
+                return Mathf.Max(_defaultDelayBetweenMessages, text.Length * _typingSpeedFactor);
+            }
+            return _fixedTypingDelay;
+        }
+
+        private OptionButton CreateOptionButton(string buttonText, System.Action onClick)
+        {
+            var button = new OptionButton
+            {
+                ButtonText = buttonText
+            };
+            button.OnClick += onClick;
+            _optionContainer.Add(button);
+            return button;
+        }
+
+        // === ИСПРАВЛЕНО: Добавлена проверка на null перед использованием _messageHandler ===
+        private IncomeMessage CreateIncomeMessage(MessagePayload payload)
+        {
+            // === ИСПРАВЛЕНИЕ ОШИБКИ 1 ===
+            if (_messageHandler == null)
+            {
+                Debug.LogWarning("[ChatUIController] _messageHandler is null. Trying to re-initialize UI.");
+                InitializeUI();
+
+                if (_messageHandler == null)
+                {
+                    Debug.LogError("[ChatUIController] Failed to create message: _messageHandler is still null. Make sure Chat screen is loaded.");
+                    return null;
+                }
+            }
+
+            var message = new IncomeMessage();
+            ApplyPayloadToMessage(message, payload, _defaultIncomeSenderName);
+            _messageHandler.Add(message);
+            _messageCount++;
+            EnforceMessageLimit();
+            return message;
+        }
+
+        private IncomeMessageImage CreateIncomeMessageImage(ImageMessagePayload payload)
+        {
+            // === ИСПРАВЛЕНИЕ ОШИБКИ 1: Аналогичная проверка ===
+            if (_messageHandler == null)
+            {
+                Debug.LogWarning("[ChatUIController] _messageHandler is null in CreateIncomeMessageImage. Trying to re-initialize UI.");
+                InitializeUI();
+
+                if (_messageHandler == null)
+                {
+                    Debug.LogError("[ChatUIController] Failed to create image message: _messageHandler is still null.");
+                    return null;
+                }
+            }
+
+            var message = new IncomeMessageImage();
+            ApplyPayloadToMessage(message, payload, _defaultIncomeSenderName);
+            ApplyImageToMessage(message, payload);
+            _messageHandler.Add(message);
+            _messageCount++;
+            EnforceMessageLimit();
+            return message;
+        }
+
+        private UserMessage CreateUserMessage(MessagePayload payload)
+        {
+            if (_messageHandler == null)
+            {
+                Debug.LogWarning("[ChatUIController] _messageHandler is null in CreateUserMessage. Trying to re-initialize UI.");
+                InitializeUI();
+
+                if (_messageHandler == null)
+                {
+                    Debug.LogError("[ChatUIController] Failed to create user message: _messageHandler is still null.");
+                    return null;
+                }
+            }
+
+            var message = new UserMessage();
+            ApplyPayloadToMessage(message, payload, _defaultUserSenderName);
+            _messageHandler.Add(message);
+            _messageCount++;
+            EnforceMessageLimit();
+            return message;
+        }
+
+        private void ApplyPayloadToMessage(MessageCustomElement message, MessagePayload payload, string defaultName)
+        {
+            message.MessageText = payload.Text ?? string.Empty;
+            message.Name = !string.IsNullOrEmpty(payload.SenderName) ? payload.SenderName : defaultName;
+            message.AvatarSprite = payload.Avatar;
+        }
+
+        private void ApplyImageToMessage(IncomeMessageImage message, ImageMessagePayload payload)
+        {
+            message.Image = payload.Image;
+        }
+
+        private void ShowOptionsPanel()
+        {
+            _contentContainer?.AddToClassList("UserMessageSelect");
+        }
+
+        public void ClearAllOptions()
+        {
+            _optionContainer?.Clear();
+        }
+        #endregion
+
+        #region Вспомогательные классы
+        public class WaitForChatInput : CustomYieldInstruction
+        {
+            private readonly ChatUIController _controller;
+            private bool _inputReceived;
+            private Action<int, string> _handler;
+            public WaitForChatInput(ChatUIController controller)
+            {
+                _controller = controller;
+                _inputReceived = false;
+                _handler = (index, text) =>
+                {
+                    _inputReceived = true;
+                    _controller.OnOptionSelected -= _handler;
+                };
+                _controller.OnOptionSelected += _handler;
+            }
+            public override bool keepWaiting => !_inputReceived;
+        }
+
+        [Serializable]
+        public class ChatMessageConfig
+        {
+            public string Text;
+            public string SenderName;
+            public Sprite Avatar;
+            public int? DelayMs;
+        }
+        #endregion
+
+        // === НОВОЕ: Обработчик клика по UI ===
+        private void OnRootPointerUp(PointerUpEvent evt)
+        {
+            // Если клик был по самому корню или фону (не по кнопкам/тексту)
+            if (evt.target is Button || evt.target is TextField || evt.target is Slider)
+                return;
+
+            // Проверяем, включено ли прослушивание
+            if (_isAdvanceInputEnabled)
+            {
+                OnUserAdvanceInput?.Invoke();
+            }
+        }
+    }
+}
+
+
+//==== File 155 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\MessagePayload.cs ====
+namespace UI.MobilePhoneMessager
+{
+    /// <summary>
+    /// Конфигурационный объект для передачи данных сообщения.
+    /// Обеспечивает расширяемость и унификацию API для всех типов сообщений.
+    /// </summary>
+    [System.Serializable]
+    public class MessagePayload
+    {
+        /// <summary>
+        /// Текст сообщения.
+        /// </summary>
+        public string Text;
+
+        /// <summary>
+        /// Имя отправителя. Если null — используется значение по умолчанию.
+        /// </summary>
+        public string SenderName;
+
+        /// <summary>
+        /// Спрайт аватарки. Если null — аватарка скрыта или используется значение по умолчанию.
+        /// </summary>
+        public Sprite Avatar;
+
+        /// <summary>
+        /// Конструктор для быстрого создания пэйлоада.
+        /// </summary>
+        /// <param name="text">Текст сообщения.</param>
+        /// <param name="senderName">Имя отправителя (опционально).</param>
+        /// <param name="avatar">Аватарка отправителя (опционально).</param>
+        public MessagePayload(string text, string senderName = null, Sprite avatar = null)
+        {
+            Text = text;
+            SenderName = senderName;
+            Avatar = avatar;
+        }
+
+    }
+    
+    /// <summary>
+    /// Пэйлоад для сообщения с изображением.
+    /// </summary>
+    [System.Serializable]
+    public class ImageMessagePayload : MessagePayload
+    {
+        /// <summary>
+        /// Изображение для отображения в сообщении.
+        /// </summary>
+        public Sprite Image;
+        
+        /// <summary>
+        /// Конструктор для создания пэйлоада с изображением.
+        /// </summary>
+        /// <param name="senderName">Имя отправителя.</param>
+        /// <param name="avatar">Аватарка отправителя.</param>
+        /// <param name="image">Изображение для сообщения.</param>
+        public ImageMessagePayload(string senderName = null, Sprite avatar = null, Sprite image = null) 
+            : base(null, senderName, avatar)
+        {
+            Image = image;
+        }
+    }
+}
+
+
+//==== File 156 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\NovellScreen\NovellUiController.cs ====
+namespace UI.NovellScreen
+{
+    /// <summary>
+    /// Контроллер интерфейса классической новеллы.
+    /// Работает в связке с UIManager. Инициализируется при открытии экрана Novell.
+    /// Поддерживает систему отображения до 4 персонажей на сцене, печать текста и выбор опций.
+    /// </summary>
+    public class NovellUiController : MonoBehaviour
+    {
+        public static NovellUiController Instance { get; private set; }
+
+        #region Inspector Settings
+
+        [Header("Links")]
+        [Tooltip("Ссылка на UIManager для отслеживания смены экранов.")]
+        [SerializeField] private UIManager _uiManager;
+
+        [Header("Настройки текста")]
+        [Tooltip("Скорость печати текста (секунды на символ).")]
+        [SerializeField] private float _typingSpeed = 0.05f;
+
+        [Tooltip("Задержка перед началом печати текста.")]
+        [SerializeField] private float _startDelay = 0.1f;
+
+        [Tooltip("Включить демо-режим при первом запуске.")]
+        [SerializeField] private bool _demoOn = true;
+
+        [Header("Input Settings")]
+        [SerializeField] private float _scrollDebounceMs = 250f;
+
+        [Header("Character Slots")]
+        [Tooltip("Количество слотов для персонажей.")]
+        [SerializeField] private int _characterSlotsCount = 4;
+
+        #endregion
+
+        #region Events
+
+        public event Action OnTextFinished;
+        public event Action OnTextStarted;
+        public event Action<int, Sprite> OnCharacterSpriteChanged;
+        public event Action<int> OnCharacterHidden;
+        public event Action<Sprite> OnBackgroundChanged;
+        public event Action OnDemoStarted;
+        public event Action OnDemoFinished;
+        public event Action OnUserAdvanceInput;
+
+        // События для кнопок выбора
+        public event Action OnOptionsShown;
+        public event Action<int, string> OnOptionSelected;
+
+        #endregion
+
+        #region Private Fields
+
+        private VisualElement _root;
+        private VisualElement _rootVisualElement;
+        
+        // Элементы интерфейса
+        private Label _nameLabel;
+        private Label _textLabel;
+        private Image _backgroundImage;
+        private VisualElement _optionContainer;
+        private VisualElement _optionBar;
+        private VisualElement _bottomBar;
+        private Button _hideBottomBarButton;
+
+        // Система персонажей
+        private VisualElement[] _characterSlots;
+        private bool[] _characterActive;
+        private Sprite[] _characterSprites;
+
+        // Состояния
+        private bool _isUIInitialized = false;
+        private bool _isOptionsVisible = false;
+        private bool _isBottomBarHidden = true;
+        private bool _isAdvanceInputEnabled = false;
+        private bool _isDemoStarted = false;
+        private bool _isSkipping = false;
+
+        // Корутины
+        private Coroutine _typingCoroutine;
+        private Coroutine _demoCoroutine;
+
+        // Очередь команд для инициализации
+        private Queue<Action> _pendingCommands = new Queue<Action>();
+
+        #endregion
+
+        #region Initialization
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else if (Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void Start()
+        {
+            if (_uiManager == null)
+            {
+                _uiManager = FindObjectOfType<UIManager>();
+            }
+
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged += HandleScreenChanged;
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] UIManager не найден на сцене!");
+            }
+
+            DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
+
+            _characterSlots = new VisualElement[_characterSlotsCount];
+            _characterActive = new bool[_characterSlotsCount];
+            _characterSprites = new Sprite[_characterSlotsCount];
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            
+            if (_uiManager != null)
+            {
+                _uiManager.OnScreenChanged -= HandleScreenChanged;
+            }
+
+            if (_root != null)
+                _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
+        }
+
+        private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
+        {
+            if (screen == GameScreen.Novell)
+            {
+                InitializeUI(screenRoot);
+                if (_demoOn && !_isDemoStarted)
+                {
+                    StartDemo();
+                    _isDemoStarted = true;
+                }
+            }
+        }
+
+        public void InitializeUI(VisualElement screenRoot)
+        {
+            _root = screenRoot;
+            _rootVisualElement = screenRoot;
+
+            // Поиск основных элементов
+            _backgroundImage = _root.Q<Image>("BG");
+            _nameLabel = _root.Q<Label>("Name");
+            _textLabel = _root.Q<Label>("Text");
+            
+            // Поиск элементов управления
+            _optionContainer = _root.Q<VisualElement>("OptionContainer");
+            _optionBar = _root.Q<VisualElement>("OptionBar");
+            _bottomBar = _root.Q<VisualElement>("BottomBar");
+            _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
+
+            if (_optionContainer == null)
+                Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
+
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                _characterSlots[i] = _root.Q<VisualElement>($"Image{i + 1}");
+                if (_characterSlots[i] == null)
+                    Debug.LogWarning($"[NovellUiController] Слот персонажа Image{i + 1} не найден в UXML.");
+            }
+
+            if (_nameLabel == null || _textLabel == null || _backgroundImage == null)
+                Debug.LogWarning("[NovellUiController] Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
+
+            if (_root != null)
+            {
+                _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
+                _root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
+            }
+
+            _isUIInitialized = true;
+            Debug.Log($"[NovellUiController] UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
+
+            while (_pendingCommands.Count > 0)
+            {
+                var command = _pendingCommands.Dequeue();
+                command?.Invoke();
+            }
+        }
+
+        private void Update()
+        {
+            if (gameObject.activeInHierarchy && _rootVisualElement != null && _isAdvanceInputEnabled)
+                CheckDialogueAdvanceInput();
+        }
+
+        private void CheckDialogueAdvanceInput()
+        {
+            if (DialogueInputUtility.CheckAdvanceInput())
+                OnUserAdvanceInput?.Invoke();
+        }
+
+        public void SetAdvanceInputEnabled(bool enabled)
+        {
+            _isAdvanceInputEnabled = enabled;
+            DialogueInputUtility.SetInputEnabled(enabled);
+        }
+
+        #endregion
+
+        #region Public API: Background
+
+        public void SetBackground(Sprite backgroundSprite)
+        {
+            if (_backgroundImage != null && backgroundSprite != null)
+            {
+                _backgroundImage.sprite = backgroundSprite;
+                OnBackgroundChanged?.Invoke(backgroundSprite);
+            }
+        }
+
+        public void ClearBackground()
+        {
+            if (_backgroundImage != null)
+            {
+                _backgroundImage.sprite = null;
+            }
+        }
+
+        #endregion
+
+        #region Public API: Text and Speaker
+
+        public void Say(string text, string speakerName = null, Sprite characterSprite = null)
+        {
+            if (!_isUIInitialized || _textLabel == null)
+            {
+                Debug.LogWarning($"[NovellUiController] Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
+                _pendingCommands.Enqueue(() => SayInternal(text, speakerName, characterSprite));
+                return;
+            }
+            SayInternal(text, speakerName, characterSprite);
+        }
+
+        private void SayInternal(string text, string speakerName = null, Sprite characterSprite = null)
+        {
+            if (characterSprite != null)
+            {
+                SetCharacterSprite(0, characterSprite);
+            }
+
+            SetSpeakerName(speakerName);
+
+            if (_typingCoroutine != null) StopCoroutine(_typingCoroutine);
+            _typingCoroutine = StartCoroutine(TypeTextRoutine(text));
+        }
+
+        public void SkipTyping() => _isSkipping = true;
+
+        public void SetSpeakerName(string name)
+        {
+            if (_nameLabel != null)
+            {
+                if (string.IsNullOrEmpty(name))
+                {
+                    _nameLabel.style.display = DisplayStyle.None;
+                }
+                else
+                {
+                    _nameLabel.text = name;
+                    _nameLabel.style.display = DisplayStyle.Flex;
+                }
+            }
+        }
+
+        #endregion
+
+        #region Public API: Characters
+
+        public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false)
+        {
+            if (!IsValidSlot(slotIndex))
+            {
+                Debug.LogWarning($"[NovellUiController] Неверный индекс слота: {slotIndex}. Допустимо: 0-{_characterSlotsCount - 1}");
+                return;
+            }
+
+            var slot = _characterSlots[slotIndex];
+            if (slot == null)
+            {
+                Debug.LogWarning($"[NovellUiController] Слот {slotIndex} не инициализирован.");
+                return;
+            }
+
+            slot.style.backgroundImage = Background.FromSprite(sprite);
+            _characterSprites[slotIndex] = sprite;
+
+            ApplyHorizontalOffset(slot, horizontalOffset);
+            ApplyFlip(slot, flipped);
+
+            slot.RemoveFromClassList("CharInactive");
+            slot.AddToClassList("CharActive");
+            _characterActive[slotIndex] = true;
+
+            OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
+        }
+
+        public void ClearCharacterSlot(int slotIndex)
+        {
+            if (!IsValidSlot(slotIndex)) return;
+            var slot = _characterSlots[slotIndex];
+            if (slot == null) return;
+
+            slot.style.backgroundImage = StyleKeyword.Null;
+            _characterSprites[slotIndex] = null;
+            _characterActive[slotIndex] = false;
+
+            slot.RemoveFromClassList("CharActive");
+            slot.RemoveFromClassList("CharInactive");
+            slot.RemoveFromClassList("CharFlipped");
+
+            OnCharacterHidden?.Invoke(slotIndex);
+        }
+
+        public void ActivateSlot(int slotIndex)
+        {
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            var slot = _characterSlots[slotIndex];
+            slot.RemoveFromClassList("CharInactive");
+            slot.AddToClassList("CharActive");
+            _characterActive[slotIndex] = true;
+        }
+
+        public void DeactivateSlot(int slotIndex)
+        {
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            var slot = _characterSlots[slotIndex];
+            slot.RemoveFromClassList("CharActive");
+            slot.AddToClassList("CharInactive");
+        }
+
+        public void FocusOnCharacter(int activeSlotIndex)
+        {
+            if (!IsValidSlot(activeSlotIndex))
+            {
+                Debug.LogWarning($"[NovellUiController] Неверный индекс слота для фокуса: {activeSlotIndex}");
+                return;
+            }
+
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                if (i == activeSlotIndex)
+                {
+                    ActivateSlot(i);
+                }
+                else if (_characterSprites[i] != null)
+                {
+                    DeactivateSlot(i);
+                }
+            }
+        }
+
+        public void ActivateAllCharacters()
+        {
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                if (_characterSprites[i] != null)
+                {
+                    ActivateSlot(i);
+                }
+            }
+        }
+
+        public void ClearAllCharacters()
+        {
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                ClearCharacterSlot(i);
+            }
+        }
+
+        public bool HasCharacter(int slotIndex)
+        {
+            if (!IsValidSlot(slotIndex)) return false;
+            return _characterSprites[slotIndex] != null;
+        }
+
+        public void SetCharacterOffset(int slotIndex, int offsetPercent)
+        {
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            ApplyHorizontalOffset(_characterSlots[slotIndex], offsetPercent);
+        }
+
+        public void SetCharacterFlip(int slotIndex, bool flipped)
+        {
+            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+            ApplyFlip(_characterSlots[slotIndex], flipped);
+        }
+
+        #endregion
+
+        #region Public API: Options
+
+        /// <summary>
+        /// Показывает кнопки выбора опций.
+        /// </summary>
+        public void ShowOptions(params string[] options)
+        {
+            StartCoroutine(ShowOptionsRoutine(options));
+        }
+
+        /// <summary>
+        /// Показывает кнопки и ждёт выбора игрока (для корутин).
+        /// </summary>
+        public WaitForNovellInput WaitForInput(params string[] options)
+        {
+            ShowOptions(options);
+            return new WaitForNovellInput(this);
+        }
+
+        /// <summary>
+        /// Скрывает панель опций (визуально).
+        /// </summary>
+        public void HideOptionsPanel()
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.RemoveFromClassList("OptionBarVisible");
+                _optionContainer.AddToClassList("OptionBarHidden");
+            }
+
+            ShowText();
+            _isOptionsVisible = false;
+        }
+
+        /// <summary>
+        /// Очищает все кнопки опций внутри контейнера.
+        /// Сам контейнер остаётся на месте.
+        /// </summary>
+        public void ClearAllOptions()
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Включает/выключает ввод выбора опций.
+        /// </summary>
+        public void SetOptionsInputEnabled(bool enabled)
+        {
+            if (_optionContainer != null)
+            {
+                _optionContainer.SetEnabled(enabled);
+            }
+        }
+
+        #endregion
+
+        #region Public API: Demo
+
+        public void StartDemo()
+        {
+            if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
+            _demoCoroutine = StartCoroutine(DemoRoutine());
+        }
+
+        public void StopDemo()
+        {
+            if (_demoCoroutine != null)
+            {
+                StopCoroutine(_demoCoroutine);
+                _demoCoroutine = null;
+                OnDemoFinished?.Invoke();
+            }
+        }
+
+        private IEnumerator DemoRoutine()
+        {
+            OnDemoStarted?.Invoke();
+
+            // Загрузка тестовых спрайтов
+            var sprite1 = Resources.Load<Sprite>("Characters/Alise/Sprites/1");
+            var sprite2 = Resources.Load<Sprite>("Characters/Alise/Sprites/2");
+
+            // 1. Показываем первого персонажа
+            yield return new WaitForSeconds(1f);
+            SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            Say("Привет! Я первый персонаж.", "Персонаж 1");
+            while (_typingCoroutine != null) yield return null;
+
+            // 2. Показываем второго персонажа
+            yield return new WaitForSeconds(0.5f);
+            SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            Say("А я второй! Нас теперь двое.", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+
+            // 3. Диалог 1: Фокус на первом
+            yield return new WaitForSeconds(0.5f);
+            Say("Слушай, а давай я сейчас буду главным?", "Персонаж 1");
+            while (_typingCoroutine != null) yield return null;
+            
+            yield return new WaitForSeconds(0.3f);
+            FocusOnCharacter(0);
+            Say("Вот так! Теперь я в центре внимания.", "Персонаж 1");
+            while (_typingCoroutine != null) yield return null;
+
+            // 4. Диалог 2: Фокус на втором
+            yield return new WaitForSeconds(0.5f);
+            Say("Эй, а как же я?!", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+            
+            yield return new WaitForSeconds(0.3f);
+            FocusOnCharacter(1);
+            Say("Теперь моя очередь!", "Персонаж 2");
+            while (_typingCoroutine != null) yield return null;
+
+            // 5. Возвращаем активность обоим
+            yield return new WaitForSeconds(0.5f);
+            ActivateAllCharacters();
+            Say("Ладно, хватит ссориться!", "Система");
+            while (_typingCoroutine != null) yield return null;
+
+            // 6. Панель выбора опций
+            yield return new WaitForSeconds(0.5f);
+            Say("А теперь сделай выбор, игрок:", "Система");
+            while (_typingCoroutine != null) yield return null;
+
+            // 7. Ожидание выбора игрока
+            var waitForInput = WaitForInput("Поддержать Первого", "Поддержать Второго", "Не вмешиваться");
+            yield return waitForInput;
+
+            int selectedIndex = waitForInput.SelectedIndex;
+            string selectedText = waitForInput.SelectedText;
+
+            // 8. Реакция на выбор
+            yield return new WaitForSeconds(0.3f);
+            if (selectedIndex == 0)
+            {
+                FocusOnCharacter(0);
+                Say($"Ты выбрал: \"{selectedText}\". Первый персонаж доволен!", "Система");
+            }
+            else if (selectedIndex == 1)
+            {
+                FocusOnCharacter(1);
+                Say($"Ты выбрал: \"{selectedText}\". Второй персонаж рад!", "Система");
+            }
+            else
+            {
+                ActivateAllCharacters();
+                Say($"Ты выбрал: \"{selectedText}\". Оба персонажа в недоумении.", "Система");
+            }
+            while (_typingCoroutine != null) yield return null;
+
+            // 9. Завершение демо
+            yield return new WaitForSeconds(1f);
+            Say("Демо завершено. Архитектура готова к работе!", "Система");
+            while (_typingCoroutine != null) yield return null;
+
+            OnDemoFinished?.Invoke();
+        }
+
+        #endregion
+
+        #region Private Methods: Options Logic
+
+        /// <summary>
+        /// Корутина создания и показа опций.
+        /// </summary>
+        private IEnumerator ShowOptionsRoutine(string[] options)
+        {
+            // 1. Очищаем старые кнопки
+            ClearAllOptions();
+
+            // 2. Создаем новые кнопки
+            for (int i = 0; i < options.Length; i++)
+            {
+                int index = i;
+                string optionText = options[i];
+
+                CreateOptionButton(optionText, () =>
+                {
+                    HideOptionsPanel();
+                    OnOptionSelected?.Invoke(index, optionText);
+                });
+            }
+
+            // 3. Показываем контейнер
+            ShowOptionsPanel();
+            OnOptionsShown?.Invoke();
+
+            yield break;
+        }
+
+        /// <summary>
+        /// Фабрика создания одной кнопки.
+        /// </summary>
+        private OptionButton CreateOptionButton(string buttonText, Action onClick)
+        {
+            var button = new OptionButton
+            {
+                ButtonText = buttonText
+            };
+
+            // Добавляем стиль для корректного отображения (flex-grow, padding)
+            // Класс должен соответствовать имени в NovellScreen.uss (.OpitonButtonStyle)
+            button.AddToClassList("OpitonButtonStyle");
+
+            button.OnClick += onClick;
+            _optionContainer?.Add(button);
+            return button;
+        }
+
+        /// <summary>
+        /// Включает видимость контейнера опций.
+        /// </summary>
+        private void ShowOptionsPanel()
+        {
+            HideText();
+
+            if (_optionContainer != null)
+            {
+                _optionContainer.RemoveFromClassList("OptionBarHidden");
+                _optionContainer.AddToClassList("OptionBarVisible");
+            }
+            _isOptionsVisible = true;
+        }
+
+        #endregion
+
+        #region Private Methods: Visual Helpers
+
+        /// <summary>
+        /// Прячет текст диалога.
+        /// </summary>
+        public void HideText()
+        {
+            if (_textLabel != null)
+            {
+                _textLabel.AddToClassList("TextHidden");
+            }
+        }
+
+        /// <summary>
+        /// Показывает текст диалога.
+        /// </summary>
+        public void ShowText()
+        {
+            if (_textLabel != null)
+            {
+                _textLabel.RemoveFromClassList("TextHidden");
+            }
+        }
+
+        private bool IsValidSlot(int slotIndex) => slotIndex >= 0 && slotIndex < _characterSlotsCount;
+
+        private void ApplyHorizontalOffset(VisualElement slot, int offsetPercent)
+        {
+            offsetPercent = Mathf.Clamp(offsetPercent, -50, 50);
+            slot.style.translate = new Translate(
+                new Length(offsetPercent, LengthUnit.Percent),
+                Length.Auto()
+            );
+        }
+
+        private void ApplyFlip(VisualElement slot, bool flipped)
+        {
+            if (flipped)
+            {
+                slot.AddToClassList("CharFlipped");
+            }
+            else
+            {
+                slot.RemoveFromClassList("CharFlipped");
+            }
+        }
+
+        private void ToggleBottomBar()
+        {
+            if (_bottomBar == null || _hideBottomBarButton == null) return;
+
+            _isBottomBarHidden = !_isBottomBarHidden;
+
+            if (_isBottomBarHidden)
+            {
+                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _hideBottomBarButton.AddToClassList("HideBottomBarButtonFlipped");
+                if (_nameLabel != null) _nameLabel.AddToClassList("NameHidden");
+            }
+            else
+            {
+                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _hideBottomBarButton.RemoveFromClassList("HideBottomBarButtonFlipped");
+                if (_nameLabel != null) _nameLabel.RemoveFromClassList("NameHidden");
+            }
+        }
+
+        #endregion
+
+        #region Coroutines
+
+        private IEnumerator TypeTextRoutine(string text)
+        {
+            OnTextStarted?.Invoke();
+
+            if (_textLabel == null)
+            {
+                Debug.LogError("[NovellUiController] _textLabel is null! Check UXML for Label with name 'Text'");
+                _typingCoroutine = null;
+                OnTextFinished?.Invoke();
+                yield break;
+            }
+
+            _textLabel.text = "";
+
+            if (_startDelay > 0) yield return new WaitForSeconds(_startDelay);
+
+            _isSkipping = false;
+
+            foreach (char c in text)
+            {
+                if (_isSkipping)
+                {
+                    _textLabel.text = text;
+                    break;
+                }
+                _textLabel.text += c;
+                yield return new WaitForSeconds(_typingSpeed);
+            }
+
+            _textLabel.text = text;
+            _typingCoroutine = null;
+            OnTextFinished?.Invoke();
+        }
+
+        #endregion
+
+        #region Input Handlers
+
+        private void OnRootPointerUp(PointerUpEvent evt)
+        {
+            if (evt.target is Button || evt.target is TextField)
+                return;
+
+            if (_isAdvanceInputEnabled)
+            {
+                OnUserAdvanceInput?.Invoke();
+            }
+        }
+
+        #endregion
+
+        #region Helper Classes
+
+        /// <summary>
+        /// CustomYieldInstruction для ожидания выбора опции в новелле.
+        /// </summary>
+        public class WaitForNovellInput : CustomYieldInstruction
+        {
+            private readonly NovellUiController _controller;
+            private bool _inputReceived;
+            private Action<int, string> _handler;
+
+            public int SelectedIndex { get; private set; } = -1;
+            public string SelectedText { get; private set; } = "";
+
+            public WaitForNovellInput(NovellUiController controller)
+            {
+                _controller = controller;
+                _inputReceived = false;
+
+                _handler = (index, text) =>
+                {
+                    _inputReceived = true;
+                    SelectedIndex = index;
+                    SelectedText = text;
+                    _controller.OnOptionSelected -= _handler;
+                };
+
+                _controller.OnOptionSelected += _handler;
+            }
+
+            public override bool keepWaiting => !_inputReceived;
+        }
+
+        #endregion
+    }
+}
+
+
+//==== File 157 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Avatar\AvatarCustomElement.cs ====
+namespace MobilePhoneMessager.Components
+{
+    /// <summary>
+    /// Кастомный элемент для отображения аватарки.
+    /// </summary>
+    [UxmlElement]
+    public partial class AvatarCustomElement : VisualElement
+    {
+        private VisualTreeAsset _uxmlFile;
+        private Image _avatarImage;
+        private bool _isTemplateLoaded = false;
+        private Sprite _cachedSprite;
+        
+        /// <summary>
+        /// UXML шаблон для загрузки.
+        /// Можно перетащить файл в инспекторе Unity.
+        /// </summary>
+        [UxmlAttribute]
+        public VisualTreeAsset uxmlFile
+        {
+            set 
+            {
+                if (_uxmlFile == value) return;
+                        
+                _uxmlFile = value;
+
+                if (_uxmlFile != null) 
+                {
+                    LoadTemplate(_uxmlFile);
+                }
+            }
+            get 
+            {
+                return _uxmlFile;
+            }
+        }
+        
+        /// <summary>
+        /// Конструктор по умолчанию.
+        /// </summary>
+        public AvatarCustomElement() { }
+        
+        /// <summary>
+        /// Конструктор с автоматической загрузкой шаблона.
+        /// </summary>
+        /// <param name="uxmlFile">UXML шаблон для загрузки.</param>
+        public AvatarCustomElement(VisualTreeAsset uxmlFile)
+        {
+            LoadTemplate(uxmlFile);
+        }
+        
+        /// <summary>
+        /// Sprite аватарки. Установи из кода или через инспектор.
+        /// Если null — аватарка не отображается.
+        /// </summary>
+        [UxmlAttribute]
+        public Sprite AvatarSprite
+        {
+            get => _cachedSprite;
+            set
+            {
+                _cachedSprite = value;
+                UpdateAvatarImage();
+            }
+        }
+        
+        /// <summary>
+        /// Загружает UXML шаблон и инициализирует элементы.
+        /// </summary>
+        /// <param name="uxmlFile">UXML шаблон для загрузки.</param>
+        public void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            if (uxmlFile == null)
+            {
+                Debug.LogWarning("[AvatarCustomElement] UXML file is null");
+                return;
+            }
+            
+            // Очищаем предыдущее содержимое
+            if (_isTemplateLoaded)
+            {
+                Clear();
+                _avatarImage = null;
+            }
+            
+            uxmlFile.CloneTree(this);
+            
+            // Находим Image элемент по имени
+            _avatarImage = this.Q<Image>("Avatar");
+            
+            if (_avatarImage == null)
+            {
+                Debug.LogWarning("[AvatarCustomElement] Image element with name 'Avatar' not found in template");
+            }
+            
+            _isTemplateLoaded = true;
+            
+            // Применяем текущий спрайт
+            UpdateAvatarImage();
+        }
+        
+        /// <summary>
+        /// Очищает аватарку.
+        /// </summary>
+        public void ClearAvatar()
+        {
+            AvatarSprite = null;
+        }
+        
+        /// <summary>
+        /// Проверяет, установлена ли аватарка.
+        /// </summary>
+        /// <returns>True если аватарка установлена.</returns>
+        public bool HasAvatar()
+        {
+            return _cachedSprite != null;
+        }
+        
+        /// <summary>
+        /// Обновляет изображение в Image элементе.
+        /// </summary>
+        private void UpdateAvatarImage()
+        {
+            if (_avatarImage == null)
+            {
+                return;
+            }
+            
+            _avatarImage.style.backgroundImage = _cachedSprite != null 
+                ? new StyleBackground(_cachedSprite) 
+                : new StyleBackground(StyleKeyword.Null);
+            _avatarImage.visible = _cachedSprite != null;
+        }
+    }
+}
+
+
+//==== File 158 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Messages\IncomeMessage.cs ====
+namespace UI.MobilePhoneMessager.Components.Messages
+{
+    [UxmlElement]
+    public partial class IncomeMessage : MessageCustomElement
+    {
+        protected override string MESSAGE_TEMPLATE_PATH { get; } = "UI/IncomeMessage_UXML";
+        
+        public override void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            base.LoadTemplate(uxmlFile);
+            AddToClassList("IncomeMessage");
+        }
+    }
+}
+
+
+//==== File 159 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Messages\IncomeMessageImage.cs ====
+namespace UI.MobilePhoneMessager.Components.Messages
+{
+    [UxmlElement]
+    public partial class IncomeMessageImage : MessageCustomElement
+    {
+        protected override string MESSAGE_TEMPLATE_PATH { get; } = "UI/IncomeMessageImage_UXML";
+        
+        /// <summary>
+        /// Конструктор по умолчанию.
+        /// </summary>
+        public IncomeMessageImage()
+        {
+            // Загружаем правильный шаблон напрямую, т.к. базовый конструктор
+            // вызывается до инициализации MESSAGE_TEMPLATE_PATH
+            var template = Resources.Load<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+            if (template != null)
+            {
+                LoadTemplate(template);
+            }
+        }
+        
+        public override void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            base.LoadTemplate(uxmlFile);
+            AddToClassList("IncomeMessage");
+            
+            // Находим Image элемент по имени
+            _imageElement = this.Q<Image>("Image");
+            
+            if (_imageElement == null)
+            {
+                Debug.LogWarning("[IncomeMessageImage] Image element with name 'Image' not found in template");
+            }
+            
+            // Применяем текущее изображение
+            UpdateImage();
+        }
+        
+        [UxmlAttribute]
+        public Sprite Image
+        {
+            get => _cachedImage;
+            set
+            {
+                _cachedImage = value;
+                UpdateImage();
+            }
+        }
+        
+        private Sprite _cachedImage;
+        private Image _imageElement;
+        
+        /// <summary>
+        /// Обновляет изображение в Image элементе.
+        /// </summary>
+        private void UpdateImage()
+        {
+            if (_imageElement == null)
+            {
+                return;
+            }
+            
+            _imageElement.sprite = _cachedImage;
+            _imageElement.visible = _cachedImage != null;
+        }
+    }
+}
+
+
+//==== File 160 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Messages\MessageCustomElement.cs ====
+[UxmlElement]
+public partial class MessageCustomElement : VisualElement
+{
+    protected virtual string MESSAGE_TEMPLATE_PATH { get; } = "UI/IncomeMessage_UXML";
+    private Label _messageLabel;
+    private Label _nameLabel;
+    private AvatarCustomElement _avatarElement;
+    private VisualTreeAsset _uxmlFile;
+    private bool _isTemplateLoaded = false;
+
+    [UxmlAttribute]     
+    public VisualTreeAsset uxmlFile
+    {
+        set 
+        {
+            if (_uxmlFile == value) return;
+                        
+            _uxmlFile = value;
+
+            if (_uxmlFile != null) 
+            {
+                LoadTemplate(_uxmlFile);
+            }
+        }
+        get 
+        {
+            return _uxmlFile;
+        }
+    }
+
+    public MessageCustomElement()
+    {
+        LoadTemplate(Resources.Load<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH));
+    }
+    
+    public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
+    {
+        if (uxmlFile == null)
+        {
+            Debug.LogWarning($"[MessageCustomElement] UXML template not found at path: {MESSAGE_TEMPLATE_PATH}");
+            return;
+        }
+        
+        // Очищаем предыдущее содержимое перед новым клонированием
+        if (_isTemplateLoaded)
+        {
+            Clear();
+            _messageLabel = null;
+            _nameLabel = null;
+            _avatarElement = null;
+        }
+
+        _uxmlFile = uxmlFile;
+        _uxmlFile.CloneTree(this);
+        
+        // Находим элементы по именам
+        _messageLabel = this.Q<Label>("MessageText");
+        _nameLabel = this.Q<Label>("Name");
+        _avatarElement = this.Q<AvatarCustomElement>();
+        
+        // Если AvatarCustomElement не найден, пробуем найти Image
+        if (_avatarElement == null)
+        {
+            var avatarImage = this.Q<Image>("Avatar");
+            if (avatarImage != null)
+            {
+                Debug.Log("[MessageCustomElement] Using Image element 'Avatar' directly (AvatarCustomElement not found)");
+            }
+        }
+        
+        _isTemplateLoaded = true;
+    }
+
+    [UxmlAttribute]     
+    public string MessageText
+    {
+        set 
+        {
+            if (_messageLabel == null) return;
+            _messageLabel.text = value;
+        }
+        get 
+        { 
+            if (_messageLabel == null) return string.Empty;
+            return _messageLabel.text;
+        }
+    }
+    
+    [UxmlAttribute]
+    public string Name
+    {
+        set
+        {
+            if (_nameLabel == null) return;
+            _nameLabel.text = value;
+        }
+        get
+        {
+            if (_nameLabel == null) return string.Empty;
+            return _nameLabel.text;
+        }
+    }
+    
+    [UxmlAttribute]
+    public Sprite AvatarSprite
+    {
+        get
+        {
+            if (_avatarElement != null)
+            {
+                return _avatarElement.AvatarSprite;
+            }
+            
+            // Fallback: ищем Image элемент напрямую
+            var avatarImage = this.Q<Image>("Avatar");
+            if (avatarImage != null)
+            {
+                return avatarImage.sprite;
+            }
+            
+            return null;
+        }
+        set
+        {
+            if (_avatarElement != null)
+            {
+                _avatarElement.AvatarSprite = value;
+                return;
+            }
+            
+            // Fallback: устанавливаем напрямую в Image
+            var avatarImage = this.Q<Image>("Avatar");
+            if (avatarImage != null)
+            {
+                avatarImage.sprite = value;
+                avatarImage.visible = value != null;
+            }
+        }
+    }
+}
+
+
+//==== File 161 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Messages\OptionButton.cs ====
+namespace UI.MobilePhoneMessager.Components.Buttons
+{
+    [UxmlElement]
+    public partial class OptionButton : VisualElement
+    {
+        protected virtual string BUTTON_TEMPLATE_PATH { get; } = "UI/ReplyButton";
+        
+        private Label _textLabel;
+        private VisualTreeAsset _uxmlFile;
+        private bool _isTemplateLoaded = false;
+
+        // Событие клика по кнопке
+        public event System.Action OnClick;
+
+        [UxmlAttribute]     
+        public VisualTreeAsset uxmlFile
+        {
+            set 
+            {
+                if (_uxmlFile == value) return;
+                        
+                _uxmlFile = value;
+
+                if (_uxmlFile != null) 
+                {
+                    LoadTemplate(_uxmlFile);
+                }
+            }
+            get 
+            {
+                return _uxmlFile;
+            }
+        }
+
+        public OptionButton()
+        {
+            LoadTemplate(Resources.Load<VisualTreeAsset>(BUTTON_TEMPLATE_PATH));
+            
+            // Регистрируем обработчик клика
+            this.RegisterCallback<ClickEvent>(HandleClick);
+        }
+        
+        public OptionButton(VisualTreeAsset uxmlFile)
+        {
+            LoadTemplate(uxmlFile);
+            this.RegisterCallback<ClickEvent>(HandleClick);
+        }
+
+        public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            // Очищаем предыдущее содержимое перед новым клонированием
+            if (_isTemplateLoaded)
+            {
+                Clear();
+                _textLabel = null;
+            }
+
+            _uxmlFile = uxmlFile;
+            _uxmlFile.CloneTree(this);
+        
+            // Находим элементы по именам
+            _textLabel = this.Q<Label>("Text");
+        
+            _isTemplateLoaded = true;
+        }
+
+        [UxmlAttribute]     
+        public string ButtonText
+        {
+            set 
+            {
+                _buttonText = value;
+                if (_textLabel == null) return;
+                _textLabel.text = value;
+            }
+            get 
+            { 
+                if (_textLabel == null) return string.Empty;
+                return _textLabel.text;
+            }
+        }
+    
+        private string _buttonText;
+
+        /// <summary>
+        /// Обработчик клика по кнопке
+        /// </summary>
+        private void HandleClick(ClickEvent evt)
+        {
+            OnClick?.Invoke();
+        }
+
+        /// <summary>
+        /// Добавляет класс для стилизации при наведении
+        /// </summary>
+        protected override void ExecuteDefaultActionAtTarget(EventBase evt)
+        {
+            base.ExecuteDefaultActionAtTarget(evt);
+
+            if (evt is MouseEnterEvent)
+            {
+                AddToClassList("OptionButton:hover");
+            }
+            else if (evt is MouseLeaveEvent)
+            {
+                RemoveFromClassList("OptionButton:hover");
+            }
+        }
+    }
+}
+
+
+//==== File 162 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Messages\UserMessage.cs ====
+namespace UI.MobilePhoneMessager.Components.Messages
+{
+    [UxmlElement]
+    public partial class UserMessage : MessageCustomElement
+    {
+        protected override string MESSAGE_TEMPLATE_PATH { get; } = "UI/UserMessage_UXML";
+        public override void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            base.LoadTemplate(uxmlFile);
+            AddToClassList("UserMessage");
+        }
+    }
+}
+
+
+//==== File 163 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Notify\Notyfy.cs ====
+public class Notyfy : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
+
+
+//==== File 164 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\UI\MobilePhoneMessager\Components\Buttons\OptionButton\IconButton.cs ====
+namespace UI.MobilePhoneMessager.Components.Buttons
+{
+    /// <summary>
+    /// Custom icon button element for Unity UI Toolkit.
+    /// Supports VectorImage assignment in Unity Inspector.
+    /// </summary>
+    [UxmlElement]
+    public partial class IconButton : VisualElement
+    {
+        private VisualTreeAsset _uxmlFile;
+        private bool _isTemplateLoaded = false;
+        private VectorImage _normalIcon;
+        private VectorImage _hoverIcon;
+        private string _eventPayload;
+        
+        /// <summary>
+        /// UXML шаблон для загрузки.
+        /// Можно перетащить файл в инспекторе Unity.
+        /// </summary>
+        [UxmlAttribute]
+        public VisualTreeAsset UxmlFile
+        {
+            set 
+            {
+                if (_uxmlFile == value) return;
+                        
+                _uxmlFile = value;
+
+                if (_uxmlFile != null) 
+                {
+                    LoadTemplate(_uxmlFile);
+                }
+            }
+            get 
+            {
+                return _uxmlFile;
+            }
+        }
+        
+        /// <summary>
+        /// Конструктор по умолчанию.
+        /// </summary>
+        public IconButton() 
+        {
+            if (_uxmlFile != null)
+            {
+                LoadTemplate(_uxmlFile);
+            }
+        }
+        
+        /// <summary>
+        /// Конструктор с автоматической загрузкой шаблона.
+        /// </summary>
+        /// <param name="uxmlFile">UXML шаблон для загрузки.</param>
+        public IconButton(VisualTreeAsset uxmlFile)
+        {
+            LoadTemplate(uxmlFile);
+        }
+        
+        /// <summary>
+        /// VectorImage для нормального состояния.
+        /// Перетащите SVG файл в инспекторе Unity.
+        /// </summary>
+        [UxmlAttribute]
+        public VectorImage NormalIcon
+        {
+            get => _normalIcon;
+            set
+            {
+                _normalIcon = value;
+                UpdateNormalImage();
+            }
+        }
+        
+        /// <summary>
+        /// VectorImage для состояния hover.
+        /// Перетащите SVG файл в инспекторе Unity.
+        /// </summary>
+        [UxmlAttribute]
+        public VectorImage HoverIcon
+        {
+            get => _hoverIcon;
+            set
+            {
+                _hoverIcon = value;
+            }
+        }
+        
+        /// <summary>
+        /// Payload события при клике на кнопку.
+        /// </summary>
+        [UxmlAttribute]
+        public string EventPayload
+        {
+            get => _eventPayload ?? string.Empty;
+            set => _eventPayload = value;
+        }
+        
+        /// <summary>
+        /// Загружает UXML шаблон и инициализирует элементы.
+        /// </summary>
+        /// <param name="uxmlFile">UXML шаблон для загрузки.</param>
+        public void LoadTemplate(VisualTreeAsset uxmlFile)
+        {
+            if (uxmlFile == null)
+            {
+                Debug.LogWarning("[IconButton] UXML file is null");
+                return;
+            }
+            
+            // Очищаем предыдущее содержимое
+            if (_isTemplateLoaded)
+            {
+                UnregisterCallback<MouseEnterEvent>(OnMouseEnter);
+                UnregisterCallback<MouseLeaveEvent>(OnMouseLeave);
+                UnregisterCallback<ClickEvent>(OnClick);
+                Clear();
+            }
+            
+            uxmlFile.CloneTree(this);
+            _isTemplateLoaded = true;
+            
+            // Применяем нормальное изображение
+            UpdateNormalImage();
+            
+            // Регистрируем события
+            RegisterCallback<MouseEnterEvent>(OnMouseEnter);
+            RegisterCallback<MouseLeaveEvent>(OnMouseLeave);
+            RegisterCallback<ClickEvent>(OnClick);
+        }
+        
+        /// <summary>
+        /// Применяет NormalIcon как фоновое изображение.
+        /// </summary>
+        private void UpdateNormalImage()
+        {
+            if (_normalIcon != null)
+            {
+                style.backgroundImage = new StyleBackground(_normalIcon);
+            }
+        }
+        
+        /// <summary>
+        /// Обработчик события MouseEnter - переключает на hover иконку.
+        /// </summary>
+        private void OnMouseEnter(MouseEnterEvent evt)
+        {
+            if (_hoverIcon != null)
+            {
+                style.backgroundImage = new StyleBackground(_hoverIcon);
+            }
+        }
+        
+        /// <summary>
+        /// Обработчик события MouseLeave - возвращает нормальную иконку.
+        /// </summary>
+        private void OnMouseLeave(MouseLeaveEvent evt)
+        {
+            UpdateNormalImage();
+        }
+        
+        /// <summary>
+        /// Обработчик события Click - генерирует событие с payload.
+        /// </summary>
+        private void OnClick(ClickEvent evt)
+        {
+            if (string.IsNullOrEmpty(_eventPayload))
+            {
+                Debug.LogWarning("[IconButton] Clicked but no EventPayload is set");
+                return;
+            }
+            
+            var buttonEvent = new IconButtonEvent
+            {
+                Payload = _eventPayload
+            };
+            
+            SendEvent(buttonEvent);
+        }
+    }
+
+    /// <summary>
+    /// Custom event for icon button clicks.
+    /// </summary>
+    public class IconButtonEvent : EventBase<IconButtonEvent>
+    {
+        public string Payload { get; set; }
+
+        public IconButtonEvent()
+        {
+            bubbles = true;
+            tricklesDown = false;
+        }
+    }
+}
+
+
+//==== File 165 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\SceneStateManager.cs ====
+/// <summary>
+/// �������� ��� ���������� ���������� ����� � Unity.
+/// </summary>
+public class SceneStateManager : MonoBehaviour
+{
+    [Header("��������� ����")]
+    [SerializeField] private List<Sprite> _backgrounds;
+    private int _currentBackgroundIndex;
+
+    [Header("������ ����������")]
+    [SerializeField] private List<CharacterData> _characters;
+
+    [Header("������ ����������")]
+    [SerializeField] private List<UIElementData> _uiElements;
+
+    /// <summary>
+    /// ������ � ��������� �� �����.
+    /// </summary>
+    [System.Serializable]
+    public class CharacterData
+    {
+        public string Id;
+        public Vector3 Position;
+        public GameObject Instance;
+    }
+
+    /// <summary>
+    /// ������ �������� ����������.
+    /// </summary>
+    [System.Serializable]
+    public class UIElementData
+    {
+        public string ElementType;
+        public Vector2 AnchoredPosition;
+        public bool IsActive;
+    }
+
+    /// <summary>
+    /// ������������� ��������� ��� ������.
+    /// </summary>
+    private void Awake()
+    {
+        if (_backgrounds == null) _backgrounds = new List<Sprite>();
+        if (_characters == null) _characters = new List<CharacterData>();
+        if (_uiElements == null) _uiElements = new List<UIElementData>();
+    }
+
+    /// <summary>
+    /// ���������� ������ ��� �� �������.
+    /// </summary>
+    /// <param name="index">������ ���� � ������.</param>
+    public void SetBackground(int index)
+    {
+        if (index < 0 || index >= _backgrounds.Count)
+        {
+            Debug.LogWarning("������ ���� ������� �� ������� ���������.");
+            return;
+        }
+        _currentBackgroundIndex = index;
+        // ������ ���������� ������� � Renderer/Image ������ ���� ������� ����� ��� ����� �������
+    }
+
+    /// <summary>
+    /// �������� ������� ������ ����.
+    /// </summary>
+    /// <returns>������ ����.</returns>
+    public Sprite GetCurrentBackground()
+    {
+        if (_currentBackgroundIndex < 0 || _currentBackgroundIndex >= _backgrounds.Count)
+            return null;
+        return _backgrounds[_currentBackgroundIndex];
+    }
+
+    /// <summary>
+    /// �������� ��� �������� ������ ���������.
+    /// </summary>
+    /// <param name="id">���������� ������������� ���������.</param>
+    /// <param name="position">������� � ����.</param>
+    public void SetCharacterPosition(string id, Vector3 position)
+    {
+        var character = _characters.Find(c => c.Id == id);
+
+        if (character != null) character.Position = position;
+        else _characters.Add(new CharacterData { Id = id, Position = position });
+    }
+
+    /// <summary>
+    /// �������� ������ ���� ����������.
+    /// </summary>
+    /// <returns>������ ������ ����������.</returns>
+    public List<CharacterData> GetAllCharacters() { return new List<CharacterData>(_characters); }
+
+    /// <summary>
+    /// ���������� ������� �������� ����������.
+    /// </summary>
+    /// <param name="type">��� �������� (��������, "Status").</param>
+    /// <param name="position">������� � anchored coordinates.</param>
+    public void SetUIElementPosition(string type, Vector2 position)
+    {
+        var element = _uiElements.Find(e => e.ElementType == type);
+
+        if (element != null) element.AnchoredPosition = position;
+        else _uiElements.Add(new UIElementData { ElementType = type, AnchoredPosition = position, IsActive = true });
+    }
+
+    /// <summary>
+    /// �������� ������ �������� ���������� �� ����.
+    /// </summary>
+    /// <param name="type">��� ��������.</param>
+    /// <returns>������ �������� ��� null.</returns>
+    public UIElementData GetUIElement(string type) { return _uiElements.Find(e => e.ElementType == type); }
+
+    /// <summary>
+    /// �������� ��� ������ �����.
+    /// </summary>
+    public void ClearSceneData()
+    {
+        _characters.Clear();
+        _uiElements.Clear();
+        _currentBackgroundIndex = 0;
+    }
+}
+
+
+//==== File 166 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\RoomSystem\RoomData.cs ====
+/// <summary>
+/// ������ ������� (ScriptableObject)
+/// �������� ����� Context Menu � Project Window
+/// </summary>
+[CreateAssetMenu(fileName = "NewRoom", menuName = "Room System/Room Data", order = 1)]
+public class RoomData : ScriptableObject
+{
+    [Header("�������� ����������")]
+    [Tooltip("���������� ������������� �������")]
+    public string RoomId;
+
+    [Tooltip("������������ �������� �������")]
+    public string RoomName;
+
+    [Header("���������� ��������")]
+    [Tooltip("��� ������� (Sprite)")]
+    public Sprite BackgroundSprite;
+
+    [Tooltip("������ ������� ��� ����-�����")]
+    public Sprite RoomIcon;
+
+    [Header("��������")]
+    [Tooltip("������ ��������� ��������� �� ���� �������")]
+    public RoomTransitionData[] Transitions;
+
+    [Header("���������")]
+    [Tooltip("�������������� ������ ��� ����� � �������")]
+    public AudioClip RoomMusic;
+
+    [Tooltip("�������� ����� ������� ������� (���)")]
+    public float EnterDelay = 0.5f;
+}
+
+
+//==== File 167 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\RoomSystem\RoomManager.cs ====
+// Assets/Scripts/RoomSystem/RoomManager.cs
+/// <summary>
+/// �������� �������� ������� ������
+/// ������������� � UIManager � DialogueSystem
+/// </summary>
+public class RoomManager : MonoBehaviour
+{
+    public static RoomManager Instance { get; private set; }
+
+    [Header("������ �� �������")]
+    [Tooltip("������ �� UIManager ��� ������������ �������")]
+    [SerializeField] private UIManager _uiManager;
+
+    [Tooltip("������ �� DialogueManager ��� �������� � ��������")]
+    [SerializeField] private DialogueSystem.DialogueManager _dialogueManager;
+
+    [Header("���������")]
+    [Tooltip("��������� ������� ��� ������� ����")]
+    [SerializeField] private string _startRoomId = "Corridor";
+
+    [Tooltip("������������ �������� �������� ����� ���������")]
+    [SerializeField] private bool _useTransitionAnimation = true;
+
+    [Tooltip("����� �������� �������� (���)")]
+    [SerializeField] private float _transitionDuration = 1.0f;
+
+    // === ������� ===
+    public event Action<RoomData> OnRoomEntered;
+    public event Action<RoomData, RoomData> OnRoomChanged;
+    public event Action<string> OnTransitionClicked;
+
+    // === ��������� ���� ===
+    private RoomData _currentRoom;
+    private Dictionary<string, RoomData> _roomCache = new Dictionary<string, RoomData>();
+    private VisualElement _roomScreenRoot;
+    private VisualElement _backgroundContainer;
+    private bool _isTransitioning = false;
+
+    // === ������������� ===
+    private void Awake()
+    {
+        // ��������
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // �������� ��� ������� �� Resources
+        LoadAllRooms();
+    }
+
+    private void Start()
+    {
+        // ��������� UIManager ���� �� ��������
+        if (_uiManager == null)
+            _uiManager = FindObjectOfType<UIManager>();
+
+        if (_dialogueManager == null)
+            _dialogueManager = FindObjectOfType<DialogueSystem.DialogueManager>();
+
+        // �������� �� ������� UIManager
+        if (_uiManager != null)
+            _uiManager.OnScreenChanged += HandleScreenChanged;
+
+        // ������������� ��������� �������
+        // ? ����������: �������� �������� � ���������� ������
+        StartCoroutine(EnterRoomDelayedCoroutine(_startRoomId, 0.5f));
+    }
+
+    private void OnDestroy()
+    {
+        if (_uiManager != null)
+            _uiManager.OnScreenChanged -= HandleScreenChanged;
+    }
+
+    // === ��������� ������ ===
+
+    /// <summary>
+    /// ����� � ������� �� ID
+    /// </summary>
+    public void EnterRoom(string roomId)
+    {
+        if (_isTransitioning)
+        {
+            Debug.LogWarning("RoomManager: ������� ��� �����������");
+            return;
+        }
+
+        if (!_roomCache.TryGetValue(roomId, out RoomData roomData))
+        {
+            Debug.LogError($"RoomManager: ������� '{roomId}' �� �������!");
+            return;
+        }
+
+        StartCoroutine(ChangeRoomCoroutine(roomData));
+    }
+
+    /// <summary>
+    /// ����� � ������� � ���������
+    /// </summary>
+    public void EnterRoomDelayed(string roomId, float delay)
+    {
+        // ? ����������: �������� �������� � ���������� ������
+        StartCoroutine(EnterRoomDelayedCoroutine(roomId, delay));
+    }
+
+    /// <summary>
+    /// �������� ������� �������
+    /// </summary>
+    public RoomData GetCurrentRoom() => _currentRoom;
+
+    /// <summary>
+    /// ��������� �������� �� �������
+    /// </summary>
+    public bool IsTransitionAvailable(string buttonName)
+    {
+        if (_currentRoom == null) return false;
+
+        foreach (var transition in _currentRoom.Transitions)
+        {
+            if (transition.ButtonName == buttonName)
+            {
+                if (!transition.RequiresItem) return true;
+                // ����� ����� �������� �������� ���������
+                // return InventoryManager.Instance.HasItem(transition.RequiredItemId);
+                return true; // ��������
+            }
+        }
+        return false;
+    }
+
+    // === ��������� ������ ===
+
+    private void LoadAllRooms()
+    {
+        var rooms = Resources.LoadAll<RoomData>("Rooms");
+        foreach (var room in rooms)
+        {
+            if (!_roomCache.ContainsKey(room.RoomId))
+                _roomCache[room.RoomId] = room;
+        }
+        Debug.Log($"RoomManager: ��������� {rooms.Length} ������");
+    }
+
+    private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
+    {
+        // ������������� UI ������ ��� ������ ������
+        _roomScreenRoot = screenRoot;
+    }
+
+    // ? ����������: �������� ������������� ����� �������� ��������� ���
+    private IEnumerator EnterRoomDelayedCoroutine(string roomId, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        EnterRoom(roomId);
+    }
+
+    private IEnumerator ChangeRoomCoroutine(RoomData newRoom)
+    {
+        _isTransitioning = true;
+
+        RoomData previousRoom = _currentRoom;
+
+        // ������� ������ ��������
+        OnRoomChanged?.Invoke(previousRoom, newRoom);
+
+        // ���������� (���� ���� UIManager)
+        if (_useTransitionAnimation && _uiManager != null)
+        {
+            _uiManager.StartLoading();
+            yield return new WaitForSeconds(_transitionDuration / 2);
+        }
+
+        // ����� ������
+        _currentRoom = newRoom;
+
+        // ���������� UI
+        UpdateRoomUI(newRoom);
+
+        // �������� �����
+        if (newRoom.EnterDelay > 0)
+            yield return new WaitForSeconds(newRoom.EnterDelay);
+
+        // ���������� (�����)
+        if (_useTransitionAnimation && _uiManager != null)
+        {
+            yield return new WaitForSeconds(_transitionDuration / 2);
+            _uiManager.EndLoading();
+        }
+
+        // ������� ����������
+        OnRoomEntered?.Invoke(newRoom);
+
+        _isTransitioning = false;
+
+        Debug.Log($"RoomManager: ������� � ������� '{newRoom.RoomName}' ��������");
+    }
+
+    private void UpdateRoomUI(RoomData room)
+    {
+        // ���������� ���� ����� UIManager ��� ��������
+        if (_uiManager != null)
+        {
+            var screenElement = _uiManager.GetCurrentScreenElement();
+            if (screenElement != null)
+            {
+                var background = screenElement.Q<VisualElement>("RoomBackground");
+                if (background != null && room.BackgroundSprite != null)
+                {
+                    background.style.backgroundImage = new StyleBackground(room.BackgroundSprite);
+                }
+            }
+        }
+
+        // ���������� �������� �������
+        UpdateRoomName(room.RoomName);
+
+        // ��������� ������ ���������
+        SetupTransitionButtons(room.Transitions);
+
+        // ������ (�����������)
+        if (room.RoomMusic != null)
+        {
+            // AudioManager.Instance.PlayMusic(room.RoomMusic);
+        }
+    }
+
+    private void UpdateRoomName(string roomName)
+    {
+        if (_uiManager != null)
+        {
+            var screenElement = _uiManager.GetCurrentScreenElement();
+            if (screenElement != null)
+            {
+                var nameLabel = screenElement.Q<Label>("RoomNameLabel");
+                if (nameLabel != null)
+                    nameLabel.text = roomName;
+            }
+        }
+    }
+
+    private void SetupTransitionButtons(RoomTransitionData[] transitions)
+    {
+        if (_uiManager == null) return;
+
+        var screenElement = _uiManager.GetCurrentScreenElement();
+        if (screenElement == null) return;
+
+        // ������� �������� ��� ������ ���������
+        var allButtons = screenElement.Query<Button>(className: "room-transition-btn").ToList();
+        foreach (var btn in allButtons)
+        {
+            btn.style.display = DisplayStyle.None;
+        }
+
+        // ���������� ������ ��������� ��������
+        foreach (var transition in transitions)
+        {
+            var button = screenElement.Q<Button>(transition.ButtonName);
+            if (button != null)
+            {
+                button.style.display = DisplayStyle.Flex;
+
+                // ��������� ����� ������
+                if (!string.IsNullOrEmpty(transition.ButtonText))
+                {
+                    var label = button.Q<Label>();
+                    if (label != null)
+                        label.text = transition.ButtonText;
+                }
+
+                // �������� �����������
+                bool isLocked = transition.RequiresItem; // ����� �������� ���������
+                button.SetEnabled(!isLocked);
+
+                // �������� �� ���� (���� ��� �� ���������)
+                button.clicked -= () => HandleTransitionClick(transition);
+                button.clicked += () => HandleTransitionClick(transition);
+            }
+        }
+    }
+
+    private void HandleTransitionClick(RoomTransitionData transition)
+    {
+        OnTransitionClicked?.Invoke(transition.TargetRoomId);
+
+        if (transition.RequiresItem)
+        {
+            // �������� �������� (��������)
+            // if (!InventoryManager.Instance.HasItem(transition.RequiredItemId))
+            // {
+            //     ShowLockedMessage(transition.LockedMessage);
+            //     return;
+            // }
+        }
+
+        EnterRoom(transition.TargetRoomId);
+    }
+
+    private void ShowLockedMessage(string message)
+    {
+        if (_dialogueManager != null)
+        {
+            // ����� �������� ��������� ����� DialogueSystem
+            // _dialogueManager.ShowSystemMessage(message);
+        }
+        else
+        {
+            Debug.Log($"[�������] {message}");
+        }
+    }
+}
+
+
+//==== File 168 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\RoomSystem\RoomTransitionData.cs ====
+/// <summary>
+/// ������ �������� ����� ���������
+/// </summary>
+[Serializable]
+public class RoomTransitionData
+{
+    [Tooltip("ID �������, � ������� ���� �������")]
+    public string TargetRoomId;
+
+    [Tooltip("�������� ������ � UXML (��������: Btn_Door_1)")]
+    public string ButtonName;
+
+    [Tooltip("����� �� ������ (�����������)")]
+    public string ButtonText;
+
+    [Tooltip("��������� �� ����/������� ��� ��������")]
+    public bool RequiresItem;
+
+    [Tooltip("ID ���������� ��������")]
+    public string RequiredItemId;
+
+    [Tooltip("��������� ���� ������� �����������")]
+    public string LockedMessage = "�������";
+}
+
+
+//==== File 169 of 169: F:/Project Repositories/CyberSinProject/CyberSinProject/Assets\Scripts\RoomSystem\RoomUIController.cs ====
+/// <summary>
+/// ���������� UI ��� ������ ������
+/// �������� � ������ � RoomManager
+/// </summary>
+public class RoomUIController : MonoBehaviour
+{
+    public static RoomUIController Instance { get; private set; }
+
+    [SerializeField] private UIManager _uiManager;
+    [SerializeField] private RoomManager _roomManager;
+
+    private VisualElement _root;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
+    private void Start()
+    {
+        if (_uiManager == null)
+            _uiManager = FindObjectOfType<UIManager>();
+
+        if (_roomManager == null)
+            _roomManager = FindObjectOfType<RoomManager>();
+
+        if (_uiManager != null)
+            _uiManager.OnScreenChanged += HandleScreenChanged;
+    }
+
+    private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
+    {
+        // ������������� UI ��� ������������ �� ����� � ���������
+        _root = screenRoot;
+        SetupUI();
+    }
+
+    private void SetupUI()
+    {
+        if (_root == null) return;
+
+        // ��������� ������ ����� UIInteractionManager
+        // ������ ������ ���� ������� � ������������ � RoomTransitionData.ButtonName
+    }
+
+    private void OnDestroy()
+    {
+        if (_uiManager != null)
+            _uiManager.OnScreenChanged -= HandleScreenChanged;
+    }
+}
+
+
 
 // ============ Statistics =============
-// Total Files: 148
-// Total Size: 770,56 KB
-// Total Lines: 20087
-// Classes: 204
-// Methods: 1308
-// Comments (Blocks): 1534
+// Total Files: 169
+// Total Size: 903,91 KB
+// Total Lines: 23976
+// Classes: 233
+// Methods: 1505
+// Comments (Blocks): 1953
 // =====================================
