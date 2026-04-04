@@ -50,7 +50,28 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
 
-            styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeText"));
+            // === ФИКС: Программное применение стилей вместо Resources.Load ===
+            // Базовый стиль узла (если требуется наследование от DefNode)
+            // styleSheets.Add(Resources.Load<StyleSheet>("DefNode")); 
+
+            // Фиолетовый контур (Purple Outline)
+            // Цвет: #8A2BE2 -> RGB(0.54, 0.17, 0.89)
+            mainContainer.style.borderTopWidth = 1.5f;
+            mainContainer.style.borderTopColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderBottomWidth = 1.5f;
+            mainContainer.style.borderBottomColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderLeftWidth = 1.5f;
+            mainContainer.style.borderLeftColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderRightWidth = 1.5f;
+            mainContainer.style.borderRightColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
+
+            mainContainer.style.borderTopLeftRadius = 4f;
+            mainContainer.style.borderTopRightRadius = 4f;
+            mainContainer.style.borderBottomLeftRadius = 4f;
+            mainContainer.style.borderBottomRightRadius = 4f;
 
             // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);

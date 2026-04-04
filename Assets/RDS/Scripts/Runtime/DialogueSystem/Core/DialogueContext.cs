@@ -80,6 +80,11 @@ namespace DialogueSystem
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.ShowSpriteInSlotNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.SetBackgroundNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.ClearBackgroundNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+
             foreach (var node in Container.SpeechMessageNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.SpeechNovellNodeDatas)

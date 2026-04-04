@@ -50,13 +50,30 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
 
-            styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeText"));
+            // === ПРИМЕНЕНИЕ СТИЛЕЙ (УМЕНЬШЕНА ТОЛЩИНА) ===
+            mainContainer.style.borderTopWidth = 1.5f;
+            mainContainer.style.borderTopColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderBottomWidth = 1.5f;
+            mainContainer.style.borderBottomColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderLeftWidth = 1.5f;
+            mainContainer.style.borderLeftColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderRightWidth = 1.5f;
+            mainContainer.style.borderRightColor = new StyleColor(new Color(0.18f, 0.55f, 0.34f));
+
+            mainContainer.style.borderTopLeftRadius = 4f;
+            mainContainer.style.borderTopRightRadius = 4f;
+            mainContainer.style.borderBottomLeftRadius = 4f;
+            mainContainer.style.borderBottomRightRadius = 4f;
+
+            // ... остальной код (регистрация событий и т.д.) ...
 
             // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
             SetupDoubleClickHandler();
         }
-
         private void SetupDoubleClickHandler()
         {
             this.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);

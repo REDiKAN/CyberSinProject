@@ -441,30 +441,40 @@ namespace DialogueSystem
         /// <summary>
         /// Обрабатывает ноду SetBackgroundNode — устанавливает фон сцены.
         /// </summary>
+        /// <summary>
+        /// Обрабатывает ноду SetBackgroundNode — устанавливает фон сцены.
+        /// </summary>
         private void ProcessSetBackground(SetBackgroundNodeData nodeData)
         {
             if (novellUIController == null)
             {
-                Debug.LogError("[SetBackground] NovellUiController не назначен в DialogueManager!");
+                Debug.LogError("[SetBackground] NovellUiController не назначен!");
+                GoToNextNode(nodeData.Guid);
                 return;
             }
 
-            if (string.IsNullOrEmpty(nodeData.SpriteGuid))
+            Sprite sprite = null;
+
+            // ИСПРАВЛЕНИЕ: Используем SpriteGuid вместо SpritePath
+            if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
             {
-                Debug.LogError("[SetBackground] Спрайт не выбран! (SpriteGuid пустой)");
-                return;
+                sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
             }
-
-            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
-
-            if (sprite == null)
+            // Fallback: пробуем загрузить через SpritePath если Guid не сработал
+            else if (!string.IsNullOrEmpty(nodeData.SpritePath))
             {
-                Debug.LogError($"[SetBackground] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
-                return;
+                sprite = Resources.Load<Sprite>(nodeData.SpritePath);
             }
 
-            novellUIController.SetBackground(sprite);
-            Debug.Log($"[SetBackground] Установлен фон: '{sprite.name}'");
+            if (sprite != null)
+            {
+                novellUIController.SetBackground(sprite);
+                Debug.Log($"[SetBackground] Установлен фон: '{sprite.name}'");
+            }
+            else
+            {
+                Debug.LogError($"[SetBackground] Не удалось загрузить спрайт. Guid: {nodeData.SpriteGuid}, Path: {nodeData.SpritePath}");
+            }
 
             GoToNextNode(nodeData.Guid);
         }

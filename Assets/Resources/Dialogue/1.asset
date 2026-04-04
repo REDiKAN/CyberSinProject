@@ -19,12 +19,18 @@ MonoBehaviour:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
     TargetNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+  - BaseNodeGuid: 285ac93d-6b6e-4974-a177-84af72811e05
+    PortName: Next
+    TargetNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
   - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
     PortName: Output
     TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
   - BaseNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
     PortName: Output
-    TargetNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+    TargetNodeGuid: 285ac93d-6b6e-4974-a177-84af72811e05
+  - BaseNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
+    PortName: Next
+    TargetNodeGuid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
   - BaseNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
     PortName: Next
     TargetNodeGuid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
@@ -33,7 +39,7 @@ MonoBehaviour:
     TargetNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
   - BaseNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
     PortName: Next
-    TargetNodeGuid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
+    TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
   SpeechNodeDatas: []
   OptionNodeDatas: []
   ExposedProperties: []
@@ -56,7 +62,10 @@ MonoBehaviour:
   RandomBranchNodeDatas: []
   noteNodeDatas: []
   TimerNodeDatas: []
-  PauseNodeDatas: []
+  PauseNodeDatas:
+  - Guid: 285ac93d-6b6e-4974-a177-84af72811e05
+    Position: {x: 1597, y: 101}
+    DurationSeconds: 5
   WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
   ChatSwitchNodeDatas:
@@ -70,7 +79,11 @@ MonoBehaviour:
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas: []
-  SetBackgroundNodeDatas: []
+  SetBackgroundNodeDatas:
+  - Guid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
+    Position: {x: 2239, y: 100}
+    SpriteGuid: 2127905d576eb494e9f4a361db49118a
+    SpritePath: 
   ClearBackgroundNodeDatas: []
   CharacterStringConditionNodeDatas: []
   CharacterModifyStringNodeDatas: []
@@ -79,27 +92,27 @@ MonoBehaviour:
   CharacterBoolConditionNodeDatas: []
   CharacterModifyBoolNodeDatas: []
   SpeechMessageNodeDatas:
-  - Guid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
-    Position: {x: 532, y: 100}
-    DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"
+  - Guid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
+    Position: {x: 867, y: 101}
+    DialogueText: "<size=220%>\U0001F44Btest </size> "
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
-  - Guid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
-    Position: {x: 845, y: 100}
-    DialogueText: "<size=220%>\U0001F44Btest </size> "
+  - Guid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
+    Position: {x: 511, y: 114}
+    DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
   SpeechNovellNodeDatas:
   - Guid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
-    Position: {x: 1982, y: 100}
+    Position: {x: 2630, y: 100}
     DialogueText: New Dialogue1
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
   - Guid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
-    Position: {x: 1635, y: 100}
+    Position: {x: 1836, y: 114}
     DialogueText: New Dialogue
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
