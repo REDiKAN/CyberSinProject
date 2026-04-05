@@ -1,6 +1,7 @@
 
 ```plain title:Совершенно_точно_не_секретный_АПИ_токен:
-2dda2708bca5687c194361dd7a5e6682
+civit 2dda2708bca5687c194361dd7a5e6682
+hf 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
 ```
 
 
@@ -20,3 +21,14 @@ pip install bitsandbytes
 export FORGE_ARGS="--bnb"
 supervisorctl restart forge
 ```
+
+export FORGE_ARGS="--disable-sage"
+supervisorctl restart forge
+
+
+mkdir -p /workspace/stable-diffusion-webui-forge/models/Stable-diffusion/
+
+curl -L -o "/workspace/stable-diffusion-webui-forge/models/Stable-diffusion/model.safetensors" \
+  "https://civitai.com/api/download/models/2618128?type=Model&format=SafeTensor&size=pruned&fp=fp16&token=2dda2708bca5687c194361dd7a5e6682"
+  
+https://civitai.com/models/1929247/flux1-krea-dev-clip-vae-fp8-single-file
