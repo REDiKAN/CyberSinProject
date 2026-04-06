@@ -726,7 +726,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatScrollDrag
   scrollSpeed: 1.5
-  inertiaStrength: 100
   inertiaDrag: 5
   elasticityStrength: 15
   elasticityDrag: 5
@@ -774,7 +773,6 @@ MonoBehaviour:
   chatUIController: {fileID: 1814901146}
   novellUIController: {fileID: 1814901150}
   defaultMessageDelay: 0.2
-  perCharacterMs: 50
   optionsDelay: 3
   showWaitingAnimation: 1
   chatConfigurations:
@@ -813,7 +811,7 @@ MonoBehaviour:
     IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 1
+  _startScreen: 0
   _allowSkipFade: 1
 --- !u!114 &1814901150
 MonoBehaviour:
