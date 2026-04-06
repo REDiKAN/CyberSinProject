@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: TestDialogue_SimpleConversation
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: entry-001
+    Position: {x: 100, y: 100}
+  NodeLinks:
+  - BaseNodeGuid: entry-001
+    PortName: Next
+    TargetNodeGuid: speech-001
+  - BaseNodeGuid: speech-001
+    PortName: Next
+    TargetNodeGuid: speech-002
+  - BaseNodeGuid: speech-002
+    PortName: Next
+    TargetNodeGuid: option-001
+  - BaseNodeGuid: option-001
+    PortName: Next
+    TargetNodeGuid: speech-003
+  - BaseNodeGuid: option-001
+    PortName: Next
+    TargetNodeGuid: speech-004
+  - BaseNodeGuid: speech-003
+    PortName: Next
+    TargetNodeGuid: end-001
+  - BaseNodeGuid: speech-004
+    PortName: Next
+    TargetNodeGuid: end-002
+  SpeechNodeDatas:
+  - Guid: speech-001
+    Position: {x: 100, y: 200}
+    DialogueText: "Привет! Добро пожаловать на тест нашей диалоговой системы."
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: Система
+    NodeType: Speech
+  - Guid: speech-002
+    Position: {x: 100, y: 300}
+    DialogueText: "Это простой тестовый диалог для проверки работы графа."
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: Система
+    NodeType: Speech
+  - Guid: speech-003
+    Position: {x: 100, y: 500}
+    DialogueText: "Вы выбрали первый вариант. Отлично!"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: Система
+    NodeType: Speech
+  - Guid: speech-004
+    Position: {x: 300, y: 500}
+    DialogueText: "Вы выбрали второй вариант. Тоже хорошо!"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: Система
+    NodeType: Speech
+  OptionNodeDatas:
+  - Guid: option-001
+    Position: {x: 100, y: 400}
+    ResponseText: "Первый вариант ответа"
+    AudioClipGuid: 
+    NodeType: Option
+  - Guid: option-002
+    Position: {x: 300, y: 400}
+    ResponseText: "Второй вариант ответа"
+    AudioClipGuid: 
+    NodeType: Option
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas:
+  - Guid: end-001
+    Position: {x: 100, y: 600}
+    NextDialogueName: 
+    ShouldEndDialogue: true
+    DialogueEndName: GoodEnding1
+  - Guid: end-002
+    Position: {x: 300, y: 600}
+    NextDialogueName: 
+    ShouldEndDialogue: true
+    DialogueEndName: GoodEnding2
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: 
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  NoteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  ChatSwitchNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas: []
