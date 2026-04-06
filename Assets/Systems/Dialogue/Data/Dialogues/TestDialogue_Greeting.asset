@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: TestDialogue_Greeting
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: entry-test-001
+    Position: {x: 100, y: 150}
+  NodeLinks:
+  - BaseNodeGuid: entry-test-001
+    PortName: Next
+    TargetNodeGuid: speech-test-001
+  - BaseNodeGuid: speech-test-001
+    PortName: Next
+    TargetNodeGuid: option-test-001
+  - BaseNodeGuid: option-test-001
+    PortName: Next
+    TargetNodeGuid: speech-test-002
+  - BaseNodeGuid: option-test-001
+    PortName: Next
+    TargetNodeGuid: speech-test-003
+  - BaseNodeGuid: speech-test-002
+    PortName: Next
+    TargetNodeGuid: end-test-001
+  - BaseNodeGuid: speech-test-003
+    PortName: Next
+    TargetNodeGuid: end-test-001
+  SpeechNodeDatas:
+  - Guid: speech-test-001
+    Position: {x: 300, y: 150}
+    DialogueText: "Приветствую! Добро пожаловать в систему тестирования диалогов.\n\nЭто тестовое сообщение демонстрирует работу узла речи."
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: speech-test-002
+    Position: {x: 700, y: 100}
+    DialogueText: "Вы выбрали первый вариант ответа. Отличный выбор!"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  - Guid: speech-test-003
+    Position: {x: 700, y: 250}
+    DialogueText: "Вы выбрали второй вариант ответа. Тоже хороший выбор!"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+    NodeType: SpeechNodeText
+  OptionNodeDatas:
+  - Guid: option-test-001
+    Position: {x: 500, y: 150}
+    ResponseText: "Спасибо за приветствие!\nЯ хочу продолжить тестирование."
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  EndNodeDatas:
+  - Guid: end-test-001
+    Position: {x: 900, y: 150}
+  BaseCharacterGuid: 
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  NoteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  ChatSwitchNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas: []
