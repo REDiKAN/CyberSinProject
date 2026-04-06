@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,7 +76,7 @@ namespace DialogueSystem.Editor
 
             RefreshExpandedState();
             RefreshPorts();
-            styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
+            styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode"));
         }
 
         public void UpdateOutputPorts()
@@ -175,7 +175,7 @@ namespace DialogueSystem.Editor
             if (!string.IsNullOrEmpty(data.SubDialogueGuid))
                 SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(data.SubDialogueGuid);
             if (SubDialogueContainer == null && !string.IsNullOrEmpty(data.SubDialoguePath))
-                SubDialogueContainer = Resources.Load<DialogueContainer>(data.SubDialoguePath);
+                SubDialogueContainer = RdsEditorAssetLoader.LoadDialogue(data.SubDialoguePath);
             if (containerField != null)
                 containerField.SetValueWithoutNotify(SubDialogueContainer);
 

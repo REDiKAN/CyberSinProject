@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.UIElements;
@@ -41,7 +41,7 @@ public class OptionNodeText : OptionNode
             audioField = null;
             AudioClip = null;
         }
-        styleSheets.Add(Resources.Load<StyleSheet>("OptionNodeText"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("OptionNodeText"));
         _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
         SetupDoubleClickHandler();
     }

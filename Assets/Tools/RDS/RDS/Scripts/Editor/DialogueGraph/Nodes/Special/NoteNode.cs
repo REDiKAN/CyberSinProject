@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
 using UnityEditor.Experimental.GraphView;
@@ -89,7 +89,7 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_colorField);
 
             // Загружаем стили
-            var styleSheet = Resources.Load<StyleSheet>("NoteNode");
+            var styleSheet = RdsEditorAssetLoader.LoadStyleSheet("NoteNode");
             if (styleSheet != null)
                 styleSheets.Add(styleSheet);
 

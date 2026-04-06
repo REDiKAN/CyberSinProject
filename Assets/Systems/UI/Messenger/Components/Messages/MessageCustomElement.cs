@@ -34,7 +34,7 @@ public partial class MessageCustomElement : VisualElement
 
     public MessageCustomElement()
     {
-        LoadTemplate(Resources.Load<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH));
+        TryLoadDefaultTemplate();
     }
     
     public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
@@ -73,6 +73,36 @@ public partial class MessageCustomElement : VisualElement
         }
         
         _isTemplateLoaded = true;
+    }
+
+    private void TryLoadDefaultTemplate()
+    {
+        var template = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+        if (template != null)
+        {
+            LoadTemplate(template);
+            return;
+        }
+
+        RegisterDeferredTemplateLoad();
+    }
+
+    private void RegisterDeferredTemplateLoad()
+    {
+        void LoadWhenReady()
+        {
+            var deferredTemplate = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+            if (deferredTemplate == null)
+            {
+                return;
+            }
+
+            ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
+            LoadTemplate(deferredTemplate);
+        }
+
+        ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
+        ProjectAssetCache.Instance.Initialized += LoadWhenReady;
     }
 
     [UxmlAttribute]     

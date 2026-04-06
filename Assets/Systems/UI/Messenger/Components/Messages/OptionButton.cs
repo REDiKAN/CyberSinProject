@@ -37,7 +37,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
         public OptionButton()
         {
-            LoadTemplate(Resources.Load<VisualTreeAsset>(BUTTON_TEMPLATE_PATH));
+            TryLoadDefaultTemplate();
             
             // Регистрируем обработчик клика
             this.RegisterCallback<ClickEvent>(HandleClick);
@@ -51,6 +51,12 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
         public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
         {
+            if (uxmlFile == null)
+            {
+                Debug.LogWarning($"[OptionButton] UXML template not found at path: {BUTTON_TEMPLATE_PATH}");
+                return;
+            }
+
             // Очищаем предыдущее содержимое перед новым клонированием
             if (_isTemplateLoaded)
             {
@@ -82,8 +88,47 @@ namespace UI.MobilePhoneMessager.Components.Buttons
                 return _textLabel.text;
             }
         }
-    
+        
         private string _buttonText;
+
+        private void TryLoadDefaultTemplate()
+        {
+            var template = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(BUTTON_TEMPLATE_PATH);
+            if (template != null)
+            {
+                LoadTemplate(template);
+                if (!string.IsNullOrEmpty(_buttonText) && _textLabel != null)
+                {
+                    _textLabel.text = _buttonText;
+                }
+
+                return;
+            }
+
+            RegisterDeferredTemplateLoad();
+        }
+
+        private void RegisterDeferredTemplateLoad()
+        {
+            void LoadWhenReady()
+            {
+                var deferredTemplate = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(BUTTON_TEMPLATE_PATH);
+                if (deferredTemplate == null)
+                {
+                    return;
+                }
+
+                ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
+                LoadTemplate(deferredTemplate);
+                if (!string.IsNullOrEmpty(_buttonText) && _textLabel != null)
+                {
+                    _textLabel.text = _buttonText;
+                }
+            }
+
+            ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
+            ProjectAssetCache.Instance.Initialized += LoadWhenReady;
+        }
 
         /// <summary>
         /// Обработчик клика по кнопке
@@ -96,6 +141,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         /// <summary>
         /// Добавляет класс для стилизации при наведении
         /// </summary>
+        [System.Obsolete]
         protected override void ExecuteDefaultActionAtTarget(EventBase evt)
         {
             base.ExecuteDefaultActionAtTarget(evt);

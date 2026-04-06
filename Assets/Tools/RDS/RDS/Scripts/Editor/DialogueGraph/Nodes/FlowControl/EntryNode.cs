@@ -3,13 +3,13 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// Стартовый узел - точка входа в диалоговый граф
-/// Не может быть удален или перемещен
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+/// пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 /// </summary>
 public class EntryNode : BaseNode
 {
     /// <summary>
-    /// Инициализация стартового узла
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     /// </summary>
     public override void Initialize(Vector2 position)
     {
@@ -17,12 +17,12 @@ public class EntryNode : BaseNode
         title = "START";
         EntryPoint = true;
 
-        // Создаем выходной порт
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
         outputPort.portName = "Next";
         outputContainer.Add(outputPort);
 
-        // Получаем настройки
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         DialogueSettingsData settings = null;
         string[] guids = UnityEditor.AssetDatabase.FindAssets("t:DialogueSettingsData");
         if (guids.Length > 0)
@@ -33,23 +33,23 @@ public class EntryNode : BaseNode
 
         bool canMove = settings != null && settings.General.EnableEntryNodeMovement;
 
-        // Важно: сохраняем все базовые capabilities для корректной работы с сеткой
+        // пїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ capabilities пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         capabilities = Capabilities.Selectable | Capabilities.Collapsible | Capabilities.Movable;
 
-        // Корректируем в зависимости от настройки перемещения
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (!canMove)
         {
             capabilities &= ~Capabilities.Movable;
         }
 
-        capabilities &= ~Capabilities.Deletable; // Запрещаем удаление всегда
+        capabilities &= ~Capabilities.Deletable; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 
-        // Обновляем состояние узла
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         RefreshExpandedState();
         RefreshPorts();
 
-        // Применяем стили
-        styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode"));
     }
 
     public override string SerializeNodeData()
@@ -59,6 +59,6 @@ public class EntryNode : BaseNode
 
     public override void DeserializeNodeData(string jsonData)
     {
-        // десериализация данных из JSON в узел
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ JSON пїЅ пїЅпїЅпїЅпїЅ
     }
 }

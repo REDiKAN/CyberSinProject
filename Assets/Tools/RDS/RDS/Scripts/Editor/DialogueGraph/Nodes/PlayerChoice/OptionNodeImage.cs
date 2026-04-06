@@ -13,7 +13,7 @@ public class OptionNodeImage : OptionNode
         base.Initialize(position);
         title = "Option (Image)";
 
-        // Удаляем текстовое и аудио поля
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         if (responseTextField != null)
         {
             mainContainer.Remove(responseTextField);
@@ -27,7 +27,7 @@ public class OptionNodeImage : OptionNode
             AudioClip = null;
         }
 
-        // Поле для спрайта
+        // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         imageField = new ObjectField("Image Sprite");
         imageField.objectType = typeof(Sprite);
         imageField.RegisterValueChangedCallback(evt =>
@@ -36,10 +36,10 @@ public class OptionNodeImage : OptionNode
         });
         mainContainer.Add(imageField);
 
-        styleSheets.Add(Resources.Load<StyleSheet>("OptionNodeImage"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("OptionNodeImage"));
     }
 
-    // === ДОБАВЛЕНО: Сериализация данных узла ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ ===
     [System.Serializable]
     private class OptionNodeImageSerializedData
     {
@@ -72,7 +72,7 @@ public class OptionNodeImage : OptionNode
 
         var data = JsonUtility.FromJson<OptionNodeImageSerializedData>(jsonData);
 
-        // Загрузка спрайта по GUID
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ GUID
         ImageSprite = null;
         if (!string.IsNullOrEmpty(data.ImageSpriteGuid))
         {
@@ -83,7 +83,7 @@ public class OptionNodeImage : OptionNode
             }
         }
 
-        // Обновление UI поля
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI пїЅпїЅпїЅпїЅ
         if (imageField != null)
         {
             imageField.SetValueWithoutNotify(ImageSprite);

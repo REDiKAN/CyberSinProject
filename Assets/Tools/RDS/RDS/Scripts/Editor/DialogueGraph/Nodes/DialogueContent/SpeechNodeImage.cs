@@ -1,4 +1,4 @@
-﻿// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeImage.cs
+// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeImage.cs
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
@@ -36,6 +36,6 @@ public class SpeechNodeImage : SpeechNode
         });
         mainContainer.Add(imageField);
 
-        styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeImage"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("SpeechNodeImage"));
     }
 }

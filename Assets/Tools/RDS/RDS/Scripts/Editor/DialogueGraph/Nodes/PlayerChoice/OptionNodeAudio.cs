@@ -9,7 +9,7 @@ public class OptionNodeAudio : OptionNode
         base.Initialize(position);
         title = "Option (Audio)";
 
-        // Убираем текстовое поле
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         if (responseTextField != null)
         {
             mainContainer.Remove(responseTextField);
@@ -17,7 +17,7 @@ public class OptionNodeAudio : OptionNode
             ResponseText = string.Empty;
         }
 
-        // Устанавливаем цвет
-        styleSheets.Add(Resources.Load<StyleSheet>("OptionNodeAudio"));
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("OptionNodeAudio"));
     }
 }

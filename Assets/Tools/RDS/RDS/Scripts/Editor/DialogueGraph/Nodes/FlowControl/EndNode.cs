@@ -1,4 +1,4 @@
-﻿using UnityEditor.Experimental.GraphView;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
 using UnityEditor;
 using UnityEngine;
@@ -60,7 +60,7 @@ public class EndNode : BaseNode
 
         RefreshExpandedState();
         RefreshPorts();
-        styleSheets.Add(Resources.Load<StyleSheet>("EndNode"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("EndNode"));
     }
 
     [System.Serializable]
@@ -107,7 +107,7 @@ public class EndNode : BaseNode
         // Проверяем, что файл находится в папке Assets/Resources/
         if (!assetPath.StartsWith("Assets/Resources/"))
         {
-            Debug.LogWarning($"Dialogue asset '{NextDialogueAsset.name}' is not in Resources folder. It will not be loadable at runtime via Resources.Load.", NextDialogueAsset);
+            Debug.LogWarning($"Dialogue asset '{NextDialogueAsset.name}' has no legacy address and will not be loadable by the runtime asset cache.", NextDialogueAsset);
             return string.Empty;
         }
 
@@ -132,7 +132,7 @@ public class EndNode : BaseNode
         }
 
         // Пытаемся загрузить из Resources
-        var asset = Resources.Load<DialogueContainer>(path);
+        var asset = RdsEditorAssetLoader.LoadDialogue(path);
         if (asset != null)
         {
             NextDialogueAsset = asset;

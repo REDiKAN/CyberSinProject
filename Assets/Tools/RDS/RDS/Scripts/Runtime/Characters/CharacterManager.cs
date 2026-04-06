@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,31 +18,34 @@ public class CharacterManager : MonoBehaviour
         {
             _instance = this;
             DontDestroyOnLoad(gameObject);
-            LoadAllCharacters();
+            ProjectAssetCache.Instance.BeginInitialize();
+            StartCoroutine(LoadAllCharactersCoroutine());
         }
     }
 
     /// <summary>
-    /// Загружает всех персонажей из Resources/Characters
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ Resources/Characters
     /// </summary>
-    private void LoadAllCharacters()
+    private IEnumerator LoadAllCharactersCoroutine()
     {
-        var characters = Resources.LoadAll<CharacterData>("Characters");
+        yield return ProjectAssetCache.Instance.WaitUntilInitialized();
+
+        var characters = ProjectAssetCache.Instance.GetAssetsOfType<CharacterData>();
         foreach (var character in characters)
             characterCache[character.name] = character;
     }
 
     /// <summary>
-    /// Получает персонажа по имени
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
     /// </summary>
-    /// <param name="characterName">Имя персонажа</param>
-    /// <returns>CharacterData или null</returns>
+    /// <param name="characterName">пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+    /// <returns>CharacterData пїЅпїЅпїЅ null</returns>
     public CharacterData GetCharacter(string characterName)
     {
         if (characterCache.TryGetValue(characterName, out var character))
             return character;
 
-        Debug.LogError($"Персонаж {characterName} не найден в Resources/Characters");
+        Debug.LogError($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ {characterName} пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ Resources/Characters");
         return null;
     }
 

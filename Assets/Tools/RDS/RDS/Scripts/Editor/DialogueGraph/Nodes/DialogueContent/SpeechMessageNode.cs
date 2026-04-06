@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
@@ -52,7 +52,7 @@ namespace DialogueSystem.Editor
 
             // === ФИКС: Программное применение стилей вместо Resources.Load ===
             // Базовый стиль узла (если требуется наследование от DefNode)
-            // styleSheets.Add(Resources.Load<StyleSheet>("DefNode")); 
+            // styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode")); 
 
             // Фиолетовый контур (Purple Outline)
             // Цвет: #8A2BE2 -> RGB(0.54, 0.17, 0.89)

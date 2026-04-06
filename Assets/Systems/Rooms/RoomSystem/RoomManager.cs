@@ -58,12 +58,13 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // �������� ��� ������� �� Resources
-        LoadAllRooms();
+        ProjectAssetCache.Instance.BeginInitialize();
     }
 
     private void Start()
     {
+        StartCoroutine(InitializeAfterAssetsReady());
+
         // ��������� UIManager ���� �� ��������
         if (_uiManager == null)
             _uiManager = FindObjectOfType<UIManager>();
@@ -75,9 +76,6 @@ public class RoomManager : MonoBehaviour
         if (_uiManager != null)
             _uiManager.OnScreenChanged += HandleScreenChanged;
 
-        // ������������� ��������� �������
-        // ? ����������: �������� �������� � ���������� ������
-        StartCoroutine(EnterRoomDelayedCoroutine(_startRoomId, 0.5f));
     }
 
     private void OnDestroy()
@@ -146,13 +144,20 @@ public class RoomManager : MonoBehaviour
 
     private void LoadAllRooms()
     {
-        var rooms = Resources.LoadAll<RoomData>("Rooms");
+        var rooms = ProjectAssetCache.Instance.GetAssetsOfType<RoomData>();
         foreach (var room in rooms)
         {
             if (!_roomCache.ContainsKey(room.RoomId))
                 _roomCache[room.RoomId] = room;
         }
-        Debug.Log($"RoomManager: ��������� {rooms.Length} ������");
+        Debug.Log($"RoomManager: ��������� {rooms.Count} ������");
+    }
+
+    private IEnumerator InitializeAfterAssetsReady()
+    {
+        yield return ProjectAssetCache.Instance.WaitUntilInitialized();
+        LoadAllRooms();
+        StartCoroutine(EnterRoomDelayedCoroutine(_startRoomId, 0.5f));
     }
 
     private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)

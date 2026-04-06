@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEditor;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
@@ -39,7 +39,7 @@ public class SpeechNodeText : SpeechNode
             audioField = null;
             AudioClip = null;
         }
-        styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeText"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("SpeechNodeText"));
         _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
         SetupDoubleClickHandler();
     }

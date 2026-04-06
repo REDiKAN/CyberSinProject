@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
 
@@ -54,7 +54,7 @@ public class DebugErrorNode : BaseNode
         _editButton.style.fontSize = 10;
         titleContainer.Add(_editButton);
 
-        var styleSheet = Resources.Load<StyleSheet>("DebugErrorNode");
+        var styleSheet = RdsEditorAssetLoader.LoadStyleSheet("DebugErrorNode");
         if (styleSheet != null)
             styleSheets.Add(styleSheet);
 

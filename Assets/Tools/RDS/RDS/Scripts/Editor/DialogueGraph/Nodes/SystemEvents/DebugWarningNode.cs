@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
 
@@ -54,7 +54,7 @@ public class DebugWarningNode : BaseNode
         _editButton.style.fontSize = 10;
         titleContainer.Add(_editButton);
 
-        var styleSheet = Resources.Load<StyleSheet>("DebugWarningNode");
+        var styleSheet = RdsEditorAssetLoader.LoadStyleSheet("DebugWarningNode");
         if (styleSheet != null)
             styleSheets.Add(styleSheet);
 

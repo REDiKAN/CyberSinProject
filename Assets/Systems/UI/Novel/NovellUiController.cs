@@ -115,12 +115,13 @@ namespace UI.NovellScreen
         {
             if (_uiManager == null)
             {
-                _uiManager = FindObjectOfType<UIManager>();
+                _uiManager = FindFirstObjectByType<UIManager>();
             }
 
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged += HandleScreenChanged;
+                TryInitializeFromCurrentScreen();
             }
             else
             {
@@ -132,6 +133,29 @@ namespace UI.NovellScreen
             _characterSlots = new VisualElement[_characterSlotsCount];
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
+        }
+
+        private void TryInitializeFromCurrentScreen()
+        {
+            if (_uiManager == null || _uiManager.CurrentScreen != GameScreen.Novell)
+            {
+                return;
+            }
+
+            var currentScreenRoot = _uiManager.GetCurrentScreenElement();
+            if (currentScreenRoot == null)
+            {
+                Debug.LogWarning("[NovellUiController] UIManager reports Novell screen as active, but the screen root is missing.");
+                return;
+            }
+
+            InitializeUI(currentScreenRoot);
+
+            if (_demoOn && !_isDemoStarted)
+            {
+                StartDemo();
+                _isDemoStarted = true;
+            }
         }
 
         private void OnDestroy()
@@ -498,8 +522,18 @@ namespace UI.NovellScreen
             OnDemoStarted?.Invoke();
 
             // Загрузка тестовых спрайтов
-            var sprite1 = Resources.Load<Sprite>("Characters/Alise/Sprites/1");
-            var sprite2 = Resources.Load<Sprite>("Characters/Alise/Sprites/2");
+            var background = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Backgrounds/Room1");
+            var sprite1 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/1");
+            var sprite2 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/2");
+
+            if (background != null)
+            {
+                SetBackground(background);
+            }
+            else
+            {
+                Debug.LogWarning("[NovellUiController] Demo background 'Characters/Backgrounds/Room1' was not found.");
+            }
 
             // 1. Показываем первого персонажа
             yield return new WaitForSeconds(1f);

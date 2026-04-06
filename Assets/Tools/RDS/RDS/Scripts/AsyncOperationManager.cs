@@ -14,11 +14,11 @@ public class AsyncOperationManager : MonoBehaviour
             GameObject go = new GameObject("AsyncOperationManager");
             _instance = go.AddComponent<AsyncOperationManager>();
 
-            // Не используем DontDestroyOnLoad в редакторе в обычном смысле
-            // Вместо этого скрываем и помечаем, чтобы не сохранялся в сцену
+            // пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ DontDestroyOnLoad пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+            // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
             go.hideFlags = HideFlags.HideAndDontSave;
 
-            // Подписываемся на события смены режима игры
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }
 
@@ -30,7 +30,7 @@ public class AsyncOperationManager : MonoBehaviour
 
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
     {
-        // Если мы выходим из Edit Mode или Play Mode, убиваем менеджер
+        // пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ Edit Mode пїЅпїЅпїЅ Play Mode, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (state == PlayModeStateChange.ExitingEditMode || state == PlayModeStateChange.ExitingPlayMode)
         {
             if (_instance != null)
@@ -42,9 +42,9 @@ public class AsyncOperationManager : MonoBehaviour
         }
     }
 
-    public Coroutine StartCoroutine(IEnumerator routine) { return base.StartCoroutine(routine); }
+    public new Coroutine StartCoroutine(IEnumerator routine) { return base.StartCoroutine(routine); }
 
-    // Добавляем OnDestroy для страховки
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ OnDestroy пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     private void OnDestroy()
     {
         EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;

@@ -40,7 +40,11 @@ public class DialogueSettingsWindow : EditorWindow
         else
         {
             _settings = ScriptableObject.CreateInstance<DialogueSettingsData>();
-            string path = "Assets/Resources/DialogueSettings.asset";
+            if (!AssetDatabase.IsValidFolder("Assets/Tools/RDS/RDS/Settings"))
+            {
+                AssetDatabase.CreateFolder("Assets/Tools/RDS/RDS", "Settings");
+            }
+            string path = "Assets/Tools/RDS/RDS/Settings/DialogueSettings.asset";
             AssetDatabase.CreateAsset(_settings, path);
             AssetDatabase.SaveAssets();
         }

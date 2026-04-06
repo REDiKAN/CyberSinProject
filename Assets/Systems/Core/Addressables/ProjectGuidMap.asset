@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2844764728b24a54a9e65e0cb924d7c4, type: 3}
+  m_Name: ProjectGuidMap
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectGuidMap
+  _entries:
+  - Guid: 9c350932098057440a0ccc790af5da30
+    Address: Characters/Alise/Alise
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: ca0800ec67aeb86409cdc49876288b18
+    Address: Characters/Alise/Avatars/01
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 21f9d931eda229540b7a75e1ad8e1d04
+    Address: Characters/Alise/Sprites/1
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: ea6558e6b583f4f4283747427aadf3ef
+    Address: Characters/Alise/Sprites/10
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: e517e4b0bb8f5d44382bb551c10630d5
+    Address: Characters/Alise/Sprites/11
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 1c3310bcb03b6524c9e63738a6f8e694
+    Address: Characters/Alise/Sprites/12
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 5abbbede4367a6048a4f481faa26c8fa
+    Address: Characters/Alise/Sprites/2
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 657080a34b4e5e347bfd5596d3bc70a7
+    Address: Characters/Alise/Sprites/3
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 72763fa8c0165f347a8da6c2121e0ee2
+    Address: Characters/Alise/Sprites/4
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 9afee87077b400542bf0191da21c4c6b
+    Address: Characters/Alise/Sprites/5
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 502a56023bbf15a48ab21ab32b10ae52
+    Address: Characters/Alise/Sprites/6
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: f82e2cf50ed4b194a9e9b7fcee6b9ed4
+    Address: Characters/Alise/Sprites/7
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 36537b9c2c0b3c74cbce8287fb5c0c7f
+    Address: Characters/Alise/Sprites/8
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 9c29a020dcdd78f4bb98beaf8fcabb8f
+    Address: Characters/Alise/Sprites/9
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 069808d3ac6cddf4a8205909b8e95b5b
+    Address: Characters/Backgrounds/Club
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: ffa295c9c62a21240be09a803e36e4fa
+    Address: Characters/Backgrounds/MainHall
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 152a11566108e5a489a13fe9d4d3d7cc
+    Address: Characters/Backgrounds/RandomEnterence
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 8d83e6d28d9e9fa4ca1b28583d9216da
+    Address: Characters/Backgrounds/Room1
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: e2e2dbd989837bd48a79eb9389d335a4
+    Address: Characters/Backgrounds/Toilet
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 8c568547e99e4e64c9592b1ad9fd0a4b
+    Address: Characters/Backgrounds/coridor
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 8fdd9959d3b0c9149a9914b7ffeca840
+    Address: Characters/Backgrounds/enterence_d_0
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 9195a6b9dd04b2f47b16b78e8f728a36
+    Address: Characters/Backgrounds/enterence_n_0
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 1f230aaf94d8114429d6e51b3d24dd12
+    Address: Characters/Backgrounds/park
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 32009190a365d7f42a2725c0ded68222
+    Address: Characters/Backgrounds/roof_d
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 06f4e8b170eaed14f8e34a48b3313d9f
+    Address: Characters/Backgrounds/roof_n
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: ed8df042706776f48a0b0688908011e4
+    Address: Characters/Backgrounds/shop
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 3a1ec005e0d02b64894bcc932a4e8333
+    Address: Characters/Lora
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 40e935b07d2b8694186b4a4f9dc1c539
+    Address: Characters/Pantera
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: c8b7b23c754dff644b78362fc82d0095
+    Address: Characters/Player
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 40abae04ede9e9248aeafdd2bbdb2371
+    Address: Characters/PlayerT
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 25c376eaeddae354db6eff87c7ba6829
+    Address: Characters/Shasha/Avatars/01
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    Address: Characters/StoryTeller
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: f5cf4f5b00c5aa54c9f9edae2407a0c7
+    Address: Characters/System
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: b848cccd90c4e404db2eaac0adfa8db4
+    Address: Dialogue/1
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 21a2cb5de5403e04aa858f0d6b99b212
+    Address: Dialogue/2
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: d88bcd74685ab4c48b2dfd68378d7b60
+    Address: Dialogue/AlisaD1
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: bc7cd62c960d76542b1cbd8ff4545415
+    Address: DialogueSetting/DialogueSettings
+    AssetType: DialogueSettingsData, Assembly-CSharp-Editor, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 425a2a9b0fffd894dbd95e5c34af7a54
+    Address: MobilePhoneMessager/Avatars/DefaultAvatar
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: eb7e5333a8793864eba308de5006fc7b
+    Address: RDS/Characters/Alise
+    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 69c2cb1c5d952f84eaa9bf10ff8ce206
+    Address: RDS/DebugErrorNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 8e6fc7a84ea56a54b9cefeed6600ced7
+    Address: RDS/DebugLogNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: b18d5d013dd69b646952462011139d2b
+    Address: RDS/DebugWarningNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: a249db451dee9de43950e4cd89997e5a
+    Address: RDS/DefNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: a07270d1f2df3e949ac4747f4f49b6b3
+    Address: RDS/Dialogue/Test
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 57f16aaba5e7b774593bb64bf969cd3a
+    Address: RDS/DialogueGraph
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: d0316f23af58f1b4eaa712923f16c89b
+    Address: RDS/DialogueSettings
+    AssetType: DialogueSettingsData, Assembly-CSharp-Editor, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 8098b11502d08bf4f8da5d431c9258dc
+    Address: RDS/EndNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 2662defdb78b10748b5354be7766a58e
+    Address: RDS/NoteNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 09f3a326e0e7c2c48b90518bbb58beba
+    Address: RDS/OptionNodeAudio
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 14510266b9a53c041a51e56e696b63f2
+    Address: RDS/OptionNodeImage
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 7974780f9e5d7bc4e9247273117c5582
+    Address: RDS/OptionNodeText
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 556f0488eda068445ae0cc35e5a89026
+    Address: RDS/Prefabs/Option Button Prefab
+    AssetType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: e2ab4cac032f3934c9e33b057b6f6454
+    Address: RDS/RandomBranchNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 0eb1f9a4910379b4c9f689946fe2148c
+    Address: RDS/SpeechNodeAudio
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 2bf6cf037fb381444bbe72dd77fd2c13
+    Address: RDS/SpeechNodeImage
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 3b83040e5488a104d99cd3f15bda0406
+    Address: RDS/SpeechNodeText
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 36f92bf05dd39b4408046ca3101e4ac4
+    Address: RDS/SpeechNodeText 1
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 8fc670d32d2696c47825568f73b8738e
+    Address: RDS/StartNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 4fceb99ce0af5df45ad21113700f1c97
+    Address: RDS/StartNode 1
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 913d783e1461b1a4e8c54bf4b5609dc5
+    Address: Rooms/Corridor
+    AssetType: RoomData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 6fe0ace67233ca44293673e797781f93
+    Address: Rooms/Room1
+    AssetType: RoomData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 1e0cb9c7dbb83044781a1bd07a08fa68
+    Address: Rooms/Room2
+    AssetType: RoomData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: a075734c0102ca5448540d9a0264ad63
+    Address: Rooms/Room3
+    AssetType: RoomData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 082f14846ca34674bbe157244fb0413d
+    Address: Sprites/CityTestBG
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: beb5379bf98fd2f4fb0244dcefff4be4
+    Address: Sprites/Locations/861484B3-AD6B-4E5B-BDCB-131908B57006
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 0ea35734ee539a446909b08344eaf38f
+    Address: Sprites/Locations/BG
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 5c349dbe4b942c548a39239869763b4a
+    Address: Sprites/Locations/room1
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 2bdf1e64aa8f5f747b1b066562fe77ce
+    Address: Sprites/Locations/room2
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 4ef59adaa1262194bbbc0b3bf97f462f
+    Address: Sprites/image(4)
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 0a2c4cbc6c18ece4a82524af7160f00e
+    Address: Sprites/logo
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: ecfc9ff9e3057f44288db1b8b0921e0a
+    Address: UI/IncomeMessageImage_UXML
+    AssetType: UnityEngine.UIElements.VisualTreeAsset, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 90542b3b408e82c469fa474b2deab39f
+    Address: UI/IncomeMessage_UXML
+    AssetType: UnityEngine.UIElements.VisualTreeAsset, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 6d2ed98625ddeaa41b762a34e421578e
+    Address: UI/ReplyButton
+    AssetType: UnityEngine.UIElements.VisualTreeAsset, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: cac46f76cdbb25d4c99acfc3029154fe
+    Address: UI/UserMessage_UXML
+    AssetType: UnityEngine.UIElements.VisualTreeAsset, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 3aaeec93cebbf6d40aab77f425f3e937
+    Address: USS/DebugErrorNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: a8da05d50a1acb9429f7f1ed4866bf75
+    Address: USS/DebugLogNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: bb384a35e9df22d4eadab85a995eca54
+    Address: USS/DebugWarningNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 9cd1c6f042a27bc42955148bec693bba
+    Address: USS/DefNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 088bd994ddcc50848ab4dbffeb5d449a
+    Address: USS/DialogueGraph
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: e7e3bb8d168e94d4a833f5f32698d256
+    Address: USS/EndNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 68d3b99134ed5e64e8363ca1922768db
+    Address: USS/NoteNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 6133aa23cb0a31b4dadfea1b537d9cea
+    Address: USS/OptionNodeAudio
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 03dbe19f2b3c4854bbd7bd762c495cf9
+    Address: USS/OptionNodeImage
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 87d4b9b4b1c6d5e4d90d9567f1e3a3a6
+    Address: USS/OptionNodeText
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: e75681cbac9595a438d41531b9a7a2c6
+    Address: USS/RandomBranchNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 3f0faf7282ed291419c835e864417a8f
+    Address: USS/SpeechMessageNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 913889e4c16fb4a499ae0917a7ba5765
+    Address: USS/SpeechNodeAudio
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: a00efc7db06a0b743a1dda8e98f347c5
+    Address: USS/SpeechNodeImage
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: dbe1d026a2a09c5498080ce908aa5e99
+    Address: USS/SpeechNodeText
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: b2f9d833666f54a4facd593d784884c8
+    Address: USS/SpeechNodeText 1
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 2e248b4b1ffce3c4ba644b05b94050bf
+    Address: USS/SpeechNovellNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: b50cd37ad4aaa444fb70502d324ff606
+    Address: USS/StartNode
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - Guid: 47ca1e9621fffca43b277aecc40c9ce7
+    Address: USS/StartNode 1
+    AssetType: UnityEngine.UIElements.StyleSheet, UnityEngine.UIElementsModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null

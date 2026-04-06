@@ -15,7 +15,7 @@ namespace UI.MobilePhoneMessager.Components.Messages
         {
             // Загружаем правильный шаблон напрямую, т.к. базовый конструктор
             // вызывается до инициализации MESSAGE_TEMPLATE_PATH
-            var template = Resources.Load<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+            var template = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
             if (template != null)
             {
                 LoadTemplate(template);

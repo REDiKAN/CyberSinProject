@@ -9,7 +9,7 @@ public class SpeechNodeAudio : SpeechNode
         base.Initialize(position);
         title = "Speech (Audio)";
 
-        // Убираем текстовое поле
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         if (dialogueTextField != null)
         {
             mainContainer.Remove(dialogueTextField);
@@ -17,7 +17,7 @@ public class SpeechNodeAudio : SpeechNode
             DialogueText = string.Empty;
         }
 
-        // Устанавливаем цвет
-        styleSheets.Add(Resources.Load<StyleSheet>("SpeechNodeAudio"));
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("SpeechNodeAudio"));
     }
 }

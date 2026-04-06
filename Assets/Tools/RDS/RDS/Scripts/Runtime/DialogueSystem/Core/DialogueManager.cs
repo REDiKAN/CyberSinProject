@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,6 +65,8 @@ namespace DialogueSystem
 
         private void Awake()
         {
+            ProjectAssetCache.Instance.BeginInitialize();
+
             if (CharacterManager.Instance == null)
             {
                 GameObject managerObject = GameObject.Find("CharacterManager");
@@ -105,6 +107,8 @@ namespace DialogueSystem
 
         private IEnumerator StartDialogueAfterUIReady(DialogueContainer dialogueContainer)
         {
+            yield return ProjectAssetCache.Instance.WaitUntilInitialized();
+
             // Ждём пока UIManager завершит начальную анимацию
             if (uiManager != null && uiManager.IsTransitioning)
             {
@@ -468,7 +472,7 @@ namespace DialogueSystem
             // Fallback: пробуем загрузить через SpritePath если Guid не сработал
             else if (!string.IsNullOrEmpty(nodeData.SpritePath))
             {
-                sprite = Resources.Load<Sprite>(nodeData.SpritePath);
+                sprite = ProjectAssetCache.Instance.GetAsset<Sprite>(nodeData.SpritePath);
             }
 
             if (sprite != null)
@@ -553,16 +557,18 @@ namespace DialogueSystem
             if (string.IsNullOrEmpty(spriteGuid))
                 return null;
 
+            var sprite = ProjectAssetCache.Instance.GetAssetByGuid<Sprite>(spriteGuid);
+            if (sprite != null)
+            {
+                return sprite;
+            }
+
 #if UNITY_EDITOR
-            // В редакторе: загружаем через AssetDatabase
             string assetPath = AssetDatabase.GUIDToAssetPath(spriteGuid);
             if (!string.IsNullOrEmpty(assetPath))
             {
                 return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
             }
-#else
-            // В билде: нужен маппинг GUID -> Resources path
-            Debug.LogWarning($"[ShowSpriteInSlot] Загрузка спрайтов в билде требует дополнительной настройки. GUID: {spriteGuid}");
 #endif
 
             return null;
@@ -572,9 +578,9 @@ namespace DialogueSystem
         {
             DialogueContainer subDialogue = null;
             if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
-                subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+                subDialogue = ProjectAssetCache.Instance.GetAssetByGuid<DialogueContainer>(nodeData.SubDialogueGuid);
             if (subDialogue == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
-                subDialogue = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+                subDialogue = ProjectAssetCache.Instance.GetAsset<DialogueContainer>(nodeData.SubDialoguePath);
             if (subDialogue == null)
             {
                 Debug.LogError($"SubDialogueNode: Не удалось загрузить диалог по GUID {nodeData.SubDialogueGuid} или пути {nodeData.SubDialoguePath}");
@@ -934,8 +940,10 @@ namespace DialogueSystem
                 novellUIController.SetAdvanceInputEnabled(true);
 
             Sprite imageSprite = null;
-            if (!string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
-                imageSprite = Resources.Load<Sprite>(speechImageNode.ImageSpritePath);
+            if (!string.IsNullOrEmpty(speechImageNode.ImageSpriteGuid))
+                imageSprite = ProjectAssetCache.Instance.GetAssetByGuid<Sprite>(speechImageNode.ImageSpriteGuid);
+            if (imageSprite == null && !string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
+                imageSprite = ProjectAssetCache.Instance.GetAsset<Sprite>(speechImageNode.ImageSpritePath);
             if (imageSprite != null)
                 chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
             else
@@ -1243,7 +1251,7 @@ namespace DialogueSystem
                 chatUIController.SendIncomeMessage("Диалог завершен", "System");
                 if (!string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
-                    DialogueContainer nextDialogue = Resources.Load<DialogueContainer>(endNode.NextDialogueName);
+                    DialogueContainer nextDialogue = ProjectAssetCache.Instance.GetAsset<DialogueContainer>(endNode.NextDialogueName);
                     if (nextDialogue != null)
                     {
                         StartDialogue(nextDialogue);
@@ -1329,7 +1337,7 @@ namespace DialogueSystem
             if (string.IsNullOrEmpty(characterName)) return null;
             var character = CharacterManager.Instance?.GetCharacter(characterName);
             if (character != null) return character;
-            character = Resources.Load<CharacterData>($"Characters/{characterName}");
+            character = ProjectAssetCache.Instance.GetAsset<CharacterData>($"Characters/{characterName}");
             if (character == null)
                 Debug.LogError($"Character '{characterName}' not found");
             return character;
@@ -1457,7 +1465,7 @@ namespace DialogueSystem
                         string cleanPath = nodeData.IconSpritePath;
                         if (cleanPath.EndsWith(".sprite"))
                             cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-                        var sprite = Resources.Load<Sprite>(cleanPath);
+                        var sprite = ProjectAssetCache.Instance.GetAsset<Sprite>(cleanPath);
                         if (sprite != null)
                             chatHandler.iconChatPanel.sprite = sprite;
                     }

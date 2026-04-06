@@ -135,11 +135,12 @@ namespace UI.MobilePhoneMessager
         {
             if (_uiManager == null)
             {
-                _uiManager = FindObjectOfType<UIManager>();
+                _uiManager = FindFirstObjectByType<UIManager>();
             }
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged += HandleScreenChanged;
+                TryInitializeFromCurrentScreen();
             }
             else
             {
@@ -148,6 +149,29 @@ namespace UI.MobilePhoneMessager
             }
 
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
+        }
+
+        private void TryInitializeFromCurrentScreen()
+        {
+            if (_uiManager == null || _uiManager.CurrentScreen != GameScreen.Chat)
+            {
+                return;
+            }
+
+            var currentScreenRoot = _uiManager.GetCurrentScreenElement();
+            if (currentScreenRoot == null)
+            {
+                Debug.LogWarning("[ChatUIController] UIManager reports Chat screen as active, but the screen root is missing.");
+                return;
+            }
+
+            InitializeUI(currentScreenRoot);
+
+            if (_demoOn && !_isDemoStarted)
+            {
+                StartDemo();
+                _isDemoStarted = true;
+            }
         }
 
         private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
@@ -292,7 +316,7 @@ namespace UI.MobilePhoneMessager
         public Sprite LoadAvatar(string characterName, string avatarId)
         {
             var path = $"Characters/{characterName}/Avatars/{avatarId}";
-            return Resources.Load<Sprite>(path);
+            return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
         }
         #endregion
 

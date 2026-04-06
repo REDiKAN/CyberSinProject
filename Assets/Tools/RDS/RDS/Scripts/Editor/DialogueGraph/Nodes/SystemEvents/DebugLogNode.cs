@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
 using System.Linq;
@@ -109,7 +109,7 @@ public class DebugLogNode : BaseNode
         _editButton.style.fontSize = 10;
         titleContainer.Add(_editButton);
 
-        var styleSheet = Resources.Load<StyleSheet>("DebugLogNode");
+        var styleSheet = RdsEditorAssetLoader.LoadStyleSheet("DebugLogNode");
         if (styleSheet != null)
             styleSheets.Add(styleSheet);
 

@@ -1,4 +1,4 @@
-﻿// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNode.cs
+// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNode.cs
 using UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
 using UnityEngine;
@@ -51,7 +51,7 @@ public class SpeechNode : BaseNode
         mainContainer.Add(speakerField);
         RefreshExpandedState();
         RefreshPorts();
-        styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode"));
     }
 
     public void SetSpeaker(CharacterData speaker)

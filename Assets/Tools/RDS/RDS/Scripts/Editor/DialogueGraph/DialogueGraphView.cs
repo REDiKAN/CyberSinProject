@@ -1,4 +1,4 @@
-﻿using UnityEditor.Experimental.GraphView;
+using UnityEditor.Experimental.GraphView;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
@@ -50,7 +50,7 @@ public class DialogueGraphView : GraphView
     public DialogueGraphView(EditorWindow editorWindow)
     {
         this.editorWindow = editorWindow;
-        styleSheets.Add(Resources.Load<StyleSheet>("DialogueGraph"));
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DialogueGraph"));
         //SetupZoom(ContentZoomer.DefaultMinScale, ContentZoomer.DefaultMaxScale);
 
         this.AddManipulator(new ContentDragger());

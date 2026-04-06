@@ -4,19 +4,19 @@ using UnityEngine;
 using UnityEditor.Search;
 
 /// <summary>
-/// Узел варианта ответа игрока - содержит текст ответа и озвучку
-/// Может быть подключен только к SpeechNode
+/// пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+/// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ SpeechNode
 /// </summary>
 public class OptionNode : BaseNode
 {
-    public string ResponseText { get; set; } // Текст ответа
-    public AudioClip AudioClip { get; set; } // Аудиофайл озвучки
+    public string ResponseText { get; set; } // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+    public AudioClip AudioClip { get; set; } // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
     protected TextField responseTextField;
     protected ObjectField audioField;
 
     /// <summary>
-    /// Инициализация узла варианта ответа игрока
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public override void Initialize(Vector2 position)
     {
@@ -24,17 +24,17 @@ public class OptionNode : BaseNode
         title = "Option Node";
         ResponseText = "New Response";
 
-        // Создаем входной порт (только одно подключение)
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
         var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
         inputPort.portName = "Input";
         inputContainer.Add(inputPort);
 
-        // Создаем выходной порт (только одно подключение)
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
         var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
         outputPort.portName = "Next";
         outputContainer.Add(outputPort);
 
-        // Поле для текста ответа
+        // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         responseTextField = new TextField("Response Text:");
         responseTextField.multiline = true;
         responseTextField.RegisterValueChangedCallback(evt =>
@@ -45,7 +45,7 @@ public class OptionNode : BaseNode
         responseTextField.SetValueWithoutNotify(ResponseText);
         mainContainer.Add(responseTextField);
 
-        // Поле для выбора аудиофайла
+        // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         audioField = new ObjectField("Audio Clip");
         audioField.objectType = typeof(AudioClip);
         audioField.RegisterValueChangedCallback(evt =>
@@ -54,12 +54,12 @@ public class OptionNode : BaseNode
         });
         mainContainer.Add(audioField);
 
-        // Обновляем визуальное состояние узла
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         RefreshExpandedState();
         RefreshPorts();
 
-        // Добавляем специальный стиль для OptionNode
-        styleSheets.Add(Resources.Load<StyleSheet>("DefNode"));
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ OptionNode
+        styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode"));
     }
 
     public virtual void SetResponseText(string text)
@@ -76,6 +76,6 @@ public class OptionNode : BaseNode
 
     public override void DeserializeNodeData(string jsonData)
     {
-        // десериализация данных из JSON в узел
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ JSON пїЅ пїЅпїЅпїЅпїЅ
     }
 }

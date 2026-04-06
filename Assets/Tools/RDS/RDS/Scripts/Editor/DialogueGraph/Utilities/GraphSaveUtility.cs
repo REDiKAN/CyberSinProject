@@ -619,7 +619,7 @@ public class GraphSaveUtility
     /// </summary>
     public void LoadGraph(string fileName)
     {
-        containerCache = Resources.Load<DialogueContainer>(fileName);
+        containerCache = RdsEditorAssetLoader.LoadDialogue(fileName);
         if (containerCache == null)
         {
             EditorUtility.DisplayDialog("File Not Found", "Target dialogue graph file does not exist", "OK");
@@ -728,7 +728,7 @@ public class GraphSaveUtility
                     // Убираем возможные расширения
                     if (cleanPath.EndsWith(".sprite"))
                         cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-                    imageSprite = Resources.Load<Sprite>(cleanPath);
+                    imageSprite = RdsEditorAssetLoader.LoadSprite(cleanPath);
                     if (imageSprite == null)
                     {
                         Debug.LogWarning($"Failed to load sprite from Resources path: {cleanPath}");
@@ -913,7 +913,7 @@ public class GraphSaveUtility
                 n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
 
                 if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
-                    n.CharacterAsset = Resources.Load<CharacterData>($"Characters/{nodeData.CharacterName}");
+                    n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
 
                 n.SelectedVariable = nodeData.SelectedVariable;
                 n.Comparison = nodeData.Comparison;
@@ -1107,7 +1107,7 @@ public class GraphSaveUtility
                 if (resourcePath.EndsWith(".sprite"))
                     resourcePath = resourcePath.Substring(0, resourcePath.Length - 7);
                 // Загружаем спрайт из Resources
-                var sprite = Resources.Load<Sprite>(resourcePath);
+                var sprite = RdsEditorAssetLoader.LoadSprite(resourcePath);
                 // Если не получилось через Resources, пробуем через AssetDatabase
                 if (sprite == null)
                 {
@@ -1165,7 +1165,7 @@ public class GraphSaveUtility
                 // 2. Если не получилось, загрузка по пути
                 if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
                 {
-                    subNode.SubDialogueContainer = Resources.Load<DialogueContainer>(nodeData.SubDialoguePath);
+                    subNode.SubDialogueContainer = RdsEditorAssetLoader.LoadDialogue(nodeData.SubDialoguePath);
                 }
 
                 // 3. КРИТИЧНО: Обновить порты ПОСЛЕ загрузки контейнера
