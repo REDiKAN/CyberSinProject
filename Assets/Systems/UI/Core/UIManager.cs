@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DialogueSystem.Editor.UI;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
@@ -290,7 +291,7 @@ public class UIManager : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < seconds)
         {
-            if (_allowSkipFade && Input.GetMouseButtonUp(0))
+            if (_allowSkipFade && WasPrimaryPointerReleasedThisFrame())
             {
                 yield return null;
                 break;
@@ -429,7 +430,7 @@ public class UIManager : MonoBehaviour
 
         while (timer < duration)
         {
-            if (_allowSkipFade && Input.GetMouseButtonUp(0))
+            if (_allowSkipFade && WasPrimaryPointerReleasedThisFrame())
             {
                 _blackScreen.style.opacity = targetOpacity;
                 yield return null;
@@ -442,6 +443,22 @@ public class UIManager : MonoBehaviour
         }
 
         _blackScreen.style.opacity = targetOpacity;
+    }
+
+    private static bool WasPrimaryPointerReleasedThisFrame()
+    {
+        if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            return true;
+        }
+
+        if (Touchscreen.current != null &&
+            Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
+        {
+            return true;
+        }
+
+        return false;
     }
 
     #endregion

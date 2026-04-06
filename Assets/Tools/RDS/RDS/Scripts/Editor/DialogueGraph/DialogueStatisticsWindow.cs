@@ -520,7 +520,6 @@ backgroundColor = new StyleColor(displayColor),
         /// <summary>
         /// Обновляет отображение времени чтения
         /// </summary>
-        [System.Obsolete]
         private void UpdateReadingTimeDisplay()
         {
             float readingTime = CalculateReadingTimeMinutes();

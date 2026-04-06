@@ -1,15 +1,16 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
-/// Утилита для унифицированного отслеживания ввода продвижения диалога.
-/// Поддерживает: Мышь (фон), Скролл, Клавиатуру, Тач, Геймпад.
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ), пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
 /// </summary>
 public static class DialogueInputUtility
 {
-    // Настройки
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     public static float ScrollDebounceMs = 250f;
 
-    // Состояние
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     private static float _lastScrollTime = 0f;
     private static bool _isInputEnabled = false;
 
@@ -23,7 +24,7 @@ public static class DialogueInputUtility
     }
 
     /// <summary>
-    /// Активирует или деактивирует прослушивание ввода.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
     /// </summary>
     public static void SetInputEnabled(bool enabled)
     {
@@ -31,24 +32,22 @@ public static class DialogueInputUtility
     }
 
     /// <summary>
-    /// Проверяет триггеры ввода. Вызывать в Update контроллера.
-    /// Возвращает true, если зафиксирован ввод для продвижения.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ Update пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ true, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
     /// </summary>
     public static bool CheckAdvanceInput()
     {
         if (!_isInputEnabled) return false;
 
-        // 1. Клавиатура: Space (Отпускание), Right Arrow (Нажатие)
-        if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyDown(KeyCode.RightArrow))
+        // 1. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: Space (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ), Right Arrow (пїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+        if (WasKeyboardAdvancePressed())
             return true;
 
-        if (Input.GetButtonDown("Submit") || // Обычно A/Cross
-            Input.GetKeyDown(KeyCode.Joystick1Button0) || // A
-            Input.GetKeyDown(KeyCode.Joystick1Button1))   // B
+        if (WasGamepadAdvancePressed())
             return true;
 
-        // 3. Скролл: Колесико вниз (с дебаунсом)
-        if (Input.mouseScrollDelta.y < -0.1f)
+        // 3. пїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+        if (Mouse.current != null && Mouse.current.scroll.ReadValue().y < -0.1f)
         {
             if (Time.time * 1000f - _lastScrollTime > ScrollDebounceMs)
             {
@@ -57,13 +56,14 @@ public static class DialogueInputUtility
             }
         }
 
-        // 4. Тач: Касание по экрану (Mobile)
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+        // 4. пїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (Mobile)
+        if (Touchscreen.current != null &&
+            Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
             return true;
 
-        if (Input.GetMouseButtonUp(0))
+        if (WasPrimaryPointerReleasedThisFrame())
         {
-            // Если курсор не над UI (для смешанных проектов)
+            // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ UI (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
             if (!IsPointerOverUI())
                 return true;
         }
@@ -72,10 +72,49 @@ public static class DialogueInputUtility
     }
 
     /// <summary>
-    /// Сброс таймера скролла (например, при смене сцены)
+    /// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ)
     /// </summary>
     public static void ResetScrollDebounce()
     {
         _lastScrollTime = 0f;
+    }
+
+    private static bool WasKeyboardAdvancePressed()
+    {
+        if (Keyboard.current == null)
+        {
+            return false;
+        }
+
+        return Keyboard.current.spaceKey.wasReleasedThisFrame ||
+               Keyboard.current.rightArrowKey.wasPressedThisFrame;
+    }
+
+    private static bool WasGamepadAdvancePressed()
+    {
+        if (Gamepad.current == null)
+        {
+            return false;
+        }
+
+        return Gamepad.current.buttonSouth.wasPressedThisFrame ||
+               Gamepad.current.buttonEast.wasPressedThisFrame ||
+               Gamepad.current.startButton.wasPressedThisFrame;
+    }
+
+    private static bool WasPrimaryPointerReleasedThisFrame()
+    {
+        if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            return true;
+        }
+
+        if (Touchscreen.current != null &&
+            Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
+        {
+            return true;
+        }
+
+        return false;
     }
 }

@@ -33,7 +33,6 @@ public class DialogueGraphView : GraphView
     private Vector2 _dragReleasePosition;
     public DialogueContainer containerCache { get; set; }
     public UndoManager undoManager;
-    private bool isUndoRedoOperation = false;
     public string BaseCharacterGuid
     {
         get => _baseCharacterGuid;
@@ -923,7 +922,7 @@ public class DialogueGraphView : GraphView
         ClearAllProperties();
     }
 
-    private void DeleteSelection()
+    public override EventPropagation DeleteSelection()
     {
         var selectionCopy = selection.ToList();
         foreach (var selectedElement in selectionCopy)
@@ -931,6 +930,8 @@ public class DialogueGraphView : GraphView
             var command = new DeleteElementCommand(this, selectedElement);
             undoManager.ExecuteCommand(command);
         }
+
+        return EventPropagation.Stop;
     }
 
     public void ClearUndoRedoStacks()

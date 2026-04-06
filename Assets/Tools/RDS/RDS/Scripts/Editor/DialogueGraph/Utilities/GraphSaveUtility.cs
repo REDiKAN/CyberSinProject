@@ -1256,7 +1256,7 @@ public class GraphSaveUtility
             {
                 n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
                 n.SelectedVariable = nodeData.SelectedVariable;
-                n.Operator = n.Operator; // Requires enum parse logic in node usually
+                n.Operator = nodeData.Operator;
                 n.Value = nodeData.Value;
                 n.UpdateUIFromData();
             }

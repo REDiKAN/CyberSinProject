@@ -9,6 +9,28 @@ namespace MobilePhoneMessager.Components
     [UxmlElement]
     public partial class AvatarCustomElement : VisualElement
     {
+#pragma warning disable CS0618
+        public new class UxmlFactory : UxmlFactory<AvatarCustomElement, UxmlTraits> { }
+
+        public new class UxmlTraits : VisualElement.UxmlTraits
+        {
+            private readonly UxmlAssetAttributeDescription<VisualTreeAsset> _uxmlFileAttribute =
+                new UxmlAssetAttributeDescription<VisualTreeAsset> { name = "uxml-file" };
+
+            private readonly UxmlAssetAttributeDescription<Sprite> _avatarSpriteAttribute =
+                new UxmlAssetAttributeDescription<Sprite> { name = "avatar-sprite" };
+
+            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
+            {
+                base.Init(ve, bag, cc);
+
+                var element = (AvatarCustomElement)ve;
+                element.uxmlFile = _uxmlFileAttribute.GetValueFromBag(bag, cc);
+                element.AvatarSprite = _avatarSpriteAttribute.GetValueFromBag(bag, cc);
+            }
+        }
+#pragma warning restore CS0618
+
         private VisualTreeAsset _uxmlFile;
         private Image _avatarImage;
         private bool _isTemplateLoaded = false;

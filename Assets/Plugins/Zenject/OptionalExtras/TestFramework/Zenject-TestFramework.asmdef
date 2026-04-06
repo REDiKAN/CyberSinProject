@@ -3,6 +3,9 @@
     "references": [
         "Zenject"
     ],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
     "optionalUnityReferences": [
         "TestAssemblies"
     ],

@@ -4,7 +4,7 @@
     <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
     <Style src="project://database/Assets/Systems/UI/Messenger/Components/Buttons/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
     <ui:Image name="EmptyBackgroud" class="EmptyBackgroud">
-        <ui:Image name="VideoBG" source="project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="VideoBG"/>
+        <ui:Image name="VideoBG" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="VideoBG"/>
         <ui:VisualElement name="ContentContainer" class="ContentContainer" style="height: 100%;">
             <ui:VisualElement name="Header" class="Header">
                 <ui:VisualElement name="HeaderBar" class="HeaderBar">
