@@ -167,6 +167,16 @@ public sealed class ProjectAssetCache : MonoBehaviour
                 Addressables.Release(handle);
             }
 
+            if (typeof(T) == typeof(Sprite))
+            {
+                var sprite = LoadSpriteFallback(address);
+                if (sprite != null)
+                {
+                    CacheAsset(address, sprite);
+                    return sprite as T;
+                }
+            }
+
             return null;
         }
 
@@ -194,6 +204,53 @@ public sealed class ProjectAssetCache : MonoBehaviour
         }
 
         _fullyIndexedTypes.Add(targetType);
+    }
+
+    private Sprite LoadSpriteFallback(string address)
+    {
+        var subAssetHandle = Addressables.LoadAssetsAsync<Sprite>(address, null);
+        var subAssets = subAssetHandle.WaitForCompletion();
+    
+        if (subAssetHandle.Status == AsyncOperationStatus.Succeeded && subAssets != null)
+        {
+            // Переименовали переменную цикла в 'subSprite', чтобы избежать конфликта
+            foreach (var subSprite in subAssets) 
+            {
+                if (subSprite != null)
+                {
+                    _handles.Add(subAssetHandle);
+                    return subSprite;
+                }
+            }
+        }
+    
+        if (subAssetHandle.IsValid())
+        {
+            Addressables.Release(subAssetHandle);
+        }
+
+        var textureHandle = Addressables.LoadAssetAsync<Texture2D>(address);
+        var texture = textureHandle.WaitForCompletion();
+    
+        if (textureHandle.Status != AsyncOperationStatus.Succeeded || texture == null)
+        {
+            if (textureHandle.IsValid())
+            {
+                Addressables.Release(textureHandle);
+            }
+            return null;
+        }
+    
+        _handles.Add(textureHandle);
+    
+        // Здесь имя 'sprite' свободно для использования
+        var sprite = Sprite.Create(
+            texture,
+            new Rect(0f, 0f, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f),
+            100f);
+        
+        return sprite;
     }
 
     private IEnumerator WarmupPreloadAssetsCoroutine()
