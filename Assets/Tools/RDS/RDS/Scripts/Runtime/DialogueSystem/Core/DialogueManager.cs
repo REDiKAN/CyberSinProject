@@ -26,7 +26,6 @@ namespace DialogueSystem
         [SerializeField] private NovellUiController novellUIController;
         [Header("Дополнительные настройки")]
         [SerializeField, Range(0, 1)] private float defaultMessageDelay = 0.5f;
-        [SerializeField, Range(0, 150)] private float perCharacterMs = 50;
         [SerializeField, Range(0, 5)] private float optionsDelay = 0.3f;
         [SerializeField] private bool showWaitingAnimation = true;
         [SerializeField] private List<ChatConfiguration> chatConfigurations = new List<ChatConfiguration>();
@@ -45,7 +44,6 @@ namespace DialogueSystem
         private OptionNodeImageData _pendingOptionImageNode;
         private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
 
-        private bool _isAdvanceInputActive = false;       // Активно ли прослушивание ввода сейчас
         private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
         private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
         private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
@@ -295,7 +293,6 @@ namespace DialogueSystem
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             // Логика ввода и задержки (копируем из ProcessSpeechNode для консистентности)
-            _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;
@@ -319,7 +316,6 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;
@@ -341,7 +337,6 @@ namespace DialogueSystem
             else
                 yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
 
-            _isAdvanceInputActive = false;
             novellUIController?.SetAdvanceInputEnabled(false);
             GoToNextNode(node.Guid);
         }
@@ -790,7 +785,6 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(speechNode.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;
@@ -834,7 +828,6 @@ namespace DialogueSystem
             }
 
             // Сброс флагов после завершения ожидания
-            _isAdvanceInputActive = false;
             if (chatUIController != null)
                 chatUIController.SetAdvanceInputEnabled(false);
             if (novellUIController != null)
@@ -929,7 +922,6 @@ namespace DialogueSystem
             }
 
             // === НОВОЕ: Определение режима ввода на основе персонажа ===
-            _isAdvanceInputActive = true;
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;

@@ -22,16 +22,15 @@ public class SpeechTextMessage : MonoBehaviour, IMessageObject
         if (_contentSizeFitter == null)
             _contentSizeFitter = gameObject.AddComponent<ContentSizeFitter>();
 
-        // Важно: фит только по высоте, ширина — фиксирована через RectTransform
+        // пїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ RectTransform
         _contentSizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
         _contentSizeFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        // Настройка TMP
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ TMP
         if (textMessage != null)
         {
-            textMessage.enableWordWrapping = true;
             textMessage.textWrappingMode = TextWrappingModes.Normal;
-            textMessage.overflowMode = TextOverflowModes.Overflow; // не обрезать
+            textMessage.overflowMode = TextOverflowModes.Overflow; // пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         }
     }
 
@@ -45,13 +44,13 @@ public class SpeechTextMessage : MonoBehaviour, IMessageObject
 
         textMessage.text = !string.IsNullOrEmpty(contentMessage.Text) ? contentMessage.Text : "";
 
-        // Устанавливаем максимальную ширину = 80% экрана
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ = 80% пїЅпїЅпїЅпїЅпїЅпїЅ
         float maxWidth = Screen.width * 0.8f;
 
-        // Ограничиваем ширину через RectTransform
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ RectTransform
         _rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxWidth);
 
-        // Принудительно обновляем текст, чтобы перенос сработал
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         textMessage.ForceMeshUpdate();
 
         SetCharacterAvatar(contentMessage.Sender);

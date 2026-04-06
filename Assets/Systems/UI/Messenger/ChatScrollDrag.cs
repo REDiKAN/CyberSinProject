@@ -13,9 +13,6 @@ public class ChatScrollDrag : MonoBehaviour
     [SerializeField] private float scrollSpeed = 3f;
 
     [Header("Инерция (после отпускания)")]
-    [Tooltip("Начальная скорость инерции при отпускании")]
-    [SerializeField] private float inertiaStrength = 100f;
-
     [Tooltip("Замедление инерции")]
     [SerializeField] private float inertiaDrag = 5f;
 

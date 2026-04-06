@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="SettingsPanel" src="project://database/Assets/UI/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
+    <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
     <Style src="project://database/Assets/Systems/UI/Novel/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
-    <ui:Image name="BG" source="project://database/Assets/Content/LegacyResources/Characters/Backgrounds/Room1.png?fileID=2075060427160528257&amp;guid=7a4c80d97db34a644836c3354a339e27&amp;type=3#Room1_0" scale-mode="ScaleAndCrop" uv="0,0,1,1" style="flex-grow: 1; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;">
+    <ui:Image name="BG" scale-mode="ScaleAndCrop" uv="0,0,1,1" style="flex-grow: 1; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px;">
         <ui:VisualElement name="SlotsContainer" class="SlotsContainer">
             <ui:VisualElement name="Slot1" class="SpryteSlot">
                 <ui:VisualElement name="Image1" class="image" style="background-image: none;"/>

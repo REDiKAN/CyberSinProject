@@ -15,7 +15,7 @@ public class MenuController : MonoBehaviour
         _uiManager = GetComponent<UIManager>();
         if (_uiManager == null)
         {
-            _uiManager = FindObjectOfType<UIManager>();
+            _uiManager = FindFirstObjectByType<UIManager>();
         }
 
         if (_uiManager == null)

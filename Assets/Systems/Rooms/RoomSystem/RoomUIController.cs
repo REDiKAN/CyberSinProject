@@ -31,10 +31,10 @@ public class RoomUIController : MonoBehaviour
     private void Start()
     {
         if (_uiManager == null)
-            _uiManager = FindObjectOfType<UIManager>();
+            _uiManager = FindFirstObjectByType<UIManager>();
 
         if (_roomManager == null)
-            _roomManager = FindObjectOfType<RoomManager>();
+            _roomManager = FindFirstObjectByType<RoomManager>();
 
         if (_uiManager != null)
             _uiManager.OnScreenChanged += HandleScreenChanged;

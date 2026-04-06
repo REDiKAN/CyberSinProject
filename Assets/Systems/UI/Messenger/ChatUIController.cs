@@ -93,7 +93,6 @@ namespace UI.MobilePhoneMessager
         private VisualElement _contentContainer;
         private VisualElement _rootVisualElement;
         private int _messageCount = 0;
-        private bool _inputReceived = false;
         private Coroutine _demoCoroutine;
         private bool _isDemoStarted = false;
 

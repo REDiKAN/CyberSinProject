@@ -80,7 +80,6 @@ namespace UI.NovellScreen
 
         // Состояния
         private bool _isUIInitialized = false;
-        private bool _isOptionsVisible = false;
         private bool _isBottomBarHidden = true;
         private bool _isAdvanceInputEnabled = false;
         private bool _isDemoStarted = false;
@@ -471,7 +470,6 @@ namespace UI.NovellScreen
             }
 
             ShowText();
-            _isOptionsVisible = false;
         }
 
         /// <summary>
@@ -675,7 +673,6 @@ namespace UI.NovellScreen
                 _optionContainer.RemoveFromClassList("OptionBarHidden");
                 _optionContainer.AddToClassList("OptionBarVisible");
             }
-            _isOptionsVisible = true;
         }
 
         #endregion

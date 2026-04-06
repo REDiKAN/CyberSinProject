@@ -67,10 +67,10 @@ public class RoomManager : MonoBehaviour
 
         // ��������� UIManager ���� �� ��������
         if (_uiManager == null)
-            _uiManager = FindObjectOfType<UIManager>();
+            _uiManager = FindFirstObjectByType<UIManager>();
 
         if (_dialogueManager == null)
-            _dialogueManager = FindObjectOfType<DialogueSystem.DialogueManager>();
+            _dialogueManager = FindFirstObjectByType<DialogueSystem.DialogueManager>();
 
         // �������� �� ������� UIManager
         if (_uiManager != null)
