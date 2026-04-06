@@ -1,7 +1,25 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="BG" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex&quot;); -unity-background-scale-mode: scale-and-crop; filter: blur(10);"/>
-    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Content/LegacyResources/Sprites/logo.png?fileID=2800000&amp;guid=71f8ceea7f9c7474da9db4f5f7ce0f3d&amp;type=3#logo&quot;); -unity-background-scale-mode: scale-to-fit; position: absolute; top: 5%; left: 5%; width: 39%; height: 20%;"/>
-    <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; width: 100%; height: 100%;">
-        <ui:VisualElement style="height: auto; width: 33%; background-color: rgb(32, 32, 32); border-top-color: rgb(255, 69, 0); border-left-color: rgb(255, 69, 0); border-right-color: rgb(255, 69, 0); border-bottom-color: rgb(255, 69, 0); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; margin-bottom: 3%; margin-top: 3%; margin-right: 0; margin-left: 0;"/>
+    <Style src="project://database/Assets/Systems/UI/MainMenu/MainMenu.uss?fileID=7433441132597496212&amp;guid=YOUR_USS_GUID&amp;type=3#MainMenu"/>
+
+    <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%;">
+        <!-- Background with blur -->
+        <ui:VisualElement name="BG" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex&quot;); -unity-background-scale-mode: scale-and-crop; filter: blur(10);"/>
+
+        <!-- Logo -->
+        <ui:VisualElement name="LogoContainer" style="position: absolute; top: 5%; left: 5%; width: 39%; height: 20%; justify-content: center; align-items: center;">
+            <ui:VisualElement name="Logo" style="width: 100%; height: 100%; background-image: url(&quot;project://database/Assets/Content/LegacyResources/Sprites/logo.png?fileID=2800000&amp;guid=71f8ceea7f9c7474da9db4f5f7ce0f3d&amp;type=3#logo&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+        </ui:VisualElement>
+
+        <!-- Menu Panel on the right -->
+        <ui:VisualElement style="position: absolute; right: 0; top: 0; bottom: 0; width: 35%; background-color: rgba(32, 32, 32, 0.95); border-left-width: 2px; border-left-color: rgb(255, 69, 0); justify-content: center; align-items: center; padding: 40px;">
+            <ui:VisualElement name="MenuContent" style="flex-direction: column; width: 100%; align-items: stretch; gap: 20px;">
+                <ui:Label text="ГЛАВНОЕ МЕНЮ" style="font-size: 28px; color: rgb(255, 69, 0); -unity-font-style: bold; margin-bottom: 20px; -unity-text-align: middle-center;"/>
+
+                <ui:Button name="PlayButton" text="ИГРАТЬ" style="height: 50px; font-size: 16px; -unity-font-style: bold; background-color: rgb(255, 69, 0); color: white; border-width: 1px; border-color: rgb(255, 69, 0); padding: 10px 20px; border-radius: 4px;"/>
+                <ui:Button name="SettingsButton" text="НАСТРОЙКИ" style="height: 50px; font-size: 16px; -unity-font-style: bold; background-color: rgba(64, 64, 64, 1); color: white; border-width: 1px; border-color: rgb(255, 69, 0); padding: 10px 20px; border-radius: 4px;"/>
+                <ui:Button name="CreditsButton" text="РАЗРАБОТЧИКИ" style="height: 50px; font-size: 16px; -unity-font-style: bold; background-color: rgba(64, 64, 64, 1); color: white; border-width: 1px; border-color: rgb(255, 69, 0); padding: 10px 20px; border-radius: 4px;"/>
+                <ui:Button name="QuitButton" text="ВЫХОД" style="height: 50px; font-size: 16px; -unity-font-style: bold; background-color: rgba(64, 64, 64, 1); color: white; border-width: 1px; border-color: rgb(255, 69, 0); padding: 10px 20px; border-radius: 4px; margin-top: 20px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

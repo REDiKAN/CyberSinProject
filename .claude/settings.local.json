@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la D:/MyProjects/CyberSinProject/Assets/*.unity)",
+      "Bash(find D:/MyProjects/CyberSinProject/Assets -maxdepth 2 -name *.unity -type f)"
+    ]
+  }
+}
