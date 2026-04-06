@@ -1,6 +1,21 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="BG" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex&quot;); -unity-background-scale-mode: scale-and-crop; filter: blur(10);"/>
     <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Content/LegacyResources/Sprites/logo.png?fileID=2800000&amp;guid=71f8ceea7f9c7474da9db4f5f7ce0f3d&amp;type=3#logo&quot;); -unity-background-scale-mode: scale-to-fit; position: absolute; top: 5%; left: 5%; width: 39%; height: 20%;"/>
+
+    <!-- Контейнер с кнопками меню -->
+    <ui:VisualElement style="flex-direction: column; align-items: flex-end; justify-content: center; width: 30%; height: 100%; padding-right: 5%;">
+
+        <!-- Кнопка Играть -->
+        <ui:Button name="PlayButton" text="ИГРАТЬ" style="font-size: 24px; color: rgb(255, 255, 255); background-color: rgb(255, 69, 0); border-radius: 5px; padding-top: 15px; padding-bottom: 15px; padding-left: 40px; padding-right: 40px; margin-bottom: 15px;"/>
+
+        <!-- Кнопка Настройки -->
+        <ui:Button name="SettingsButton" text="НАСТРОЙКИ" style="font-size: 24px; color: rgb(255, 255, 255); background-color: rgb(32, 32, 32); border-top-color: rgb(255, 69, 0); border-left-color: rgb(255, 69, 0); border-right-color: rgb(255, 69, 0); border-bottom-color: rgb(255, 69, 0); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 5px; padding-top: 15px; padding-bottom: 15px; padding-left: 40px; padding-right: 40px; margin-bottom: 15px;"/>
+
+        <!-- Кнопка Выход -->
+        <ui:Button name="ExitButton" text="ВЫХОД" style="font-size: 24px; color: rgb(255, 255, 255); background-color: rgb(32, 32, 32); border-top-color: rgb(255, 69, 0); border-left-color: rgb(255, 69, 0); border-right-color: rgb(255, 69, 0); border-bottom-color: rgb(255, 69, 0); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 5px; padding-top: 15px; padding-bottom: 15px; padding-left: 40px; padding-right: 40px;"/>
+    </ui:VisualElement>
+
+    <!-- Декоративная панель (из оригинала) -->
     <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; width: 100%; height: 100%;">
         <ui:VisualElement style="height: auto; width: 33%; background-color: rgb(32, 32, 32); border-top-color: rgb(255, 69, 0); border-left-color: rgb(255, 69, 0); border-right-color: rgb(255, 69, 0); border-bottom-color: rgb(255, 69, 0); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; margin-bottom: 3%; margin-top: 3%; margin-right: 0; margin-left: 0;"/>
     </ui:VisualElement>
