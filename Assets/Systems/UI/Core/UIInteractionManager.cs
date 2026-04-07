@@ -40,7 +40,7 @@ public class UIInteractionManager : MonoBehaviour
             uiManager = GetComponent<UIManager>();
             if (uiManager == null)
             {
-                uiManager = FindFirstObjectByType<UIManager>();
+                uiManager = FindAnyObjectByType<UIManager>();
             }
         }
         if (uiManager == null)

@@ -156,7 +156,7 @@ namespace UI.MobilePhoneMessager
 
             if (_uiManager == null)
             {
-                _uiManager = FindFirstObjectByType<UIManager>();
+                _uiManager = FindAnyObjectByType<UIManager>();
             }
             if (_uiManager != null)
             {
@@ -462,7 +462,7 @@ namespace UI.MobilePhoneMessager
             if (_resourceLoader != null && !_resourceLoader.IsInitialized)
             {
                 Debug.Log("[ChatUIController] DemoRoutine: Ожидание инициализации ResourceLoader...");
-                yield return _resourceLoader.WaitUntilInitialized().GetAwaiter().GetResult();
+                yield return new WaitUntil(() => _resourceLoader.IsInitialized);
                 Debug.Log("[ChatUIController] DemoRoutine: ResourceLoader инициализирован.");
             }
             

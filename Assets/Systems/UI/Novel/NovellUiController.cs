@@ -142,7 +142,7 @@ namespace UI.NovellScreen
 
             if (_uiManager == null)
             {
-                _uiManager = FindFirstObjectByType<UIManager>();
+                _uiManager = FindAnyObjectByType<UIManager>();
             }
 
             if (_uiManager != null)
@@ -551,7 +551,7 @@ namespace UI.NovellScreen
             if (!_resourceLoader.IsInitialized)
             {
                 Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ResourceLoader...");
-                yield return _resourceLoader.WaitUntilInitialized().GetAwaiter().GetResult();
+                yield return new WaitUntil(() => _resourceLoader.IsInitialized);
                 Debug.Log("[NovellUiController] DemoRoutine: ResourceLoader инициализирован.");
             }
 

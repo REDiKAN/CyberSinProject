@@ -25,7 +25,6 @@ namespace Systems.ResourceLoading.UI
         private Label _progressLabel;
         private Label _statusLabel;
 
-        private bool _isLoadingComplete;
         private float _displayStartTime;
 
         private void Awake()

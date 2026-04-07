@@ -27,14 +27,14 @@ public class SettingsController : MonoBehaviour
 
     private void Awake()
     {
-        _uiManager = FindFirstObjectByType<UIManager>();
+        _uiManager = FindAnyObjectByType<UIManager>();
     }
 
     private void OnEnable()
     {
         if (_uiManager == null)
         {
-            _uiManager = FindFirstObjectByType<UIManager>();
+            _uiManager = FindAnyObjectByType<UIManager>();
         }
 
         InitializeUI();
