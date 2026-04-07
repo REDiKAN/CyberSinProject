@@ -61,11 +61,14 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Messages\IncomeMessageImage.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Core\IResourceLoader.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\MessagePayload.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\ChatPanel.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\DialogueResourceProvider.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Providers\ChatAssetProvider.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Messages\MessageCustomElement.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs" />
@@ -73,13 +76,17 @@
     <Compile Include="Assets\Systems\Core\Addressables\ProjectAssetCache.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Option.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyFloatNodeData.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\ResourceLoadingSystem.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Providers\NovelAssetProvider.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\ChatScrollDrag.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\AsyncOperationManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Models\VisualDataModels.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Messages\IncomeMessage.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Core\ProjectResourceLoader.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\ChatUIController.cs" />
@@ -88,6 +95,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\IDialogueResourceProvider.cs" />
     <Compile Include="Assets\Systems\UI\Core\MenuController.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\DialogueInputUtility.cs" />
@@ -104,6 +112,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\UI\LoadingScreenController.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Avatar\AvatarCustomElement.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs" />
@@ -115,6 +124,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Message.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\Managers\SceneManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs" />

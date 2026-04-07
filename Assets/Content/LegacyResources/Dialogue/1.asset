@@ -75,6 +75,9 @@ MonoBehaviour:
     TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
   - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
     PortName: Output
+    TargetNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
+  - BaseNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
+    PortName: Next
     TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
   SpeechNodeDatas: []
   OptionNodeDatas: []
@@ -85,7 +88,14 @@ MonoBehaviour:
   StringConditionNodeDatas: []
   ModifyIntNodeDatas: []
   EndNodeDatas: []
-  SpeechNodeImageDatas: []
+  SpeechNodeImageDatas:
+  - Guid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
+    Position: {x: 111, y: 303}
+    ImageSpriteGuid: 21f9d931eda229540b7a75e1ad8e1d04
+    ImageSpritePath: 
+    NodeType: SpeechNodeImage
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
   OptionNodeImageDatas: []
   BaseCharacterGuid: eb7e5333a8793864eba308de5006fc7b
   EventNodeDatas: []
