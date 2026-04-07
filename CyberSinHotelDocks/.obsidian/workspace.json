@@ -33,14 +33,17 @@
             "id": "abf5767e412c2261",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
-                "mode": "source",
-                "source": false
+                "file": "02_GameDesign/Визуализация игрового цикла.canvas",
+                "viewState": {
+                  "x": 898.1840523149635,
+                  "y": -124.03073894045286,
+                  "zoom": -0.6666666666666665
+                }
               },
-              "icon": "lucide-file",
-              "title": "Загрузка моделей Stable Diffusion для SD Forge"
+              "icon": "lucide-layout-dashboard",
+              "title": "Визуализация игрового цикла"
             }
           }
         ],
@@ -194,10 +197,10 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md"
+                "file": "02_GameDesign/Визуализация игрового цикла.canvas"
               },
               "icon": "lucide-info",
-              "title": "Свойства файла для Загрузка моделей Stable Diffusion для SD Forge"
+              "title": "Свойства файла для Визуализация игрового цикла"
             }
           }
         ],
@@ -219,8 +222,10 @@
       "obsidian-kanban:Создать новую доску": false
     }
   },
-  "active": "abf5767e412c2261",
+  "active": "917ed4244cc72ad5",
   "lastOpenFiles": [
+    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
+    "02_GameDesign/Визуализация игрового цикла.canvas",
     "02_GameDesign/Промпт.md",
     "01_Management/Roadmap.md",
     "Без названия.md",
@@ -228,7 +233,6 @@
     "03_Content/Список локаций.md",
     "03_Content/03_Scenes/Вступление.md",
     "99_System/Шаблон канбан заметки.md",
-    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
     "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
     "Без названия.base",
     "01_Management/To-Do List Gameplay.md",
