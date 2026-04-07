@@ -25,7 +25,7 @@ namespace DialogueSystem.ResourceLoading
         {
             if (_resourceLoader is ProjectResourceLoader loader)
             {
-                await loader.WaitUntilInitializedAsync();
+                await loader.WaitUntilInitialized();
             }
             _isInitialized = true;
         }

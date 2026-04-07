@@ -82,7 +82,13 @@ namespace DialogueSystem
             }
             
             // Инициализация провайдера ресурсов
-            var resourceLoader = Systems.ResourceLoading.Core.ProjectResourceLoader.Instance;
+            var assetCache = FindObjectOfType<ProjectAssetCache>();
+            if (assetCache == null)
+            {
+                Debug.LogError("ProjectAssetCache не найден в сцене!");
+                return;
+            }
+            var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
             _resourceProvider = new DialogueResourceProvider(resourceLoader);
         }
 
@@ -552,7 +558,7 @@ namespace DialogueSystem
             {
                 Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
                 GoToNextNode(nodeData.Guid);
-                return;
+                yield break;
             }
 
             // Валидация индекса слота
@@ -622,7 +628,7 @@ namespace DialogueSystem
             {
                 Debug.LogError($"SubDialogueNode: Не удалось загрузить диалог по GUID {nodeData.SubDialogueGuid} или пути {nodeData.SubDialoguePath}");
                 GoToNextNode(nodeData.Guid);
-                return;
+                yield break;
             }
 
             var subContext = new DialogueContext(subDialogue);
