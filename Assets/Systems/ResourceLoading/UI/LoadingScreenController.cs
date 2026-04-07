@@ -111,12 +111,10 @@ namespace Systems.ResourceLoading.UI
         private void Show()
         {
             _rootElement.style.display = DisplayStyle.Flex;
-            _isLoadingComplete = false;
         }
 
         private void Hide()
         {
-            _isLoadingComplete = true;
             _rootElement.style.display = DisplayStyle.None;
         }
 
