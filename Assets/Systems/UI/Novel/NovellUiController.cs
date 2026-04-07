@@ -5,6 +5,7 @@ using DialogueSystem.Editor.UI;
 using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Systems.ResourceLoading.Core;
 
 namespace UI.NovellScreen
 {
@@ -64,6 +65,9 @@ namespace UI.NovellScreen
         private VisualElement _root;
         private VisualElement _rootVisualElement;
         
+        // Зависимости
+        private IResourceLoader _resourceLoader;
+        
         // Элементы интерфейса
         private Label _nameLabel;
         private Label _textLabel;
@@ -96,6 +100,15 @@ namespace UI.NovellScreen
 
         #region Initialization
 
+        /// <summary>
+        /// Внедрение зависимости загрузчика ресурсов.
+        /// Вызывается при создании контроллера через DI контейнер или фабрику.
+        /// </summary>
+        public void Construct(IResourceLoader resourceLoader)
+        {
+            _resourceLoader = resourceLoader ?? throw new ArgumentNullException(nameof(resourceLoader));
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -112,10 +125,18 @@ namespace UI.NovellScreen
 
         private void Start()
         {
-            // Убеждаемся, что ProjectAssetCache начал инициализацию
-            if (!ProjectAssetCache.Instance.IsInitialized)
+            // Инициализация загрузчика ресурсов по умолчанию, если не был внедрён через Construct
+            if (_resourceLoader == null)
             {
-                Debug.Log("[NovellUiController] Start: Запуск инициализации ProjectAssetCache...");
+                Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
+                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(ProjectAssetCache.Instance);
+            }
+
+            // Убеждаемся, что загрузчик инициализирован
+            if (!_resourceLoader.IsInitialized)
+            {
+                Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
+                // ProjectAssetCache должен начать инициализацию автоматически при первом обращении
                 ProjectAssetCache.Instance.BeginInitialize();
             }
 
@@ -526,19 +547,28 @@ namespace UI.NovellScreen
         {
             OnDemoStarted?.Invoke();
 
-            // Ждём инициализации ProjectAssetCache перед загрузкой ассетов
-            if (!ProjectAssetCache.Instance.IsInitialized)
+            // Ждём инициализации ResourceLoader перед загрузкой ассетов
+            if (!_resourceLoader.IsInitialized)
             {
-                Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ProjectAssetCache...");
-                yield return ProjectAssetCache.Instance.WaitUntilInitialized();
-                Debug.Log("[NovellUiController] DemoRoutine: ProjectAssetCache инициализирован.");
+                Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ResourceLoader...");
+                yield return _resourceLoader.WaitUntilInitialized().GetAwaiter().GetResult();
+                Debug.Log("[NovellUiController] DemoRoutine: ResourceLoader инициализирован.");
             }
 
-            // Загрузка тестовых спрайтов - используем Texture2D, так как в GuidMap указан этот тип
-            Debug.Log("[NovellUiController] DemoRoutine: Начинаем загрузку ассетов...");
-            var backgroundTex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Backgrounds/Room1");
-            var sprite1Tex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Alise/Sprites/1");
-            var sprite2Tex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Alise/Sprites/2");
+            // Загрузка тестовых спрайтов через новый интерфейс IResourceLoader
+            Debug.Log("[NovellUiController] DemoRoutine: Начинаем загрузку ассетов через IResourceLoader...");
+            
+            // Загружаем Texture2D (так как в GuidMap указан этот тип), затем конвертируем в Sprite
+            var backgroundTexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Backgrounds/Room1");
+            var sprite1TexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Alise/Sprites/1");
+            var sprite2TexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Alise/Sprites/2");
+
+            // Ждём завершения всех загрузок
+            yield return new WaitUntil(() => backgroundTexTask.IsCompleted && sprite1TexTask.IsCompleted && sprite2TexTask.IsCompleted);
+
+            var backgroundTex = backgroundTexTask.Result;
+            var sprite1Tex = sprite1TexTask.Result;
+            var sprite2Tex = sprite2TexTask.Result;
 
             Debug.Log($"[NovellUiController] DemoRoutine: backgroundTex={(backgroundTex != null ? "OK" : "NULL")}, sprite1Tex={(sprite1Tex != null ? "OK" : "NULL")}, sprite2Tex={(sprite2Tex != null ? "OK" : "NULL")}");
 

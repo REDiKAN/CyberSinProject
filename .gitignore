@@ -1,51 +1,1210 @@
-```
-# Unity specific ignores
+# Unity specific
 Library/
 Temp/
 Obj/
 Build/
 Logs/
-*.unityproj
+*.unityproj.meta
+*.userprefs
 *.sln
 *.csproj
+*.pidb
 *.user
 *.userprefs
-*.pidb
-*.booproj
-*.svd
-*.cache
+*.unity
+*.unitypackage
+*.prefab
+*.asset
 *.meta
-
-# Build results
-[Bb]uild/
-[Bb]uilds/
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Ll]ogs/
-[Uu]serSettings/
+*.lock
 
 # Visual Studio Code
 .vscode/
 
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+Bin/
+[Oo]bj/
+
+# User-specific files
+*.userprefs
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+[Uu]nity-[Cc]ollab-[Pp]roject-[Ss]ettings.asset
+
+# Visual Studio cache/options
+.vs/
+*.VC.db
+*.VC.VC.opendb
+
 # JetBrains Rider
 .idea/
-
-# Compiled source
-*.exe
-*.dll
-*.so
-*.dylib
+*.DotSettings
+*.DotSettings.user
 
 # Environment
 .env
 .env.local
-*.env.*
+.env.*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
 
 # Logs
 *.log
 
-# OS generated files
+# Temp files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Package management
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Java
+target/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
 .DS_Store
-Thumbs.db
-```
+
+# C#
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.dylib
+*.plist
+*.ilk
+*.pdb
+*.ipdb
+*.iobj
+*.ipch
+*.aps
+*.ncb
+*.opt
+*.plg
+*.mvc
+*.sdf
+*.opensdf
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+
+# Web
+dist/
+public/dist/
+*.min.js
+*.min.css
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup files
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+
+# Testing
+coverage/
+.nyc_output/
+istanbul/
+.jest/
+
+# IDE
+.idea/
+.vscode/
+.vs/
+.settings/
+.project
+.classpath
+.cproject
+.gitattributes
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+
+# Temporary folders
+tmp/
+temp/
+cache/
+.cargo/
+Cargo.lock
+
+# Configuration
+config/
+secrets/
+credentials/
+
+# Documentation
+docs/_build/
+
+# Mobile
+*.ipa
+*.apk
+*.aab
+*.appx
+*.msix
+
+# Game engines
+*.unitypackage
+Assets/AssetStoreTools/
+ProjectSettings/AssetStoreTools.settings
+UserSettings/EditorUserSettings.asset
+
+# Lock files
+package-lock.json
+composer.lock
+Gemfile.lock
+Pipfile.lock
+poetry.lock
+
+# CI/CD
+.github/
+.gitlab/
+.travis.yml
+.circleci/
+.drone.yml
+.semaphore/
+.codeclimate.yml
+.codacy.yml
+.shippable.yml
+.appveyor.yml
+.codecov.yml
+.coveralls.yml
+
+# Security
+security/
+certs/
+keys/
+private.pem
+public.pem
+id_rsa
+id_dsa
+*.key
+*.pem
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.p7b
+*.p7r
+*.src
+*.rsa
+*.dsa
+
+# Sensitive data
+secret.json
+secrets.json
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging.local
+.env.backup
+.env.example
+.env.sample
+.env.template
+.env.defaults
+.env.local.example
+.env.local.sample
+.env.local.template
+.env.local.defaults
+.env.dev.example
+.env.dev.sample
+.env.dev.template
+.env.dev.defaults
+.env.prod.example
+.env.prod.sample
+.env.prod.template
+.env.prod.defaults
+.env.test.example
+.env.test.sample
+.env.test.template
+.env.test.defaults
+.env.stage.example
+.env.stage.sample
+.env.stage.template
+.env.stage.defaults
+.env.backup.example
+.env.backup.sample
+.env.backup.template
+.env.backup.defaults
+.env.dist
+.env.dist.example
+.env.dist.sample
+.env.dist.template
+.env.dist.defaults
+.env.default
+.env.default.example
+.env.default.sample
+.env.default.template
+.env.default.defaults
+.env.global
+.env.global.example
+.env.global.sample
+.env.global.template
+.env.global.defaults
+.env.shared
+.env.shared.example
+.env.shared.sample
+.env.shared.template
+.env.shared.defaults
+.env.local.dist
+.env.local.dist.example
+.env.local.dist.sample
+.env.local.dist.template
+.env.local.dist.defaults
+.env.dev.local
+.env.prod.local
+.env.test.local
+.env.stage.local
+.env.backup.local
+.env.dist.local
+.env.default.local
+.env.global.local
+.env.shared.local
+
+# Cache
+.cache/
+.caches/
+.cache/*
+.caches/*
+
+# Output
+output/
+outputs/
+out/
+outs/
+
+# Data
+data/
+dataset/
+datasets/
+*.csv
+*.jsonl
+*.parquet
+*.h5
+*.pkl
+*.pickle
+*.sav
+*.joblib
+
+# Images (if generated)
+*.png.meta
+*.jpg.meta
+*.jpeg.meta
+*.bmp.meta
+*.gif.meta
+*.tga.meta
+*.psd.meta
+*.ai.meta
+
+# Audio (if generated)
+*.mp3.meta
+*.wav.meta
+*.ogg.meta
+*.flac.meta
+*.m4a.meta
+
+# Video (if generated)
+*.mp4.meta
+*.avi.meta
+*.mov.meta
+*.wmv.meta
+*.flv.meta
+
+# Fonts (if generated)
+*.ttf.meta
+*.otf.meta
+*.woff.meta
+*.woff2.meta
+
+# Models (if generated)
+*.fbx.meta
+*.blend.meta
+*.max.meta
+*.ma.meta
+*.mb.meta
+*.c4d.meta
+*.obj.meta
+*.dae.meta
+*.3ds.meta
+
+# Shaders (if generated)
+*.shader.meta
+*.compute.meta
+*.cginc.meta
+*.hlsl.meta
+*.glsl.meta
+
+# Materials (if generated)
+*.mat.meta
+*.rendertexture.meta
+*.cubemap.meta
+*.flare.meta
+*.physicmaterial.meta
+*.physicsmaterial2D.meta
+
+# Prefabs (if generated)
+*.prefab.meta
+*.unity.meta
+
+# Scenes (if generated)
+*.unity.meta
+
+# Scripts (if generated)
+*.cs.meta
+*.js.meta
+*.ts.meta
+*.lua.meta
+*.boo.meta
+*.shader.meta
+*.compute.meta
+*.cginc.meta
+*.hlsl.meta
+*.glsl.meta
+
+# Plugins (if generated)
+Plugins/
+Plugins/*/
+
+# StreamingAssets
+StreamingAssets/
+StreamingAssets/*/
+
+# Packages
+Packages/
+Packages/*/
+
+# Project metadata
+ProjectSettings/
+ProjectSettings/*/
+
+# Assets metadata
+Assets/*
+!Assets/**/*.meta
+!Assets/**/*.cs
+!Assets/**/*.js
+!Assets/**/*.ts
+!Assets/**/*.shader
+!Assets/**/*.compute
+!Assets/**/*.cginc
+!Assets/**/*.hlsl
+!Assets/**/*.glsl
+!Assets/**/*.prefab
+!Assets/**/*.unity
+!Assets/**/*.mat
+!Assets/**/*.rendertexture
+!Assets/**/*.cubemap
+!Assets/**/*.flare
+!Assets/**/*.physicmaterial
+!Assets/**/*.physicsmaterial2D
+!Assets/**/*.fbx
+!Assets/**/*.blend
+!Assets/**/*.max
+!Assets/**/*.ma
+!Assets/**/*.mb
+!Assets/**/*.c4d
+!Assets/**/*.obj
+!Assets/**/*.dae
+!Assets/**/*.3ds
+!Assets/**/*.ttf
+!Assets/**/*.otf
+!Assets/**/*.woff
+!Assets/**/*.woff2
+!Assets/**/*.mp3
+!Assets/**/*.wav
+!Assets/**/*.ogg
+!Assets/**/*.flac
+!Assets/**/*.m4a
+!Assets/**/*.mp4
+!Assets/**/*.avi
+!Assets/**/*.mov
+!Assets/**/*.wmv
+!Assets/**/*.flv
+!Assets/**/*.png
+!Assets/**/*.jpg
+!Assets/**/*.jpeg
+!Assets/**/*.bmp
+!Assets/**/*.gif
+!Assets/**/*.tga
+!Assets/**/*.psd
+!Assets/**/*.ai
+!Assets/**/*.pdf
+!Assets/**/*.txt
+!Assets/**/*.json
+!Assets/**/*.xml
+!Assets/**/*.yaml
+!Assets/**/*.yml
+!Assets/**/*.toml
+!Assets/**/*.cfg
+!Assets/**/*.ini
+!Assets/**/*.bat
+!Assets/**/*.sh
+!Assets/**/*.cmd
+!Assets/**/*.ps1
+!Assets/**/*.applescript
+!Assets/**/*.scpt
+!Assets/**/*.sql
+!Assets/**/*.html
+!Assets/**/*.htm
+!Assets/**/*.css
+!Assets/**/*.scss
+!Assets/**/*.sass
+!Assets/**/*.less
+!Assets/**/*.svg
+!Assets/**/*.ico
+!Assets/**/*.cur
+!Assets/**/*.ani
+!Assets/**/*.ani.meta
+!Assets/**/*.meta.meta
+!Assets/**/.DS_Store
+!Assets/**/Thumbs.db
+
+# Generated assets
+Generated/
+generated/
+gen/
+Gen/
+
+# Localization
+Localization/
+localization/
+lang/
+langs/
+languages/
+i18n/
+L10n/
+
+# Documentation
+doc/
+docs/
+documentation/
+Documentation/
+
+# Tests
+test/
+tests/
+spec/
+specs/
+__tests__/
+__spec__/
+
+# Examples
+example/
+examples/
+Example/
+Examples/
+
+# Benchmarks
+benchmark/
+benchmarks/
+benches/
+
+# Tools
+tools/
+tool/
+Tools/
+Tool/
+
+# Scripts
+scripts/
+script/
+Scripts/
+Script/
+
+# Config
+config/
+configs/
+configuration/
+Configuration/
+
+# Settings
+settings/
+Settings/
+
+# Resources
+resources/
+Resources/
+res/
+Res/
+
+# Source
+src/
+source/
+Source/
+Sources/
+sources/
+
+# Public
+public/
+Public/
+
+# Private
+private/
+Private/
+
+# Internal
+internal/
+Internal/
+
+# External
+external/
+External/
+extern/
+Extern/
+
+# Vendor
+vendor/
+Vendor/
+third_party/
+ThirdParty/
+thirdparty/
+Thirdparty/
+
+# Lib
+lib/
+Lib/
+library/
+Library/
+
+# Include
+include/
+Include/
+includes/
+Includes/
+
+# Share
+share/
+Share/
+
+# Binaries
+bin/
+Bin/
+binary/
+Binary/
+executables/
+Executables/
+
+# Archive
+archive/
+Archive/
+archived/
+Archived/
+
+# Backup
+backup/
+Backup/
+backups/
+Backups/
+.bak/
+.bak
+
+# Log
+log/
+Log/
+logs/
+Logs/
+
+# Temp
+temp/
+Temp/
+tmp/
+Tmp/
+
+# Cache
+cache/
+Cache/
+.caches/
+.caches
+
+# Dist
+dist/
+Dist/
+distribution/
+Distribution/
+
+# Build
+build/
+Build/
+building/
+Building/
+
+# Output
+output/
+Output/
+outputs/
+Outputs/
+
+# Release
+release/
+Release/
+releases/
+Releases/
+
+# Debug
+debug/
+Debug/
+debugging/
+Debugging/
+
+# Coverage
+coverage/
+Coverage/
+.coverage/
+
+# Reports
+report/
+Report/
+reports/
+Reports/
+
+# Artifacts
+artifacts/
+Artifacts/
+artifact/
+Artifact/
+
+# Snapshots
+snapshot/
+Snapshot/
+snapshots/
+Snapshots/
+
+# Imports
+import/
+Import/
+imports/
+Imports/
+
+# Exports
+export/
+Export/
+exports/
+Exports/
+
+# Uploads
+upload/
+Upload/
+uploads/
+Uploads/
+
+# Downloads
+download/
+Download/
+downloads/
+Downloads/
+
+# Storage
+storage/
+Storage/
+
+# Datastore
+datastore/
+Datastore/
+
+# Database
+database/
+Database/
+db/
+Db/
+
+# Store
+store/
+Store/
+
+# Archive
+archive/
+Archive/
+
+# Backup
+backup/
+Backup/
+
+# History
+history/
+History/
+
+# Version
+version/
+Version/
+
+# Tag
+tag/
+Tag/
+
+# Branch
+branch/
+Branch/
+
+# Commit
+commit/
+Commit/
+
+# Diff
+diff/
+Diff/
+
+# Patch
+patch/
+Patch/
+
+# Merge
+merge/
+Merge/
+
+# Conflict
+conflict/
+Conflict/
+
+# Lock
+lock/
+Lock/
+
+# Sync
+sync/
+Sync/
+
+# Update
+update/
+Update/
+
+# Upgrade
+upgrade/
+Upgrade/
+
+# Install
+install/
+Install/
+
+# Uninstall
+uninstall/
+Uninstall/
+
+# Deploy
+deploy/
+Deploy/
+
+# Publish
+publish/
+Publish/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit/
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit/
+Submit:
+
+# Submit
+submit......

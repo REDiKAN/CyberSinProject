@@ -5,7 +5,9 @@ using UnityEngine.UIElements;
 using System.Collections;
 using UnityEngine;
 using System;
+using System.Threading.Tasks;
 using DialogueSystem.Editor.UI;
+using Systems.ResourceLoading.Core;
 
 namespace UI.MobilePhoneMessager
 {
@@ -96,11 +98,24 @@ namespace UI.MobilePhoneMessager
         private Coroutine _demoCoroutine;
         private bool _isDemoStarted = false;
 
+        // Зависимости
+        private IResourceLoader _resourceLoader;
+
         // === НОВОЕ: Поле для отслеживания состояния ввода ===
         private bool _isAdvanceInputEnabled = false;
         #endregion
 
         #region Инициализация
+        
+        /// <summary>
+        /// Внедрение зависимости загрузчика ресурсов.
+        /// Вызывается при создании контроллера через DI контейнер или фабрику.
+        /// </summary>
+        public void Construct(IResourceLoader resourceLoader)
+        {
+            _resourceLoader = resourceLoader ?? throw new ArgumentNullException(nameof(resourceLoader));
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -132,6 +147,13 @@ namespace UI.MobilePhoneMessager
 
         private void Start()
         {
+            // Инициализация загрузчика ресурсов по умолчанию, если не был внедрён через Construct
+            if (_resourceLoader == null)
+            {
+                Debug.Log("[ChatUIController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
+                _resourceLoader = new ProjectResourceLoader(ProjectAssetCache.Instance);
+            }
+
             if (_uiManager == null)
             {
                 _uiManager = FindFirstObjectByType<UIManager>();
@@ -315,7 +337,18 @@ namespace UI.MobilePhoneMessager
         public Sprite LoadAvatar(string characterName, string avatarId)
         {
             var path = $"Characters/{characterName}/Avatars/{avatarId}";
-            return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
+            
+            // Используем новый интерфейс IResourceLoader для загрузки
+            if (_resourceLoader == null || !_resourceLoader.IsInitialized)
+            {
+                Debug.LogWarning("[ChatUIController] LoadAvatar: ResourceLoader не инициализирован, пробуем загрузить напрямую...");
+                return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
+            }
+            
+            // Синхронная загрузка через Task (для обратной совместимости)
+            var task = _resourceLoader.LoadAsync<Sprite>(path);
+            task.Wait();
+            return task.Result;
         }
         #endregion
 
@@ -424,7 +457,18 @@ namespace UI.MobilePhoneMessager
         {
             OnDemoStarted?.Invoke();
             ClearAllMessages();
+            
+            // Ждём инициализации ResourceLoader перед загрузкой ассетов
+            if (_resourceLoader != null && !_resourceLoader.IsInitialized)
+            {
+                Debug.Log("[ChatUIController] DemoRoutine: Ожидание инициализации ResourceLoader...");
+                yield return _resourceLoader.WaitUntilInitialized().GetAwaiter().GetResult();
+                Debug.Log("[ChatUIController] DemoRoutine: ResourceLoader инициализирован.");
+            }
+            
+            // Загружаем аватар через новый интерфейс
             var avatarAlise = LoadAvatar("Alise", "01");
+            
             yield return SendIncomeMessageImageRoutine(testImage, "Алиса", avatarAlise, 1000);
             yield return SendIncomeMessageRoutine("Привет! Я собака - ты собака. 🐷", "Алиса", avatarAlise, 1000);
             yield return SendUserMessageRoutine("Ну дарова", 1000);
