@@ -1,85 +1,51 @@
 ```
-# Build artifacts
-*.dll
-*.exe
-*.pdb
-*.unitypackage
-Build/
+# Unity specific ignores
 Library/
-obj/
 Temp/
-
-# Unity specific
+Obj/
+Build/
+Logs/
+*.unityproj
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.cache
 *.meta
-!*.prefab.meta
-!*.unity.meta
-!*.asset.meta
-!*.mat.meta
-!*.controller.meta
-!*.anim.meta
-!*.shader.meta
-!*.physicsMaterial.meta
-!*.renderTexture.meta
-!*.spriteatlas.meta
-!*.mask.meta
-!*.overrideController.meta
-!*.mixer.meta
-!*.preset.meta
-!*.terrain.meta
-!*.tflite.meta
-!*.mp4.meta
-!*.wav.meta
-!*.ogg.meta
-!*.mp3.meta
-!*.fbx.meta
-!*.blend.meta
-!*.max.meta
-!*.ma.meta
-!*.mb.meta
-!*.3ds.meta
-!*.dae.meta
-!*.obj.meta
-!*.ply.meta
-!*.stl.meta
-!*.gltf.meta
-!*.glb.meta
-!*.svg.meta
-!*.png.meta
-!*.jpg.meta
-!*.jpeg.meta
-!*.gif.meta
-!*.bmp.meta
-!*.tga.meta
-!*.psd.meta
-!*.ai.meta
-!*.tif.meta
-!*.tiff.meta
-!*.exr.meta
-!*.hdr.meta
 
-# Logs
-*.log
-Unity-Technologies/UnityCsReference/Logging/*
+# Build results
+[Bb]uild/
+[Bb]uilds/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]serSettings/
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains Rider
+.idea/
+
+# Compiled source
+*.exe
+*.dll
+*.so
+*.dylib
 
 # Environment
 .env
 .env.local
-.env.*
+*.env.*
 
-# Dependencies
-Packages/
-ProjectSettings/
-
-# Editor settings
-.vscode/
-.idea/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
+# Logs
+*.log
 
 # OS generated files
 .DS_Store
 Thumbs.db
-desktop.ini
 ```
