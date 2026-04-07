@@ -1,17 +1,21 @@
-# Unity specific ignores
-Library/
-Temp/
-Obj/
-Build/
-Logs/
-*.unityproj
-*.sln
-*.csproj
+# Данный гит-игнор запрещено редактироват так-как это приведёт к сбою проекта!!! 
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Visual Studio cache/options
+.vs/
+*.suo
 *.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
+*.userosscache
+*.sln.docstates
+
+# Unity3D generated meta files (IGNORE EVERYWHERE EXCEPT Assets) Крайне важно(!!!)
 *.meta
 *.cache
 *.lock
