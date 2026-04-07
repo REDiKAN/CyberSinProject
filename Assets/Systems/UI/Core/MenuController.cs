@@ -114,6 +114,18 @@ public class MenuController : MonoBehaviour
     
     #region Button Click Handlers
 
+    /// <summary>
+    /// Заглушка для запуска новеллы. Вызывается через UIInteractionManager при нажатии кнопки "Играть".
+    /// </summary>
+    public void StartNovelGame()
+    {
+        Debug.Log("MenuController: Starting Novel game mode...");
+        if (_uiManager != null)
+        {
+            _uiManager.SwitchScreen(GameScreen.Novell);
+        }
+    }
+
     private void OnPlayButtonClicked()
     {
         Debug.Log("MenuController: Play button clicked - loading game...");
