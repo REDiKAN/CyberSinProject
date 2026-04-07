@@ -112,6 +112,13 @@ namespace UI.NovellScreen
 
         private void Start()
         {
+            // Убеждаемся, что ProjectAssetCache начал инициализацию
+            if (!ProjectAssetCache.Instance.IsInitialized)
+            {
+                Debug.Log("[NovellUiController] Start: Запуск инициализации ProjectAssetCache...");
+                ProjectAssetCache.Instance.BeginInitialize();
+            }
+
             if (_uiManager == null)
             {
                 _uiManager = FindFirstObjectByType<UIManager>();
@@ -518,6 +525,14 @@ namespace UI.NovellScreen
         private IEnumerator DemoRoutine()
         {
             OnDemoStarted?.Invoke();
+
+            // Ждём инициализации ProjectAssetCache перед загрузкой ассетов
+            if (!ProjectAssetCache.Instance.IsInitialized)
+            {
+                Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ProjectAssetCache...");
+                yield return ProjectAssetCache.Instance.WaitUntilInitialized();
+                Debug.Log("[NovellUiController] DemoRoutine: ProjectAssetCache инициализирован.");
+            }
 
             // Загрузка тестовых спрайтов
             var background = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Backgrounds/Room1");
