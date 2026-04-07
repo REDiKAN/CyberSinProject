@@ -539,6 +539,8 @@ namespace UI.NovellScreen
             var sprite1 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/1");
             var sprite2 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/2");
 
+            Debug.Log($"[NovellUiController] DemoRoutine: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
+
             if (background != null)
             {
                 SetBackground(background);
@@ -548,15 +550,46 @@ namespace UI.NovellScreen
                 Debug.LogWarning("[NovellUiController] Demo background 'Characters/Backgrounds/Room1' was not found.");
             }
 
+            // Проверка инициализации UI перед работой с персонажами
+            if (!_isUIInitialized)
+            {
+                Debug.LogWarning("[NovellUiController] DemoRoutine: UI ещё не инициализирован! Ожидание...");
+                while (!_isUIInitialized)
+                {
+                    yield return null;
+                }
+                Debug.Log("[NovellUiController] DemoRoutine: UI инициализирован, продолжаем.");
+            }
+
             // 1. Показываем первого персонажа
             yield return new WaitForSeconds(1f);
-            SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            
+            if (sprite1 != null)
+            {
+                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite1 в слот 0. Слот Image1={(_characterSlots[0] != null ? "OK" : "NULL")}");
+                SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] DemoRoutine: sprite1 равен NULL! Пропускаем установку первого персонажа.");
+            }
+            
             Say("Привет! Я первый персонаж.", "Персонаж 1");
             while (_typingCoroutine != null) yield return null;
 
             // 2. Показываем второго персонажа
             yield return new WaitForSeconds(0.5f);
-            SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            
+            if (sprite2 != null)
+            {
+                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite2 в слот 1. Слот Image2={(_characterSlots[1] != null ? "OK" : "NULL")}");
+                SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] DemoRoutine: sprite2 равен NULL! Пропускаем установку второго персонажа.");
+            }
+            
             Say("А я второй! Нас теперь двое.", "Персонаж 2");
             while (_typingCoroutine != null) yield return null;
 
