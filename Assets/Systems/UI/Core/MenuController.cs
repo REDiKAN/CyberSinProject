@@ -22,7 +22,7 @@ public class MenuController : MonoBehaviour
         _uiManager = GetComponent<UIManager>();
         if (_uiManager == null)
         {
-            _uiManager = FindFirstObjectByType<UIManager>();
+            _uiManager = FindAnyObjectByType<UIManager>();
         }
 
         if (_uiManager == null)
@@ -47,7 +47,7 @@ public class MenuController : MonoBehaviour
     {
         if (_uiManager == null)
         {
-            _uiManager = FindFirstObjectByType<UIManager>();
+            _uiManager = FindAnyObjectByType<UIManager>();
         }
 
         InitializeUI();

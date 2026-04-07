@@ -5,6 +5,7 @@ using DialogueSystem.Editor.UI;
 using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Systems.ResourceLoading.Core;
 
 namespace UI.NovellScreen
 {
@@ -64,6 +65,9 @@ namespace UI.NovellScreen
         private VisualElement _root;
         private VisualElement _rootVisualElement;
         
+        // Зависимости
+        private IResourceLoader _resourceLoader;
+        
         // Элементы интерфейса
         private Label _nameLabel;
         private Label _textLabel;
@@ -96,6 +100,15 @@ namespace UI.NovellScreen
 
         #region Initialization
 
+        /// <summary>
+        /// Внедрение зависимости загрузчика ресурсов.
+        /// Вызывается при создании контроллера через DI контейнер или фабрику.
+        /// </summary>
+        public void Construct(IResourceLoader resourceLoader)
+        {
+            _resourceLoader = resourceLoader ?? throw new ArgumentNullException(nameof(resourceLoader));
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -112,9 +125,24 @@ namespace UI.NovellScreen
 
         private void Start()
         {
+            // Инициализация загрузчика ресурсов по умолчанию, если не был внедрён через Construct
+            if (_resourceLoader == null)
+            {
+                Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
+                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(ProjectAssetCache.Instance);
+            }
+
+            // Убеждаемся, что загрузчик инициализирован
+            if (!_resourceLoader.IsInitialized)
+            {
+                Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
+                // ProjectAssetCache должен начать инициализацию автоматически при первом обращении
+                ProjectAssetCache.Instance.BeginInitialize();
+            }
+
             if (_uiManager == null)
             {
-                _uiManager = FindFirstObjectByType<UIManager>();
+                _uiManager = FindAnyObjectByType<UIManager>();
             }
 
             if (_uiManager != null)
@@ -519,10 +547,37 @@ namespace UI.NovellScreen
         {
             OnDemoStarted?.Invoke();
 
-            // Загрузка тестовых спрайтов
-            var background = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Backgrounds/Room1");
-            var sprite1 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/1");
-            var sprite2 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/2");
+            // Ждём инициализации ResourceLoader перед загрузкой ассетов
+            if (!_resourceLoader.IsInitialized)
+            {
+                Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ResourceLoader...");
+                yield return new WaitUntil(() => _resourceLoader.IsInitialized);
+                Debug.Log("[NovellUiController] DemoRoutine: ResourceLoader инициализирован.");
+            }
+
+            // Загрузка тестовых спрайтов через новый интерфейс IResourceLoader
+            Debug.Log("[NovellUiController] DemoRoutine: Начинаем загрузку ассетов через IResourceLoader...");
+            
+            // Загружаем Texture2D (так как в GuidMap указан этот тип), затем конвертируем в Sprite
+            var backgroundTexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Backgrounds/Room1");
+            var sprite1TexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Alise/Sprites/1");
+            var sprite2TexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Alise/Sprites/2");
+
+            // Ждём завершения всех загрузок
+            yield return new WaitUntil(() => backgroundTexTask.IsCompleted && sprite1TexTask.IsCompleted && sprite2TexTask.IsCompleted);
+
+            var backgroundTex = backgroundTexTask.Result;
+            var sprite1Tex = sprite1TexTask.Result;
+            var sprite2Tex = sprite2TexTask.Result;
+
+            Debug.Log($"[NovellUiController] DemoRoutine: backgroundTex={(backgroundTex != null ? "OK" : "NULL")}, sprite1Tex={(sprite1Tex != null ? "OK" : "NULL")}, sprite2Tex={(sprite2Tex != null ? "OK" : "NULL")}");
+
+            // Конвертируем Texture2D в Sprite если нужно
+            Sprite background = backgroundTex != null ? Sprite.Create(backgroundTex, new Rect(0, 0, backgroundTex.width, backgroundTex.height), new Vector2(0.5f, 0.5f)) : null;
+            Sprite sprite1 = sprite1Tex != null ? Sprite.Create(sprite1Tex, new Rect(0, 0, sprite1Tex.width, sprite1Tex.height), new Vector2(0.5f, 0.5f)) : null;
+            Sprite sprite2 = sprite2Tex != null ? Sprite.Create(sprite2Tex, new Rect(0, 0, sprite2Tex.width, sprite2Tex.height), new Vector2(0.5f, 0.5f)) : null;
+
+            Debug.Log($"[NovellUiController] DemoRoutine: После конвертации: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
 
             if (background != null)
             {
@@ -533,15 +588,46 @@ namespace UI.NovellScreen
                 Debug.LogWarning("[NovellUiController] Demo background 'Characters/Backgrounds/Room1' was not found.");
             }
 
+            // Проверка инициализации UI перед работой с персонажами
+            if (!_isUIInitialized)
+            {
+                Debug.LogWarning("[NovellUiController] DemoRoutine: UI ещё не инициализирован! Ожидание...");
+                while (!_isUIInitialized)
+                {
+                    yield return null;
+                }
+                Debug.Log("[NovellUiController] DemoRoutine: UI инициализирован, продолжаем.");
+            }
+
             // 1. Показываем первого персонажа
             yield return new WaitForSeconds(1f);
-            SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            
+            if (sprite1 != null)
+            {
+                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite1 в слот 0. Слот Image1={(_characterSlots[0] != null ? "OK" : "NULL")}");
+                SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] DemoRoutine: sprite1 равен NULL! Пропускаем установку первого персонажа.");
+            }
+            
             Say("Привет! Я первый персонаж.", "Персонаж 1");
             while (_typingCoroutine != null) yield return null;
 
             // 2. Показываем второго персонажа
             yield return new WaitForSeconds(0.5f);
-            SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            
+            if (sprite2 != null)
+            {
+                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite2 в слот 1. Слот Image2={(_characterSlots[1] != null ? "OK" : "NULL")}");
+                SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
+            }
+            else
+            {
+                Debug.LogError("[NovellUiController] DemoRoutine: sprite2 равен NULL! Пропускаем установку второго персонажа.");
+            }
+            
             Say("А я второй! Нас теперь двое.", "Персонаж 2");
             while (_typingCoroutine != null) yield return null;
 

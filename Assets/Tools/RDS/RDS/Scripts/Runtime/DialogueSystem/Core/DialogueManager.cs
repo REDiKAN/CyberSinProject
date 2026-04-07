@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+using DialogueSystem.ResourceLoading;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
@@ -15,6 +17,7 @@ namespace DialogueSystem
     /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов.
     /// Интегрирован с ChatUIController и NovellUiController.
     /// Поддерживает унифицированную систему ввода (Вариант Б).
+    /// Использует IDialogueResourceProvider для загрузки ресурсов.
     /// </summary>
     public class DialogueManager : MonoBehaviour
     {
@@ -47,6 +50,9 @@ namespace DialogueSystem
         private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
         private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
         private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
+        
+        // Новый провайдер ресурсов
+        private IDialogueResourceProvider _resourceProvider;
 
         [Serializable]
         private class OptionData
@@ -63,8 +69,7 @@ namespace DialogueSystem
 
         private void Awake()
         {
-            ProjectAssetCache.Instance.BeginInitialize();
-
+            // Инициализация CharacterManager
             if (CharacterManager.Instance == null)
             {
                 GameObject managerObject = GameObject.Find("CharacterManager");
@@ -75,9 +80,19 @@ namespace DialogueSystem
                 }
                 DontDestroyOnLoad(managerObject);
             }
+            
+            // Инициализация провайдера ресурсов
+            var assetCache = FindObjectOfType<ProjectAssetCache>();
+            if (assetCache == null)
+            {
+                Debug.LogError("ProjectAssetCache не найден в сцене!");
+                return;
+            }
+            var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
+            _resourceProvider = new DialogueResourceProvider(resourceLoader);
         }
 
-        private void Start()
+        private async void Start()
         {
             if (chatUIController == null)
             {
@@ -97,6 +112,9 @@ namespace DialogueSystem
                 Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
             }
 
+            // Ждём инициализации провайдера ресурсов
+            await _resourceProvider.WaitUntilInitializedAsync();
+
             if (currentDialogue != null)
             {
                 StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
@@ -105,8 +123,6 @@ namespace DialogueSystem
 
         private IEnumerator StartDialogueAfterUIReady(DialogueContainer dialogueContainer)
         {
-            yield return ProjectAssetCache.Instance.WaitUntilInitialized();
-
             // Ждём пока UIManager завершит начальную анимацию
             if (uiManager != null && uiManager.IsTransitioning)
             {
@@ -445,9 +461,6 @@ namespace DialogueSystem
         /// <summary>
         /// Обрабатывает ноду SetBackgroundNode — устанавливает фон сцены.
         /// </summary>
-        /// <summary>
-        /// Обрабатывает ноду SetBackgroundNode — устанавливает фон сцены.
-        /// </summary>
         private void ProcessSetBackground(SetBackgroundNodeData nodeData)
         {
             if (novellUIController == null)
@@ -457,17 +470,25 @@ namespace DialogueSystem
                 return;
             }
 
+            // Запускаем корутину для асинхронной загрузки фона
+            StartCoroutine(LoadAndSetBackgroundAsync(nodeData));
+        }
+
+        private IEnumerator LoadAndSetBackgroundAsync(SetBackgroundNodeData nodeData)
+        {
             Sprite sprite = null;
 
-            // ИСПРАВЛЕНИЕ: Используем SpriteGuid вместо SpritePath
             if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
             {
-                sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
+                var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
+                while (!loadTask.IsCompleted) yield return null;
+                sprite = loadTask.Result;
             }
-            // Fallback: пробуем загрузить через SpritePath если Guid не сработал
             else if (!string.IsNullOrEmpty(nodeData.SpritePath))
             {
-                sprite = ProjectAssetCache.Instance.GetAsset<Sprite>(nodeData.SpritePath);
+                var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpritePath);
+                while (!loadTask.IsCompleted) yield return null;
+                sprite = loadTask.Result;
             }
 
             if (sprite != null)
@@ -522,14 +543,22 @@ namespace DialogueSystem
                 return;
             }
 
-            // Загружаем спрайт
-            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
+            // Запускаем корутину для асинхронной загрузки спрайта
+            StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
+        }
+
+        private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
+        {
+            var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
+            while (!loadTask.IsCompleted) yield return null;
+            
+            Sprite sprite = loadTask.Result;
 
             if (sprite == null)
             {
                 Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
                 GoToNextNode(nodeData.Guid);
-                return;
+                yield break;
             }
 
             // Валидация индекса слота
@@ -546,7 +575,9 @@ namespace DialogueSystem
 
         /// <summary>
         /// Загружает спрайт по GUID. В редакторе использует AssetDatabase, в билде — Resources.
+        /// Устаревший метод, используется только для совместимости.
         /// </summary>
+        [System.Obsolete("Используйте _resourceProvider.LoadSpriteByGuidAsync через корутины")]
         private Sprite LoadSpriteByGuid(string spriteGuid)
         {
             if (string.IsNullOrEmpty(spriteGuid))
@@ -571,17 +602,35 @@ namespace DialogueSystem
 
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
         {
+            // Запускаем корутину для асинхронной загрузки поддиалога
+            StartCoroutine(LoadAndProcessSubDialogueAsync(nodeData));
+        }
+
+        private IEnumerator LoadAndProcessSubDialogueAsync(SubDialogueNodeData nodeData)
+        {
             DialogueContainer subDialogue = null;
+
             if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
-                subDialogue = ProjectAssetCache.Instance.GetAssetByGuid<DialogueContainer>(nodeData.SubDialogueGuid);
+            {
+                var loadTask = _resourceProvider.LoadDialogueByGuidAsync(nodeData.SubDialogueGuid);
+                while (!loadTask.IsCompleted) yield return null;
+                subDialogue = loadTask.Result;
+            }
+            
             if (subDialogue == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
-                subDialogue = ProjectAssetCache.Instance.GetAsset<DialogueContainer>(nodeData.SubDialoguePath);
+            {
+                var loadTask = _resourceProvider.LoadDialogueByPathAsync(nodeData.SubDialoguePath);
+                while (!loadTask.IsCompleted) yield return null;
+                subDialogue = loadTask.Result;
+            }
+
             if (subDialogue == null)
             {
                 Debug.LogError($"SubDialogueNode: Не удалось загрузить диалог по GUID {nodeData.SubDialogueGuid} или пути {nodeData.SubDialoguePath}");
                 GoToNextNode(nodeData.Guid);
-                return;
+                yield break;
             }
+
             var subContext = new DialogueContext(subDialogue);
             foreach (var prop in subDialogue.IntExposedProperties)
                 subContext.IntVariables[prop.PropertyName] = prop.IntValue;
@@ -931,11 +980,28 @@ namespace DialogueSystem
             if (novellUIController != null)
                 novellUIController.SetAdvanceInputEnabled(true);
 
+            // Запускаем корутину для асинхронной загрузки изображения
+            StartCoroutine(LoadAndProcessSpeechImageAsync(speechImageNode, speaker));
+        }
+
+        private IEnumerator LoadAndProcessSpeechImageAsync(SpeechNodeImageData speechImageNode, CharacterData speaker)
+        {
             Sprite imageSprite = null;
+            
             if (!string.IsNullOrEmpty(speechImageNode.ImageSpriteGuid))
-                imageSprite = ProjectAssetCache.Instance.GetAssetByGuid<Sprite>(speechImageNode.ImageSpriteGuid);
+            {
+                var loadTask = _resourceProvider.LoadSpriteByGuidAsync(speechImageNode.ImageSpriteGuid);
+                while (!loadTask.IsCompleted) yield return null;
+                imageSprite = loadTask.Result;
+            }
+            
             if (imageSprite == null && !string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
-                imageSprite = ProjectAssetCache.Instance.GetAsset<Sprite>(speechImageNode.ImageSpritePath);
+            {
+                var loadTask = _resourceProvider.LoadSpriteByPathAsync(speechImageNode.ImageSpritePath);
+                while (!loadTask.IsCompleted) yield return null;
+                imageSprite = loadTask.Result;
+            }
+            
             if (imageSprite != null)
                 chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
             else
@@ -943,6 +1009,7 @@ namespace DialogueSystem
                 Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
                 chatUIController.SendIncomeMessage("Изображение не найдено", speaker.FirstName, speaker.Icon);
             }
+            
             ProcessOptionsAfterSpeechImageNode(speechImageNode);
         }
 
@@ -1243,23 +1310,35 @@ namespace DialogueSystem
                 chatUIController.SendIncomeMessage("Диалог завершен", "System");
                 if (!string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
-                    DialogueContainer nextDialogue = ProjectAssetCache.Instance.GetAsset<DialogueContainer>(endNode.NextDialogueName);
-                    if (nextDialogue != null)
-                    {
-                        StartDialogue(nextDialogue);
-                    }
-                    else
-                    {
-                        Debug.LogError($"Диалог {endNode.NextDialogueName} не найден");
-                        context.CurrentNode = null;
-                        endDialogueEvent?.Invoke();
-                    }
+                    // Запускаем корутину для асинхронной загрузки следующего диалога
+                    StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
+                    return; // Выходим, чтобы не продолжать выполнение сразу
                 }
                 else
                 {
                     context.CurrentNode = null;
                     endDialogueEvent?.Invoke();
                 }
+            }
+        }
+
+        private IEnumerator LoadAndStartNextDialogueAsync(EndNodeData endNode)
+        {
+            var loadTask = _resourceProvider.LoadDialogueByPathAsync(endNode.NextDialogueName);
+            while (!loadTask.IsCompleted) yield return null;
+            
+            DialogueContainer nextDialogue = loadTask.Result;
+            
+            if (nextDialogue != null)
+            {
+                StartDialogue(nextDialogue);
+            }
+            else
+            {
+                Debug.LogError($"Диалог {endNode.NextDialogueName} не найден");
+                var context = CurrentContext;
+                if (context != null) context.CurrentNode = null;
+                endDialogueEvent?.Invoke();
             }
         }
 
@@ -1329,7 +1408,14 @@ namespace DialogueSystem
             if (string.IsNullOrEmpty(characterName)) return null;
             var character = CharacterManager.Instance?.GetCharacter(characterName);
             if (character != null) return character;
-            character = ProjectAssetCache.Instance.GetAsset<CharacterData>($"Characters/{characterName}");
+            
+            // Пытаемся загрузить персонажа асинхронно (в синхронном режиме для совместимости)
+            var loadTask = _resourceProvider.LoadCharacterAsync(characterName);
+            // В текущей реализации ждём завершения загрузки (блокирующе)
+            // В будущем можно переделать все вызовы на async/await
+            while (!loadTask.IsCompleted) { }
+            character = loadTask.Result;
+            
             if (character == null)
                 Debug.LogError($"Character '{characterName}' not found");
             return character;
