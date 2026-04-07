@@ -82,9 +82,11 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
         if (_assetsByAddress.TryGetValue(address, out var asset))
         {
+            Debug.Log($"[ProjectAssetCache] GetAsset: Найдено в кэше '{address}' тип={asset?.GetType().Name}");
             return asset as T;
         }
 
+        Debug.Log($"[ProjectAssetCache] GetAsset: Загрузка '{address}' тип={typeof(T).Name}");
         return LoadAssetSync<T>(address);
     }
 
@@ -158,10 +160,12 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
     private T LoadAssetSync<T>(string address) where T : UnityEngine.Object
     {
+        Debug.Log($"[ProjectAssetCache] LoadAssetSync: Вызов Addressables.LoadAssetAsync для '{address}'");
         var handle = Addressables.LoadAssetAsync<T>(address);
         var asset = handle.WaitForCompletion();
         if (handle.Status != AsyncOperationStatus.Succeeded || asset == null)
         {
+            Debug.LogError($"[ProjectAssetCache] LoadAssetSync: Ошибка загрузки '{address}'. Статус={handle.Status}, asset={(asset != null ? "OK" : "NULL")}");
             if (handle.IsValid())
             {
                 Addressables.Release(handle);
@@ -169,17 +173,20 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
             if (typeof(T) == typeof(Sprite))
             {
+                Debug.Log($"[ProjectAssetCache] LoadAssetSync: Попытка fallback для Sprite '{address}'");
                 var sprite = LoadSpriteFallback(address);
                 if (sprite != null)
                 {
                     CacheAsset(address, sprite);
                     return sprite as T;
                 }
+                Debug.LogError($"[ProjectAssetCache] LoadAssetSync: Fallback тоже вернул NULL для '{address}'");
             }
 
             return null;
         }
 
+        Debug.Log($"[ProjectAssetCache] LoadAssetSync: Успешно загружено '{address}', кэшируем.");
         CacheAsset(address, asset);
         _handles.Add(handle);
         return asset;

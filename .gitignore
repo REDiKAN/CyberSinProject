@@ -1,70 +1,85 @@
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.exe
+```
+# Build artifacts
 *.dll
-*.so
-*.class
-*.out
-*.a
+*.exe
+*.pdb
+*.unitypackage
+Build/
+Library/
+obj/
+Temp/
 
-# Dependencies
-node_modules/
-venv/
-.venv/
+# Unity specific
+*.meta
+!*.prefab.meta
+!*.unity.meta
+!*.asset.meta
+!*.mat.meta
+!*.controller.meta
+!*.anim.meta
+!*.shader.meta
+!*.physicsMaterial.meta
+!*.renderTexture.meta
+!*.spriteatlas.meta
+!*.mask.meta
+!*.overrideController.meta
+!*.mixer.meta
+!*.preset.meta
+!*.terrain.meta
+!*.tflite.meta
+!*.mp4.meta
+!*.wav.meta
+!*.ogg.meta
+!*.mp3.meta
+!*.fbx.meta
+!*.blend.meta
+!*.max.meta
+!*.ma.meta
+!*.mb.meta
+!*.3ds.meta
+!*.dae.meta
+!*.obj.meta
+!*.ply.meta
+!*.stl.meta
+!*.gltf.meta
+!*.glb.meta
+!*.svg.meta
+!*.png.meta
+!*.jpg.meta
+!*.jpeg.meta
+!*.gif.meta
+!*.bmp.meta
+!*.tga.meta
+!*.psd.meta
+!*.ai.meta
+!*.tif.meta
+!*.tiff.meta
+!*.exr.meta
+!*.hdr.meta
+
+# Logs
+*.log
+Unity-Technologies/UnityCsReference/Logging/*
+
+# Environment
 .env
 .env.local
 .env.*
 
-# Build directories
-dist/
-build/
-target/
-.gradle/
+# Dependencies
+Packages/
+ProjectSettings/
 
-# Python specific
-.mypy_cache/
-.pytest_cache/
-.coverage
-coverage/
-htmlcov/
-
-# Editors
+# Editor settings
 .vscode/
 .idea/
-*.swp
-*.swo
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
-# System files
+# OS generated files
 .DS_Store
 Thumbs.db
-*.tmp
-
-# Logs
-*.log
-
-# Compressed files
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-*.tar.gz
-*.tar.bz2
-*.tar.xz
-*.tar.zst
+desktop.ini
+```

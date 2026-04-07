@@ -534,12 +534,20 @@ namespace UI.NovellScreen
                 Debug.Log("[NovellUiController] DemoRoutine: ProjectAssetCache инициализирован.");
             }
 
-            // Загрузка тестовых спрайтов
-            var background = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Backgrounds/Room1");
-            var sprite1 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/1");
-            var sprite2 = ProjectAssetCache.Instance.GetAsset<Sprite>("Characters/Alise/Sprites/2");
+            // Загрузка тестовых спрайтов - используем Texture2D, так как в GuidMap указан этот тип
+            Debug.Log("[NovellUiController] DemoRoutine: Начинаем загрузку ассетов...");
+            var backgroundTex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Backgrounds/Room1");
+            var sprite1Tex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Alise/Sprites/1");
+            var sprite2Tex = ProjectAssetCache.Instance.GetAsset<Texture2D>("Characters/Alise/Sprites/2");
 
-            Debug.Log($"[NovellUiController] DemoRoutine: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
+            Debug.Log($"[NovellUiController] DemoRoutine: backgroundTex={(backgroundTex != null ? "OK" : "NULL")}, sprite1Tex={(sprite1Tex != null ? "OK" : "NULL")}, sprite2Tex={(sprite2Tex != null ? "OK" : "NULL")}");
+
+            // Конвертируем Texture2D в Sprite если нужно
+            Sprite background = backgroundTex != null ? Sprite.Create(backgroundTex, new Rect(0, 0, backgroundTex.width, backgroundTex.height), new Vector2(0.5f, 0.5f)) : null;
+            Sprite sprite1 = sprite1Tex != null ? Sprite.Create(sprite1Tex, new Rect(0, 0, sprite1Tex.width, sprite1Tex.height), new Vector2(0.5f, 0.5f)) : null;
+            Sprite sprite2 = sprite2Tex != null ? Sprite.Create(sprite2Tex, new Rect(0, 0, sprite2Tex.width, sprite2Tex.height), new Vector2(0.5f, 0.5f)) : null;
+
+            Debug.Log($"[NovellUiController] DemoRoutine: После конвертации: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
 
             if (background != null)
             {
