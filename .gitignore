@@ -1,34 +1,91 @@
-```
-# Build artifacts
-*.dll
-*.exe
-*.pdb
-*.meta
-*.unitypackage
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
 
-# Unity specific
-Library/
-Temp/
-Obj/
-Build/
-Logs/
-UserSettings/
-
-# Visual Studio
+# Visual Studio cache/options
+.vs/
+*.suo
 *.user
 *.userosscache
-*.suo
-*.csproj.user
+*.sln.docstates
+
+# Unity3D generated meta files (IGNORE EVERYWHERE EXCEPT Assets)
+*.meta
+!Assets/**/*.meta
+!Assets/*.meta
+
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
+
+# Dependencies
+.venv/
+venv/
+node_modules/
+.mypy_cache/
+.pytest_cache/
+dist/
+build/
+target/
+.gradle/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
 
 # Environment
 .env
 .env.local
-.env.*
+*.env.*
 
-# Logs
-*.log
+# Editors
+.vscode/
+.idea/
 
-# OS generated files
+# System files
 .DS_Store
 Thumbs.db
-```
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
