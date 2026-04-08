@@ -19,12 +19,21 @@ MonoBehaviour:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
     TargetNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+  - BaseNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
+    PortName: Next
+    TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
   - BaseNodeGuid: 285ac93d-6b6e-4974-a177-84af72811e05
     PortName: Next
     TargetNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
+  - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+    PortName: Output
+    TargetNodeGuid: 3b04752a-0d52-467d-a337-c112e6d41398
   - BaseNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
     PortName: Output
     TargetNodeGuid: 285ac93d-6b6e-4974-a177-84af72811e05
+  - BaseNodeGuid: 3b04752a-0d52-467d-a337-c112e6d41398
+    PortName: Next
+    TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
   - BaseNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
     PortName: Next
     TargetNodeGuid: e7dafffd-8d3f-4e14-bda1-4b61c75ef86d
@@ -73,12 +82,6 @@ MonoBehaviour:
   - BaseNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
     PortName: Next
     TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
-  - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
-    PortName: Output
-    TargetNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
-  - BaseNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
-    PortName: Next
-    TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
   SpeechNodeDatas: []
   OptionNodeDatas: []
   ExposedProperties: []
@@ -90,7 +93,7 @@ MonoBehaviour:
   EndNodeDatas: []
   SpeechNodeImageDatas:
   - Guid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
-    Position: {x: 111, y: 303}
+    Position: {x: -99, y: 291}
     ImageSpriteGuid: 21f9d931eda229540b7a75e1ad8e1d04
     ImageSpritePath: 
     NodeType: SpeechNodeImage
@@ -126,9 +129,12 @@ MonoBehaviour:
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas:
   - Guid: 3b04752a-0d52-467d-a337-c112e6d41398
-    Position: {x: 497, y: 386}
+    Position: {x: 219, y: 422}
     SpriteGuid: 9afee87077b400542bf0191da21c4c6b
     SlotIndex: 0
+    Hue: -32
+    Saturation: -0.83
+    Brightness: 0.14
   SetBackgroundNodeDatas:
   - Guid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
     Position: {x: 5314, y: 114}

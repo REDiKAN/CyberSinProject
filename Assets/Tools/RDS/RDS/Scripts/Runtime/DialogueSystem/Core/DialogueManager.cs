@@ -527,14 +527,12 @@ namespace DialogueSystem
         /// </summary>
         private void ProcessShowSpriteInSlot(ShowSpriteInSlotNodeData nodeData)
         {
-            // Проверяем наличие NovellUiController
             if (novellUIController == null)
             {
                 Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен в DialogueManager!");
                 GoToNextNode(nodeData.Guid);
                 return;
             }
-
             // Проверяем наличие спрайта
             if (string.IsNullOrEmpty(nodeData.SpriteGuid))
             {
@@ -543,8 +541,38 @@ namespace DialogueSystem
                 return;
             }
 
-            // Запускаем корутину для асинхронной загрузки спрайта
-            StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
+            // Загружаем спрайт
+            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
+            if (sprite == null)
+            {
+                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            // Валидация индекса слота
+            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+
+            // Проверяем, есть ли цветокоррекция
+            if (nodeData.HasColorCorrection)
+            {
+                novellUIController.SetCharacterSpriteWithColorCorrection(
+                    slotIndex,
+                    sprite,
+                    nodeData.Hue,
+                    nodeData.Saturation,
+                    nodeData.Brightness
+                );
+                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex} с коррекцией (H:{nodeData.Hue:F1}, S:{nodeData.Saturation:F2}, B:{nodeData.Brightness:F2})");
+            }
+            else
+            {
+                novellUIController.SetCharacterSprite(slotIndex, sprite);
+                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex}");
+            }
+
+            // Переходим к следующей ноде
+            GoToNextNode(nodeData.Guid);
         }
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)

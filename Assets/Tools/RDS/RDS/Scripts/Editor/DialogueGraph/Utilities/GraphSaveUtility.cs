@@ -407,13 +407,15 @@ public class GraphSaveUtility
                         spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
                     }
                 }
-
                 dialogueContainer.ShowSpriteInSlotNodeDatas.Add(new ShowSpriteInSlotNodeData
                 {
                     Guid = showSpriteInSlot.GUID,
                     Position = node.GetPosition().position,
                     SpriteGuid = spriteGuid,
-                    SlotIndex = showSpriteInSlot.SelectedSlotIndex
+                    SlotIndex = showSpriteInSlot.SelectedSlotIndex,
+                    Hue = showSpriteInSlot.Hue,
+                    Saturation = showSpriteInSlot.Saturation,
+                    Brightness = showSpriteInSlot.Brightness
                 });
             }
             else if (node is SetBackgroundNode setBackgroundNode)
@@ -1184,10 +1186,8 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateShowSpriteInSlot(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is ShowSpriteInSlot showSpriteNode)
             {
-                // Загружаем спрайт по GUID
                 if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
                 {
                     string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
@@ -1195,13 +1195,15 @@ public class GraphSaveUtility
                         showSpriteNode.CharacterSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
                 }
 
-                // Восстанавливаем индекс слота
                 showSpriteNode.SelectedSlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
 
-                // Обновляем UI
+                // === ЗАГРУЗКА НОВЫХ ПОЛЕЙ ===
+                showSpriteNode.Hue = nodeData.Hue;
+                showSpriteNode.Saturation = nodeData.Saturation;
+                showSpriteNode.Brightness = nodeData.Brightness;
+
                 showSpriteNode.UpdateUIFromData();
             }
-
             targetGraphView.AddElement(tempNode);
         }
 

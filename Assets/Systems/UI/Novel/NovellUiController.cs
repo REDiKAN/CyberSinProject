@@ -1,11 +1,12 @@
+using DialogueSystem;
+using DialogueSystem.Editor.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DialogueSystem.Editor.UI;
+using Systems.ResourceLoading.Core;
 using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Systems.ResourceLoading.Core;
 
 namespace UI.NovellScreen
 {
@@ -796,6 +797,31 @@ namespace UI.NovellScreen
                 new Length(offsetPercent, LengthUnit.Percent),
                 Length.Auto()
             );
+        }
+
+        public void SetCharacterSpriteWithColorCorrection(int slotIndex, Sprite sprite, float hue, float saturation, float brightness, int horizontalOffset = 0, bool flipped = false)
+        {
+            if (!IsValidSlot(slotIndex)) return;
+            var slot = _characterSlots[slotIndex];
+            if (slot == null) return;
+
+            Sprite finalSprite = sprite;
+
+            if (SpriteColorCorrection.NeedsColorCorrection(hue, saturation, brightness))
+                finalSprite = SpriteColorCorrection.ApplyColorCorrection(sprite, hue, saturation, brightness);
+
+            slot.style.backgroundImage = StyleKeyword.Null;
+            slot.style.backgroundImage = new StyleBackground(finalSprite);
+            slot.MarkDirtyRepaint();
+
+            _characterSprites[slotIndex] = sprite;
+            ApplyHorizontalOffset(slot, horizontalOffset);
+            ApplyFlip(slot, flipped);
+
+            slot.RemoveFromClassList("CharInactive");
+            slot.AddToClassList("CharActive");
+            _characterActive[slotIndex] = true;
+            OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
 
         private void ApplyFlip(VisualElement slot, bool flipped)
