@@ -288,7 +288,7 @@ public class UIManager : MonoBehaviour
         _blackScreen.style.backgroundColor = _fadeColor;
         _blackScreen.style.opacity = 0f;
         _blackScreen.style.display = DisplayStyle.None;
-        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        _blackScreen.pickingMode = PickingMode.Ignore;
         _blackScreen.style.zIndex = int.MaxValue;
 
         container.Add(_blackScreen);
@@ -377,7 +377,7 @@ public class UIManager : MonoBehaviour
         
         _blackScreen.style.display = DisplayStyle.None;
         _blackScreen.style.opacity = 0f;
-        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        _blackScreen.pickingMode = PickingMode.Ignore;
     }
 
     #endregion
@@ -436,14 +436,14 @@ public class UIManager : MonoBehaviour
         _currentScreen = nextScreen;
 
         // Перед фэйд-аутом разрешаем ввод (ховеры видны, но клики не сработают - blackscreen прозрачный)
-        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        _blackScreen.pickingMode = PickingMode.Ignore;
         
         // Фэйд-аут: плавно набираем прозрачность до 0%
         yield return StartCoroutine(AnimateOpacity(0.0f, 1.0f));
 
         // После фэйд-аута скрываем и полностью отключаем blackscreen
         _blackScreen.style.display = DisplayStyle.None;
-        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        _blackScreen.pickingMode = PickingMode.Ignore;
         _isTransitioning = false;
         _transitionCoroutine = null;
 
@@ -460,7 +460,7 @@ public class UIManager : MonoBehaviour
             _blackScreen.style.display = DisplayStyle.Flex;
             // Во время анимации не блокируем ввод - ховеры видны, но клики не сработают
             // (так как мы управляем pickingMode из TransitionCoroutine)
-            _blackScreen.style.pickingMode = PickingMode.Ignore;
+            _blackScreen.pickingMode = PickingMode.Ignore;
         }
 
         while (timer < duration)
@@ -471,7 +471,7 @@ public class UIManager : MonoBehaviour
                 // Если это был фэйд-ин и мы прервали анимацию, всё равно блокируем ввод
                 if (Mathf.Approximately(targetOpacity, 1.0f))
                 {
-                    _blackScreen.style.pickingMode = PickingMode.Position;
+                    _blackScreen.pickingMode = PickingMode.Position;
                 }
                 yield return null;
                 yield break;
@@ -488,7 +488,7 @@ public class UIManager : MonoBehaviour
         // блокируем ввод до момента смены сцены
         if (Mathf.Approximately(targetOpacity, 1.0f))
         {
-            _blackScreen.style.pickingMode = PickingMode.Position;
+            _blackScreen.pickingMode = PickingMode.Position;
         }
     }
 
