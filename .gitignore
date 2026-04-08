@@ -1,40 +1,50 @@
 # Build artifacts
-*.dll
+*.obj
 *.exe
+*.dll
+*.so
+*.a
+*.lib
 *.pdb
-*.unitypackage
-Build/
+*.ilk
+
+# Unity/Mono specific
 Library/
 Temp/
 Obj/
+Build/
+Logs/
+*.unityproj
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.cache
+*.meta
 
-# Dependencies
-Packages/
-ProjectSettings/
+# Visual Studio Code
+.vscode/
+
+# Environment variables
+.env
+.env.local
+*.env.*
 
 # Logs
 *.log
-unity.log
 
-# User-specific
-UserSettings/
-*.pidb
-*.suo
-*.user
-*.userprefs
-.vs/
-.idea/
-
-# Configuration
-.config/
-*.config.meta
-
-# OS generated
+# OS generated files
 .DS_Store
 Thumbs.db
-desktop.ini
+ehthumbs.db
+Icon?
+._*
 
-# Environment
-.env
-.env.local
-.env.*.local
+# Package manager
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -289,7 +289,7 @@ public class UIManager : MonoBehaviour
         _blackScreen.style.opacity = 0f;
         _blackScreen.style.display = DisplayStyle.None;
         _blackScreen.pickingMode = PickingMode.Ignore;
-        _blackScreen.style.zIndex = int.MaxValue;
+        _blackScreen.zIndex = int.MaxValue;
 
         container.Add(_blackScreen);
     }
