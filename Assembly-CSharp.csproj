@@ -189,6 +189,7 @@
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\NoteNode.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\SpeechNodeText 1.uss" />
     <None Include="Assets\Systems\UI\Options\PauseMenu.uxml" />
+    <None Include="Assets\Systems\UI\MainMenu\MainMenu.uss" />
     <None Include="Assets\Systems\UI\Messenger\Components\MessagerUI\MobilePhoneBGPattern.uxml" />
     <None Include="Assets\Systems\UI\World\Room1.uxml" />
     <None Include="Assets\Content\LegacyResources\USS\StartNode 1.uss" />
