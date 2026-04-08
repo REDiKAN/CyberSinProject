@@ -137,6 +137,7 @@ public class UIManager : MonoBehaviour
     public void ShowChatUI() => SwitchScreen(GameScreen.Chat);
     public void ShowNovellUI() => SwitchScreen(GameScreen.Novell);
     public void ShowMainMenuUI() => SwitchScreen(GameScreen.MainMenu);
+    public void ShowPauseMenu() => SwitchScreen(GameScreen.PauseMenu);
     public void ShowSettingsUI() => SwitchScreen(GameScreen.Settings);
     public void CloseCurrentOverlay() => CloseOverlay();
 
@@ -289,9 +290,9 @@ public class UIManager : MonoBehaviour
         _blackScreen.style.opacity = 0f;
         _blackScreen.style.display = DisplayStyle.None;
         _blackScreen.pickingMode = PickingMode.Ignore;
-        _blackScreen.zIndex = int.MaxValue;
 
         container.Add(_blackScreen);
+        _blackScreen.BringToFront();
     }
     
     private IEnumerator WaitForSecondsOrClick(float seconds)
