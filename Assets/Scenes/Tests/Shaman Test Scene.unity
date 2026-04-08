@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 1407339041}
   - component: {fileID: 1407339042}
   - component: {fileID: 1407339043}
+  - component: {fileID: 1407339044}
   m_Layer: 5
   m_Name: Helpers
   m_TagString: Untagged
@@ -594,9 +595,9 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339043}
-          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
-          m_MethodName: OpenMainMenu
+        - m_Target: {fileID: 1814901149}
+          m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+          m_MethodName: ShowPauseMenu
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -611,9 +612,9 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339043}
-          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
-          m_MethodName: CloseMainMenu
+        - m_Target: {fileID: 1407339044}
+          m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+          m_MethodName: ContinueGame
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -640,6 +641,57 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 1
+  - buttonName: PlayButton
+    targetScreens: 05000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1407339043}
+          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+          m_MethodName: StartGame
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
+  - buttonName: ExitButton
+    targetScreens: 05000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1407339043}
+          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+          m_MethodName: ExitGame
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
+  - buttonName: MainMenuButton
+    targetScreens: 02000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1407339044}
+          m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+          m_MethodName: ExitToMainMenu
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
 --- !u!114 &1407339043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -652,6 +704,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deccf7fb15284a18ba3cc5af921d724e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
+--- !u!114 &1407339044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407339040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05d31ef15b349f342b3592f2e5c2d04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuController
 --- !u!1 &1814901142
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,11 +725,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814901144}
+  - component: {fileID: 1814901149}
   - component: {fileID: 1814901146}
   - component: {fileID: 1814901147}
   - component: {fileID: 1814901145}
   - component: {fileID: 1814901143}
-  - component: {fileID: 1814901149}
   - component: {fileID: 1814901150}
   m_Layer: 5
   m_Name: Dialogue Manager
@@ -809,7 +873,7 @@ MonoBehaviour:
     IsOverlay: 1
   - Type: 5
     Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
-    IsOverlay: 1
+    IsOverlay: 0
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 5
