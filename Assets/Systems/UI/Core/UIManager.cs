@@ -85,6 +85,9 @@ public class UIManager : MonoBehaviour
     /// <summary>Признак выполнения анимации перехода (для предотвращения повторных переключений).</summary>
     private bool _isTransitioning;
 
+    /// <summary>Ссылка на корутину перехода для возможности её остановки.</summary>
+    private Coroutine _transitionCoroutine;
+
     /// <summary>Стек открытых оверлеев (для правильного закрытия).</summary>
     private Stack<GameScreen> _overlayStack = new Stack<GameScreen>();
 
@@ -141,11 +144,13 @@ public class UIManager : MonoBehaviour
     {
         if (_currentScreen == screen && _overlayStack.Count == 0) return;
 
-        if (_isTransitioning)
+        if (_isTransitioning && _transitionCoroutine != null)
         {
             Debug.LogWarning($"UIManager: Прерываем переход для переключения на {screen}");
-            StopCoroutine(TransitionCoroutine(_currentScreen));
+            StopCoroutine(_transitionCoroutine);
             _isTransitioning = false;
+            _transitionCoroutine = null;
+            ResetBlackScreenState();
         }
 
         bool isOverlay = IsScreenOverlay(screen);
@@ -158,7 +163,7 @@ public class UIManager : MonoBehaviour
         {
             OnScreenSwitchStart?.Invoke(_currentScreen, screen);
             CloseAllOverlaysImmediate();
-            StartCoroutine(TransitionCoroutine(screen));
+            _transitionCoroutine = StartCoroutine(TransitionCoroutine(screen));
         }
     }
 
@@ -269,9 +274,10 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        _blackScreen = _blackScreenUxml.Instantiate();
-        VisualElement blackScreenElement = _blackScreen.Q<VisualElement>(BLACK_SCREEN_NAME);
+        VisualElement blackScreenRoot = _blackScreenUxml.Instantiate();
+        VisualElement blackScreenElement = blackScreenRoot.Q<VisualElement>(BLACK_SCREEN_NAME);
         if (blackScreenElement != null) _blackScreen = blackScreenElement;
+        else _blackScreen = blackScreenRoot;
 
         _blackScreen.name = BLACK_SCREEN_NAME;
         _blackScreen.style.position = Position.Absolute;
@@ -281,7 +287,9 @@ public class UIManager : MonoBehaviour
         _blackScreen.style.height = new Length(100, LengthUnit.Percent);
         _blackScreen.style.backgroundColor = _fadeColor;
         _blackScreen.style.opacity = 0f;
-        _blackScreen.style.display = DisplayStyle.Flex;
+        _blackScreen.style.display = DisplayStyle.None;
+        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        _blackScreen.style.zIndex = int.MaxValue;
 
         container.Add(_blackScreen);
     }
@@ -363,6 +371,15 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private void ResetBlackScreenState()
+    {
+        if (_blackScreen == null) return;
+        
+        _blackScreen.style.display = DisplayStyle.None;
+        _blackScreen.style.opacity = 0f;
+        _blackScreen.style.pickingMode = PickingMode.Ignore;
+    }
+
     #endregion
 
     #region Управление Оверлеями
@@ -403,20 +420,32 @@ public class UIManager : MonoBehaviour
     {
         _isTransitioning = true;
 
+        // Фэйд-ин: плавно набираем непрозрачность до 100%
+        // После завершения AnimateOpacity сам установит pickingMode = Position
         yield return StartCoroutine(AnimateOpacity(1.0f, 1.0f));
+        
         OnTransitionBlackout?.Invoke(nextScreen);
 
+        // Ждём окончания загрузки ресурсов
         while (_isLoadingResources) yield return null;
 
+        // Сменяем экраны
         if (_screens.ContainsKey(_currentScreen)) _screens[_currentScreen].style.display = DisplayStyle.None;
         if (_screens.ContainsKey(nextScreen)) _screens[nextScreen].style.display = DisplayStyle.Flex;
         
         _currentScreen = nextScreen;
 
+        // Перед фэйд-аутом разрешаем ввод (ховеры видны, но клики не сработают - blackscreen прозрачный)
+        _blackScreen.style.pickingMode = PickingMode.Ignore;
+        
+        // Фэйд-аут: плавно набираем прозрачность до 0%
         yield return StartCoroutine(AnimateOpacity(0.0f, 1.0f));
 
+        // После фэйд-аута скрываем и полностью отключаем blackscreen
         _blackScreen.style.display = DisplayStyle.None;
+        _blackScreen.style.pickingMode = PickingMode.Ignore;
         _isTransitioning = false;
+        _transitionCoroutine = null;
 
         OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
     }
@@ -426,13 +455,24 @@ public class UIManager : MonoBehaviour
         float startOpacity = _blackScreen.style.opacity.value;
         float timer = 0f;
 
-        if (_blackScreen.style.display == DisplayStyle.None) _blackScreen.style.display = DisplayStyle.Flex;
+        if (_blackScreen.style.display == DisplayStyle.None) 
+        {
+            _blackScreen.style.display = DisplayStyle.Flex;
+            // Во время анимации не блокируем ввод - ховеры видны, но клики не сработают
+            // (так как мы управляем pickingMode из TransitionCoroutine)
+            _blackScreen.style.pickingMode = PickingMode.Ignore;
+        }
 
         while (timer < duration)
         {
             if (_allowSkipFade && WasPrimaryPointerReleasedThisFrame())
             {
                 _blackScreen.style.opacity = targetOpacity;
+                // Если это был фэйд-ин и мы прервали анимацию, всё равно блокируем ввод
+                if (Mathf.Approximately(targetOpacity, 1.0f))
+                {
+                    _blackScreen.style.pickingMode = PickingMode.Position;
+                }
                 yield return null;
                 yield break;
             }
@@ -443,6 +483,13 @@ public class UIManager : MonoBehaviour
         }
 
         _blackScreen.style.opacity = targetOpacity;
+        
+        // Если это был фэйд-ин (targetOpacity == 1.0f), то после завершения анимации
+        // блокируем ввод до момента смены сцены
+        if (Mathf.Approximately(targetOpacity, 1.0f))
+        {
+            _blackScreen.style.pickingMode = PickingMode.Position;
+        }
     }
 
     private static bool WasPrimaryPointerReleasedThisFrame()
