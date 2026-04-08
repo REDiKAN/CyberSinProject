@@ -128,6 +128,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs" />
+    <Compile Include="Assets\Systems\UI\Core\PauseMenuController.cs" />
     <Compile Include="Assets\Systems\UI\Core\SettingsController.cs" />
     <Compile Include="Assets\Systems\Core\Addressables\ProjectGuidMap.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs" />

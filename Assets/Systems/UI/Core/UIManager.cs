@@ -137,6 +137,7 @@ public class UIManager : MonoBehaviour
     public void ShowChatUI() => SwitchScreen(GameScreen.Chat);
     public void ShowNovellUI() => SwitchScreen(GameScreen.Novell);
     public void ShowMainMenuUI() => SwitchScreen(GameScreen.MainMenu);
+    public void ShowPauseMenu() => SwitchScreen(GameScreen.PauseMenu);
     public void ShowSettingsUI() => SwitchScreen(GameScreen.Settings);
     public void CloseCurrentOverlay() => CloseOverlay();
 
