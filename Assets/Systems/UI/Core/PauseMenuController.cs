@@ -1,3 +1,4 @@
+using DialogueSystem.Editor.UI;
 using UnityEngine;
 
 /// <summary>

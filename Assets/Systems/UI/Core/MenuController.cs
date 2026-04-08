@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DialogueSystem.Editor.UI;
+using UnityEngine;
 
 /// <summary>
 /// Простой контроллер для управления главным меню.
