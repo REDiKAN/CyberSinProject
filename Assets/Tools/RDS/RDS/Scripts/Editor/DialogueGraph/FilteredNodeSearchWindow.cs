@@ -54,7 +54,8 @@
             {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"},
-            {"SpeechNovellNode", "Speech Novell (Text)"}
+            {"SpeechNovellNode", "Speech Novell (Text)"},
+            { "PreviewDialogueNode", "Preview Dialogue" }
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)
@@ -161,6 +162,7 @@
                 (typeof(ChangeChatIconNode), "Change Chat Icon Node"),
                 (typeof(SetBackgroundNode), "Set Background"),
                 (typeof(ClearBackgroundNode), "Clear Background")
+
             }, allowedTypes);
 
             // ===== Group 8: System & Events =====
@@ -247,7 +249,7 @@
 
                 // UI & Environment
                 typeof(ChatSwitchNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
-                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot),
+                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode),
 
                 // Debug
                 typeof(DebugLogNode), typeof(DebugWarningNode), typeof(DebugErrorNode)

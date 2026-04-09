@@ -39,14 +39,10 @@ namespace DialogueSystem.Editor
         {
             style.position = Position.Absolute;
             style.bottom = 0;
-            style.left = 0;
+            style.right = 0;
             style.width = HANDLE_SIZE;
             style.height = HANDLE_SIZE;
-
-            style.backgroundImage = new StyleBackground(
-                CreateResizeHandleTexture()
-            );
-
+            style.backgroundImage = new StyleBackground(CreateResizeHandleTexture());
             style.opacity = 0.6f;
 
             RegisterCallback<MouseEnterEvent>(OnMouseEnter);
@@ -128,9 +124,7 @@ namespace DialogueSystem.Editor
 
             Vector2 delta = evt.mousePosition - _startPosition;
 
-            float newWidth = Mathf.Clamp(_startSize.x - delta.x, MIN_WIDTH, MAX_WIDTH);
-
-
+            float newWidth = Mathf.Clamp(_startSize.x + delta.x, MIN_WIDTH, MAX_WIDTH);
             float newHeight = Mathf.Clamp(_startSize.y + delta.y, MIN_HEIGHT, MAX_HEIGHT);
 
             _targetElement.style.width = newWidth;

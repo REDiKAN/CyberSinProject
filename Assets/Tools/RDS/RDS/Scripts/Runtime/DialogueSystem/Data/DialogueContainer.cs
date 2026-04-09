@@ -118,4 +118,7 @@ public class DialogueContainer : ScriptableObject
     [Header("Speech Novell Nodes (Novell Only)")]
     public List<SpeechNovellNodeData> SpeechNovellNodeDatas = new();
 
+    [Header("Preview Nodes")]
+    public List<PreviewDialogueNodeData> PreviewDialogueNodeDatas = new List<PreviewDialogueNodeData>();
+
 }

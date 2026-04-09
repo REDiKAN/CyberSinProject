@@ -160,6 +160,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs" />
     <Compile Include="Assets\Systems\Rooms\RoomSystem\RoomManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PreviewDialogueNodeData.cs" />
     <Compile Include="Assets\Systems\UI\Core\UIInteractionManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs" />

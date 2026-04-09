@@ -117,6 +117,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DuplicateNodesCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\PreviewDialogueNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\SetBackgroundNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyStringNode.cs" />

@@ -102,7 +102,8 @@ public class GraphSaveUtility
             {
                 BaseNodeGuid = outputNode.GUID,
                 PortName = edge.output.portName,
-                TargetNodeGuid = inputNode.GUID
+                TargetNodeGuid = inputNode.GUID,
+                TargetPortName = edge.input.portName
             });
         }
 
@@ -541,6 +542,14 @@ public class GraphSaveUtility
                     AudioClipGuid = novNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(novNode.AudioClip)) : "",
                     SpeakerGuid = novNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(novNode.Speaker) : "",
                     SpeakerName = novNode.Speaker ? novNode.Speaker.name : ""
+                });
+            }
+            else if (node is PreviewDialogueNode previewNode)
+            {
+                dialogueContainer.PreviewDialogueNodeDatas.Add(new PreviewDialogueNodeData
+                {
+                    Guid = previewNode.GUID,
+                    Position = node.GetPosition().position
                 });
             }
         }
@@ -1351,8 +1360,18 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.PreviewDialogueNodeDatas)
+        {
+            var tempNode = NodeFactory.CreatePreviewDialogueNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
+    /// <summary>
+    /// Восстановление связей между узлами
+    /// </summary>
     /// <summary>
     /// Восстановление связей между узлами
     /// </summary>
@@ -1373,8 +1392,9 @@ public class GraphSaveUtility
                         Debug.LogWarning($"Target node not found for GUID: {targetNodeGuid}");
                         continue;
                     }
+
                     Port outputPort = null;
-                    // Определяем outputPort в зависимости от типа узла
+
                     if (nodeList[i] is SpeechNode speechNode)
                     {
                         foreach (var port in speechNode.outputContainer.Children())
@@ -1436,476 +1456,26 @@ public class GraphSaveUtility
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
                         }
                     }
-                    else if (nodeList[i] is CharacterIntConditionNode charIntCondNode)
-                    {
-                        foreach (var port in charIntCondNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charIntCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charIntCondNode.outputContainer.Add(outputPort);
-                            charIntCondNode.RefreshPorts();
-                            charIntCondNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character String Condition Node ===
-                    else if (nodeList[i] is CharacterStringConditionNode charStringCondNode)
-                    {
-                        foreach (var port in charStringCondNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charStringCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charStringCondNode.outputContainer.Add(outputPort);
-                            charStringCondNode.RefreshPorts();
-                            charStringCondNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character Float Condition Node ===
-                    else if (nodeList[i] is CharacterFloatConditionNode charFloatCondNode)
-                    {
-                        foreach (var port in charFloatCondNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charFloatCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charFloatCondNode.outputContainer.Add(outputPort);
-                            charFloatCondNode.RefreshPorts();
-                            charFloatCondNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character Bool Condition Node ===
-                    else if (nodeList[i] is CharacterBoolConditionNode charBoolCondNode)
-                    {
-                        foreach (var port in charBoolCondNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charBoolCondNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charBoolCondNode.outputContainer.Add(outputPort);
-                            charBoolCondNode.RefreshPorts();
-                            charBoolCondNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character Modify String Node ===
-                    else if (nodeList[i] is CharacterModifyStringNode charModStringNode)
-                    {
-                        foreach (var port in charModStringNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charModStringNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charModStringNode.outputContainer.Add(outputPort);
-                            charModStringNode.RefreshPorts();
-                            charModStringNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character Modify Float Node ===
-                    else if (nodeList[i] is CharacterModifyFloatNode charModFloatNode)
-                    {
-                        foreach (var port in charModFloatNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charModFloatNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charModFloatNode.outputContainer.Add(outputPort);
-                            charModFloatNode.RefreshPorts();
-                            charModFloatNode.RefreshExpandedState();
-                        }
-                    }
-                    // === Character Modify Bool Node ===
-                    else if (nodeList[i] is CharacterModifyBoolNode charModBoolNode)
-                    {
-                        foreach (var port in charModBoolNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charModBoolNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charModBoolNode.outputContainer.Add(outputPort);
-                            charModBoolNode.RefreshPorts();
-                            charModBoolNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is TimerNode timerNode)
-                    {
-                        foreach (var port in timerNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = timerNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            timerNode.outputContainer.Add(outputPort);
-                            timerNode.RefreshPorts();
-                            timerNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is PauseNode pauseNode)
-                    {
-                        foreach (var port in pauseNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = pauseNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            pauseNode.outputContainer.Add(outputPort);
-                            pauseNode.RefreshPorts();
-                            pauseNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is RandomBranchNode randomBranchNode)
-                    {
-                        foreach (var port in randomBranchNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = randomBranchNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            randomBranchNode.outputContainer.Add(outputPort);
-                            randomBranchNode.RefreshPorts();
-                            randomBranchNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ModifyIntNode modifyNode)
-                    {
-                        outputPort = modifyNode.outputContainer[0].Q<Port>();
-                    }
-                    else if (nodeList[i] is CharacterModifyIntNode charModifyNode)
-                    {
-                        foreach (var port in charModifyNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charModifyNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charModifyNode.outputContainer.Add(outputPort);
-                            charModifyNode.RefreshPorts();
-                            charModifyNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is EndNode endNode)
-                    {
-                        outputPort = endNode.outputContainer[0].Q<Port>();
-                    }
-                    else if (nodeList[i] is DebugLogNode debugLogNode)
-                    {
-                        foreach (var port in debugLogNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = debugLogNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            debugLogNode.outputContainer.Add(outputPort);
-                            debugLogNode.RefreshPorts();
-                            debugLogNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is DebugWarningNode debugWarningNode)
-                    {
-                        foreach (var port in debugWarningNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = debugWarningNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            debugWarningNode.outputContainer.Add(outputPort);
-                            debugWarningNode.RefreshPorts();
-                            debugWarningNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is DebugErrorNode debugErrorNode)
-                    {
-                        foreach (var port in debugErrorNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = debugErrorNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            debugErrorNode.outputContainer.Add(outputPort);
-                            debugErrorNode.RefreshPorts();
-                            debugErrorNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is EventNode eventNode)
-                    {
-                        outputPort = eventNode.outputContainer[0].Q<Port>();
-                    }
-                    else if (nodeList[i] is WireNode wireNode)
-                    {
-                        foreach (var port in wireNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = wireNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            wireNode.outputContainer.Add(outputPort);
-                            wireNode.RefreshPorts();
-                            wireNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is CharacterButtonPressNode charButtonPressNode)
-                    {
-                        foreach (var port in charButtonPressNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = charButtonPressNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            charButtonPressNode.outputContainer.Add(outputPort);
-                            charButtonPressNode.RefreshPorts();
-                            charButtonPressNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ChatSwitchNode chatSwitchNode)
-                    {
-                        foreach (var port in chatSwitchNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = chatSwitchNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Output";
-                            chatSwitchNode.outputContainer.Add(outputPort);
-                            chatSwitchNode.RefreshPorts();
-                            chatSwitchNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ChangeChatIconNode changeChatIconNode)
-                    {
-                        foreach (var port in changeChatIconNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = changeChatIconNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Next";
-                            changeChatIconNode.outputContainer.Add(outputPort);
-                            changeChatIconNode.RefreshPorts();
-                            changeChatIconNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ChangeChatNameNode changeChatNameNode)
-                    {
-                        foreach (var port in changeChatNameNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = changeChatNameNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = "Next";
-                            changeChatNameNode.outputContainer.Add(outputPort);
-                            changeChatNameNode.RefreshPorts();
-                            changeChatNameNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is SubDialogueNode subDialogueNode)
-                    {
-                        foreach (var port in subDialogueNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = subDialogueNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
-                            outputPort.portName = connection.PortName;
-                            subDialogueNode.outputContainer.Add(outputPort);
-                            subDialogueNode.RefreshPorts();
-                            subDialogueNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ShowSpriteInSlot showSpriteInSlot)
-                    {
-                        foreach (var port in showSpriteInSlot.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = showSpriteInSlot.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
-                            outputPort.portName = "Next";
-                            showSpriteInSlot.outputContainer.Add(outputPort);
-                            showSpriteInSlot.RefreshPorts();
-                            showSpriteInSlot.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is SetBackgroundNode setBackgroundNode)
-                    {
-                        foreach (var port in setBackgroundNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = setBackgroundNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
-                            outputPort.portName = "Next";
-                            setBackgroundNode.outputContainer.Add(outputPort);
-                            setBackgroundNode.RefreshPorts();
-                            setBackgroundNode.RefreshExpandedState();
-                        }
-                    }
-                    else if (nodeList[i] is ClearBackgroundNode clearBackgroundNode)
-                    {
-                        foreach (var port in clearBackgroundNode.outputContainer.Children())
-                        {
-                            if (port is Port portElement && portElement.portName == connection.PortName)
-                            {
-                                outputPort = portElement;
-                                break;
-                            }
-                        }
-                        if (outputPort == null)
-                        {
-                            outputPort = clearBackgroundNode.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
-                            outputPort.portName = "Next";
-                            clearBackgroundNode.outputContainer.Add(outputPort);
-                            clearBackgroundNode.RefreshPorts();
-                            clearBackgroundNode.RefreshExpandedState();
-                        }
-                    }
-                    // Получаем inputPort у целевого узла
                     Port inputPort = null;
-                    if (targetNode.inputContainer.childCount > 0)
+                    if (!string.IsNullOrEmpty(connection.TargetPortName))
                     {
+                        foreach (var port in targetNode.inputContainer.Children())
+                        {
+                            if (port is Port portElement && portElement.portName == connection.TargetPortName)
+                            {
+                                inputPort = portElement;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (inputPort == null && targetNode.inputContainer.childCount > 0)
                         inputPort = targetNode.inputContainer[0] as Port;
-                    }
-                    // Соединяем порты
+
                     if (outputPort != null && inputPort != null)
-                    {
                         LinkNodes(outputPort, inputPort);
-                    }
                     else
-                    {
                         Debug.LogWarning($"Failed to connect {nodeList[i].GUID} -> {targetNodeGuid}. outputPort: {outputPort != null}, inputPort: {inputPort != null}");
-                    }
                 }
             }
         }
@@ -2069,6 +1639,7 @@ public class GraphSaveUtility
         existingContainer.CharacterModifyBoolNodeDatas.Clear();
         existingContainer.SpeechMessageNodeDatas.Clear();
         existingContainer.SpeechNovellNodeDatas.Clear();
+        existingContainer.PreviewDialogueNodeDatas.Clear();
 
         targetGraphView.ClearUndoRedoStacks();
 

@@ -90,6 +90,8 @@ public static class NodeFactory
             return CreateSpeechMessageNode(position);
         else if (nodeType == typeof(SpeechNovellNode))
             return CreateSpeechNovellNode(position);
+        else if (nodeType == typeof(PreviewDialogueNode))
+            return CreatePreviewDialogueNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
@@ -97,7 +99,8 @@ public static class NodeFactory
         }
     }
 
-
+    public static PreviewDialogueNode CreatePreviewDialogueNode(Vector2 position)
+    { var node = new PreviewDialogueNode(); node.Initialize(position); return node; }
     public static SpeechMessageNode CreateSpeechMessageNode(Vector2 position)
     { var node = new SpeechMessageNode(); node.Initialize(position); return node; }
     public static SpeechNovellNode CreateSpeechNovellNode(Vector2 position)

@@ -449,13 +449,11 @@ public class DialogueGraphView : GraphView
     }
 
     /// <summary>
-    /// Определяет совместимые порты для соединения
+    /// Определяет совместимые порты для соединения с учётом строгой типизации PreviewDialogueNode.
     /// </summary>
     public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
     {
         var compatiblePorts = new List<Port>();
-
-        // Определяем тип стартового порта
         var startNode = startPort.node as BaseNode;
         if (startNode == null)
             return compatiblePorts;
@@ -477,19 +475,16 @@ public class DialogueGraphView : GraphView
             Port checkOutput;
             Port checkInput;
 
-            // Если стартовый порт - output, ищем совместимые input порты
             if (startPort.direction == Direction.Output)
             {
                 checkOutput = startPort;
                 checkInput = port;
             }
-            // Если стартовый порт - input, ищем совместимые output порты
             else if (startPort.direction == Direction.Input)
             {
                 checkOutput = port;
                 checkInput = startPort;
             }
-            // Если оба порта одного типа - несовместимы
             else
             {
                 return;
@@ -503,6 +498,26 @@ public class DialogueGraphView : GraphView
             if (startNode.EntryPoint && targetNode.EntryPoint)
                 return;
 
+            // === СТРОГАЯ ВАЛИДАЦИЯ ДЛЯ PREVIEWDIALOGUENODE ===
+            bool isPreviewStart = startNode is PreviewDialogueNode;
+            bool isPreviewTarget = targetNode is PreviewDialogueNode;
+            if (isPreviewStart || isPreviewTarget)
+            {
+                // [ИСПРАВЛЕНИЕ] PreviewDialogueNode имеет ТОЛЬКО входные порты.
+                // Его порт ВСЕГДА находится в checkInput, независимо от направления drag.
+                Port previewPort = checkInput;
+                BaseNode otherNode = isPreviewStart ? targetNode : startNode;
+
+                bool allowed = false;
+                if (previewPort.portName == "Background" && otherNode is SetBackgroundNode)
+                    allowed = true;
+                else if (previewPort.portName == "Sprite" && otherNode is ShowSpriteInSlot)
+                    allowed = true;
+
+                if (!allowed)
+                    return; // Блокируем соединение, если тип узла не соответствует порту
+            }
+
             // Для входных портов Option Nodes разрешаем множественные соединения
             if (checkInput.direction == Direction.Input && IsOptionNode(targetNode))
             {
@@ -515,12 +530,12 @@ public class DialogueGraphView : GraphView
                 checkInput.capacity == Port.Capacity.Single &&
                 checkInput.connections.Count() >= 1)
             {
-                // Разрешаем замену существующих соединений для Option Nodes
+                // Разрешаем замену существующих соединений только для Option Nodes
                 if (!IsOptionNode(targetNode))
                     return;
             }
 
-            // Проверка ограничений на соединения узлов
+            // Проверка общих ограничений на соединения узлов
             if (IsConnectionAllowed(checkOutput, checkInput))
             {
                 compatiblePorts.Add(port);
