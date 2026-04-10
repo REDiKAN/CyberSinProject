@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 2512
     height: 1397
   m_ShowMode: 4
-  m_Title: Game
+  m_Title: Project
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -217,8 +217,8 @@ MonoBehaviour:
     y: 0
     width: 500
     height: 893
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 17}
@@ -243,8 +243,8 @@ MonoBehaviour:
     y: 0
     width: 1508
     height: 893
-  m_MinSize: {x: 50, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 52, y: 76}
+  m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 22}
   m_Panes:
   - {fileID: 18}
@@ -275,7 +275,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 128
+  controlID: 67
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -322,8 +322,8 @@ MonoBehaviour:
     y: 0
     width: 1444
     height: 448
-  m_MinSize: {x: 100, y: 100}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 102, y: 126}
+  m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 20}
   m_Panes:
   - {fileID: 20}
@@ -349,8 +349,8 @@ MonoBehaviour:
     y: 0
     width: 504
     height: 1341
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 21}
   m_Panes:
   - {fileID: 21}
@@ -714,16 +714,11 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 66578
+      - m_Data: 43666
       m_LastClickedID:
-        m_Data: 66578
+        m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -13028
-      - m_Data: -9844
-      - m_Data: -1630
-      - m_Data: -12
-      - m_Data: 64026
-      - m_Data: 66578
+      - m_Data: -1658
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1385,7 +1380,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Systems/UI/Options
+    - Assets/Systems/UI/Novel
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1395,7 +1390,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Systems/UI/Options
+  - Assets/Systems/UI/Novel
   m_LastFoldersGridSize: 16
   m_LastProjectPath: D:\MyProjects\CyberSinProject
   m_LockTracker:
@@ -1404,28 +1399,28 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 290}
     m_SelectedIDs:
-    - m_Data: 64592
+    - m_Data: 64618
     m_LastClickedID:
-      m_Data: 64592
+      m_Data: 64618
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64134
-    - m_Data: 64136
-    - m_Data: 64138
-    - m_Data: 64140
-    - m_Data: 64142
-    - m_Data: 64144
-    - m_Data: 64146
     - m_Data: 64148
     - m_Data: 64150
     - m_Data: 64152
     - m_Data: 64154
     - m_Data: 64156
-    - m_Data: 64598
-    - m_Data: 66484
-    - m_Data: 66486
-    - m_Data: 66490
-    - m_Data: 66492
+    - m_Data: 64158
+    - m_Data: 64160
+    - m_Data: 64162
+    - m_Data: 64164
+    - m_Data: 64166
+    - m_Data: 64168
+    - m_Data: 64170
+    - m_Data: 64172
+    - m_Data: 64174
+    - m_Data: 64176
+    - m_Data: 64178
+    - m_Data: 64180
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1460,18 +1455,23 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64134
-    - m_Data: 64136
-    - m_Data: 64138
-    - m_Data: 64140
-    - m_Data: 64142
-    - m_Data: 64144
-    - m_Data: 64146
     - m_Data: 64148
     - m_Data: 64150
     - m_Data: 64152
     - m_Data: 64154
     - m_Data: 64156
+    - m_Data: 64158
+    - m_Data: 64160
+    - m_Data: 64162
+    - m_Data: 64164
+    - m_Data: 64166
+    - m_Data: 64168
+    - m_Data: 64170
+    - m_Data: 64172
+    - m_Data: 64174
+    - m_Data: 64176
+    - m_Data: 64178
+    - m_Data: 64180
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1500,9 +1500,9 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 66578
+    - m_Data: 43666
     m_LastClickedEntityId:
-      m_Data: 66578
+      m_Data: 43666
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 0
@@ -1518,8 +1518,8 @@ MonoBehaviour:
     - m_Data: 64044
     m_RenameOverlay:
       m_UserAcceptedRename: 0
-      m_Name: MainMenu
-      m_OriginalName: MainMenu
+      m_Name: 
+      m_OriginalName: 
       m_EditFieldRect:
         serializedVersion: 2
         x: 0
@@ -1527,10 +1527,10 @@ MonoBehaviour:
         width: 0
         height: 0
       m_UserData:
-        m_Data: 62262
+        m_Data: 0
       m_IsWaitingForDelay: 0
       m_IsRenaming: 0
-      m_OriginalEventType: 0
+      m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
       m_ClientGUIView: {fileID: 12}

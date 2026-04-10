@@ -11,43 +11,17 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "markdown",
               "state": {
-                "file": "01_Management/To-Do List.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
+                "file": "02_GameDesign/Экономика.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-trello",
-              "title": "To-Do List"
-            }
-          },
-          {
-            "id": "abf5767e412c2261",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "02_GameDesign/Визуализация игрового цикла.canvas",
-                "viewState": {
-                  "x": 898.1840523149635,
-                  "y": -124.03073894045286,
-                  "zoom": -0.6666666666666665
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Визуализация игрового цикла"
+              "icon": "lucide-file",
+              "title": "Экономика"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -104,7 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 293.5
   },
   "right": {
     "id": "71ad5bd1029877d0",
@@ -182,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "01_Management/To-Do List.md",
+                "file": "02_GameDesign/Экономика.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Структура To-Do List"
+              "title": "Структура Экономика"
             }
           },
           {
@@ -197,18 +171,19 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "02_GameDesign/Визуализация игрового цикла.canvas"
+                "file": "02_GameDesign/Экономика.md"
               },
               "icon": "lucide-info",
-              "title": "Свойства файла для Визуализация игрового цикла"
+              "title": "Свойства файла для Экономика"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -222,24 +197,36 @@
       "obsidian-kanban:Создать новую доску": false
     }
   },
-  "active": "917ed4244cc72ad5",
+  "active": "cce07efa8893920a",
   "lastOpenFiles": [
-    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
-    "02_GameDesign/Визуализация игрового цикла.canvas",
+    "02_GameDesign/Здания.md",
+    "02_GameDesign/Экономика.md",
+    "02_GameDesign/OLD экономика.md",
+    "03_Content/01_Characters/Characters.md",
+    "12.png",
+    "02_GameDesign/Project Overview.md",
+    "02_GameDesign/Game Loop.md",
+    "02_GameDesign/Система перков.md",
+    "02_GameDesign/Персонаж.md",
     "02_GameDesign/Промпт.md",
-    "01_Management/Roadmap.md",
     "Без названия.md",
-    "01_Management/To-Do List.md",
-    "03_Content/Список локаций.md",
+    "03_Content/02_Lore/Импланты.md",
+    "03_Content/02_Lore/Амнезия.md",
+    "03_Content/02_Lore/Story and Lore.md",
     "03_Content/03_Scenes/Вступление.md",
-    "99_System/Шаблон канбан заметки.md",
-    "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
     "Без названия.base",
+    "02_GameDesign/Визуализация игрового цикла.canvas",
+    "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
+    "01_Management/To-Do List.md",
+    "01_Management/Roadmap.md",
+    "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
+    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
     "01_Management/To-Do List Gameplay.md",
+    "Untitled Kanban.md",
+    "03_Content/Список локаций.md",
+    "99_System/Шаблон канбан заметки.md",
     "downloader.sh",
     "Текстовый документ.txt",
-    "Untitled Kanban.md",
-    "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "00_Inbox/00_Тут хранятся всякие заметки.md",
     "03_Content/Characters/Без названия",
     "03_Content/02_Lore",
