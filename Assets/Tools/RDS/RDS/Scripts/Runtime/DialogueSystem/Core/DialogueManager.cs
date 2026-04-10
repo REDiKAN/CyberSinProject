@@ -36,7 +36,8 @@ namespace DialogueSystem
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
 
-        // СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ
+        private const float CHAT_SWITCH_TRANSITION_DELAY = 3f;
+
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
         private bool isWaitingForInput = false;
@@ -255,10 +256,8 @@ namespace DialogueSystem
                     ProcessCharacterButtonPressNode(characterButtonPressNode);
                     break;
                 case ChatSwitchNodeData chatSwitchNode:
-                    int targetIndex = Mathf.Clamp(chatSwitchNode.TargetChatMode, 0, 1);
-                    SwitchChat(targetIndex);
-                    Debug.Log($"[ChatSwitch] Переключение на режим: {(targetIndex == 0 ? "Chat" : "Novell")}");
-                    GoToNextNode(chatSwitchNode.Guid);
+                    // Запускаем отложенное переключение и выходим из синхронного потока
+                    StartCoroutine(DelayedChatSwitch(chatSwitchNode));
                     break;
                 case ChangeChatIconNodeData changeChatIconNode:
                     ProcessChangeChatIconNode(changeChatIconNode);
@@ -296,6 +295,22 @@ namespace DialogueSystem
                     break;
 
             }
+        }
+
+        /// <summary>
+        /// Переключает режим отображения с фиксированной задержкой.
+        /// Приостанавливает обход графа, позволяя UI завершить текущие анимации.
+        /// </summary>
+        private IEnumerator DelayedChatSwitch(ChatSwitchNodeData nodeData)
+        {
+            yield return new WaitForSeconds(CHAT_SWITCH_TRANSITION_DELAY);
+
+            int targetIndex = Mathf.Clamp(nodeData.TargetChatMode, 0, 1);
+            SwitchChat(targetIndex);
+
+            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {CHAT_SWITCH_TRANSITION_DELAY:F1}s)");
+
+            GoToNextNode(nodeData.Guid);
         }
 
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)

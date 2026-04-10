@@ -59,6 +59,18 @@ public class ChatSwitchNode : BaseNode
         };
         mainContainer.Add(infoLabel);
 
+        var delayLabel = new Label("⏱ Задержка перехода: 3.0 сек (фикс.)")
+        {
+            style = {
+        fontSize = 9,
+        color = new Color(0.7f, 0.85f, 1f),
+        unityFontStyleAndWeight = FontStyle.Italic,
+        marginTop = 5,
+        marginBottom = 5
+    }
+        };
+        mainContainer.Add(delayLabel);
+
         RefreshExpandedState();
         RefreshPorts();
     }
