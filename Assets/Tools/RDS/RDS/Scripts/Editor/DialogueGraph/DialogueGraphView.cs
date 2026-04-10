@@ -613,13 +613,18 @@ public class DialogueGraphView : GraphView
     /// </summary>
     private void DeleteConnection(Edge edge)
     {
-        if (edge == null || edge.parent == null)
-            return;
+        if (edge == null || edge.parent == null) return;
 
-        // Удаляем соединение
+        var outputNode = edge.output?.node as Node;
+        var inputNode = edge.input?.node as Node;
+
         edge.input?.Disconnect(edge);
         edge.output?.Disconnect(edge);
         RemoveElement(edge);
+
+        outputNode?.RefreshPorts();
+        inputNode?.RefreshPorts();
+
         MarkUnsavedChangeWithoutFile();
     }
     private void GenerateBlackBoard()

@@ -20,30 +20,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
     TargetPortName: Input
-  - BaseNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
-    PortName: Next
-    TargetNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
-    TargetPortName: Input
-  - BaseNodeGuid: b96fa12c-071f-4d46-aee8-eaaadaae44b2
-    PortName: Next
-    TargetNodeGuid: 0d68fc3d-8cb5-444b-a68f-015e6f472260
-    TargetPortName: Input
-  - BaseNodeGuid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
-    PortName: Next
-    TargetNodeGuid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
-    TargetPortName: Input
-  - BaseNodeGuid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
-    PortName: Next
-    TargetNodeGuid: 937d7647-215e-47fa-9988-305919be22d1
-    TargetPortName: Input
-  - BaseNodeGuid: 937d7647-215e-47fa-9988-305919be22d1
-    PortName: Next
-    TargetNodeGuid: f5f1bff0-0fd0-4aaa-960d-5a6390c75d63
-    TargetPortName: Input
-  - BaseNodeGuid: f5f1bff0-0fd0-4aaa-960d-5a6390c75d63
-    PortName: Next
-    TargetNodeGuid: ca21f613-69b5-4292-872c-51d88e890048
-    TargetPortName: Input
   - BaseNodeGuid: ca21f613-69b5-4292-872c-51d88e890048
     PortName: Next
     TargetNodeGuid: 4377a888-a01d-4f52-a1d6-326683226a6b
@@ -88,14 +64,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
     TargetPortName: Input
-  - BaseNodeGuid: ccb3e54f-54f4-4c55-8966-f1c20ed7f896
-    PortName: Next
-    TargetNodeGuid: e6e826a7-990d-4fdf-a195-496f0a10272b
-    TargetPortName: Background
-  - BaseNodeGuid: 0d68fc3d-8cb5-444b-a68f-015e6f472260
-    PortName: Next
-    TargetNodeGuid: e6e826a7-990d-4fdf-a195-496f0a10272b
-    TargetPortName: Sprite
+  - BaseNodeGuid: abed3753-5339-4ab3-954f-77ec13dbb4c1
+    PortName: Output
+    TargetNodeGuid: 1581af09-181c-4c7a-b63e-a0215003e4d1
+    TargetPortName: Input
+  - BaseNodeGuid: 1581af09-181c-4c7a-b63e-a0215003e4d1
+    PortName: Variant 1
+    TargetNodeGuid: ca21f613-69b5-4292-872c-51d88e890048
+    TargetPortName: Input
+  - BaseNodeGuid: 1581af09-181c-4c7a-b63e-a0215003e4d1
+    PortName: Variant 2
+    TargetNodeGuid: ca21f613-69b5-4292-872c-51d88e890048
+    TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas: []
   ExposedProperties: []
@@ -122,7 +102,14 @@ MonoBehaviour:
   DebugWarningNodeDatas: []
   DebugErrorNodeDatas: []
   SpeechRandNodeDatas: []
-  RandomBranchNodeDatas: []
+  RandomBranchNodeDatas:
+  - Guid: 1581af09-181c-4c7a-b63e-a0215003e4d1
+    Position: {x: 738, y: 114}
+    Variants:
+    - PortName: Variant 1
+      WeightPercent: 10
+    - PortName: Variant 2
+      WeightPercent: 10
   noteNodeDatas: []
   TimerNodeDatas: []
   PauseNodeDatas:
@@ -166,30 +153,6 @@ MonoBehaviour:
   CharacterBoolConditionNodeDatas: []
   CharacterModifyBoolNodeDatas: []
   SpeechMessageNodeDatas:
-  - Guid: f27cf3d5-b29c-47c4-adff-51d55fa89fae
-    Position: {x: 511, y: 114}
-    DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-  - Guid: 8d1bbe77-280b-42b0-9a0f-683dd151b88f
-    Position: {x: 801, y: 114}
-    DialogueText: "<size=220%>\U0001F44Btest </size> "
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-  - Guid: 937d7647-215e-47fa-9988-305919be22d1
-    Position: {x: 1091, y: 114}
-    DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-  - Guid: f5f1bff0-0fd0-4aaa-960d-5a6390c75d63
-    Position: {x: 1381, y: 114}
-    DialogueText: "<size=220%>\U0001F44Btest </size> "
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
   - Guid: ca21f613-69b5-4292-872c-51d88e890048
     Position: {x: 1671, y: 114}
     DialogueText: "<size=220%>\U0001F44B\u041F\u0440\u0438\u0432\u0435\u0442 </size>"

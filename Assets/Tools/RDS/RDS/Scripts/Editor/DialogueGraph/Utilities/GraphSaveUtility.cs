@@ -1394,7 +1394,6 @@ public class GraphSaveUtility
                     }
 
                     Port outputPort = null;
-
                     if (nodeList[i] is SpeechNode speechNode)
                     {
                         foreach (var port in speechNode.outputContainer.Children())
@@ -1454,6 +1453,21 @@ public class GraphSaveUtility
                         if (outputPort == null)
                         {
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
+                        }
+                    }
+                    else if (nodeList[i] is ChatSwitchNode chatSwitchNode)
+                    {
+                        outputPort = chatSwitchNode.outputContainer.Children().OfType<Port>()
+                            .FirstOrDefault(p => p.portName == connection.PortName);
+                    }
+                    else
+                    {
+                        outputPort = nodeList[i].outputContainer.Children().OfType<Port>()
+                            .FirstOrDefault(p => p.portName == connection.PortName);
+
+                        if (outputPort == null && nodeList[i].outputContainer.childCount > 0)
+                        {
+                            outputPort = nodeList[i].outputContainer[0] as Port;
                         }
                     }
                     Port inputPort = null;

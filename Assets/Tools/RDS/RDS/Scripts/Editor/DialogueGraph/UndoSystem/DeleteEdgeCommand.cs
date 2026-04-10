@@ -18,7 +18,16 @@ public class DeleteEdgeCommand : GraphCommand
     {
         if (edge != null && edge.parent != null)
         {
+            var outputNode = edge.output?.node as Node;
+            var inputNode = edge.input?.node as Node;
+
+            edge.input?.Disconnect(edge);
+            edge.output?.Disconnect(edge);
             graphView.RemoveElement(edge);
+
+            outputNode?.RefreshPorts();
+            inputNode?.RefreshPorts();
+
             graphView.MarkUnsavedChangeWithoutFile();
         }
     }

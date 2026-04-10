@@ -33,32 +33,20 @@ public class DeleteElementCommand : GraphCommand
     {
         if (element is BaseNode node)
         {
-            // Сохраняем соединения
             connections = graphView.edges
                 .Where(e => e.input.node == node || e.output.node == node)
                 .ToList();
 
-            // Сохраняем данные для восстановления связей
             foreach (var edge in connections)
             {
-                if (edge.output?.node is BaseNode outputNode && edge.input?.node is BaseNode inputNode)
-                {
-                    edgeData.Add(new NodeLinkData
-                    {
-                        BaseNodeGuid = outputNode.GUID,
-                        PortName = edge.output.portName,
-                        TargetNodeGuid = inputNode.GUID
-                    });
-                }
-            }
+                var otherNode = (edge.input.node == node ? edge.output.node : edge.input.node) as Node;
 
-            // Удаляем соединения
-            foreach (var edge in connections.ToList())
-            {
+                edge.input?.Disconnect(edge);
+                edge.output?.Disconnect(edge);
                 graphView.RemoveElement(edge);
-            }
 
-            // Удаляем узел
+                otherNode?.RefreshPorts();
+            }
             graphView.RemoveElement(node);
         }
         else if (element is Edge edge)
