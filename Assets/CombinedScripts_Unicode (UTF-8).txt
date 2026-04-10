@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 10.04.2026 19:55:26
+// Generation Time: 10.04.2026 22:44:33
 // Encoding: Unicode (UTF-8)
 // Total Files: 157
 // =================================
@@ -5082,13 +5082,18 @@ public class DialogueGraphView : GraphView
     /// </summary>
     private void DeleteConnection(Edge edge)
     {
-        if (edge == null || edge.parent == null)
-            return;
+        if (edge == null || edge.parent == null) return;
 
-        // Удаляем соединение
+        var outputNode = edge.output?.node as Node;
+        var inputNode = edge.input?.node as Node;
+
         edge.input?.Disconnect(edge);
         edge.output?.Disconnect(edge);
         RemoveElement(edge);
+
+        outputNode?.RefreshPorts();
+        inputNode?.RefreshPorts();
+
         MarkUnsavedChangeWithoutFile();
     }
     private void GenerateBlackBoard()
@@ -9982,7 +9987,16 @@ public class DeleteEdgeCommand : GraphCommand
     {
         if (edge != null && edge.parent != null)
         {
+            var outputNode = edge.output?.node as Node;
+            var inputNode = edge.input?.node as Node;
+
+            edge.input?.Disconnect(edge);
+            edge.output?.Disconnect(edge);
             graphView.RemoveElement(edge);
+
+            outputNode?.RefreshPorts();
+            inputNode?.RefreshPorts();
+
             graphView.MarkUnsavedChangeWithoutFile();
         }
     }
@@ -10030,32 +10044,20 @@ public class DeleteElementCommand : GraphCommand
     {
         if (element is BaseNode node)
         {
-            // ��������� ����������
             connections = graphView.edges
                 .Where(e => e.input.node == node || e.output.node == node)
                 .ToList();
 
-            // ��������� ������ ��� �������������� ������
             foreach (var edge in connections)
             {
-                if (edge.output?.node is BaseNode outputNode && edge.input?.node is BaseNode inputNode)
-                {
-                    edgeData.Add(new NodeLinkData
-                    {
-                        BaseNodeGuid = outputNode.GUID,
-                        PortName = edge.output.portName,
-                        TargetNodeGuid = inputNode.GUID
-                    });
-                }
-            }
+                var otherNode = (edge.input.node == node ? edge.output.node : edge.input.node) as Node;
 
-            // ������� ����������
-            foreach (var edge in connections.ToList())
-            {
+                edge.input?.Disconnect(edge);
+                edge.output?.Disconnect(edge);
                 graphView.RemoveElement(edge);
-            }
 
-            // ������� ����
+                otherNode?.RefreshPorts();
+            }
             graphView.RemoveElement(node);
         }
         else if (element is Edge edge)
@@ -11695,7 +11697,6 @@ public class GraphSaveUtility
                     }
 
                     Port outputPort = null;
-
                     if (nodeList[i] is SpeechNode speechNode)
                     {
                         foreach (var port in speechNode.outputContainer.Children())
@@ -11755,6 +11756,21 @@ public class GraphSaveUtility
                         if (outputPort == null)
                         {
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
+                        }
+                    }
+                    else if (nodeList[i] is ChatSwitchNode chatSwitchNode)
+                    {
+                        outputPort = chatSwitchNode.outputContainer.Children().OfType<Port>()
+                            .FirstOrDefault(p => p.portName == connection.PortName);
+                    }
+                    else
+                    {
+                        outputPort = nodeList[i].outputContainer.Children().OfType<Port>()
+                            .FirstOrDefault(p => p.portName == connection.PortName);
+
+                        if (outputPort == null && nodeList[i].outputContainer.childCount > 0)
+                        {
+                            outputPort = nodeList[i].outputContainer[0] as Port;
                         }
                     }
                     Port inputPort = null;
@@ -12859,7 +12875,8 @@ namespace DialogueSystem
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
 
-        // СТЕК КОНТЕКСТОВ ДЛЯ ПОДДИАЛОГОВ
+        private const float CHAT_SWITCH_TRANSITION_DELAY = 3f;
+
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
         private bool isWaitingForInput = false;
@@ -13078,10 +13095,8 @@ namespace DialogueSystem
                     ProcessCharacterButtonPressNode(characterButtonPressNode);
                     break;
                 case ChatSwitchNodeData chatSwitchNode:
-                    int targetIndex = Mathf.Clamp(chatSwitchNode.TargetChatMode, 0, 1);
-                    SwitchChat(targetIndex);
-                    Debug.Log($"[ChatSwitch] Переключение на режим: {(targetIndex == 0 ? "Chat" : "Novell")}");
-                    GoToNextNode(chatSwitchNode.Guid);
+                    // Запускаем отложенное переключение и выходим из синхронного потока
+                    StartCoroutine(DelayedChatSwitch(chatSwitchNode));
                     break;
                 case ChangeChatIconNodeData changeChatIconNode:
                     ProcessChangeChatIconNode(changeChatIconNode);
@@ -13119,6 +13134,22 @@ namespace DialogueSystem
                     break;
 
             }
+        }
+
+        /// <summary>
+        /// Переключает режим отображения с фиксированной задержкой.
+        /// Приостанавливает обход графа, позволяя UI завершить текущие анимации.
+        /// </summary>
+        private IEnumerator DelayedChatSwitch(ChatSwitchNodeData nodeData)
+        {
+            yield return new WaitForSeconds(CHAT_SWITCH_TRANSITION_DELAY);
+
+            int targetIndex = Mathf.Clamp(nodeData.TargetChatMode, 0, 1);
+            SwitchChat(targetIndex);
+
+            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {CHAT_SWITCH_TRANSITION_DELAY:F1}s)");
+
+            GoToNextNode(nodeData.Guid);
         }
 
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
@@ -20679,6 +20710,18 @@ public class ChatSwitchNode : BaseNode
         };
         mainContainer.Add(infoLabel);
 
+        var delayLabel = new Label("⏱ Задержка перехода: 3.0 сек (фикс.)")
+        {
+            style = {
+        fontSize = 9,
+        color = new Color(0.7f, 0.85f, 1f),
+        unityFontStyleAndWeight = FontStyle.Italic,
+        marginTop = 5,
+        marginBottom = 5
+    }
+        };
+        mainContainer.Add(delayLabel);
+
         RefreshExpandedState();
         RefreshPorts();
     }
@@ -21312,9 +21355,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 157
-// Total Size: 819,37 KB
-// Total Lines: 21462
+// Total Size: 821,17 KB
+// Total Lines: 21505
 // Classes: 219
 // Methods: 1433
-// Comments (Blocks): 1587
+// Comments (Blocks): 1586
 // =====================================

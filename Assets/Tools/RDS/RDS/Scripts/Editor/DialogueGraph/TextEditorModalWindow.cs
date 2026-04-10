@@ -25,6 +25,8 @@ public class TextEditorModalWindow : VisualElement
     private EmojiPickerPanel _emojiPickerPanel;
     private bool _isEmojiPanelVisible = false;
 
+    private TextEditor _cachedTextEditor;
+
     // === Undo/Redo система ===
     private readonly int _maxHistorySteps = 50;
     private readonly List<string> _undoStack = new List<string>();
@@ -192,11 +194,14 @@ public class TextEditorModalWindow : VisualElement
                 }
             }
 
-            if (Event.current.type == EventType.Repaint)
+            if (Event.current.type == EventType.Repaint && GUIUtility.keyboardControl > 0)
             {
-                var editor = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
-                _selectionStart = editor.cursorIndex;
-                _selectionEnd = editor.selectIndex;
+                var editor = GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl) as TextEditor;
+                if (editor != null)
+                {
+                    _selectionStart = editor.cursorIndex;
+                    _selectionEnd = editor.selectIndex;
+                }
             }
             if (EditorGUI.EndChangeCheck() && !_isUndoRedoOperation)
             {
@@ -327,20 +332,52 @@ public class TextEditorModalWindow : VisualElement
         parent.Add(btn);
     }
 
+    /// <summary>
+    /// Возвращает актуальный экземпляр TextEditor, кэшируя его для избежания потери состояния при кликах по UI.
+    /// </summary>
+    private TextEditor GetActiveTextEditor()
+    {
+        if (GUIUtility.keyboardControl > 0)
+            _cachedTextEditor = GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl) as TextEditor;
+
+        return _cachedTextEditor;
+    }
+
+    /// <summary>
+    /// Безопасно оборачивает выделенный текст тегами, сохраняя контекст Undo/Redo и позицию курсора.
+    /// </summary>
     private void WrapSelection(string openTag, string closeTag, string placeholder)
     {
-        string selected = _text.Substring(Math.Min(_selectionStart, _selectionEnd), Math.Abs(_selectionEnd - _selectionStart));
+        if (_text == null) return;
+
+        // 1. Нормализация индексов выделения
+        int start = Math.Min(_selectionStart, _selectionEnd);
+        int end = Math.Max(_selectionStart, _selectionEnd);
+
+        // 2. Защита от выхода за границы
+        start = Math.Clamp(start, 0, _text.Length);
+        end = Math.Clamp(end, 0, _text.Length);
+
+        // 3. Извлечение выделенного фрагмента
+        string selected = _text.Substring(start, end - start);
         bool hadSelection = !string.IsNullOrEmpty(selected);
+
         if (!hadSelection)
         {
             selected = placeholder;
-            _selectionStart = _selectionEnd;
         }
-        string newText = _text.Substring(0, Math.Min(_selectionStart, _selectionEnd)) + openTag + selected + closeTag + _text.Substring(Math.Max(_selectionStart, _selectionEnd));
-        _text = newText;
-        int newCursorPos = Math.Min(_selectionStart, _selectionEnd) + openTag.Length;
-        _selectionStart = newCursorPos;
-        _selectionEnd = newCursorPos + selected.Length;
+
+        // 4. Сохранение состояния до модификации
+        PushToUndoStack(_text);
+
+        // 5. Формирование нового текста
+        _text = _text.Substring(0, start) + openTag + selected + closeTag + _text.Substring(end);
+
+        // 6. Обновление индексов курсора (схлопываем выделение внутрь тегов)
+        _selectionStart = start + openTag.Length;
+        _selectionEnd = _selectionStart + selected.Length;
+
+        // 7. Уведомление и принудительная перерисовка
         _onTextChanged?.Invoke(_text);
         _imguiContainer.MarkDirtyRepaint();
     }
@@ -350,14 +387,17 @@ public class TextEditorModalWindow : VisualElement
         string selected = GetSelectedOrPlaceholder("цветной текст");
         var modal = CreateModalBase();
         var colorField = new ColorField("Цвет") { value = Color.white };
+
         var confirm = new Button(() =>
         {
             string hex = ColorUtility.ToHtmlStringRGB(colorField.value);
             WrapSelection($"<color=#{hex}>", "</color>", selected);
             modal.RemoveFromHierarchy();
             _imguiContainer.MarkDirtyRepaint();
-        })
+        }) 
+        
         { text = "OK" };
+
         AddModalButtons(modal, confirm, () => modal.RemoveFromHierarchy());
         modal.Add(new Label("Выберите цвет:"));
         modal.Add(colorField);
@@ -368,13 +408,17 @@ public class TextEditorModalWindow : VisualElement
     {
         var modal = CreateModalBase();
         var intField = new IntegerField("Значение (%)") { value = 100 };
+
         var confirm = new Button(() =>
         {
             WrapSelection($"<size={intField.value}%>", "</size>", "текст");
             modal.RemoveFromHierarchy();
             _imguiContainer.MarkDirtyRepaint();
         })
-        { text = "OK" };
+        {
+            text = "OK"
+        };
+
         AddModalButtons(modal, confirm, () => modal.RemoveFromHierarchy());
         modal.Add(new Label("Введите размер (%):"));
         modal.Add(intField);
@@ -385,20 +429,28 @@ public class TextEditorModalWindow : VisualElement
     {
         var modal = CreateModalBase();
         var textField = new TextField("Имя спрайта") { value = "my_sprite" };
+
         var confirm = new Button(() =>
         {
             if (!string.IsNullOrWhiteSpace(textField.value))
             {
                 string tag = $"<sprite name=\"{textField.value.Trim()}\">";
-                string newText = _text.Substring(0, _selectionStart) + tag + _text.Substring(_selectionEnd);
-                _text = newText;
-                _selectionStart = _selectionEnd = _selectionStart + tag.Length;
+                int start = Math.Min(_selectionStart, _selectionEnd);
+                int end = Math.Max(_selectionStart, _selectionEnd);
+
+                PushToUndoStack(_text);
+                _text = _text.Substring(0, start) + tag + _text.Substring(end);
+
+                _selectionStart = _selectionEnd = start + tag.Length;
                 _onTextChanged?.Invoke(_text);
             }
             modal.RemoveFromHierarchy();
             _imguiContainer.MarkDirtyRepaint();
         })
-        { text = "OK" };
+        {
+            text = "OK"
+        };
+
         AddModalButtons(modal, confirm, () => modal.RemoveFromHierarchy());
         modal.Add(new Label("Введите имя спрайта:"));
         modal.Add(textField);
@@ -409,6 +461,7 @@ public class TextEditorModalWindow : VisualElement
     {
         var modal = CreateModalBase();
         var textField = new TextField("URL") { value = "https://example.com" };
+
         var confirm = new Button(() =>
         {
             if (!string.IsNullOrWhiteSpace(textField.value))
@@ -421,7 +474,10 @@ public class TextEditorModalWindow : VisualElement
             modal.RemoveFromHierarchy();
             _imguiContainer.MarkDirtyRepaint();
         })
-        { text = "OK" };
+        {
+            text = "OK"
+        };
+
         AddModalButtons(modal, confirm, () => modal.RemoveFromHierarchy());
         modal.Add(new Label("Введите URL ссылки:"));
         modal.Add(textField);
@@ -433,6 +489,7 @@ public class TextEditorModalWindow : VisualElement
         var modal = CreateModalBase();
         var choices = new List<string> { "left", "center", "right", "justified" };
         var dropdown = new DropdownField(choices, 0);
+
         var confirm = new Button(() =>
         {
             string align = choices[dropdown.index];
@@ -440,24 +497,33 @@ public class TextEditorModalWindow : VisualElement
             modal.RemoveFromHierarchy();
             _imguiContainer.MarkDirtyRepaint();
         })
-        { text = "OK" };
+        {
+            text = "OK"
+        };
+
         var cancel = new Button(() => modal.RemoveFromHierarchy()) { text = "Отмена" };
         var btnRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 5 } };
         btnRow.Add(confirm);
         btnRow.Add(cancel);
+
         modal.Add(new Label("Выберите выравнивание:"));
         modal.Add(dropdown);
         modal.Add(btnRow);
         this.parent?.Add(modal);
     }
-
+    /// <summary>
+    /// Возвращает выделенный текст или placeholder, если выделение отсутствует.
+    /// </summary>
     private string GetSelectedOrPlaceholder(string placeholder)
     {
-        string selected = _text.Substring(Math.Min(_selectionStart, _selectionEnd), Math.Abs(_selectionEnd - _selectionStart));
+        int start = Math.Min(_selectionStart, _selectionEnd);
+        int end = Math.Max(_selectionStart, _selectionEnd);
+        string selected = _text.Substring(start, end - start);
+
         if (string.IsNullOrEmpty(selected))
         {
             selected = placeholder;
-            _selectionStart = _selectionEnd;
+            _selectionStart = _selectionEnd = start;
         }
         return selected;
     }
