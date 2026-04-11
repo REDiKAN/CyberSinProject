@@ -35,8 +35,8 @@ Select the `CULLogConfig` asset and open the Inspector. You'll see:
 
 **SourceRules** — Tag logs by their call site (stack trace pattern):
 ```
-Pattern:    Regex to match the caller (e.g. "PlayerController|EnemyAI")
-TagName:    Display tag (e.g. "[Player]", "[AI]")
+Pattern:    Regex to match the caller (e.g. "PlayerController|EnemyAI")            Simple alphanumeric patterns like "UI" are treated as whole-word matches,
+            so they will not match substrings inside names like "UnityEngine".TagName:    Display tag (e.g. "[Player]", "[AI]")
 Color:      Tag color in the window
 Priority:   Higher priority wins when multiple rules match
 IgnoreLogs: When checked, logs matching this source are discarded and not shown in the logger.

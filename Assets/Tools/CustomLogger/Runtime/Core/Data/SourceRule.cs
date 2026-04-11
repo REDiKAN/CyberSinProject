@@ -37,7 +37,16 @@ namespace CustomLogger
 
             try
             {
-                _compiled = new Regex(Pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                if (Regex.IsMatch(Pattern, "^[A-Za-z0-9_]+$") )
+                {
+                    // Treat simple alphanumeric patterns as whole-word matches to avoid accidental substring matches
+                    _compiled = new Regex("\\b" + Regex.Escape(Pattern) + "\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                }
+                else
+                {
+                    _compiled = new Regex(Pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                }
+
                 return true;
             }
             catch (Exception e)
