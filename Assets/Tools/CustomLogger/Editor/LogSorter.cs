@@ -15,7 +15,12 @@ namespace CustomLogger.Editor
             if (x == null && y == null) return  0;
             if (x == null)              return  1;
             if (y == null)              return -1;
-            return x.RawTimestamp.CompareTo(y.RawTimestamp);
+
+            int timeCompare = x.RawTimestamp.CompareTo(y.RawTimestamp);
+            if (timeCompare != 0)
+                return timeCompare;
+
+            return x.SequenceId.CompareTo(y.SequenceId);
         }
     }
 
@@ -32,26 +37,24 @@ namespace CustomLogger.Editor
             bool xSemantic = x.SemanticSortEnabled;
             bool ySemantic = y.SemanticSortEnabled;
 
-            if (!xSemantic && !ySemantic)
-                return x.RawTimestamp.CompareTo(y.RawTimestamp);
-
-            if (xSemantic && !ySemantic)
+            if (xSemantic && ySemantic)
             {
+                int levelCompare = y.CustomLevel.CompareTo(x.CustomLevel);
+                if (levelCompare != 0)
+                    return levelCompare;
+
                 int timeCompare = x.RawTimestamp.CompareTo(y.RawTimestamp);
-                return timeCompare != 0 ? timeCompare : -1;
+                if (timeCompare != 0)
+                    return timeCompare;
+
+                return x.SequenceId.CompareTo(y.SequenceId);
             }
 
-            if (!xSemantic && ySemantic)
-            {
-                int timeCompare = x.RawTimestamp.CompareTo(y.RawTimestamp);
-                return timeCompare != 0 ? timeCompare : 1;
-            }
+            int timeCompareFallback = x.RawTimestamp.CompareTo(y.RawTimestamp);
+            if (timeCompareFallback != 0)
+                return timeCompareFallback;
 
-            int levelCompare = y.CustomLevel.CompareTo(x.CustomLevel);
-            if (levelCompare != 0)
-                return levelCompare;
-
-            return x.RawTimestamp.CompareTo(y.RawTimestamp);
+            return x.SequenceId.CompareTo(y.SequenceId);
         }
     }
 }

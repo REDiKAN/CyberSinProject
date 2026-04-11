@@ -18,6 +18,7 @@ namespace CustomLogger
         public bool      IsExpanded;       // UI expand/collapse state
         public bool      SemanticSortEnabled = true;
         public int       AggregationHash;  // Hash of Message + cleaned StackTrace
+        public long      SequenceId;       // Monotonic insertion order
         public DateTime  RawTimestamp;     // For sorting
     }
 }
