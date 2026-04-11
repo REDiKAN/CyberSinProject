@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CustomLogger;
 using DialogueSystem.ResourceLoading;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
@@ -143,7 +144,6 @@ namespace DialogueSystem
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
-                // === НОВОЕ: Отписка от событий ввода ===
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
             if (novellUIController != null)
@@ -177,8 +177,10 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null || context.CurrentNode == null || isWaitingForInput)
                 return;
+
             if (!context.VisitedNodes.Contains(context.CurrentNode))
                 context.VisitedNodes.Add(context.CurrentNode);
+
             switch (context.CurrentNode)
             {
                 case EntryNodeData entryNode:
@@ -212,12 +214,8 @@ namespace DialogueSystem
                     eventNode.Event.Invoke();
                     var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == eventNode.Guid);
                     if (nextLink != null)
-                    {
-                        context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
-                        ProcessNextNode();
-                    }
-                    else
-                        context.CurrentNode = null;
+                    { context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid); ProcessNextNode();}
+                    else context.CurrentNode = null;
                     break;
                 case CharacterIntConditionNodeData charIntCondition:
                     ProcessCharacterIntCondition(charIntCondition);
@@ -256,7 +254,6 @@ namespace DialogueSystem
                     ProcessCharacterButtonPressNode(characterButtonPressNode);
                     break;
                 case ChatSwitchNodeData chatSwitchNode:
-                    // Запускаем отложенное переключение и выходим из синхронного потока
                     StartCoroutine(DelayedChatSwitch(chatSwitchNode));
                     break;
                 case ChangeChatIconNodeData changeChatIconNode:
@@ -315,7 +312,6 @@ namespace DialogueSystem
 
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
         {
-            // Fail-fast: если активен режим Novell, мгновенно переходим дальше
             if (currentChatIndex != 0) { GoToNextNode(node.Guid); return; }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
@@ -323,7 +319,6 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            // Логика ввода и задержки (копируем из ProcessSpeechNode для консистентности)
             _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
             _advanceInputReceived = false;
             _skipMessageWait = false;
