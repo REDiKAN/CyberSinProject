@@ -126,7 +126,6 @@ namespace UI.NovellScreen
 
         private void Start()
         {
-            // Инициализация загрузчика ресурсов по умолчанию, если не был внедрён через Construct
             if (_resourceLoader == null)
             {
                 Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
@@ -137,7 +136,6 @@ namespace UI.NovellScreen
             if (!_resourceLoader.IsInitialized)
             {
                 Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
-                // ProjectAssetCache должен начать инициализацию автоматически при первом обращении
                 ProjectAssetCache.Instance.BeginInitialize();
             }
 

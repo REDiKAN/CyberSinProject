@@ -24,7 +24,6 @@ public class DeleteElementCommand : GraphCommand
             elementType = node.GetType();
             guid = node.GUID;
             position = node.GetPosition().position;
-            // —ериализуем данные узла перед удалением
             serializedNodeData = node.SerializeNodeData();
         }
     }
