@@ -16,6 +16,7 @@ namespace CustomLogger
         public string    FilePath;         // Normalized path (empty = unknown)
         public int       LineNumber;       // 0 = unknown
         public bool      IsExpanded;       // UI expand/collapse state
+        public bool      SemanticSortEnabled = true;
         public int       AggregationHash;  // Hash of Message + cleaned StackTrace
         public DateTime  RawTimestamp;     // For sorting
     }

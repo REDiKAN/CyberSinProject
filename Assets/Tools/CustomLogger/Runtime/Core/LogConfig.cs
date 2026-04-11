@@ -31,6 +31,9 @@ namespace CustomLogger
         [Tooltip("Log entries below this level are discarded at capture time.")]
         public CustomLevel MinLogLevel = CustomLevel.SLog;
 
+        [Tooltip("Enable semantic ordering by severity in the console UI.")]
+        public bool SortByLevel = false;
+
         [Header("Rules")]
         public List<SourceRule> SourceRules = new List<SourceRule>();
         public List<LevelRule>  LevelRules  = new List<LevelRule>();

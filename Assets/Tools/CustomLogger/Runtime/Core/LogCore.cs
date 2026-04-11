@@ -230,8 +230,9 @@ namespace CustomLogger
             if (sourceInfo.ignore)
                 return;
 
-            entry.SourceTag   = sourceInfo.tag;
-            entry.SourceColor = sourceInfo.color;
+            entry.SourceTag            = sourceInfo.tag;
+            entry.SourceColor          = sourceInfo.color;
+            entry.SemanticSortEnabled  = sourceInfo.semanticSortEnabled;
             (entry.FilePath, entry.LineNumber) = ParseFileLine(stackTrace, message);
             entry.AggregationHash = ComputeHash(message, stackTrace);
 
@@ -264,7 +265,7 @@ namespace CustomLogger
             }
         }
 
-        private static (string tag, Color color, bool ignore) ResolveSource(string stackTrace, LogConfig config)
+        private static (string tag, Color color, bool ignore, bool semanticSortEnabled) ResolveSource(string stackTrace, LogConfig config)
         {
             SourceRule best = null;
 
@@ -275,9 +276,9 @@ namespace CustomLogger
             }
 
             if (best != null)
-                return (best.TagName, best.Color, best.IgnoreLogs);
+                return (best.TagName, best.Color, best.IgnoreLogs, best.EnableSemanticSorting);
 
-            return ("[UNITY]", Color.white, false);
+            return ("[UNITY]", Color.white, false, true);
         }
 
         // ------------------------------------------------------------------ //

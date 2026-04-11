@@ -15,6 +15,9 @@ namespace CustomLogger
         [Tooltip("Ignore logs that match this source rule.")]
         public bool IgnoreLogs = false;
 
+        [Tooltip("When disabled, logs matching this source will not be ordered by severity when Sort By Level is active.")]
+        public bool EnableSemanticSorting = true;
+
         [NonSerialized]
         private Regex _compiled;
 

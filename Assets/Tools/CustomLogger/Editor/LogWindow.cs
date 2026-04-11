@@ -41,6 +41,7 @@ namespace CustomLogger.Editor
         private ListView  _listView;
         private TextField _searchField;
         private Toggle    _collapseToggle;
+        private Toggle    _sortByLevelToggle;
         private Toggle    _pauseToggle;
         private Label     _detailMessage;
         private Label     _detailStackTrace;
@@ -116,9 +117,10 @@ namespace CustomLogger.Editor
             // ---- Query UI elements from UXML --------------------------------- //
             var clearBtn = root.Q<Button>("clearBtn");
             var saveBtn  = root.Q<Button>("saveBtn");
-            _collapseToggle = root.Q<Toggle>("collapseToggle");
-            _pauseToggle    = root.Q<Toggle>("pauseToggle");
-            _searchField    = root.Q<TextField>("searchField");
+            _collapseToggle    = root.Q<Toggle>("collapseToggle");
+            _sortByLevelToggle = root.Q<Toggle>("sortByLevelToggle");
+            _pauseToggle       = root.Q<Toggle>("pauseToggle");
+            _searchField       = root.Q<TextField>("searchField");
 
             // Toolbar callbacks
             if (clearBtn != null) clearBtn.clicked += OnClear;
@@ -126,6 +128,20 @@ namespace CustomLogger.Editor
 
             if (_collapseToggle != null)
                 _collapseToggle.RegisterValueChangedCallback(evt => RebuildAndRefresh());
+
+            if (_sortByLevelToggle != null)
+            {
+                var config = LogConfig.Instance;
+                if (config != null)
+                {
+                    _sortByLevelToggle.SetValueWithoutNotify(config.SortByLevel);
+                    _sortByLevelToggle.RegisterValueChangedCallback(evt =>
+                    {
+                        config.SortByLevel = evt.newValue;
+                        RebuildAndRefresh();
+                    });
+                }
+            }
 
             if (_pauseToggle != null)
             {
@@ -494,7 +510,9 @@ namespace CustomLogger.Editor
 
         private void RebuildAndRefresh()
         {
-            LogCore.RebuildViewLogs(_filter.Match, LogSorter.Default);
+            var config = LogConfig.Instance;
+            var sorter = config != null && config.SortByLevel ? (IComparer<LogEntry>)SemanticLogSorter.Default : LogSorter.Default;
+            LogCore.RebuildViewLogs(_filter.Match, sorter);
             _listView?.RefreshItems();
             UpdateLevelToggleCounts();
         }
