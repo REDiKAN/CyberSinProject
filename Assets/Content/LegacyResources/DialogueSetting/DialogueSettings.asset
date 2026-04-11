@@ -23,6 +23,7 @@ MonoBehaviour:
     autoSaveFolderPath: 
     EnableEntryNodeMovement: 1
     EnableLogPrefix: 0
+    CustomLogPrefix: '[DialogueSystem] '
   UI:
     UseCustomBackgroundColor: 0
     CustomBackgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}

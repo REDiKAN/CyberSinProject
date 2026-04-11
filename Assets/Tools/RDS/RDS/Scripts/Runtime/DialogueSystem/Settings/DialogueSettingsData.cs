@@ -97,10 +97,8 @@ public class DialogueSettingsData : ScriptableObject
         public bool enableAutoSaveLocation = true;
         public string autoSaveFolderPath = "";
         public bool EnableEntryNodeMovement = false;
-
-        // НОВОЕ ПОЛЕ
-        [Tooltip("Добавлять префикс '[DialogueSystem] ' к сообщениям в консоли")]
         public bool EnableLogPrefix = true;
+        public string CustomLogPrefix = "[DialogueSystem] ";
     }
 
     [System.Serializable]

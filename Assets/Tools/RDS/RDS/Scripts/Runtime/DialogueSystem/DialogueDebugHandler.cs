@@ -3,15 +3,11 @@ using System.Linq;
 
 namespace DialogueSystem
 {
-    /// <summary>
-    /// Централизованный обработчик отладочных узлов диалоговой системы.
-    /// Поддерживает подстановку переменных и настраиваемый префикс консоли.
-    /// </summary>
     public static class DialogueDebugHandler
     {
         private enum LogLevel { Log, Warning, Error }
 
-        private static bool? _isPrefixEnabledCache;
+        private static string _cachedResolvedPrefix;
 
         public static void HandleDebugLog(DebugLogNodeData nodeData, DialogueContext context)
             => ProcessAndLog(nodeData?.MessageText, LogLevel.Log, context);
@@ -28,35 +24,35 @@ namespace DialogueSystem
 
             string processedMessage = DialogueVariableProcessor.ProcessText(message, null, context);
 
-            string prefix = IsPrefixEnabled() ? "" : "[DialogueSystem] ";
+            string prefix = GetResolvedPrefix();
 
             switch (level)
             {
                 case LogLevel.Log:
-                    Debug.Log($"{prefix}{processedMessage}");
+                    Debug.Log($"{prefix} {processedMessage}");
                     break;
                 case LogLevel.Warning:
-                    Debug.LogWarning($"{prefix}{processedMessage}");
+                    Debug.LogWarning($"{prefix} {processedMessage}");
                     break;
                 case LogLevel.Error:
-                    Debug.LogError($"{prefix}{processedMessage}");
+                    Debug.LogError($"{prefix} {processedMessage}");
                     break;
             }
         }
 
         /// <summary>
-        /// Безопасное чтение флага префикса с однократной инициализацией.
+        /// Возвращает итоговый префикс с однократной инициализацией.
         /// </summary>
-        private static bool IsPrefixEnabled()
+        private static string GetResolvedPrefix()
         {
-            if (_isPrefixEnabledCache.HasValue)
-                return _isPrefixEnabledCache.Value;
-
             var settings = Resources.FindObjectsOfTypeAll<DialogueSettingsData>().FirstOrDefault();
 
-            _isPrefixEnabledCache = settings?.General.EnableLogPrefix ?? true;
+            bool isEnabled = settings?.General.EnableLogPrefix ?? true;
+            string customText = settings?.General.CustomLogPrefix ?? "[DialogueSystem] ";
 
-            return _isPrefixEnabledCache.Value;
+            _cachedResolvedPrefix = isEnabled && !string.IsNullOrEmpty(customText) ? customText : "";
+
+            return _cachedResolvedPrefix;
         }
     }
 }

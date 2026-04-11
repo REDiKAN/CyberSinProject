@@ -35,8 +35,14 @@ MonoBehaviour:
     EnableSemanticSorting: 1
   - Pattern: RDS
     TagName: '[RDS]'
-    Color: {r: 1, g: 0.84, b: 0, a: 1}
+    Color: {r: 0.8117647, g: 0.050980393, b: 0.09019608, a: 1}
     Priority: 10
+    IgnoreLogs: 0
+    EnableSemanticSorting: 1
+  - Pattern: DialogueDebugHandler
+    TagName: '[RDS-Dialogue]'
+    Color: {r: 0.8113208, g: 0.049750824, b: 0.088193156, a: 1}
+    Priority: 11
     IgnoreLogs: 0
     EnableSemanticSorting: 1
   LevelRules:

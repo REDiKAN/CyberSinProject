@@ -445,16 +445,31 @@ public class DialogueSettingsWindow : EditorWindow
         var prefixToggle = new Toggle("Enable Log Prefix")
         {
             value = _settings.General.EnableLogPrefix,
-            tooltip = "Добавлять префикс '[DialogueSystem] ' к сообщениям в консоли"
+            tooltip = "Включить/выключить добавление префикса к логам"
+        };
+        var prefixField = new TextField("Custom Log Prefix")
+        {
+            value = _settings.General.CustomLogPrefix,
+            tooltip = "Введите текст префикса. Оставляйте пробел в конце, если нужно отделение от текста.",
+            isDelayed = true
         };
 
         prefixToggle.RegisterValueChangedCallback(evt =>
         {
             _settings.General.EnableLogPrefix = evt.newValue;
             EditorUtility.SetDirty(_settings);
+            prefixField.SetEnabled(evt.newValue);
         });
-
         _rightPanel.Add(prefixToggle);
+
+        prefixField.SetEnabled(_settings.General.EnableLogPrefix);
+        prefixField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.General.CustomLogPrefix = evt.newValue ?? "";
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(prefixField);
+
     }
 
     private void DrawUISettings()
