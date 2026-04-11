@@ -177,13 +177,13 @@ namespace CustomLogger.Editor
                         separator.style.width = 1;
                         separator.style.height = 20;
                         separator.style.backgroundColor = new Color(1, 1, 1, 0.2f);
-                        separator.style.marginLeft = 8;
+                        separator.style.marginLeft = 0;
                         separator.style.marginRight = 8;
                         levelToggles.Add(separator);
                     }
                     first = false;
 
-                        var lvl    = level; // capture for closure
+                    var lvl    = level; // capture for closure
                     var toggle = new Toggle { label = level.ToString(), value = false };
                     toggle.name = $"levelToggle_{level.ToString().ToLower()}";
                     toggle.AddToClassList("cul-level-toggle");
@@ -219,6 +219,7 @@ namespace CustomLogger.Editor
                     bindItem       = BindLogItem,
                     selectionType  = SelectionType.Multiple,
                     reorderable    = false,
+                    virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
                 };
                 _listView.AddToClassList("cul-log-list");
                 _listView.selectionChanged += OnSelectionChanged;

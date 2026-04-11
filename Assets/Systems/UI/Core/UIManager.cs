@@ -1,11 +1,13 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using DialogueSystem.Editor.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
+using CustomLogger;
 
 
 
@@ -265,6 +267,9 @@ public class UIManager : MonoBehaviour
         SwitchScreen(_startScreen);
 
         Debug.Log("UIManager: Система UI успешно инициализирована.");
+        CustomLogger.CUL.Log("UIManager: Система UI успешно инициализирована.");
+        CustomLogger.CUL.Error("UIManager: Система UI успешно инициализирована.");
+        
     }
 
     private void LoadBlackScreen(VisualElement container)

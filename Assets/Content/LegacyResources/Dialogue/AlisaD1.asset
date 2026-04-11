@@ -18,120 +18,42 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: d2483a23-a40c-4693-9b59-993515981c57
     PortName: Next
-    TargetNodeGuid: 7d71036d-8839-4d50-811a-d3637b686904
-  - BaseNodeGuid: 7d71036d-8839-4d50-811a-d3637b686904
+    TargetNodeGuid: 540405df-7678-465c-b114-01499a52f2af
+    TargetPortName: Input
+  - BaseNodeGuid: 540405df-7678-465c-b114-01499a52f2af
+    PortName: Output
+    TargetNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
+    TargetPortName: Input
+  - BaseNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
     PortName: Next
-    TargetNodeGuid: 4513ec7c-a7a0-4f24-b4b5-0ad54e714942
-  - BaseNodeGuid: 7d71036d-8839-4d50-811a-d3637b686904
+    TargetNodeGuid: 5fc71d5a-868e-45c1-952d-ee1e9fd04b35
+    TargetPortName: Input
+  - BaseNodeGuid: 5fc71d5a-868e-45c1-952d-ee1e9fd04b35
     PortName: Next
-    TargetNodeGuid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
-  - BaseNodeGuid: 7d71036d-8839-4d50-811a-d3637b686904
+    TargetNodeGuid: 0157d1ab-0d75-4330-b18e-a0bdc633ac4f
+    TargetPortName: Input
+  - BaseNodeGuid: 0157d1ab-0d75-4330-b18e-a0bdc633ac4f
     PortName: Next
-    TargetNodeGuid: 89742cc6-1f5d-4866-ba43-5dd7ff4d4586
-  - BaseNodeGuid: 7d71036d-8839-4d50-811a-d3637b686904
+    TargetNodeGuid: 6ff549b6-a8e6-48b8-ac4b-802c66626523
+    TargetPortName: Input
+  - BaseNodeGuid: 6ff549b6-a8e6-48b8-ac4b-802c66626523
     PortName: Next
-    TargetNodeGuid: 573ae7ea-e5c9-46ec-95b3-eb1fe8056363
-  - BaseNodeGuid: 74a3d5e0-0ed4-4786-b89e-ad8bf9ae33b8
+    TargetNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    TargetPortName: Input
+  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
     PortName: Next
-    TargetNodeGuid: aa2748cc-d27f-4518-93f8-13d576c8c3c1
-  - BaseNodeGuid: 4513ec7c-a7a0-4f24-b4b5-0ad54e714942
+    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    TargetPortName: Input
+  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
     PortName: Next
-    TargetNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-  - BaseNodeGuid: 573ae7ea-e5c9-46ec-95b3-eb1fe8056363
+    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    TargetPortName: Input
+  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
     PortName: Next
-    TargetNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-  - BaseNodeGuid: 89742cc6-1f5d-4866-ba43-5dd7ff4d4586
-    PortName: Next
-    TargetNodeGuid: 74a3d5e0-0ed4-4786-b89e-ad8bf9ae33b8
-  - BaseNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-    PortName: Variant 2
-    TargetNodeGuid: 948f61b8-0a9b-4837-9cbe-b9056f3634f1
-  - BaseNodeGuid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-    PortName: Variant 1
-    TargetNodeGuid: be009090-c875-4dc2-859e-af7acaa1403c
-  - BaseNodeGuid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
-    PortName: Next
-    TargetNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
-  - BaseNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
-    PortName: Next
-    TargetNodeGuid: 944c7acd-5847-45de-bd3c-20632eace2d6
-  - BaseNodeGuid: 4c77797e-5c65-4a45-bb71-d607b7b62059
-    PortName: Next
-    TargetNodeGuid: 8c3dfd36-514d-4a74-9075-96a612f53184
-  SpeechNodeDatas:
-  - Guid: 7d71036d-8839-4d50-811a-d3637b686904
-    Position: {x: 550, y: 100}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: 74a3d5e0-0ed4-4786-b89e-ad8bf9ae33b8
-    Position: {x: 1149, y: 339}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: 948f61b8-0a9b-4837-9cbe-b9056f3634f1
-    Position: {x: 1415, y: 149}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-    NodeType: SpeechNodeText
-  - Guid: f4aaed1e-7e96-461c-9f38-5e5c650e0c15
-    Position: {x: 1415, y: 27}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  - Guid: be009090-c875-4dc2-859e-af7acaa1403c
-    Position: {x: 1414, y: -91}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-    NodeType: SpeechNodeText
-  - Guid: 4c77797e-5c65-4a45-bb71-d607b7b62059
-    Position: {x: 1415, y: -315}
-    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442 \u0433\u0435\u0440\u043E\u0439 "
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-    NodeType: SpeechNodeText
-  OptionNodeDatas:
-  - Guid: 4513ec7c-a7a0-4f24-b4b5-0ad54e714942
-    Position: {x: 864, y: 100}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: 573ae7ea-e5c9-46ec-95b3-eb1fe8056363
-    Position: {x: 864, y: 202}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: 89742cc6-1f5d-4866-ba43-5dd7ff4d4586
-    Position: {x: 864, y: 339}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: 29d66bc6-69af-46eb-82dd-2e14be7ab7e9
-    Position: {x: 864, y: -315}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: 944c7acd-5847-45de-bd3c-20632eace2d6
-    Position: {x: 1800, y: -417}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
-  - Guid: 8c3dfd36-514d-4a74-9075-96a612f53184
-    Position: {x: 1800, y: -315}
-    ResponseText: New Response
-    AudioClipGuid: 
-    NodeType: OptionNodeText
+    TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
+    TargetPortName: Input
+  SpeechNodeDatas: []
+  OptionNodeDatas: []
   ExposedProperties: []
   IntExposedProperties:
   - PropertyName: New Int Property
@@ -147,37 +69,44 @@ MonoBehaviour:
   OptionNodeImageDatas: []
   BaseCharacterGuid: 
   EventNodeDatas: []
-  CharacterIntConditionNodeDatas:
-  - Guid: aa2748cc-d27f-4518-93f8-13d576c8c3c1
-    Position: {x: 1450, y: 339}
-    CharacterName: 
-    SelectedVariable: 
-    Comparison: 0
-    CompareValue: 0
+  CharacterIntConditionNodeDatas: []
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas: []
   DebugWarningNodeDatas: []
   DebugErrorNodeDatas: []
   SpeechRandNodeDatas: []
-  RandomBranchNodeDatas:
-  - Guid: 3d9dd3e1-a412-4ad9-b47b-1481c77d0f54
-    Position: {x: 1149, y: -42}
-    Variants:
-    - PortName: Variant 1
-      WeightPercent: 45
-    - PortName: Variant 2
-      WeightPercent: 55
+  RandomBranchNodeDatas: []
   noteNodeDatas: []
   TimerNodeDatas: []
-  PauseNodeDatas: []
+  PauseNodeDatas:
+  - Guid: 5fc71d5a-868e-45c1-952d-ee1e9fd04b35
+    Position: {x: 804, y: 100}
+    DurationSeconds: 2
+  - Guid: 6ff549b6-a8e6-48b8-ac4b-802c66626523
+    Position: {x: 1316, y: 100}
+    DurationSeconds: 2
   WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
-  ChatSwitchNodeDatas: []
+  ChatSwitchNodeDatas:
+  - Guid: 540405df-7678-465c-b114-01499a52f2af
+    Position: {x: 228, y: 100}
+    TargetChatMode: 1
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
-  ShowSpriteInSlotNodeDatas: []
-  SetBackgroundNodeDatas: []
+  ShowSpriteInSlotNodeDatas:
+  - Guid: 0157d1ab-0d75-4330-b18e-a0bdc633ac4f
+    Position: {x: 929, y: 100}
+    SpriteGuid: 9c29a020dcdd78f4bb98beaf8fcabb8f
+    SlotIndex: 1
+    Hue: -14
+    Saturation: 0
+    Brightness: -0.135
+  SetBackgroundNodeDatas:
+  - Guid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
+    Position: {x: 571, y: 100}
+    SpriteGuid: 8d83e6d28d9e9fa4ca1b28583d9216da
+    SpritePath: 
   ClearBackgroundNodeDatas: []
   CharacterStringConditionNodeDatas: []
   CharacterModifyStringNodeDatas: []
@@ -186,4 +115,30 @@ MonoBehaviour:
   CharacterBoolConditionNodeDatas: []
   CharacterModifyBoolNodeDatas: []
   SpeechMessageNodeDatas: []
-  SpeechNovellNodeDatas: []
+  SpeechNovellNodeDatas:
+  - Guid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    Position: {x: 1461, y: 100}
+    DialogueText: "\u041F\u0440\u0438\u0432\u0435\u0442"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    Position: {x: 1773, y: 100}
+    DialogueText: "\u041A\u0430\u043A \u0434\u0435\u043B\u0430?"
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: e6b82023-ce9e-485b-9971-2d1525745f99
+    Position: {x: 2098, y: 100}
+    DialogueText: "\u0423 \u043C\u0435\u043D\u044F \u0432\u0441\u0451 \u043D\u043E\u0440\u043C. "
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+  - Guid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
+    Position: {x: 2425, y: 100}
+    DialogueText: "\u0421\u0442\u0440\u0430\u043D\u043D\u0430\u044F \u0434\u0435\u0444\u043A\u0430
+      \u043A\u0430\u043A\u0430\u044F-\u0442\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
+    SpeakerName: PlayerT
+  PreviewDialogueNodeDatas: []

@@ -237,3 +237,12 @@
 .unity-collection-view__item {
     height: auto;
 }
+
+.cul-level-toggle .unity-base-field__input .unity-label {
+    margin: 0px 0px 0px 8px;
+    padding: 0px 0px 0px 6px;
+}
+
+.cul-level-separator {
+   margin-left: 0px;
+}
