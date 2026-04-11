@@ -1,0 +1,50 @@
+using System;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+namespace CustomLogger
+{
+    [Serializable]
+    public class SourceRule
+    {
+        public string Pattern;   // Regex applied to the stack trace
+        public string TagName;   // e.g. "[UI]"
+        public Color  Color = Color.white;
+        public int    Priority;  // Higher wins when multiple rules match
+
+        [NonSerialized]
+        private Regex _compiled;
+
+        /// <summary>
+        /// Compiles the pattern. Returns false and sets <paramref name="error"/> on failure.
+        /// Safe to call multiple times.
+        /// </summary>
+        public bool TryCompile(out string error)
+        {
+            error = null;
+            if (string.IsNullOrEmpty(Pattern))
+            {
+                error = "Pattern is empty.";
+                _compiled = null;
+                return false;
+            }
+
+            try
+            {
+                _compiled = new Regex(Pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                return true;
+            }
+            catch (Exception e)
+            {
+                _compiled = null;
+                error = e.Message;
+                return false;
+            }
+        }
+
+        public bool IsMatch(string input)
+        {
+            return _compiled != null && !string.IsNullOrEmpty(input) && _compiled.IsMatch(input);
+        }
+    }
+}

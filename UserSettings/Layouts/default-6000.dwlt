@@ -428,7 +428,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 43
+    y: 0
     width: 2512
     height: 36
   m_SerializedDataModeController:
@@ -694,7 +694,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 499
     height: 867
   m_SerializedDataModeController:
@@ -713,8 +713,7 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs:
-      - m_Data: 43666
+      m_SelectedIDs: []
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
@@ -1353,7 +1352,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 972
+    y: 24
     width: 563
     height: 422
   m_SerializedDataModeController:
@@ -1404,24 +1403,23 @@ MonoBehaviour:
       m_Data: 64618
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64148
-    - m_Data: 64150
-    - m_Data: 64152
-    - m_Data: 64154
-    - m_Data: 64156
-    - m_Data: 64158
-    - m_Data: 64160
-    - m_Data: 64162
-    - m_Data: 64164
-    - m_Data: 64166
-    - m_Data: 64168
-    - m_Data: 64170
-    - m_Data: 64172
-    - m_Data: 64174
-    - m_Data: 64176
-    - m_Data: 64178
-    - m_Data: 64180
-    - m_Data: 1000000000
+    - m_Data: 64250
+    - m_Data: 64252
+    - m_Data: 64254
+    - m_Data: 64256
+    - m_Data: 64258
+    - m_Data: 64260
+    - m_Data: 64262
+    - m_Data: 64264
+    - m_Data: 64266
+    - m_Data: 64268
+    - m_Data: 64270
+    - m_Data: 64272
+    - m_Data: 64274
+    - m_Data: 64276
+    - m_Data: 64278
+    - m_Data: 64280
+    - m_Data: 64282
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1455,23 +1453,23 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64148
-    - m_Data: 64150
-    - m_Data: 64152
-    - m_Data: 64154
-    - m_Data: 64156
-    - m_Data: 64158
-    - m_Data: 64160
-    - m_Data: 64162
-    - m_Data: 64164
-    - m_Data: 64166
-    - m_Data: 64168
-    - m_Data: 64170
-    - m_Data: 64172
-    - m_Data: 64174
-    - m_Data: 64176
-    - m_Data: 64178
-    - m_Data: 64180
+    - m_Data: 64250
+    - m_Data: 64252
+    - m_Data: 64254
+    - m_Data: 64256
+    - m_Data: 64258
+    - m_Data: 64260
+    - m_Data: 64262
+    - m_Data: 64264
+    - m_Data: 64266
+    - m_Data: 64268
+    - m_Data: 64270
+    - m_Data: 64272
+    - m_Data: 64274
+    - m_Data: 64276
+    - m_Data: 64278
+    - m_Data: 64280
+    - m_Data: 64282
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1567,8 +1565,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Console\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 564
-    y: 972
+    x: 565
+    y: 24
     width: 1442
     height: 422
   m_SerializedDataModeController:
@@ -1605,8 +1603,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 2008
-    y: 79
+    x: 2009
+    y: 24
     width: 503
     height: 1315
   m_SerializedDataModeController:
@@ -1657,8 +1655,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 500
-    y: 79
+    x: 501
+    y: 24
     width: 1506
     height: 867
   m_SerializedDataModeController:

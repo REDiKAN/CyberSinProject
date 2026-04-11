@@ -11,10 +11,14 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "03_Content/03_Scenes/Вступление.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Новая вкладка"
+              "title": "Вступление"
             }
           }
         ]
@@ -152,12 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "CustomLoger.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Структура"
+              "title": "Структура CustomLoger"
             }
           },
           {
@@ -165,9 +170,11 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {},
+              "state": {
+                "file": "CustomLoger.md"
+              },
               "icon": "lucide-info",
-              "title": "Свойства файла"
+              "title": "Свойства файла для CustomLoger"
             }
           }
         ],
@@ -192,6 +199,15 @@
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
+    "03_Content/Глава 1.md",
+    "03_Content/ГДЗ.md",
+    "03_Content/03_Scenes/Вступление.md",
+    "CustomLoger.md",
+    "Без названия.base",
+    "Без названия.md",
+    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
+    "02_GameDesign/Система ивентов и сезонов.md",
+    "02_GameDesign/Экономика.md",
     "12.png",
     "03_Content/02_Lore/Импланты.md",
     "03_Content/02_Lore/Амнезия.md",
@@ -199,7 +215,6 @@
     "03_Content/02_Lore",
     "03_Content/01_Characters/Characters.md",
     "03_Content/01_Characters",
-    "02_GameDesign/Экономика.md",
     "02_GameDesign/Система перков.md",
     "02_GameDesign/Персонаж.md",
     "02_GameDesign/Здания.md",
@@ -208,25 +223,18 @@
     "02_GameDesign/Game Loop.md",
     "Untitled Kanban.md",
     "02_GameDesign/Промпт.md",
-    "Без названия.md",
-    "03_Content/03_Scenes/Вступление.md",
-    "Без названия.base",
     "02_GameDesign/Визуализация игрового цикла.canvas",
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "01_Management/To-Do List.md",
     "01_Management/Roadmap.md",
     "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
-    "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
     "01_Management/To-Do List Gameplay.md",
     "03_Content/Список локаций.md",
-    "99_System/Шаблон канбан заметки.md",
     "downloader.sh",
     "Текстовый документ.txt",
-    "00_Inbox/00_Тут хранятся всякие заметки.md",
     "03_Content/Characters/Без названия",
     "03_Content/03_Scenes",
     "03_Content",
-    "01_Management/Канбан заметки/Добавить опенворлд режим.md",
     "01_Management/Canban_Tasks",
     "99_System"
   ]
