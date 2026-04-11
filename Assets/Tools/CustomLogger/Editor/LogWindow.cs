@@ -52,6 +52,7 @@ namespace CustomLogger.Editor
         // ------------------------------------------------------------------ //
 
         private readonly LogFilter _filter = new LogFilter();
+        private readonly Dictionary<CustomLevel, Toggle> _levelToggleMap = new Dictionary<CustomLevel, Toggle>();
         private double             _lastSearchChangeTime;
         private bool               _searchDirty;
         private LogEntry           _selectedEntry;
@@ -149,6 +150,7 @@ namespace CustomLogger.Editor
             if (levelToggles != null)
             {
                 levelToggles.Clear();
+                _levelToggleMap.Clear();
                 bool first = true;
                 foreach (CustomLevel level in Enum.GetValues(typeof(CustomLevel)))
                 {
@@ -165,8 +167,9 @@ namespace CustomLogger.Editor
                     }
                     first = false;
 
-                    var lvl    = level; // capture for closure
+                        var lvl    = level; // capture for closure
                     var toggle = new Toggle { label = level.ToString(), value = false };
+                    toggle.name = $"levelToggle_{level.ToString().ToLower()}";
                     toggle.AddToClassList("cul-level-toggle");
                     toggle.AddToClassList($"cul-level-toggle--{level.ToString().ToLower()}");
                     toggle.RegisterValueChangedCallback(evt =>
@@ -176,6 +179,7 @@ namespace CustomLogger.Editor
                         RebuildAndRefresh();
                     });
                     levelToggles.Add(toggle);
+                    _levelToggleMap[level] = toggle;
                 }
             }
 
@@ -358,6 +362,7 @@ namespace CustomLogger.Editor
         private void HandleLogsUpdated()
         {
             RebuildAndRefresh();
+            ScrollToBottom();
         }
 
         private void OnEditorUpdate()
@@ -491,6 +496,44 @@ namespace CustomLogger.Editor
         {
             LogCore.RebuildViewLogs(_filter.Match, LogSorter.Default);
             _listView?.RefreshItems();
+            UpdateLevelToggleCounts();
+        }
+
+        private void ScrollToBottom()
+        {
+            if (_listView == null)
+                return;
+
+            int count = LogCore.ViewLogs.Count;
+            if (count <= 0)
+                return;
+
+            _listView.ScrollToItem(count - 1);
+        }
+
+        private void UpdateLevelToggleCounts()
+        {
+            if (_levelToggleMap.Count == 0)
+                return;
+
+            var levelCounts = new Dictionary<CustomLevel, int>();
+            foreach (var entry in LogCore.RawLogs)
+            {
+                if (entry == null)
+                    continue;
+
+                levelCounts.TryGetValue(entry.CustomLevel, out int value);
+                levelCounts[entry.CustomLevel] = value + entry.CollapseCount;
+            }
+
+            foreach (CustomLevel level in Enum.GetValues(typeof(CustomLevel)))
+            {
+                if (_levelToggleMap.TryGetValue(level, out var toggle))
+                {
+                    var count = levelCounts.TryGetValue(level, out int value) ? value : 0;
+                    toggle.text = count.ToString();
+                }
+            }
         }
 
         private void UpdateDetailsPanel(LogEntry entry)

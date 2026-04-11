@@ -55,6 +55,7 @@
     <Compile Include="Assets\Tools\CustomLogger\Editor\LogWindow.cs" />
     <Compile Include="Assets\Tools\CustomLogger\Editor\LogFilter.cs" />
     <Compile Include="Assets\Tools\CustomLogger\Editor\LogSorter.cs" />
+    <Compile Include="Assets\Tools\CustomLogger\Editor\EditorConsoleImporter.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Tools\CustomLogger\Editor\CUL.Editor.asmdef" />
