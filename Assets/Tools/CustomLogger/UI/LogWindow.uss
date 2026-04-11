@@ -1,0 +1,239 @@
+.cul-toolbar {
+    flex-direction: row;
+    align-items: center;
+    padding: 3px 6px;
+    background-color: rgb(44, 44, 44);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(26, 26, 26);
+    min-height: 30px;
+}
+
+.cul-toolbar Button {
+    margin-right: 4px;
+    height: 22px;
+    min-width: 50px;
+}
+
+.cul-toolbar Toggle {
+    margin-right: 8px;
+}
+
+.cul-search {
+    min-width: 200px;
+    height: 22px;
+}
+
+.cul-filter-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 6px;
+    background-color: rgb(49, 49, 49);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(26, 26, 26);
+    min-height: 26px;
+}
+
+.cul-level-toggle {
+    margin-right: 4px;
+}
+
+.cul-level-toggle Label {
+    margin: 0;
+    padding: 0;
+}
+
+.unity-toggle__input {
+    margin-right: 2px;
+}
+
+.cul-level-toggle--error Label {
+    color: rgb(255, 102, 102);
+}
+
+.cul-level-toggle--warn Label {
+    color: rgb(255, 170, 0);
+}
+
+.cul-level-toggle--success Label {
+    color: rgb(102, 221, 102);
+}
+
+.cul-level-toggle--log Label {
+    color: rgb(204, 204, 204);
+}
+
+.cul-level-toggle--slog Label {
+    color: rgb(119, 119, 119);
+}
+
+.cul-log-list {
+    flex-grow: 1;
+    background-color: rgb(30, 30, 30);
+}
+
+.cul-log-item {
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(40, 40, 40);
+    height: auto;
+}
+
+.cul-log-item:checked {
+    background-color: rgba(100, 150, 200, 0.4);
+}
+
+.cul-log-item:checked .cul-col-msg,
+.cul-log-item:checked .cul-col-tag,
+.cul-log-item:checked .cul-col-ts,
+.cul-log-item:checked .cul-col-level {
+    color: rgb(255, 255, 255);
+}
+
+.cul-log-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    padding: 2px 4px;
+}
+
+.cul-col-ts {
+    width: 80px;
+    font-size: 10px;
+    color: rgb(102, 102, 102);
+    margin-right: 6px;
+    -unity-text-align: upper-left;
+    flex-shrink: 0;
+}
+
+.cul-col-tag {
+    width: 80px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin-right: 6px;
+    -unity-text-align: upper-left;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cul-col-level {
+    width: 60px;
+    font-size: 10px;
+    margin-right: 6px;
+    -unity-text-align: upper-center;
+    flex-shrink: 0;
+}
+
+.cul-entry--error .cul-col-level {
+    color: rgb(255, 119, 119);
+    -unity-font-style: bold;
+}
+
+.cul-entry--warn .cul-col-level {
+    color: rgb(255, 170, 0);
+    -unity-font-style: bold;
+}
+
+.cul-entry--success .cul-col-level {
+    color: rgb(102, 221, 102);
+    -unity-font-style: bold;
+}
+
+.cul-entry--slog .cul-col-level {
+    color: rgb(102, 102, 102);
+}
+
+.cul-entry--log .cul-col-level {
+    color: rgb(204, 204, 204);
+}
+
+.cul-col-msg {
+    flex-grow: 1;
+    font-size: 11px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+    padding: 2px 0;
+}
+
+.cul-col-badge {
+    width: 30px;
+    font-size: 10px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 170, 0);
+    background-color: rgb(58, 58, 0);
+    border-radius: 4px;
+    padding: 0 2px;
+    flex-shrink: 0;
+}
+
+.cul-entry--error {
+    background-color: rgba(255, 80, 80, 0.12);
+}
+
+.cul-entry--warn {
+    background-color: rgba(255, 170, 0, 0.1);
+}
+
+.cul-details {
+    background-color: rgb(37, 37, 37);
+    padding: 8px;
+    border-top-width: 1px;
+    border-top-color: rgb(26, 26, 26);
+    border-top-right-radius: 3px;
+    border-top-left-radius: 3px;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-height: 140px;
+}
+
+.cul-detail-message {
+    font-size: 12px;
+    color: rgb(221, 221, 221);
+    margin-bottom: 6px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.cul-detail-stack-scroll {
+    flex-grow: 1;
+    background-color: rgb(26, 26, 26);
+    border-radius: 3px;
+    padding: 4px;
+    margin-bottom: 8px;
+    min-height: 60px;
+}
+
+.cul-detail-stack {
+    font-size: 10px;
+    color: rgb(136, 136, 136);
+    white-space: normal;
+    padding: 2px 6px;
+}
+
+.cul-btn-row {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cul-btn-row Button {
+    margin-right: 8px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.unity-two-pane-split-view__dragline {
+    width: auto;
+    height: 4px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    cursor: resize-vertical;
+    background-color: rgb(26, 26, 26);
+    border-top-width: 1px;
+    border-top-color: rgb(58, 58, 58);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(26, 26, 26);
+}
+
+.unity-collection-view__item {
+    height: auto;
+}

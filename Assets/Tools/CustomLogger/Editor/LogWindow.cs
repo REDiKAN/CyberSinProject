@@ -1,0 +1,516 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace CustomLogger.Editor
+{
+    /// <summary>
+    /// Main Custom Logger EditorWindow (UI Toolkit).
+    ///
+    /// Layout (top → bottom):
+    ///   Toolbar   — Clear / Save / Collapse / PauseOnError / Search
+    ///   FilterBar — Level toggles (dynamic) + Source tag toggles (dynamic)
+    ///   TwoPaneSplitView:
+    ///     Top  → ListView (virtualised, makeItem/bindItem)
+    ///     Bot  → Details panel (full message, stack trace, buttons)
+    /// </summary>
+    public sealed class LogWindow : EditorWindow
+    {
+        // ------------------------------------------------------------------ //
+        // Static API consumed by EditorBridge
+        // ------------------------------------------------------------------ //
+
+        private static LogWindow _instance;
+
+        [MenuItem("Window/Custom Logger %#l")]
+        public static void Open()
+        {
+            _instance = GetWindow<LogWindow>();
+            _instance.titleContent = new GUIContent("Custom Logger");
+            _instance.minSize = new Vector2(640, 420);
+        }
+
+        // ------------------------------------------------------------------ //
+        // UI references
+        // ------------------------------------------------------------------ //
+
+        private ListView  _listView;
+        private TextField _searchField;
+        private Toggle    _collapseToggle;
+        private Toggle    _pauseToggle;
+        private Label     _detailMessage;
+        private Label     _detailStackTrace;
+        private Button    _copyStackBtn;
+        private Button    _openScriptBtn;
+
+        // ------------------------------------------------------------------ //
+        // State
+        // ------------------------------------------------------------------ //
+
+        private readonly LogFilter _filter = new LogFilter();
+        private double             _lastSearchChangeTime;
+        private bool               _searchDirty;
+        private LogEntry           _selectedEntry;
+
+        // ------------------------------------------------------------------ //
+        // Lifecycle
+        // ------------------------------------------------------------------ //
+
+        private void OnEnable()
+        {
+            _instance = this;
+            LogCore.OnLogsUpdated += HandleLogsUpdated;
+            EditorApplication.update += OnEditorUpdate;
+        }
+
+        private void OnDisable()
+        {
+            LogCore.OnLogsUpdated -= HandleLogsUpdated;
+            EditorApplication.update -= OnEditorUpdate;
+
+            if (_instance == this)
+                _instance = null;
+        }
+
+        // ------------------------------------------------------------------ //
+        // CreateGUI — wires up the entire window
+        // ------------------------------------------------------------------ //
+
+        public void CreateGUI()
+        {
+            var root = rootVisualElement;
+            root.style.flexDirection = FlexDirection.Column;
+
+            // Load UXML
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
+                "Assets/Tools/CustomLogger/UI/LogWindow.uxml");
+            if (uxml == null)
+            {
+                uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
+                    "Assets/CustomLogger/UI/LogWindow.uxml");
+            }
+
+            if (uxml != null)
+                uxml.CloneTree(root);
+
+            // Stylesheet is referenced in UXML, but ensure it's loaded
+            var uss = AssetDatabase.LoadAssetAtPath<StyleSheet>(
+                "Assets/Tools/CustomLogger/UI/LogWindow.uss");
+            if (uss == null)
+            {
+                uss = AssetDatabase.LoadAssetAtPath<StyleSheet>(
+                    "Assets/CustomLogger/UI/LogWindow.uss");
+            }
+
+            if (uss != null)
+                root.styleSheets.Add(uss);
+
+            // Register global keyboard handler for Ctrl+C
+            root.RegisterCallback<KeyDownEvent>(OnKeyDown);
+
+            // ---- Query UI elements from UXML --------------------------------- //
+            var clearBtn = root.Q<Button>("clearBtn");
+            var saveBtn  = root.Q<Button>("saveBtn");
+            _collapseToggle = root.Q<Toggle>("collapseToggle");
+            _pauseToggle    = root.Q<Toggle>("pauseToggle");
+            _searchField    = root.Q<TextField>("searchField");
+
+            // Toolbar callbacks
+            if (clearBtn != null) clearBtn.clicked += OnClear;
+            if (saveBtn != null)  saveBtn.clicked += OnSave;
+
+            if (_collapseToggle != null)
+                _collapseToggle.RegisterValueChangedCallback(evt => RebuildAndRefresh());
+
+            if (_pauseToggle != null)
+            {
+                var config = LogConfig.Instance;
+                if (config != null)
+                {
+                    _pauseToggle.SetValueWithoutNotify(config.PauseOnError);
+                    _pauseToggle.RegisterValueChangedCallback(evt => config.PauseOnError = evt.newValue);
+                }
+            }
+
+            if (_searchField != null)
+                _searchField.RegisterValueChangedCallback(evt =>
+                {
+                    _filter.SearchText = evt.newValue;
+                    _lastSearchChangeTime = EditorApplication.timeSinceStartup;
+                    _searchDirty = true;
+                });
+
+            // ---- Build dynamic level toggles ------------------------------- //
+            var levelToggles = root.Q<VisualElement>("levelToggles");
+            if (levelToggles != null)
+            {
+                levelToggles.Clear();
+                bool first = true;
+                foreach (CustomLevel level in Enum.GetValues(typeof(CustomLevel)))
+                {
+                    // Add separator before each toggle except the first
+                    if (!first)
+                    {
+                        var separator = new VisualElement();
+                        separator.style.width = 1;
+                        separator.style.height = 20;
+                        separator.style.backgroundColor = new Color(1, 1, 1, 0.2f);
+                        separator.style.marginLeft = 8;
+                        separator.style.marginRight = 8;
+                        levelToggles.Add(separator);
+                    }
+                    first = false;
+
+                    var lvl    = level; // capture for closure
+                    var toggle = new Toggle { label = level.ToString(), value = false };
+                    toggle.AddToClassList("cul-level-toggle");
+                    toggle.AddToClassList($"cul-level-toggle--{level.ToString().ToLower()}");
+                    toggle.RegisterValueChangedCallback(evt =>
+                    {
+                        if (evt.newValue) _filter.ActiveLevels.Add(lvl);
+                        else              _filter.ActiveLevels.Remove(lvl);
+                        RebuildAndRefresh();
+                    });
+                    levelToggles.Add(toggle);
+                }
+            }
+
+            // ---- Create TwoPaneSplitView programmatically -------------------- //
+            var splitViewContainer = root.Q<VisualElement>("splitViewContainer");
+            if (splitViewContainer != null)
+            {
+                splitViewContainer.Clear();
+                
+                // Create split view
+                var splitView = new TwoPaneSplitView(1, 120f, TwoPaneSplitViewOrientation.Vertical);
+                splitView.style.flexGrow = 1;
+                splitView.style.flexShrink = 1;
+                splitView.style.minHeight = 0;
+
+                // -- ListView --
+                _listView = new ListView
+                {
+                    itemsSource    = LogCore.ViewLogs,
+                    makeItem       = MakeLogItem,
+                    bindItem       = BindLogItem,
+                    selectionType  = SelectionType.Multiple,
+                    reorderable    = false,
+                };
+                _listView.AddToClassList("cul-log-list");
+                _listView.selectionChanged += OnSelectionChanged;
+                _listView.RegisterCallback<MouseDownEvent>(OnLogItemDoubleClick, TrickleDown.TrickleDown);
+                splitView.Add(_listView);
+
+                // -- Details panel --
+                var details = new VisualElement();
+                details.AddToClassList("cul-details");
+
+                _detailMessage = new Label();
+                _detailMessage.AddToClassList("cul-detail-message");
+                _detailMessage.style.whiteSpace = WhiteSpace.Normal;
+
+                // Stack trace in a scrollable container
+                var stackTraceScroll = new ScrollView();
+                stackTraceScroll.AddToClassList("cul-detail-stack-scroll");
+                
+                _detailStackTrace = new Label();
+                _detailStackTrace.AddToClassList("cul-detail-stack");
+                _detailStackTrace.style.whiteSpace = WhiteSpace.Normal;
+                stackTraceScroll.Add(_detailStackTrace);
+
+                var btnRow    = new VisualElement();
+                btnRow.AddToClassList("cul-btn-row");
+                _copyStackBtn  = new Button(OnCopyStack)  { text = "Copy StackTrace" };
+                _openScriptBtn = new Button(OnOpenScript) { text = "Open Script"     };
+                _openScriptBtn.SetEnabled(false);
+                btnRow.Add(_copyStackBtn);
+                btnRow.Add(_openScriptBtn);
+
+                details.Add(_detailMessage);
+                details.Add(stackTraceScroll);
+                details.Add(btnRow);
+                splitView.Add(details);
+
+                // Add split view to container
+                splitViewContainer.Add(splitView);
+            }
+
+            // Initial population
+            RebuildAndRefresh();
+        }
+
+        // ------------------------------------------------------------------ //
+        // makeItem / bindItem
+        // ------------------------------------------------------------------ //
+
+        private static VisualElement MakeLogItem()
+        {
+            var root = new VisualElement();
+            root.AddToClassList("cul-log-item");
+
+            var row = new VisualElement();
+            row.AddToClassList("cul-log-row");
+
+            // Column 1: Timestamp
+            var ts = new Label();
+            ts.name = "ts";
+            ts.AddToClassList("cul-col-ts");
+
+            // Column 2: Source Tags
+            var tag = new Label();
+            tag.name = "tag";
+            tag.AddToClassList("cul-col-tag");
+            tag.style.color = Color.white;  // Default white, will be overridden by inline style
+
+            // Column 3: Log Level
+            var level = new Label();
+            level.name = "level";
+            level.AddToClassList("cul-col-level");
+
+            // Column 4: Message
+            var msg = new Label();
+            msg.name = "msg";
+            msg.AddToClassList("cul-col-msg");
+
+            // Column 5: Collapse count (right-aligned)
+            var badge = new Label();
+            badge.name = "badge";
+            badge.AddToClassList("cul-col-badge");
+
+            row.Add(ts);
+            row.Add(tag);
+            row.Add(level);
+            row.Add(msg);
+            row.Add(badge);
+            root.Add(row);
+
+            return root;
+        }
+
+        private void BindLogItem(VisualElement element, int index)
+        {
+            var logs = LogCore.ViewLogs;
+            if (index < 0 || index >= logs.Count) return;
+
+            var entry = logs[index];
+            element.userData = entry;  // Store entry for callbacks
+
+            var ts    = element.Q<Label>("ts");
+            var tag   = element.Q<Label>("tag");
+            var level = element.Q<Label>("level");
+            var msg   = element.Q<Label>("msg");
+            var badge = element.Q<Label>("badge");
+
+            // Column 1: Timestamp
+            if (ts != null) 
+                ts.text = entry.Timestamp;
+            
+            // Column 2: Source Tags (with color from SourceRule)
+            if (tag != null)
+            {
+                tag.text = entry.SourceTag;
+                tag.style.color = entry.SourceColor;
+            }
+            
+            // Column 3: Log Level
+            if (level != null)
+            {
+                level.text = entry.CustomLevel.ToString();
+            }
+            
+            // Column 4: Message (without duplication)
+            if (msg != null) 
+                msg.text = entry.Message;
+
+            // Column 5: Collapse count (right-aligned)
+            if (badge != null)
+            {
+                bool showBadge = entry.CollapseCount > 1;
+                badge.text = showBadge ? entry.CollapseCount.ToString() : string.Empty;
+                badge.style.display = showBadge ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            // Apply level-specific styling
+            element.RemoveFromClassList("cul-entry--error");
+            element.RemoveFromClassList("cul-entry--warn");
+            element.RemoveFromClassList("cul-entry--success");
+            element.RemoveFromClassList("cul-entry--log");
+            element.RemoveFromClassList("cul-entry--slog");
+
+            switch (entry.CustomLevel)
+            {
+                case CustomLevel.Error:   element.AddToClassList("cul-entry--error");   break;
+                case CustomLevel.Warn:    element.AddToClassList("cul-entry--warn");    break;
+                case CustomLevel.Success: element.AddToClassList("cul-entry--success"); break;
+                case CustomLevel.SLog:    element.AddToClassList("cul-entry--slog");    break;
+                default:                  element.AddToClassList("cul-entry--log");     break;
+            }
+        }
+
+        // ------------------------------------------------------------------ //
+        // Event handlers
+        // ------------------------------------------------------------------ //
+
+        private void HandleLogsUpdated()
+        {
+            RebuildAndRefresh();
+        }
+
+        private void OnEditorUpdate()
+        {
+            // Apply deferred search after debounce delay.
+            if (_searchDirty)
+            {
+                var config = LogConfig.Instance;
+                double debounce = config != null ? config.SearchDebounceMs / 1000.0 : 0.25;
+
+                if (EditorApplication.timeSinceStartup - _lastSearchChangeTime >= debounce)
+                {
+                    _searchDirty = false;
+                    RebuildAndRefresh();
+                }
+            }
+        }
+
+        private void OnKeyDown(KeyDownEvent evt)
+        {
+            // Handle Ctrl+C to copy log messages with formatting
+            if (evt.ctrlKey && evt.keyCode == KeyCode.C)
+            {
+                var selectedIndices = _listView.selectedIndices;
+                if (selectedIndices.Count() > 0)
+                {
+                    var sb = new StringBuilder();
+                    foreach (int index in selectedIndices)
+                    {
+                        if (index >= 0 && index < LogCore.ViewLogs.Count)
+                        {
+                            var entry = LogCore.ViewLogs[index];
+                            
+                            // Format: [Tag] [Level] Message
+                            sb.Append($"[{entry.SourceTag}] [{entry.CustomLevel}] {entry.Message}");
+                            
+                            // Add first line of stack trace if available
+                            if (!string.IsNullOrEmpty(entry.StackTrace))
+                            {
+                                var lines = entry.StackTrace.Split('\n');
+                                if (lines.Length > 0 && !string.IsNullOrEmpty(lines[0]))
+                                {
+                                    sb.Append($" >>> {lines[0].Trim()}");
+                                }
+                            }
+                            
+                            sb.AppendLine();
+                        }
+                    }
+                    EditorGUIUtility.systemCopyBuffer = sb.ToString();
+                    evt.StopPropagation();
+                }
+            }
+        }
+
+        private void OnSelectionChanged(IEnumerable<object> items)
+        {
+            // Update _selectedEntry to the first selected item for detail panel
+            foreach (var item in items)
+            {
+                if (item is LogEntry entry)
+                {
+                    _selectedEntry = entry;
+                    UpdateDetailsPanel(entry);
+                    return;
+                }
+            }
+        }
+
+        private void OnClear()
+        {
+            _selectedEntry = null;
+            UpdateDetailsPanel(null);
+            LogCore.Clear();
+        }
+
+        private void OnSave()
+        {
+            string path = EditorUtility.SaveFilePanel(
+                "Export Logs", "", "CUL_Logs", "json");
+
+            if (string.IsNullOrEmpty(path)) return;
+
+            bool json = path.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+            LogExporter.Export(LogCore.ViewLogs, path,
+                json ? ExportFormat.Json : ExportFormat.Txt);
+        }
+
+        private void OnCopyStack()
+        {
+            if (_selectedEntry != null)
+                EditorGUIUtility.systemCopyBuffer = _selectedEntry.StackTrace ?? string.Empty;
+        }
+
+        private void OnLogItemDoubleClick(MouseDownEvent evt)
+        {
+            if (evt.clickCount == 2)
+            {
+                // Traverse up the parent hierarchy to find the element with userData
+                var element = evt.target as VisualElement;
+                while (element != null && (element.userData == null || !(element.userData is LogEntry)))
+                {
+                    element = element.parent;
+                }
+
+                if (element?.userData is LogEntry entry)
+                {
+                    _selectedEntry = entry;
+                    OnOpenScript();
+                    evt.StopPropagation();
+                }
+            }
+        }
+
+        private void OnOpenScript()
+        {
+            if (_selectedEntry == null || string.IsNullOrEmpty(_selectedEntry.FilePath)) return;
+
+            var asset = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(_selectedEntry.FilePath);
+            if (asset != null)
+                AssetDatabase.OpenAsset(asset, _selectedEntry.LineNumber);
+            else
+                Debug.LogWarning($"[CUL] Cannot locate asset at: {_selectedEntry.FilePath}");
+        }
+
+        // ------------------------------------------------------------------ //
+        // Helpers
+        // ------------------------------------------------------------------ //
+
+        private void RebuildAndRefresh()
+        {
+            LogCore.RebuildViewLogs(_filter.Match, LogSorter.Default);
+            _listView?.RefreshItems();
+        }
+
+        private void UpdateDetailsPanel(LogEntry entry)
+        {
+            if (entry == null)
+            {
+                if (_detailMessage    != null) _detailMessage.text    = string.Empty;
+                if (_detailStackTrace != null) _detailStackTrace.text = string.Empty;
+                _openScriptBtn?.SetEnabled(false);
+                return;
+            }
+
+            if (_detailMessage != null)
+                _detailMessage.text = $"[{entry.SourceTag}] [{entry.CustomLevel}]  {entry.Message}";
+
+            // Show stack trace
+            if (_detailStackTrace != null)
+                _detailStackTrace.text = entry.StackTrace ?? string.Empty;
+
+            _openScriptBtn?.SetEnabled(!string.IsNullOrEmpty(entry.FilePath));
+        }
+    }
+}

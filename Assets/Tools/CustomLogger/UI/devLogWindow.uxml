@@ -1,0 +1,94 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" schemaLocation="UnityEngine.UIElements ../../UIElementsSchema/UnityEngine.UIElements.xsd UnityEditor.UIElements ../../UIElementsSchema/UnityEditor.UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/CustomLogger/UI/LogWindow.uss?fileID=7433441132597879392&amp;guid=f4a9b8c5fc1b04b48b33c7c88bcb66a5&amp;type=3#LogWindow"/>
+    <ui:VisualElement class="cul-toolbar">
+        <ui:Button name="clearBtn" text="Clear"/>
+        <ui:Button name="saveBtn" text="Save"/>
+        <ui:Toggle name="collapseToggle" label="Collapse"/>
+        <ui:Toggle name="pauseToggle" label="Pause On Error"/>
+        <ui:VisualElement style="flex-grow: 1;"/>
+        <ui:TextField name="searchField" label="Search" class="cul-search"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="cul-filter-bar">
+        <ui:VisualElement name="levelToggles" style="flex-direction: row; align-items: center;">
+            <ui:Toggle label="Error" value="true" class="cul-level-toggle cul-level-toggle--error"/>
+            <ui:VisualElement style="width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.2); margin-left: 8px; margin-right: 8px;"/>
+            <ui:Toggle label="Warn" value="true" class="cul-level-toggle cul-level-toggle--warn"/>
+            <ui:VisualElement style="width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.2); margin-left: 8px; margin-right: 8px;"/>
+            <ui:Toggle label="Success" value="true" class="cul-level-toggle cul-level-toggle--success"/>
+            <ui:VisualElement style="width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.2); margin-left: 8px; margin-right: 8px;"/>
+            <ui:Toggle label="Log" value="true" class="cul-level-toggle cul-level-toggle--log"/>
+            <ui:VisualElement style="width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.2); margin-left: 8px; margin-right: 8px;"/>
+            <ui:Toggle label="SLog" value="true" class="cul-level-toggle cul-level-toggle--slog"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-shrink: 1; min-height: 0; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-shrink: 1; min-height: 0; background-color: rgb(30, 30, 30); border-right-width: 1px; border-right-color: rgb(26, 26, 26);">
+            <ui:VisualElement class="cul-log-item cul-entry--error" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:45" class="cul-col-ts"/>
+                    <ui:Label text="GameInit" class="cul-col-tag" style="color: rgb(255, 136, 68);"/>
+                    <ui:Label text="Error" class="cul-col-level"/>
+                    <ui:Label text="This is an error message with multiple lines of text that should expand the row height dynamically based on content wrapping behavior and layout calculations" class="cul-col-msg"/>
+                    <ui:Label text="2" class="cul-col-badge"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="cul-log-item cul-entry--warn" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:44" class="cul-col-ts"/>
+                    <ui:Label text="Physics" class="cul-col-tag" style="color: rgb(255, 170, 0);"/>
+                    <ui:Label text="Warn" class="cul-col-level"/>
+                    <ui:Label text="Warning: Rigidbody velocity is very high" class="cul-col-msg"/>
+                    <ui:Label text="" class="cul-col-badge" style="display: none;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="cul-log-item cul-entry--success" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:43" class="cul-col-ts"/>
+                    <ui:Label text="Network" class="cul-col-tag" style="color: rgb(102, 221, 102);"/>
+                    <ui:Label text="Success" class="cul-col-level"/>
+                    <ui:Label text="Connection established successfully" class="cul-col-msg"/>
+                    <ui:Label text="" class="cul-col-badge" style="display: none;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="cul-log-item cul-entry--log" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:42" class="cul-col-ts"/>
+                    <ui:Label text="Rendering" class="cul-col-tag" style="color: rgb(204, 204, 204);"/>
+                    <ui:Label text="Log" class="cul-col-level"/>
+                    <ui:Label text="Frame time: 16.5ms" class="cul-col-msg"/>
+                    <ui:Label text="" class="cul-col-badge" style="display: none;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="cul-log-item cul-entry--slog" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:41" class="cul-col-ts"/>
+                    <ui:Label text="Audio" class="cul-col-tag" style="color: rgb(119, 119, 119);"/>
+                    <ui:Label text="SLog" class="cul-col-level"/>
+                    <ui:Label text="Silent log message" class="cul-col-msg"/>
+                    <ui:Label text="" class="cul-col-badge" style="display: none;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="cul-log-item cul-entry--error" style="border-bottom-width: 1px; border-bottom-color: rgb(40, 40, 40);">
+                <ui:VisualElement class="cul-log-row">
+                    <ui:Label text="14:23:40" class="cul-col-ts"/>
+                    <ui:Label text="SceneLoad" class="cul-col-tag" style="color: rgb(255, 136, 68);"/>
+                    <ui:Label text="Error" class="cul-col-level"/>
+                    <ui:Label text="NullReferenceException: Object reference not set to an instance of an object. This is a much longer error message that spans multiple lines to demonstrate how the UI should handle text wrapping and dynamic row expansion" class="cul-col-msg"/>
+                    <ui:Label text="5" class="cul-col-badge"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 4px; height: auto; background-color: rgb(26, 26, 26); border-left-width: 1px; border-left-color: rgb(58, 58, 58); border-right-width: 1px; border-right-color: rgb(26, 26, 26); cursor: resize-horizontal;"/>
+        <ui:VisualElement class="cul-details" style="width: 40%; background-color: rgb(37, 37, 37); padding: 8px; border-left-width: 1px; border-left-color: rgb(26, 26, 26); flex-direction: column;">
+            <ui:Label text="[SceneLoad] [Error]  NullReferenceException: Object reference not set to an instance of an object" class="cul-detail-message"/>
+            <ui:ScrollView class="cul-detail-stack-scroll" style="flex-grow: 1; background-color: rgb(26, 26, 26); border-radius: 3px; padding: 4px; margin-bottom: 8px; min-height: 60px;">
+                <ui:Label text="at GameManager.Initialize () [0x0008f] in Assets/Scripts/GameManager.cs:145 at SceneLoader.OnSceneLoaded (UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) [0x00025] in Assets/Scripts/SceneLoader.cs:67 at UnityEngine.SceneManagement.SceneManager.LoadScene (System.String sceneName, UnityEngine.SceneManagement.LoadSceneMode mode) [0x00e7b] at Main.() [0x00008] in Assets/Scripts/Main.cs:23" class="cul-detail-stack"/>
+            </ui:ScrollView>
+            <ui:VisualElement class="cul-btn-row" style="flex-direction: row; align-items: center; flex-shrink: 0;">
+                <ui:Button name="copyStackBtn" text="Copy StackTrace" style="margin-right: 8px; height: 22px; flex-shrink: 0;"/>
+                <ui:Button name="openScriptBtn" text="Open Script" style="margin-right: 8px; height: 22px; flex-shrink: 0;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="splitViewContainer" style="display: none; flex-grow: 1; flex-shrink: 1; min-height: 0;"/>
+</ui:UXML>

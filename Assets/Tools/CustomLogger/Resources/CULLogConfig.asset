@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ba97ecea2dbd741b3e6bc792be5324, type: 3}
+  m_Name: CULLogConfig
+  m_EditorClassIdentifier: CUL.Runtime::CustomLogger.LogConfig
+  MaxProcessingPerFrame: 150
+  HistoryLimit: 2000
+  CollapseDuplicates: 1
+  PauseOnError: 0
+  ShowRuntimeConsole: 0
+  SearchDebounceMs: 250
+  MinLogLevel: 0
+  SourceRules:
+  - Pattern: ProjectAssetCache
+    TagName: '[CACHE]'
+    Color: {r: 0.3, g: 0.7, b: 1, a: 1}
+    Priority: 10
+    IgnoreLogs: 0
+  - Pattern: UI
+    TagName: '[UI]'
+    Color: {r: 0.2, g: 1, b: 0.2, a: 1}
+    Priority: 10
+    IgnoreLogs: 0
+  - Pattern: RDS
+    TagName: '[RDS]'
+    Color: {r: 1, g: 0.84, b: 0, a: 1}
+    Priority: 10
+    IgnoreLogs: 0
+  LevelRules:
+  - Pattern: '\[SUCCESS\]'
+    LevelType: 2
+    Color: {r: 1, g: 1, b: 1, a: 1}
+  - Pattern: '\[SLOG\]'
+    LevelType: 0
+    Color: {r: 1, g: 1, b: 1, a: 1}
