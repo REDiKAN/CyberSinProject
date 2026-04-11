@@ -52,6 +52,18 @@ namespace CustomLogger
             @"in (.+\.cs):(\d+)",
             RegexOptions.Compiled | RegexOptions.Multiline);
 
+        private static readonly Regex _unityStyleFileLineParser = new Regex(
+            @"\((Assets/.+\.cs):(\d+)\)",
+            RegexOptions.Compiled | RegexOptions.Multiline);
+
+        private static readonly Regex _messageFileLineParser = new Regex(
+            @"(Assets/.+\.cs):(\d+)",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        private static readonly Regex _messageFilePathParser = new Regex(
+            @"(Assets/.+\.cs)",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         private static readonly Regex _lineNumberStripper = new Regex(
             @":\d+",
             RegexOptions.Compiled);
@@ -127,16 +139,7 @@ namespace CustomLogger
                 CollapseCount  = 1,
             };
 
-            var sourceInfo = ResolveSource(stackTrace, config);
-            if (sourceInfo.ignore)
-                return;
-
-            entry.SourceTag   = sourceInfo.tag;
-            entry.SourceColor = sourceInfo.color;
-            (entry.FilePath,  entry.LineNumber)  = ParseFileLine(stackTrace);
-            entry.AggregationHash = ComputeHash(message, stackTrace);
-
-            _queue.Enqueue(entry);
+            EnqueueEntry(entry, message, stackTrace, config);
         }
 
         private static CustomLevel ResolveLevelFromDirect(string message, LogType nativeType)
@@ -195,13 +198,41 @@ namespace CustomLogger
                 CollapseCount  = 1,
             };
 
+            EnqueueEntry(entry, message, stackTrace, config);
+        }
+
+        public static void ImportExistingLog(string message, string stackTrace, LogType nativeType)
+        {
+            var config = _configCache;
+            if (config == null) return;
+
+            var customLevel = ResolveLevel(message, nativeType, config);
+            if (customLevel < config.MinLogLevel) return;
+
+            var now = DateTime.Now;
+            var entry = new LogEntry
+            {
+                Message        = message,
+                StackTrace     = stackTrace,
+                NativeType     = nativeType,
+                CustomLevel    = customLevel,
+                RawTimestamp   = now,
+                Timestamp      = now.ToString("HH:mm:ss.fff"),
+                CollapseCount  = 1,
+            };
+
+            EnqueueEntry(entry, message, stackTrace, config);
+        }
+
+        private static void EnqueueEntry(LogEntry entry, string message, string stackTrace, LogConfig config)
+        {
             var sourceInfo = ResolveSource(stackTrace, config);
             if (sourceInfo.ignore)
                 return;
 
             entry.SourceTag   = sourceInfo.tag;
             entry.SourceColor = sourceInfo.color;
-            (entry.FilePath,  entry.LineNumber)  = ParseFileLine(stackTrace);
+            (entry.FilePath, entry.LineNumber) = ParseFileLine(stackTrace, message);
             entry.AggregationHash = ComputeHash(message, stackTrace);
 
             _queue.Enqueue(entry);
@@ -258,35 +289,76 @@ namespace CustomLogger
         /// Skips CustomLogger internal files (CUL.cs, EditorBridge.cs, RuntimeBridge.cs).
         /// Returns (string.Empty, 0) on failure — caller should disable the "Open Script" button.
         /// </summary>
-        private static (string filePath, int lineNumber) ParseFileLine(string stackTrace)
+        private static (string filePath, int lineNumber) ParseFileLine(string stackTrace, string message = null)
         {
-            if (string.IsNullOrEmpty(stackTrace))
-                return (string.Empty, 0);
+            var parsed = ParseFileLineInternal(stackTrace);
+            if (!string.IsNullOrEmpty(parsed.filePath))
+                return parsed;
 
-            // Find ALL matches in the stack trace
-            var matches = _fileLineParser.Matches(stackTrace);
-            
-            foreach (Match m in matches)
+            parsed = ParseFileLineInternal(message);
+            if (!string.IsNullOrEmpty(parsed.filePath))
+                return parsed;
+
+            if (!string.IsNullOrEmpty(message))
             {
-                if (!int.TryParse(m.Groups[2].Value, out int line))
-                    continue;
-                
-                string filePath = m.Groups[1].Value.Replace('\\', '/');
-                
-                // Skip CustomLogger internal files
-                if (filePath.EndsWith("CUL.cs") || 
-                    filePath.EndsWith("EditorBridge.cs") || 
-                    filePath.EndsWith("RuntimeBridge.cs") ||
-                    filePath.EndsWith("LogCore.cs"))
-                    continue;
-                
-                // Convert absolute path to project-relative if needed
-                filePath = NormalizeAssetPath(filePath);
-                
-                return (filePath, line);
+                var fallback = _messageFilePathParser.Match(message);
+                if (fallback.Success)
+                {
+                    var filePath = NormalizeAssetPath(fallback.Groups[1].Value.Replace('\\', '/'));
+                    if (!filePath.EndsWith("CUL.cs") &&
+                        !filePath.EndsWith("EditorBridge.cs") &&
+                        !filePath.EndsWith("RuntimeBridge.cs") &&
+                        !filePath.EndsWith("LogCore.cs"))
+                    {
+                        return (filePath, 0);
+                    }
+                }
             }
 
             return (string.Empty, 0);
+        }
+
+        private static (string filePath, int lineNumber) ParseFileLineInternal(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return (string.Empty, 0);
+
+            // Try the legacy 'in <file>:<line>' format first.
+            var match = _fileLineParser.Match(input);
+            if (match.Success && int.TryParse(match.Groups[2].Value, out int line))
+            {
+                var filePath = NormalizeAssetPath(match.Groups[1].Value.Replace('\\', '/'));
+                if (!IsInternalLogFile(filePath))
+                    return (filePath, line);
+            }
+
+            // Try Unity-style stack trace: (Assets/Path/File.cs:123)
+            match = _unityStyleFileLineParser.Match(input);
+            if (match.Success && int.TryParse(match.Groups[2].Value, out line))
+            {
+                var filePath = NormalizeAssetPath(match.Groups[1].Value.Replace('\\', '/'));
+                if (!IsInternalLogFile(filePath))
+                    return (filePath, line);
+            }
+
+            // Try plain Assets path with line number.
+            match = _messageFileLineParser.Match(input);
+            if (match.Success && int.TryParse(match.Groups[2].Value, out line))
+            {
+                var filePath = NormalizeAssetPath(match.Groups[1].Value.Replace('\\', '/'));
+                if (!IsInternalLogFile(filePath))
+                    return (filePath, line);
+            }
+
+            return (string.Empty, 0);
+        }
+
+        private static bool IsInternalLogFile(string filePath)
+        {
+            return filePath.EndsWith("CUL.cs") ||
+                   filePath.EndsWith("EditorBridge.cs") ||
+                   filePath.EndsWith("RuntimeBridge.cs") ||
+                   filePath.EndsWith("LogCore.cs");
         }
 
         /// <summary>

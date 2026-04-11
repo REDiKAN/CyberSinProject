@@ -17,6 +17,7 @@ namespace CustomLogger.Editor
             // Initialize the pipeline on the main thread so _configCache is set
             // before background threads start arriving.
             LogCore.Initialize();
+            EditorConsoleImporter.ImportExistingLogs();
 
             EditorApplication.update  += OnEditorUpdate;
             LogCore.OnErrorReceived   += OnErrorReceived;
