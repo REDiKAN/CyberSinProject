@@ -18,7 +18,6 @@ namespace DialogueSystem.Editor
             base.Initialize(position);
             title = "Speech Message (Text)";
 
-            // Remove default fields from base SpeechNode
             if (dialogueTextField != null)
             {
                 mainContainer.Remove(dialogueTextField);
@@ -31,14 +30,35 @@ namespace DialogueSystem.Editor
                 AudioClip = null;
             }
 
-            // Create preview label
+            DialogueSettingsData settings = null;
+            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length > 0)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                settings = UnityEditor.AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            }
+            bool limitWidth = settings?.UI.LimitSpeechNodeWidth ?? true;
+
             _previewLabel = new Label(DialogueText)
             {
-                style = { whiteSpace = WhiteSpace.Normal, overflow = Overflow.Visible, flexGrow = 1, flexShrink = 0, alignSelf = Align.Stretch }
+                style =
+    {
+        whiteSpace = WhiteSpace.Normal,
+        overflow = Overflow.Visible,
+        flexGrow = 1,
+        flexShrink = 0,
+        alignSelf = Align.Stretch
+    }
             };
+
+            // Если настройка включена (True) — применяем исправление ширины
+            if (limitWidth)
+            {
+                _previewLabel.style.maxWidth = 230f;
+            }
+
             _previewLabel.AddToClassList("speech-text-preview");
 
-            // Create edit button
             _editButton = new Button(OpenTextEditor) { text = "✎" };
             _editButton.style.position = Position.Absolute;
             _editButton.style.top = 2;

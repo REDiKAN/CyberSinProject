@@ -469,6 +469,18 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(editorFontSizeField);
+
+        var limitWidthToggle = new Toggle("Limit Speech Node Width")
+        {
+            value = _settings.UI.LimitSpeechNodeWidth,
+            tooltip = "True: Фиксированная ширина (230px). False: Оригинальное поведение без ограничений."
+        };
+        limitWidthToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.LimitSpeechNodeWidth = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(limitWidthToggle);
     }
 
     private void DrawAudioSettings()

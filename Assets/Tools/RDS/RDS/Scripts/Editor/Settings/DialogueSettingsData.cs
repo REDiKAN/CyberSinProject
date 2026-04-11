@@ -40,6 +40,9 @@ public class DialogueSettingsData : ScriptableObject
         [Tooltip("Font size for the Text Editor window (does not affect in-game runtime text)")]
         [Range(8, 24)]
         public int EditorTextFontSize = 14;
+
+        [Tooltip("True: Ограничивает ширину (230px) для предотвращения бесконечного растягивания.\nFalse: Оригинальное поведение без ограничений по ширине.")]
+        public bool LimitSpeechNodeWidth = true;
     }
     [System.Serializable]
     public class AudioSettings

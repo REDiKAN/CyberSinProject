@@ -31,11 +31,31 @@ namespace DialogueSystem.Editor
                 AudioClip = null;
             }
 
-            // Create preview label
+            DialogueSettingsData settings = null;
+            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length > 0)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                settings = UnityEditor.AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            }
+            bool limitWidth = settings?.UI.LimitSpeechNodeWidth ?? true;
+
+            // === СОЗДАНИЕ LABEL ===
             _previewLabel = new Label(DialogueText)
             {
-                style = { whiteSpace = WhiteSpace.Normal, overflow = Overflow.Visible, flexGrow = 1, flexShrink = 0, alignSelf = Align.Stretch }
+                style =
+    {
+        whiteSpace = WhiteSpace.Normal,
+        overflow = Overflow.Visible,
+        flexGrow = 1,
+        flexShrink = 0,
+        alignSelf = Align.Stretch
+    }
             };
+  
+            if (limitWidth)
+                _previewLabel.style.maxWidth = 230f;
+
             _previewLabel.AddToClassList("speech-text-preview");
 
             // Create edit button

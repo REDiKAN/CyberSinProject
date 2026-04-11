@@ -27,7 +27,6 @@ public class TextEditorModalWindow : VisualElement
 
     private TextEditor _cachedTextEditor;
 
-    // === Undo/Redo система ===
     private readonly int _maxHistorySteps = 50;
     private readonly List<string> _undoStack = new List<string>();
     private readonly List<string> _redoStack = new List<string>();
@@ -51,13 +50,11 @@ public class TextEditorModalWindow : VisualElement
         style.paddingTop = style.paddingBottom = 8;
         style.paddingLeft = style.paddingRight = 8;
 
-        // === Размеры окна (увеличены в 1.5 раза) ===
         style.minWidth = 400;
-        style.maxWidth = 1050;   // Было 700
+        style.maxWidth = 1050;
         style.minHeight = 300;
-        style.maxHeight = 900;   // Было 600
+        style.maxHeight = 900;
 
-        // Заголовок окна
         var header = new VisualElement
         {
             style =
@@ -87,7 +84,6 @@ public class TextEditorModalWindow : VisualElement
         header.Add(closeButton);
         Add(header);
 
-        // === Панель форматирования ===
         var formatHeader = new Label("Formatting Tools")
         {
             style =
@@ -141,7 +137,6 @@ public class TextEditorModalWindow : VisualElement
         }
         Add(formattingGroup);
 
-        // --- Кнопки конвертации ---
         var convertToolbar = new VisualElement
         {
             style =
@@ -214,7 +209,6 @@ public class TextEditorModalWindow : VisualElement
         _imguiContainer.style.flexGrow = 1;
         Add(_imguiContainer);
 
-        // Кнопки Copy / Paste / Clear + Undo / Redo
         var buttonRow = new VisualElement
         {
             style =
@@ -258,7 +252,6 @@ public class TextEditorModalWindow : VisualElement
         buttonRow.Add(clearBtn);
         Add(buttonRow);
 
-        // GUID узла
         _guidLabel = new Label($"Node GUID: {_nodeGuid}")
         {
             style =
@@ -273,24 +266,26 @@ public class TextEditorModalWindow : VisualElement
         _resizeHandle = new ResizeHandle(this);
         Add(_resizeHandle);
 
-        _emojiToggleButton = new Button(ToggleEmojiPanelVisibility)
+        _emojiToggleButton = new Button(ToggleEmojiPanelVisibility) 
         {
             text = "😀",
             tooltip = "Toggle Emoji Panel",
-            style = {
-        width = 32, height = 24, fontSize = 14,
-        marginRight = 4, marginBottom = 4
-    }
+            style = 
+            {
+                width = 32, height = 24, fontSize = 14,
+                marginRight = 4, marginBottom = 4
+            }
         };
+
         formattingGroup.Add(_emojiToggleButton);
 
-        // [EMOJI INTEGRATION] Создание панели (скрыта по умолчанию)
         _emojiPickerPanel = new EmojiPickerPanel();
         _emojiPickerPanel.OnEmojiSelected += InsertEmojiAtCursor;
         _emojiPickerPanel.style.display = DisplayStyle.None;
         _emojiPickerPanel.style.position = Position.Absolute;
         _emojiPickerPanel.style.bottom = 0;
         _emojiPickerPanel.style.right = 0;
+
         Add(_emojiPickerPanel);
     }
 
@@ -317,8 +312,10 @@ public class TextEditorModalWindow : VisualElement
     private DialogueSettingsData LoadDialogueSettings()
     {
         string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+
         if (guids.Length == 0)
             return null;
+
         string path = AssetDatabase.GUIDToAssetPath(guids[0]);
         return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
     }
@@ -326,9 +323,11 @@ public class TextEditorModalWindow : VisualElement
     private void AddButton(VisualElement parent, string label, string openTag, string closeTag, string placeholder)
     {
         var btn = new Button(() => WrapSelection(openTag, closeTag, placeholder)) { text = label };
+
         btn.style.marginRight = 4;
         btn.style.width = 40;
         btn.style.height = 24;
+
         parent.Add(btn);
     }
 
@@ -350,34 +349,25 @@ public class TextEditorModalWindow : VisualElement
     {
         if (_text == null) return;
 
-        // 1. Нормализация индексов выделения
         int start = Math.Min(_selectionStart, _selectionEnd);
         int end = Math.Max(_selectionStart, _selectionEnd);
 
-        // 2. Защита от выхода за границы
         start = Math.Clamp(start, 0, _text.Length);
         end = Math.Clamp(end, 0, _text.Length);
 
-        // 3. Извлечение выделенного фрагмента
         string selected = _text.Substring(start, end - start);
         bool hadSelection = !string.IsNullOrEmpty(selected);
 
         if (!hadSelection)
-        {
             selected = placeholder;
-        }
 
-        // 4. Сохранение состояния до модификации
         PushToUndoStack(_text);
 
-        // 5. Формирование нового текста
         _text = _text.Substring(0, start) + openTag + selected + closeTag + _text.Substring(end);
 
-        // 6. Обновление индексов курсора (схлопываем выделение внутрь тегов)
         _selectionStart = start + openTag.Length;
         _selectionEnd = _selectionStart + selected.Length;
 
-        // 7. Уведомление и принудительная перерисовка
         _onTextChanged?.Invoke(_text);
         _imguiContainer.MarkDirtyRepaint();
     }
@@ -531,6 +521,7 @@ public class TextEditorModalWindow : VisualElement
     private VisualElement CreateModalBase()
     {
         var modal = new VisualElement();
+
         modal.style.backgroundColor = new StyleColor(new Color(0.2f, 0.2f, 0.2f));
         modal.style.paddingTop = 10;
         modal.style.paddingBottom = 10;
@@ -542,6 +533,7 @@ public class TextEditorModalWindow : VisualElement
         modal.style.borderTopRightRadius = 4;
         modal.style.borderBottomLeftRadius = 4;
         modal.style.borderBottomRightRadius = 4;
+
         return modal;
     }
 
@@ -565,7 +557,6 @@ public class TextEditorModalWindow : VisualElement
         _undoStack.Clear();
         _redoStack.Clear();
 
-        // === Очистка resize handle ===
         if (_resizeHandle != null)
         {
             _resizeHandle.Cleanup();
