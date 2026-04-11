@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading;
 using UnityEngine;
 
 namespace CustomLogger
@@ -47,6 +48,9 @@ namespace CustomLogger
         // Reading from background thread is safe for reference reads on x86/x64.
         private static LogConfig _configCache;
 
+        // Monotonic insertion id to preserve order between log entries.
+        private static long _nextSequenceId;
+
         // Regex compiled once at class load time — safe for multi-threaded use.
         private static readonly Regex _fileLineParser = new Regex(
             @"in (.+\.cs):(\d+)",
@@ -89,6 +93,7 @@ namespace CustomLogger
             RawLogs.Clear();
             ViewLogs.Clear();
             _aggregationCache.Clear();
+            _nextSequenceId = 0;
 
             // Cache config on the main thread so the background callback never calls Resources.Load.
             _configCache = LogConfig.Instance;
@@ -137,6 +142,7 @@ namespace CustomLogger
                 RawTimestamp   = now,
                 Timestamp      = now.ToString("HH:mm:ss.fff"),
                 CollapseCount  = 1,
+                SequenceId     = Interlocked.Increment(ref _nextSequenceId),
             };
 
             EnqueueEntry(entry, message, stackTrace, config);
@@ -196,6 +202,7 @@ namespace CustomLogger
                 RawTimestamp   = now,
                 Timestamp      = now.ToString("HH:mm:ss.fff"),
                 CollapseCount  = 1,
+                SequenceId     = Interlocked.Increment(ref _nextSequenceId),
             };
 
             EnqueueEntry(entry, message, stackTrace, config);
@@ -219,6 +226,7 @@ namespace CustomLogger
                 RawTimestamp   = now,
                 Timestamp      = now.ToString("HH:mm:ss.fff"),
                 CollapseCount  = 1,
+                SequenceId     = Interlocked.Increment(ref _nextSequenceId),
             };
 
             EnqueueEntry(entry, message, stackTrace, config);
@@ -424,8 +432,6 @@ namespace CustomLogger
                 if (config.CollapseDuplicates && _aggregationCache.TryGetValue(entry.AggregationHash, out LogEntry existing))
                 {
                     existing.CollapseCount++;
-                    existing.Timestamp    = entry.Timestamp;
-                    existing.RawTimestamp = entry.RawTimestamp;
                     anyAdded = true;
                     continue;
                 }
