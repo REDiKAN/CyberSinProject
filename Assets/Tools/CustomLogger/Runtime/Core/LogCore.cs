@@ -127,7 +127,12 @@ namespace CustomLogger
                 CollapseCount  = 1,
             };
 
-            (entry.SourceTag, entry.SourceColor) = ResolveSource(stackTrace, config);
+            var sourceInfo = ResolveSource(stackTrace, config);
+            if (sourceInfo.ignore)
+                return;
+
+            entry.SourceTag   = sourceInfo.tag;
+            entry.SourceColor = sourceInfo.color;
             (entry.FilePath,  entry.LineNumber)  = ParseFileLine(stackTrace);
             entry.AggregationHash = ComputeHash(message, stackTrace);
 
@@ -190,7 +195,12 @@ namespace CustomLogger
                 CollapseCount  = 1,
             };
 
-            (entry.SourceTag, entry.SourceColor) = ResolveSource(stackTrace, config);
+            var sourceInfo = ResolveSource(stackTrace, config);
+            if (sourceInfo.ignore)
+                return;
+
+            entry.SourceTag   = sourceInfo.tag;
+            entry.SourceColor = sourceInfo.color;
             (entry.FilePath,  entry.LineNumber)  = ParseFileLine(stackTrace);
             entry.AggregationHash = ComputeHash(message, stackTrace);
 
@@ -223,7 +233,7 @@ namespace CustomLogger
             }
         }
 
-        private static (string tag, Color color) ResolveSource(string stackTrace, LogConfig config)
+        private static (string tag, Color color, bool ignore) ResolveSource(string stackTrace, LogConfig config)
         {
             SourceRule best = null;
 
@@ -233,7 +243,10 @@ namespace CustomLogger
                     best = rule;
             }
 
-            return best != null ? (best.TagName, best.Color) : ("[UNITY]", Color.white);
+            if (best != null)
+                return (best.TagName, best.Color, best.IgnoreLogs);
+
+            return ("[UNITY]", Color.white, false);
         }
 
         // ------------------------------------------------------------------ //

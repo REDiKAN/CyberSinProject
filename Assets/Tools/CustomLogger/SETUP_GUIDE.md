@@ -39,11 +39,13 @@ Pattern:    Regex to match the caller (e.g. "PlayerController|EnemyAI")
 TagName:    Display tag (e.g. "[Player]", "[AI]")
 Color:      Tag color in the window
 Priority:   Higher priority wins when multiple rules match
+IgnoreLogs: When checked, logs matching this source are discarded and not shown in the logger.
 ```
 
 Example:
 - Pattern: `PlayerController` → TagName: `[Player]` → Color: Blue
 - Pattern: `EnemyAI` → TagName: `[Enemy]` → Color: Red
+- Pattern: `Debug|Telemetry` → IgnoreLogs: true → Logs from debug sources are hidden
 
 **LevelRules** — Color logs by message content:
 ```

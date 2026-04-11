@@ -12,6 +12,9 @@ namespace CustomLogger
         public Color  Color = Color.white;
         public int    Priority;  // Higher wins when multiple rules match
 
+        [Tooltip("Ignore logs that match this source rule.")]
+        public bool IgnoreLogs = false;
+
         [NonSerialized]
         private Regex _compiled;
 
