@@ -19,42 +19,50 @@ MonoBehaviour:
   ShowRuntimeConsole: 0
   SearchDebounceMs: 250
   MinLogLevel: 0
+  SortByLevel: 0
   SourceRules:
   - Pattern: TestLogsFromNetwork
     TagName: '[NETWORK]'
     Color: {r: 0.3, g: 0.7, b: 1, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: TestLogsFromGameplay
     TagName: '[GAMEPLAY]'
     Color: {r: 0.2, g: 1, b: 0.2, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: TestLogsFromAudio
     TagName: '[AUDIO]'
     Color: {r: 1, g: 0.8, b: 0.2, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: UISystem
     TagName: '[UI]'
     Color: {r: 1, g: 0.3, b: 0.7, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: ProjectAssetCache
     TagName: '[Asset-Cache]'
     Color: {r: 1, g: 0.84, b: 0, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: RDS
     TagName: '[RDS]'
     Color: {r: 0.745283, g: 0.08085619, b: 0.10701479, a: 1}
     Priority: 10
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   - Pattern: DialogueManager
     TagName: '[RDS-DM]'
     Color: {r: 0.745283, g: 0.08085619, b: 0.10701479, a: 1}
     Priority: 11
     IgnoreLogs: 0
+    EnableSemanticSorting: 1
   LevelRules:
   - Pattern: '\[SUCCESS\]'
     LevelType: 2

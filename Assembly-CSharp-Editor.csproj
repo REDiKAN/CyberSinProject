@@ -96,7 +96,6 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs" />
-    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\Settings\DialogueSettingsData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\Characters\CharacterEditorWindow.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs" />

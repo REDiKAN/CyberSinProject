@@ -16,18 +16,6 @@ MonoBehaviour:
     Guid: 4604be4c-bd18-488d-8444-1485779d5874
     Position: {x: 100, y: 100}
   NodeLinks:
-  - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
-    PortName: Next
-    TargetNodeGuid: b33495cc-369e-45d4-bc6b-81c945850b28
-    TargetPortName: Input
-  - BaseNodeGuid: b33495cc-369e-45d4-bc6b-81c945850b28
-    PortName: Next
-    TargetNodeGuid: 925c49b4-0b8b-4546-8f4d-af13ab8ace5e
-    TargetPortName: Input
-  - BaseNodeGuid: 925c49b4-0b8b-4546-8f4d-af13ab8ace5e
-    PortName: Next
-    TargetNodeGuid: 05d3516b-b32b-41d0-a493-d47a95e0c532
-    TargetPortName: Input
   - BaseNodeGuid: 4377a888-a01d-4f52-a1d6-326683226a6b
     PortName: Next
     TargetNodeGuid: 1ffd0e1e-768d-411b-9010-8a91286c333e
@@ -68,6 +56,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
     TargetPortName: Input
+  - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
+    PortName: Next
+    TargetNodeGuid: bda6550a-d3d8-4c8f-a004-6b6b89492188
+    TargetPortName: Input
+  - BaseNodeGuid: bda6550a-d3d8-4c8f-a004-6b6b89492188
+    PortName: Next
+    TargetNodeGuid: f0a90c93-d49d-44b6-91a2-bc0e7b9b8c84
+    TargetPortName: Input
+  - BaseNodeGuid: f0a90c93-d49d-44b6-91a2-bc0e7b9b8c84
+    PortName: Next
+    TargetNodeGuid: 925ef2fe-6254-4f48-9aeb-363ecbb05ac1
+    TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 3e76aac5-fbfa-4352-8703-8b919354b379
     Position: {x: 1961, y: 323}
@@ -91,16 +91,16 @@ MonoBehaviour:
   CharacterIntConditionNodeDatas: []
   CharacterModifyIntNodeDatas: []
   DebugLogNodeDatas:
-  - Guid: b33495cc-369e-45d4-bc6b-81c945850b28
-    Position: {x: 203, y: 101}
+  - Guid: bda6550a-d3d8-4c8f-a004-6b6b89492188
+    Position: {x: 203, y: 106}
     MessageText: 1
   DebugWarningNodeDatas:
-  - Guid: 925c49b4-0b8b-4546-8f4d-af13ab8ace5e
-    Position: {x: 328, y: 101}
+  - Guid: f0a90c93-d49d-44b6-91a2-bc0e7b9b8c84
+    Position: {x: 342, y: 106}
     MessageText: 2
   DebugErrorNodeDatas:
-  - Guid: 05d3516b-b32b-41d0-a493-d47a95e0c532
-    Position: {x: 461, y: 101}
+  - Guid: 925ef2fe-6254-4f48-9aeb-363ecbb05ac1
+    Position: {x: 495, y: 106}
     MessageText: 3
   SpeechRandNodeDatas: []
   RandomBranchNodeDatas: []

@@ -431,7 +431,6 @@ public class DialogueSettingsWindow : EditorWindow
         hotkeyToggle.RegisterValueChangedCallback(evt => _settings.General.EnableHotkeyUndoRedo = evt.newValue);
         _rightPanel.Add(hotkeyToggle);
 
-        // AUTO-SAVE: Добавляем toggle для новой настройки
         var autoSaveToggle = new Toggle("Auto-save on Unity close") { value = _settings.General.AutoSaveOnUnityClose };
         autoSaveToggle.RegisterValueChangedCallback(evt => _settings.General.AutoSaveOnUnityClose = evt.newValue);
         _rightPanel.Add(autoSaveToggle);
@@ -442,6 +441,20 @@ public class DialogueSettingsWindow : EditorWindow
         };
         entryNodeMovementToggle.RegisterValueChangedCallback(evt => _settings.General.EnableEntryNodeMovement = evt.newValue);
         _rightPanel.Add(entryNodeMovementToggle);
+
+        var prefixToggle = new Toggle("Enable Log Prefix")
+        {
+            value = _settings.General.EnableLogPrefix,
+            tooltip = "Добавлять префикс '[DialogueSystem] ' к сообщениям в консоли"
+        };
+
+        prefixToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.General.EnableLogPrefix = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+
+        _rightPanel.Add(prefixToggle);
     }
 
     private void DrawUISettings()

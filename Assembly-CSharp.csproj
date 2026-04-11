@@ -109,6 +109,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\DialogueDebugHandler.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\IDialogueResourceProvider.cs" />
     <Compile Include="Assets\Systems\UI\Core\MenuController.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs" />
@@ -127,6 +128,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs" />
     <Compile Include="Assets\Systems\ResourceLoading\UI\LoadingScreenController.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Settings\DialogueSettingsData.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Avatar\AvatarCustomElement.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs" />

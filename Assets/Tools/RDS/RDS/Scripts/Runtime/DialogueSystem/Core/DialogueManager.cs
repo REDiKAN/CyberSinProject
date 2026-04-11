@@ -224,15 +224,15 @@ namespace DialogueSystem
                     ProcessCharacterModifyInt(charModifyInt);
                     break;
                 case DebugLogNodeData debugLog:
-                    Debug.Log(debugLog.MessageText);
+                    DialogueDebugHandler.HandleDebugLog(debugLog, context);
                     GoToNextNode(debugLog.Guid);
                     break;
                 case DebugWarningNodeData debugWarn:
-                    Debug.LogWarning(debugWarn.MessageText);
+                    DialogueDebugHandler.HandleDebugWarning(debugWarn, context);
                     GoToNextNode(debugWarn.Guid);
                     break;
                 case DebugErrorNodeData debugErr:
-                    Debug.LogError(debugErr.MessageText);
+                    DialogueDebugHandler.HandleDebugError(debugErr, context);
                     GoToNextNode(debugErr.Guid);
                     break;
                 case SpeechRandNodeData speechRandNode:

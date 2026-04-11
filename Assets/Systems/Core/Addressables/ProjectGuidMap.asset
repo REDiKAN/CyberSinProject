@@ -159,7 +159,7 @@ MonoBehaviour:
       PublicKeyToken=null
   - Guid: bc7cd62c960d76542b1cbd8ff4545415
     Address: DialogueSetting/DialogueSettings
-    AssetType: DialogueSettingsData, Assembly-CSharp-Editor, Version=0.0.0.0, Culture=neutral,
+    AssetType: DialogueSettingsData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: 425a2a9b0fffd894dbd95e5c34af7a54
     Address: MobilePhoneMessager/Avatars/DefaultAvatar
@@ -195,7 +195,7 @@ MonoBehaviour:
       Culture=neutral, PublicKeyToken=null
   - Guid: d0316f23af58f1b4eaa712923f16c89b
     Address: RDS/DialogueSettings
-    AssetType: DialogueSettingsData, Assembly-CSharp-Editor, Version=0.0.0.0, Culture=neutral,
+    AssetType: DialogueSettingsData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: 8098b11502d08bf4f8da5d431c9258dc
     Address: RDS/EndNode
