@@ -34,7 +34,7 @@
             {"CharacterIntConditionNode", "Character Int Condition Node"},
             {"CharacterModifyIntNode", "Character Modify Int Node"},
             {"CharacterButtonPressNode", "Character Button Press Node"},
-            {"ChatSwitchNode", "Chat Switch Node"},
+            {"SwitchUIModeNode", "Switch UI Mode"},
             {"ChangeChatNameNode", "Change Chat Name Node"},
             {"ChangeChatIconNode", "Change Chat Icon Node"},
             {"EventNode", "Event Node"},
@@ -55,7 +55,7 @@
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"},
             {"SpeechNovellNode", "Speech Novell (Text)"},
-            { "PreviewDialogueNode", "Preview Dialogue" }
+            {"PreviewDialogueNode", "Preview Dialogue" }
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)
@@ -157,7 +157,7 @@
 
             // ===== Group 7: UI & Chat Control =====
             AddGroupIfHasEntries(tree, "UI & Chat Control", 1, new[] {
-                (typeof(ChatSwitchNode), "Chat Switch Node"),
+                (typeof(SwitchUIModeNode), "Switch UI Mode"),
                 (typeof(ChangeChatNameNode), "Change Chat Name Node"),
                 (typeof(ChangeChatIconNode), "Change Chat Icon Node"),
                 (typeof(SetBackgroundNode), "Set Background"),
@@ -248,7 +248,7 @@
                 typeof(CharacterButtonPressNode),
 
                 // UI & Environment
-                typeof(ChatSwitchNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
+                typeof(SwitchUIModeNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
                 typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode),
 
                 // Debug

@@ -359,13 +359,13 @@ public class GraphSaveUtility
                     RequireButtonPress = charButtonPressNode.RequireButtonPress
                 });
             }
-            else if (node is ChatSwitchNode chatSwitchNode)
+            else if (node is SwitchUIModeNode uiSwitchNode)
             {
-                dialogueContainer.ChatSwitchNodeDatas.Add(new ChatSwitchNodeData
+                dialogueContainer.SwitchUIModeNodeDatas.Add(new SwitchUIModeNodeData
                 {
-                    Guid = chatSwitchNode.GUID,
+                    Guid = uiSwitchNode.GUID,
                     Position = node.GetPosition().position,
-                    TargetChatMode = chatSwitchNode.GetTargetChatIndex()
+                    TargetUIModeIndex = uiSwitchNode.GetTargetUIModeIndex()
                 });
             }
             else if (node is ChangeChatIconNode changeChatIconNode)
@@ -1077,32 +1077,20 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        foreach (var nodeData in containerCache.ChatSwitchNodeDatas.ToList())
+        foreach (var nodeData in containerCache.SwitchUIModeNodeDatas)
         {
-            var existingNode = GetNodes().FirstOrDefault(n => n.GUID == nodeData.Guid);
-            BaseNode tempNode;
-            if (existingNode != null)
+            var tempNode = NodeFactory.CreateSwitchUIModeNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is SwitchUIModeNode uiNode)
             {
-                tempNode = existingNode;
-                tempNode.SetPosition(new Rect(nodeData.Position, targetGraphView.DefaultNodeSize));
-            }
-            else
-            {
-                tempNode = NodeFactory.CreateChatSwitchNode(nodeData.Position);
-                tempNode.GUID = nodeData.Guid;
-                targetGraphView.AddElement(tempNode);
-            }
-
-            if (tempNode is ChatSwitchNode chatSwitchNode)
-            {
-                chatSwitchNode.TargetChatMode = (ChatSwitchNode.ChatMode)Mathf.Clamp(nodeData.TargetChatMode, 0, 1);
-
-                if (chatSwitchNode.chatModeDropdown != null)
+                uiNode.TargetUIMode = (SwitchUIModeNode.UIMode)Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
+                if (uiNode.uiModeDropdown != null)
                 {
-                    var options = new List<string> { "📱 Chat (Мессенджер)", "📖 Novell (Визуальная новелла)" };
-                    chatSwitchNode.chatModeDropdown.SetValueWithoutNotify(options[(int)chatSwitchNode.TargetChatMode]);
+                    var options = new List<string> { "📱 Messenger", "📖 VisualNovel" };
+                    uiNode.uiModeDropdown.SetValueWithoutNotify(options[(int)uiNode.TargetUIMode]);
                 }
             }
+            targetGraphView.AddElement(tempNode);
         }
 
         foreach (var nodeData in containerCache.ChangeChatIconNodeDatas)
@@ -1455,7 +1443,7 @@ public class GraphSaveUtility
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
                         }
                     }
-                    else if (nodeList[i] is ChatSwitchNode chatSwitchNode)
+                    else if (nodeList[i] is SwitchUIModeNode chatSwitchNode)
                     {
                         outputPort = chatSwitchNode.outputContainer.Children().OfType<Port>()
                             .FirstOrDefault(p => p.portName == connection.PortName);
@@ -1582,7 +1570,6 @@ public class GraphSaveUtility
         }
 
         targetGraphView.containerCache = container;
-        // Очищаем стеки отмены перед загрузкой
         targetGraphView.ClearUndoRedoStacks();
         containerCache = container;
 
@@ -1636,7 +1623,7 @@ public class GraphSaveUtility
         existingContainer.TimerNodeDatas.Clear();
         existingContainer.PauseNodeDatas.Clear();
         existingContainer.WireNodeDatas.Clear();
-        existingContainer.ChatSwitchNodeDatas.Clear();
+        existingContainer.SwitchUIModeNodeDatas.Clear();
         existingContainer.ChangeChatIconNodeDatas.Clear();
         existingContainer.ChangeChatNameNodeDatas.Clear();
         existingContainer.SubDialogueNodeDatas.Clear();

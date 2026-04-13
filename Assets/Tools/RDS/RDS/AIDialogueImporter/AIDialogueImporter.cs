@@ -393,7 +393,7 @@ namespace DialogueSystem.Editor
             AddNodesToDictionary(dialogue.PauseNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.WireNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.CharacterButtonPressNodeDatas, allNodes);
-            AddNodesToDictionary(dialogue.ChatSwitchNodeDatas, allNodes);
+            AddNodesToDictionary(dialogue.SwitchUIModeNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.ChangeChatIconNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.ChangeChatNameNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.NoteNodeDatas, allNodes);

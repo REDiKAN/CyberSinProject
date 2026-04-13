@@ -26,7 +26,7 @@ namespace DialogueSystem.Editor
             {"CharacterIntConditionNode", "Character Int Condition Node"},
             {"CharacterModifyIntNode", "Character Modify Int Node"},
             {"CharacterButtonPressNode", "Character Button Press Node"},
-            {"ChatSwitchNode", "Chat Switch Node"}, {"ChangeChatNameNode", "Change Chat Name Node"},
+            {"SwitchUIModeNode", "Switch UI Mode"}, {"ChangeChatNameNode", "Change Chat Name Node"},
             {"ChangeChatIconNode", "Change Chat Icon Node"}, {"EventNode", "Event Node"},
             {"DebugLogNode", "Debug Log Node"}, {"DebugWarningNode", "Debug Warning Node"},
             {"DebugErrorNode", "Debug Error Node"}, {"TimerNode", "Timer Node"},
@@ -37,7 +37,7 @@ namespace DialogueSystem.Editor
             {"CharacterModifyFloatNode", "Character Modify Float"}, {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
-            { "PreviewDialogueNode", "Preview Dialogue" },
+            {"PreviewDialogueNode", "Preview Dialogue" },
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)
@@ -89,7 +89,7 @@ namespace DialogueSystem.Editor
             AddGroup(entries, "Conditions & Logic", 1, new[] { "IntConditionNode", "StringConditionNode" }, favoriteNodeTypes);
             AddGroup(entries, "Variables", 1, new[] { "ModifyIntNode" }, favoriteNodeTypes);
             AddGroup(entries, "Characters", 1, new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }, favoriteNodeTypes);
-            AddGroup(entries, "UI & Chat Control", 1, new[] { "ChatSwitchNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }, favoriteNodeTypes);
+            AddGroup(entries, "UI & Chat Control", 1, new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }, favoriteNodeTypes);
             AddGroup(entries, "System & Events", 1, new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }, favoriteNodeTypes);
             AddGroup(entries, "Utility", 1, new[] { "NoteNode" }, favoriteNodeTypes);
 

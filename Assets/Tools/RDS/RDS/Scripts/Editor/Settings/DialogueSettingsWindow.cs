@@ -55,10 +55,8 @@ public class DialogueSettingsWindow : EditorWindow
         _root = rootVisualElement;
         _root.Clear();
 
-        // Очищаем словарь переключателей при пересоздании интерфейса
         _nodeTypeToggles.Clear();
 
-        // Toolbar with Save button
         var toolbar = new Toolbar();
         var saveButton = new Button(SaveSettings) { text = "Save" };
         toolbar.Add(saveButton);
@@ -154,7 +152,7 @@ public class DialogueSettingsWindow : EditorWindow
         "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode"
     });
         AddNodeCategoryToPanel(scrollView, "UI & Chat Control", new[] {
-        "ChatSwitchNode", "ChangeChatNameNode", "ChangeChatIconNode"
+        "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode"
     });
         AddNodeCategoryToPanel(scrollView, "System & Events", new[] {
         "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode"
@@ -184,7 +182,7 @@ public class DialogueSettingsWindow : EditorWindow
         {"CharacterIntConditionNode", "Character Int Condition Node"},
         {"CharacterModifyIntNode", "Character Modify Int Node"},
         {"CharacterButtonPressNode", "Character Button Press Node"},
-        {"ChatSwitchNode", "Chat Switch Node"},
+        {"SwitchUIModeNode", "Switch UI Mode"},
         {"ChangeChatNameNode", "Change Chat Name Node"},
         {"ChangeChatIconNode", "Change Chat Icon Node"},
         {"EventNode", "Event Node"},

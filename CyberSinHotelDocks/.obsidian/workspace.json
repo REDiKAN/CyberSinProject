@@ -11,22 +11,14 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "markdown",
               "state": {
-                "file": "01_Management/To-Do List.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
+                "file": "CustomLoger.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-trello",
-              "title": "To-Do List"
+              "icon": "lucide-file",
+              "title": "CustomLoger"
             }
           }
         ]
@@ -195,49 +187,48 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-kanban:Create new board": false,
       "switcher:Меню быстрого перехода": false,
       "graph:Граф": false,
       "canvas:Создать новый холст": false,
       "daily-notes:Сегодняшняя заметка": false,
       "templates:Вставить шаблон": false,
       "command-palette:Открыть палитру команд": false,
-      "bases:Создать новую базу": false,
-      "obsidian-kanban:Создать новую доску": false
+      "bases:Создать новую базу": false
     }
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
-    "03_Content/03_Scenes/Вступление.md",
-    "03_Content/Глава 1.md",
-    "03_Content/ГДЗ.md",
-    "CustomLoger.md",
     "Без названия.base",
     "Без названия.md",
+    "03_Content/ГДЗ.md",
+    "03_Content/Глава 1.md",
+    "99_System/Шаблон канбан заметки.md",
+    "03_Content/01_Characters/Characters.md",
+    "03_Content/02_Lore/Амнезия.md",
+    "02_GameDesign/Экономика.md",
+    "02_GameDesign/Game Loop.md",
+    "02_GameDesign/OLD экономика.md",
+    "01_Management/To-Do List.md",
+    "03_Content/03_Scenes/Вступление.md",
+    "CustomLoger.md",
     "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
     "02_GameDesign/Система ивентов и сезонов.md",
-    "02_GameDesign/Экономика.md",
     "12.png",
     "03_Content/02_Lore/Импланты.md",
-    "03_Content/02_Lore/Амнезия.md",
     "03_Content/02_Lore/Story and Lore.md",
     "03_Content/02_Lore",
-    "03_Content/01_Characters/Characters.md",
     "03_Content/01_Characters",
     "02_GameDesign/Система перков.md",
     "02_GameDesign/Персонаж.md",
     "02_GameDesign/Здания.md",
     "02_GameDesign/Project Overview.md",
-    "02_GameDesign/OLD экономика.md",
-    "02_GameDesign/Game Loop.md",
     "Untitled Kanban.md",
     "02_GameDesign/Промпт.md",
     "02_GameDesign/Визуализация игрового цикла.canvas",
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
-    "01_Management/To-Do List.md",
     "01_Management/Roadmap.md",
     "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
-    "01_Management/To-Do List Gameplay.md",
-    "03_Content/Список локаций.md",
     "downloader.sh",
     "Текстовый документ.txt",
     "03_Content/Characters/Без названия",

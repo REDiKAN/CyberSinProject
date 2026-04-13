@@ -60,8 +60,8 @@ public static class NodeFactory
             return CreateWireNode(position);
         else if (nodeType == typeof(CharacterButtonPressNode))
             return CreateCharacterButtonPressNode(position);
-        else if (nodeType == typeof(ChatSwitchNode))
-            return CreateChatSwitchNode(position);
+        else if (nodeType == typeof(SwitchUIModeNode))
+            return CreateSwitchUIModeNode(position);
         else if (nodeType == typeof(ChangeChatIconNode))
             return CreateChangeChatIconNode(position);
         else if (nodeType == typeof(ChangeChatNameNode))
@@ -160,9 +160,9 @@ public static class NodeFactory
         return node;
     }
 
-    public static ChatSwitchNode CreateChatSwitchNode(Vector2 position)
+    public static SwitchUIModeNode CreateSwitchUIModeNode(Vector2 position)
     {
-        var node = new ChatSwitchNode();
+        var node = new SwitchUIModeNode();
         node.Initialize(position);
         return node;
     }

@@ -1,9 +1,13 @@
-using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-[Serializable]
-public class ChatSwitchNodeData : BaseNodeData
+namespace DialogueSystem
 {
-    [Tooltip("0 = Chat (Мессенджер), 1 = Novell (Визуальная новелла)")]
-    public int TargetChatMode = 0;
+    [System.Serializable]
+    public class SwitchUIModeNodeData : BaseNodeData
+    {
+        [FormerlySerializedAs("TargetChatMode")]
+        [Tooltip("0 = Messenger, 1 = VisualNovel")]
+        public int TargetUIModeIndex = 0;
+    }
 }

@@ -37,7 +37,7 @@ namespace DialogueSystem
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
 
-        private const float CHAT_SWITCH_TRANSITION_DELAY = 3f;
+        private const float UI_TRANSITION_DELAY = 3f;
 
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
@@ -253,8 +253,8 @@ namespace DialogueSystem
                 case CharacterButtonPressNodeData characterButtonPressNode:
                     ProcessCharacterButtonPressNode(characterButtonPressNode);
                     break;
-                case ChatSwitchNodeData chatSwitchNode:
-                    StartCoroutine(DelayedChatSwitch(chatSwitchNode));
+                case SwitchUIModeNodeData switchUINode:
+                    StartCoroutine(DelayedUISwitch(switchUINode));
                     break;
                 case ChangeChatIconNodeData changeChatIconNode:
                     ProcessChangeChatIconNode(changeChatIconNode);
@@ -294,18 +294,27 @@ namespace DialogueSystem
             }
         }
 
+        private IEnumerator DelayedUISwitch(SwitchUIModeNodeData nodeData)
+        {
+            yield return new WaitForSeconds(UI_TRANSITION_DELAY);
+            int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
+            SwitchChat(targetIndex);
+            Debug.Log($"[UI Switch] Режим переключен на {(targetIndex == 0 ? "Messenger" : "VisualNovel")} (Delay: {UI_TRANSITION_DELAY:F1}s)");
+            GoToNextNode(nodeData.Guid);
+        }
+
         /// <summary>
         /// Переключает режим отображения с фиксированной задержкой.
         /// Приостанавливает обход графа, позволяя UI завершить текущие анимации.
         /// </summary>
-        private IEnumerator DelayedChatSwitch(ChatSwitchNodeData nodeData)
+        private IEnumerator DelayedChatSwitch(SwitchUIModeNodeData nodeData)
         {
-            yield return new WaitForSeconds(CHAT_SWITCH_TRANSITION_DELAY);
+            yield return new WaitForSeconds(UI_TRANSITION_DELAY);
 
-            int targetIndex = Mathf.Clamp(nodeData.TargetChatMode, 0, 1);
+            int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
             SwitchChat(targetIndex);
 
-            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {CHAT_SWITCH_TRANSITION_DELAY:F1}s)");
+            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {UI_TRANSITION_DELAY:F1}s)");
 
             GoToNextNode(nodeData.Guid);
         }

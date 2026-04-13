@@ -81,8 +81,8 @@ public class DialogueContainer : ScriptableObject
     [Header("Character Button Press Nodes")]
     public List<CharacterButtonPressNodeData> CharacterButtonPressNodeDatas = new List<CharacterButtonPressNodeData>();
 
-    [Header("Chat Switch Nodes")]
-    public List<ChatSwitchNodeData> ChatSwitchNodeDatas = new List<ChatSwitchNodeData>();
+    [Header("Switch UI Mode Nodes")]
+    public List<SwitchUIModeNodeData> SwitchUIModeNodeDatas = new List<SwitchUIModeNodeData>();
 
     [Header("Change Chat Design Nodes")]
     public List<ChangeChatIconNodeData> ChangeChatIconNodeDatas = new List<ChangeChatIconNodeData>();
