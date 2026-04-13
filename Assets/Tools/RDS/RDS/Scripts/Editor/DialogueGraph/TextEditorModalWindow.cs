@@ -228,11 +228,21 @@ public class TextEditorModalWindow : VisualElement
     public void Close()
     {
         _graphView?.ClearNodeHighlight();
+
         _undoStack.Clear();
         _redoStack.Clear();
+
         if (_resizeHandle != null) { _resizeHandle.Cleanup(); _resizeHandle = null; }
+
         this.RemoveFromHierarchy();
-        if (_graphView != null) { _graphView._activeTextEditorWindow = null; _graphView.Focus(); }
+
+        _graphView?.RemoveEditorClickMask();
+
+        if (_graphView != null)
+        {
+            _graphView._activeTextEditorWindow = null;
+            _graphView.Focus();
+        }
     }
     private void ConvertToTMP() { if (string.IsNullOrEmpty(_text)) return; _text = MarkdownToTMP.Convert(_text); _onTextChanged?.Invoke(_text); _imguiContainer.MarkDirtyRepaint(); }
     private void ConvertToMarkdown() { if (string.IsNullOrEmpty(_text)) return; _text = TMPToMarkdown.Convert(_text); _onTextChanged?.Invoke(_text); _imguiContainer.MarkDirtyRepaint(); }

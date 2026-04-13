@@ -15,6 +15,9 @@ public class DialogueSettingsData : ScriptableObject
     public StatisticsSettings Statistics = new StatisticsSettings();
 
     [SerializeField] private List<string> _favoriteNodeTypes = new List<string>();
+
+    [Tooltip("Закрывать окно редактирования текста при клике по пустому фону графа")]
+    public bool CloseTextEditorOnBackgroundClick = true;
     public List<string> FavoriteNodeTypes
     {
         get
@@ -106,8 +109,14 @@ public class DialogueSettingsData : ScriptableObject
     {
         public bool UseCustomBackgroundColor = false;
         public Color CustomBackgroundColor = new Color(0.15f, 0.15f, 0.15f, 1f);
-        [Range(8, 24)] public int EditorTextFontSize = 14;
+
+        [Range(8, 24)]
+        public int EditorTextFontSize = 14;
+
         public bool LimitSpeechNodeWidth = true;
+
+        [Tooltip("Закрывать окно редактирования текста при клике по пустому фону графа")]
+        public bool CloseTextEditorOnBackgroundClick = true;
     }
 
     [System.Serializable]

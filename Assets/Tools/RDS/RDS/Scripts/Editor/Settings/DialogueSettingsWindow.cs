@@ -507,6 +507,18 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(limitWidthToggle);
+
+        var closeEditorToggle = new Toggle("Close Text Editor on Background Click")
+        {
+            value = _settings.UI.CloseTextEditorOnBackgroundClick,
+            tooltip = "Закрывает окно редактирования текста при клике по пустому фону графа"
+        };
+        closeEditorToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.CloseTextEditorOnBackgroundClick = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(closeEditorToggle);
     }
 
     private void DrawAudioSettings()

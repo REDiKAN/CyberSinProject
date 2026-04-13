@@ -29,9 +29,11 @@ MonoBehaviour:
     CustomBackgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
     EditorTextFontSize: 14
     LimitSpeechNodeWidth: 1
+    CloseTextEditorOnBackgroundClick: 0
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
   - DebugLogNode
   - DebugWarningNode
   - DebugErrorNode
+  CloseTextEditorOnBackgroundClick: 1

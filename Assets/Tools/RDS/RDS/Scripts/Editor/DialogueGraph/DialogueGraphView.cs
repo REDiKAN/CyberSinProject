@@ -31,6 +31,8 @@ public class DialogueGraphView : GraphView
     public TextEditorModalWindow _activeTextEditorWindow;
     private Port _draggedOutputPort;
     private Vector2 _dragReleasePosition;
+
+    private VisualElement _editorClickMask;
     public DialogueContainer containerCache { get; set; }
     public UndoManager undoManager;
     public string BaseCharacterGuid
@@ -895,37 +897,28 @@ public class DialogueGraphView : GraphView
     private void UpdateSectionTitles()
     {
         if (IntSection != null)
-        {
             IntSection.title = $"Int Properties ({IntExposedProperties.Count})";
-        }
         if (StringSection != null)
-        {
             StringSection.title = $"String Properties ({StringExposedProperties.Count})";
-        }
     }
 
     private void RefreshAllPropertyNodes()
     {
         var allPropertyNodes = nodes.ToList().OfType<IPropertyNode>();
+
         foreach (var node in allPropertyNodes)
-        {
             node.RefreshPropertyDropdown();
-        }
     }
 
     private void ClearAllProperties()
     {
         bool hasProperties = IntExposedProperties.Count > 0 || StringExposedProperties.Count > 0;
-        if (!hasProperties)
-        {
-            return;
-        }
 
-        if (!EditorUtility.DisplayDialog("Clear All Properties",
-            "Are you sure you want to remove all exposed properties?", "Yes", "No"))
-        {
+        if (!hasProperties)
             return;
-        }
+
+        if (!EditorUtility.DisplayDialog("Clear All Properties", "Are you sure you want to remove all exposed properties?", "Yes", "No"))
+            return;
 
         IntExposedProperties.Clear();
         StringExposedProperties.Clear();
@@ -938,9 +931,7 @@ public class DialogueGraphView : GraphView
     }
 
     public void ClearBlackBoardAndExposedProperties()
-    {
-        ClearAllProperties();
-    }
+        => ClearAllProperties();
 
     public override EventPropagation DeleteSelection()
     {
@@ -955,14 +946,10 @@ public class DialogueGraphView : GraphView
     }
 
     public void ClearUndoRedoStacks()
-    {
-        undoManager.ClearStacks();
-    }
+        => undoManager.ClearStacks();
 
     private void OnBaseCharacterChanged()
-    {
-        Debug.Log($"Base character changed to: {BaseCharacterGuid}");
-    }
+        => Debug.Log($"Base character changed to: {BaseCharacterGuid}");
 
     private void ClearGraph()
     {
@@ -1006,6 +993,9 @@ public class DialogueGraphView : GraphView
         _activeTextEditorWindow = null;
         ClearNodeHighlight();
 
+        var settings = LoadDialogueSettings();
+        bool enableBackgroundClose = settings?.UI.CloseTextEditorOnBackgroundClick ?? false;
+
         var targetNode = nodes.ToList().FirstOrDefault(n => n is BaseNode node && node.GUID == nodeGuid) as VisualElement;
         if (targetNode != null)
         {
@@ -1018,8 +1008,67 @@ public class DialogueGraphView : GraphView
         _activeTextEditorWindow.style.position = Position.Absolute;
         _activeTextEditorWindow.style.top = 30;
         _activeTextEditorWindow.style.right = 0;
+
+        if (enableBackgroundClose)
+            CreateEditorClickMask();
+
         Add(_activeTextEditorWindow);
+
         ScrollToNode(nodeGuid);
+    }
+
+    /// <summary>
+    /// Создаёт оверлей-маску для перехвата кликов по фону.
+    /// Архитектура: маска вставляется ДО окна редактора, чтобы редактор имел приоритет в hit-testing.
+    /// pickingMode = Position гарантирует обработку PointerDownEvent.
+    /// </summary>
+    internal void CreateEditorClickMask()
+    {
+        RemoveEditorClickMask();
+
+        _editorClickMask = new VisualElement
+        {
+            name = "EditorClickMask",
+            style = {
+                position = Position.Absolute,
+                left = 0, right = 0, top = 0, bottom = 0,
+                //pickingMode = PickingMode.Position
+            }
+        };
+
+        _editorClickMask.RegisterCallback<PointerDownEvent>(OnEditorMaskPointerDown, TrickleDown.NoTrickleDown);
+        Add(_editorClickMask);
+    }
+
+
+    /// <summary>
+    /// Безопасно удаляет маску и отписывается от событий.
+    /// Вызывается из TextEditorModalWindow.Close() или при повторном открытии редактора.
+    /// </summary>
+    internal void RemoveEditorClickMask()
+    {
+        if (_editorClickMask == null) return;
+
+        _editorClickMask.UnregisterCallback<PointerDownEvent>(OnEditorMaskPointerDown);
+        if (_editorClickMask.parent != null)
+            Remove(_editorClickMask);
+
+        _editorClickMask = null;
+    }
+
+    /// <summary>
+    /// Обработчик клика по маске. Останавливает проброс события, чтобы предотвратить панорамирование графа.
+    /// </summary>
+    private void OnEditorMaskPointerDown(PointerDownEvent evt)
+    {
+        if (_activeTextEditorWindow == null) return;
+
+        // Критично: блокируем передачу события ContentDragger и другим манипуляторам графа
+        evt.StopPropagation();
+        
+        // Стандартный жизненный цикл закрытия уже вызывает ClearNodeHighlight()
+        _activeTextEditorWindow.Close();
+        RemoveEditorClickMask();
     }
 
     public void ScrollToNode(string guid)
