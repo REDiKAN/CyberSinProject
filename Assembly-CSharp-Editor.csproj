@@ -103,6 +103,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorFloatingWindow.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\TMPToMarkdown.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs" />

@@ -989,14 +989,29 @@ public class DialogueGraphView : GraphView
 
     public void OpenTextEditor(string initialText, string nodeGuid, Action<string> onTextChanged)
     {
-        _activeTextEditorWindow?.Close();
-        _activeTextEditorWindow = null;
-        ClearNodeHighlight();
-
         var settings = LoadDialogueSettings();
-        bool enableBackgroundClose = settings?.UI.CloseTextEditorOnBackgroundClick ?? false;
+        bool isFloatingEnabled = settings != null && settings.UI.EnableFloatingTextEditor;
 
+        if (isFloatingEnabled)
+        {
+            TextEditorFloatingWindow.Show(this, initialText, nodeGuid, newText =>
+            {
+                onTextChanged?.Invoke(newText);
+                MarkUnsavedChangeWithoutFile();
+            });
+            return;
+        }
+
+        if (_activeTextEditorWindow != null && _activeTextEditorWindow.parent != null)
+        {
+            _activeTextEditorWindow.RefreshContent(initialText, nodeGuid, onTextChanged);
+            return;
+        }
+
+        ClearNodeHighlight();
+        bool enableBackgroundClose = settings?.UI.CloseTextEditorOnBackgroundClick ?? false;
         var targetNode = nodes.ToList().FirstOrDefault(n => n is BaseNode node && node.GUID == nodeGuid) as VisualElement;
+
         if (targetNode != null)
         {
             _originalNodeBgColor = targetNode.style.backgroundColor;
@@ -1013,7 +1028,6 @@ public class DialogueGraphView : GraphView
             CreateEditorClickMask();
 
         Add(_activeTextEditorWindow);
-
         ScrollToNode(nodeGuid);
     }
 

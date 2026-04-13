@@ -117,6 +117,9 @@ public class DialogueSettingsData : ScriptableObject
 
         [Tooltip("Закрывать окно редактирования текста при клике по пустому фону графа")]
         public bool CloseTextEditorOnBackgroundClick = true;
+
+        [Tooltip("True: TextEditor открывается в независимом плавающем окне (EditorWindow).\nFalse: TextEditor встраивается в граф (поведение по умолчанию).")]
+        public bool EnableFloatingTextEditor = false;
     }
 
     [System.Serializable]

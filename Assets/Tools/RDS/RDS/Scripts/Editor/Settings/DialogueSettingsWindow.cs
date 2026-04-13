@@ -519,6 +519,18 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(closeEditorToggle);
+
+        var floatingEditorToggle = new Toggle("Enable Floating Text Editor")
+        {
+            value = _settings.UI.EnableFloatingTextEditor,
+            tooltip = "Открывает редактор текста в независимом окне EditorWindow вместо встроенной панели."
+        };
+        floatingEditorToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.EnableFloatingTextEditor = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(floatingEditorToggle);
     }
 
     private void DrawAudioSettings()

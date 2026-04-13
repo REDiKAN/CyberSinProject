@@ -62,7 +62,6 @@ public class TextEditorModalWindow : VisualElement
         style.borderTopColor = style.borderBottomColor = style.borderLeftColor = style.borderRightColor = new StyleColor(new Color(0.3f, 0.3f, 0.3f));
         style.paddingTop = 8; style.paddingBottom = 8; style.paddingLeft = 8; style.paddingRight = 8;
 
-        // Жесткие границы лейаута
         style.minWidth = MIN_WIDTH; style.maxWidth = MAX_WIDTH;
         style.minHeight = MIN_HEIGHT; style.maxHeight = MAX_HEIGHT;
 
@@ -85,7 +84,8 @@ public class TextEditorModalWindow : VisualElement
 
         var formattingGroup = new VisualElement
         {
-            style = { paddingTop = 8, paddingBottom = 8, paddingLeft = 8, paddingRight = 8, marginBottom = 8, flexWrap = Wrap.Wrap, flexDirection = FlexDirection.Row, alignItems = Align.FlexStart, justifyContent = Justify.FlexStart, minHeight = 36, flexGrow = 0 }
+            style = { paddingTop = 8, paddingBottom = 8, paddingLeft = 8, paddingRight = 8, marginBottom = 8, flexWrap = Wrap.Wrap,
+                flexDirection = FlexDirection.Row, alignItems = Align.FlexStart, justifyContent = Justify.FlexStart, minHeight = 36, flexGrow = 0 }
         };
 
         AddButton(formattingGroup, "B", "<b>", "</b>", "жирный текст");
@@ -430,6 +430,34 @@ public class TextEditorModalWindow : VisualElement
         _text = newText ?? "";
         _imguiContainer?.MarkDirtyRepaint();
     }
+
+    public void SetNodeGuid(string guid)
+    {
+        _nodeGuid = guid;
+        if (_guidLabel != null)
+            _guidLabel.text = $"Node GUID: {guid}";
+    }
+
+    /// <summary>
+    /// Обновляет контент уже открытого окна без пересоздания.
+    /// Сохраняет позицию, размеры и настройки лейаута, но сбрасывает Undo/Redo
+    /// для предотвращения загрязнения истории при переключении узлов.
+    /// </summary>
+    public void RefreshContent(string initialText, string nodeGuid, Action<string> onTextChanged)
+    {
+        _nodeGuid = nodeGuid;
+        _onTextChanged = onTextChanged;
+        _text = initialText ?? "";
+        _undoStack.Clear();
+        _redoStack.Clear();
+
+        if (_guidLabel != null)
+            _guidLabel.text = $"Node GUID: {nodeGuid}";
+
+        _imguiContainer?.MarkDirtyRepaint();
+        this.Focus();
+    }
+
 
     public void Close()
     {
