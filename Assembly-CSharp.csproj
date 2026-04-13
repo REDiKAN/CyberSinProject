@@ -84,6 +84,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs" />
     <Compile Include="Assets\Systems\ResourceLoading\Providers\ChatAssetProvider.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Messages\MessageCustomElement.cs" />
+    <Compile Include="Assets\Tools\CustomLogger\Resources\ConsoleTestLogs.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNovellNodeData.cs" />
