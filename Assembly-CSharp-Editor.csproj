@@ -87,6 +87,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\ResizeHandle.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueNodeTreeBuilder.cs" />
     <Compile Include="Assets\Tools\ScriptCombiner\Editor\ScriptCombiner.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs" />

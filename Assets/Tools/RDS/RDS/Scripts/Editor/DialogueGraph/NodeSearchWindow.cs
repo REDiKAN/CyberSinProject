@@ -52,48 +52,8 @@ namespace DialogueSystem.Editor
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
             var settings = LoadDialogueSettings();
-            List<string> favoriteNodeTypes = settings?.FavoriteNodeTypes ?? new List<string>();
 
-            if (favoriteNodeTypes.Count == 0)
-                favoriteNodeTypes = new List<string> { "SpeechNodeText", "OptionNodeText", "IntConditionNode", "EndNode", "NoteNode" };
-
-            var entries = new List<SearchTreeEntry> { new SearchTreeGroupEntry(new GUIContent("Create Node"), 0) };
-
-            if (favoriteNodeTypes.Count > 0)
-            {
-                entries.Add(new SearchTreeGroupEntry(new GUIContent("Favorite Nodes"), 1));
-                foreach (var nodeType in favoriteNodeTypes)
-                {
-                    if (!_nodeTypeDisplayNames.ContainsKey(nodeType)) continue;
-
-                    Type type = Type.GetType($"DialogueSystem.Editor.{nodeType}") ??
-                               Type.GetType($"DialogueSystem.{nodeType}") ??
-                               Type.GetType(nodeType);
-
-                    entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[nodeType], indentationIcon))
-                    {
-                        userData = type,
-                        level = 2
-                    });
-                }
-                entries.Add(new SearchTreeEntry(new GUIContent("────────────────────"))
-                {
-                    level = 1,
-                    userData = null
-                });
-            }
-
-            AddGroup(entries, "Flow Control", 1, new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Dialogue Content", 1, new[] { "SpeechNodeText", "SpeechNodeImage", "SpeechNodeAudio", "SpeechNodeRandText", "SpeechMessageNode", "SpeechNovellNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Player Choice", 1, new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Conditions & Logic", 1, new[] { "IntConditionNode", "StringConditionNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Variables", 1, new[] { "ModifyIntNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Characters", 1, new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }, favoriteNodeTypes);
-            AddGroup(entries, "UI & Chat Control", 1, new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }, favoriteNodeTypes);
-            AddGroup(entries, "System & Events", 1, new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }, favoriteNodeTypes);
-            AddGroup(entries, "Utility", 1, new[] { "NoteNode" }, favoriteNodeTypes);
-
-            return entries;
+            return DialogueNodeTreeBuilder.BuildTree(settings, allowedTypes: null, indentationIcon: indentationIcon);
         }
 
         private void AddGroup(List<SearchTreeEntry> entries, string groupName, int level, string[] nodeTypes, List<string> favorites)
@@ -111,7 +71,7 @@ namespace DialogueSystem.Editor
 
                 entries.Add(new SearchTreeEntry(new GUIContent(_nodeTypeDisplayNames[type], indentationIcon))
                 {
-                    userData = nodeType,  // ← Используем найденный тип
+                    userData = nodeType,
                     level = level + 1
                 });
             }

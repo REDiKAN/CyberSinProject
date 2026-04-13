@@ -16,6 +16,22 @@ MonoBehaviour:
     Guid: 4604be4c-bd18-488d-8444-1485779d5874
     Position: {x: 100, y: 100}
   NodeLinks:
+  - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
+    PortName: Next
+    TargetNodeGuid: 0cac7b98-c9a3-4c0f-84ce-8020508786f0
+    TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: 6009ba32-59fb-4575-9443-38560075d3d8
+    TargetPortName: Input
+  - BaseNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
+    PortName: Next
+    TargetNodeGuid: 068c6098-f820-4ff5-a441-6ed6f5253ce8
+    TargetPortName: Input
+  - BaseNodeGuid: c4257621-d182-4f17-9e10-7f9b71533e60
+    PortName: Next
+    TargetNodeGuid: 068c6098-f820-4ff5-a441-6ed6f5253ce8
+    TargetPortName: Input
   - BaseNodeGuid: 4377a888-a01d-4f52-a1d6-326683226a6b
     PortName: Next
     TargetNodeGuid: 1ffd0e1e-768d-411b-9010-8a91286c333e
@@ -40,10 +56,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: fd5f2548-96bc-4c56-9f99-fd9dc5c0e6ab
     TargetPortName: Input
-  - BaseNodeGuid: fd5f2548-96bc-4c56-9f99-fd9dc5c0e6ab
-    PortName: Next
-    TargetNodeGuid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
-    TargetPortName: Input
   - BaseNodeGuid: 335494ca-8c63-4407-a7b5-3caaf6d8eec2
     PortName: Next
     TargetNodeGuid: 72ff3cc4-1976-4d69-94f7-2841154b295a
@@ -51,14 +63,6 @@ MonoBehaviour:
   - BaseNodeGuid: 72ff3cc4-1976-4d69-94f7-2841154b295a
     PortName: Next
     TargetNodeGuid: 4c3ffe09-b596-421d-a83c-ee3afd36480c
-    TargetPortName: Input
-  - BaseNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
-    PortName: Next
-    TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
-    TargetPortName: Input
-  - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
-    PortName: Next
-    TargetNodeGuid: 0cac7b98-c9a3-4c0f-84ce-8020508786f0
     TargetPortName: Input
   - BaseNodeGuid: 0cac7b98-c9a3-4c0f-84ce-8020508786f0
     PortName: Next
@@ -80,21 +84,13 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: c67186d9-28f5-4c00-be74-0f02776f952b
     TargetPortName: Input
-  - BaseNodeGuid: c4257621-d182-4f17-9e10-7f9b71533e60
-    PortName: Next
-    TargetNodeGuid: 068c6098-f820-4ff5-a441-6ed6f5253ce8
-    TargetPortName: Input
-  - BaseNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
-    PortName: Next
-    TargetNodeGuid: 068c6098-f820-4ff5-a441-6ed6f5253ce8
-    TargetPortName: Input
   - BaseNodeGuid: 6009ba32-59fb-4575-9443-38560075d3d8
     PortName: Next
     TargetNodeGuid: 1e006a67-0a19-483b-9520-51af45d979ef
     TargetPortName: Input
-  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+  - BaseNodeGuid: 0ec8dfa6-33c0-4332-8ba2-03dff35d8c17
     PortName: Next
-    TargetNodeGuid: 6009ba32-59fb-4575-9443-38560075d3d8
+    TargetNodeGuid: 5b4cc6c2-e683-49dd-8e27-a5f398e98b04
     TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 3e76aac5-fbfa-4352-8703-8b919354b379
@@ -146,10 +142,7 @@ MonoBehaviour:
     DurationSeconds: 5
   WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
-  ChatSwitchNodeDatas:
-  - Guid: 0dc9dff7-3ea4-4383-8c52-1052b26e9c28
-    Position: {x: 4571, y: 114}
-    TargetChatMode: 1
+  SwitchUIModeNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
