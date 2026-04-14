@@ -30,7 +30,7 @@ MonoBehaviour:
     EditorTextFontSize: 14
     LimitSpeechNodeWidth: 1
     CloseTextEditorOnBackgroundClick: 0
-    EnableFloatingTextEditor: 1
+    EnableFloatingTextEditor: 0
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:

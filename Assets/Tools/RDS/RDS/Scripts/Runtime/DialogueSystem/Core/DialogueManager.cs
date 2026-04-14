@@ -102,6 +102,12 @@ namespace DialogueSystem
                 return;
             }
 
+            if (novellUIController != null)
+            {
+                novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
+                novellUIController.OnOptionSelected += HandleOptionSelection;
+            }
+
             chatUIController.OnOptionSelected += HandleOptionSelection;
 
             if (chatUIController != null)
@@ -110,17 +116,12 @@ namespace DialogueSystem
                 novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
 
             if (chatConfigurations.Count == 0)
-            {
                 Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
-            }
 
-            // Ждём инициализации провайдера ресурсов
             await _resourceProvider.WaitUntilInitializedAsync();
 
             if (currentDialogue != null)
-            {
                 StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
-            }
         }
 
         private IEnumerator StartDialogueAfterUIReady(DialogueContainer dialogueContainer)
@@ -151,9 +152,17 @@ namespace DialogueSystem
 
             RestoreOriginalCharacterStates();
             if (CurrentContext?.CurrentNode != null)
-            {
                 endDialogueEvent?.Invoke();
+
+
+            if (novellUIController != null)
+            {
+                novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
+                novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
+
+            RestoreOriginalCharacterStates();
+            if (CurrentContext?.CurrentNode != null) endDialogueEvent?.Invoke();
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
@@ -366,14 +375,14 @@ namespace DialogueSystem
 
         private IEnumerator WaitForNovellTextThenContinue(BaseNodeData node, string text)
         {
-
             if (_isAdvanceInputBlocking)
                 while (!_advanceInputReceived) yield return null;
             else
                 yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
 
             novellUIController?.SetAdvanceInputEnabled(false);
-            GoToNextNode(node.Guid);
+
+            ProcessOptionsAfterSpeechNode(node);
         }
 
         private void ProcessCharacterStringCondition(CharacterStringConditionNodeData cond)
@@ -936,22 +945,29 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
+
             var outgoingLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == node.Guid).ToList();
             var optionLinks = outgoingLinks.Where(link =>
             {
                 var target = context.GetNodeByGuid(link.TargetNodeGuid);
                 return target is OptionNodeData || target is OptionNodeImageData;
             }).ToList();
+
             if (optionLinks.Any())
             {
-                chatUIController.ClearAllOptions();
+                if (currentChatIndex == 1) novellUIController?.ClearAllOptions();
+                else chatUIController?.ClearAllOptions();
+
                 currentOptions.Clear();
+
                 foreach (var linkToOption in optionLinks)
                 {
                     var optionNode = context.GetNodeByGuid(linkToOption.TargetNodeGuid);
                     if (optionNode == null) continue;
+
                     string text = "Изображение";
                     string nextGuid = null;
+
                     if (optionNode is OptionNodeData optNode)
                     {
                         text = !string.IsNullOrEmpty(optNode.ResponseText) ? optNode.ResponseText : "Неизвестный вариант";
@@ -963,9 +979,11 @@ namespace DialogueSystem
                         var optionNextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == ((OptionNodeImageData)optionNode).Guid);
                         if (optionNextLink != null) nextGuid = optionNextLink.TargetNodeGuid;
                     }
+
                     if (nextGuid != null)
                         currentOptions.Add(new OptionData { Text = text, NextNodeGuid = nextGuid });
                 }
+
                 if (currentOptions.Count > 0)
                 {
                     string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -1128,15 +1146,14 @@ namespace DialogueSystem
                 context.CurrentNode = null;
         }
 
-        // ═══════════════════════════════════════════════════════════════════════
-        // [CHANGED] ProcessOptionNode — добавлен CurrentContext (3-й параметр)
-        // ═══════════════════════════════════════════════════════════════════════
         private void ProcessOptionNode(OptionNodeData optionNode)
         {
             var context = CurrentContext;
             if (context == null) return;
+
             currentOptions.Clear();
             var optionLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == optionNode.Guid).ToList();
+
             foreach (var link in optionLinks)
             {
                 var targetNode = context.GetNodeByGuid(link.TargetNodeGuid);
@@ -1153,6 +1170,7 @@ namespace DialogueSystem
                     currentOptions.Add(new OptionData { Text = "Изображение", NextNodeGuid = link.TargetNodeGuid });
                 }
             }
+
             if (currentOptions.Count > 0)
             {
                 string[] options = currentOptions.Select(o => o.Text).ToArray();
@@ -1161,7 +1179,6 @@ namespace DialogueSystem
             }
             else
             {
-                Debug.LogWarning($"No options found for OptionNode {optionNode.Guid}");
                 var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == optionNode.Guid);
                 if (nextLink != null)
                 {
@@ -1169,7 +1186,9 @@ namespace DialogueSystem
                     ProcessNextNode();
                 }
                 else
+                {
                     context.CurrentNode = null;
+                }
             }
         }
 
@@ -1217,13 +1236,25 @@ namespace DialogueSystem
 
         private IEnumerator ShowOptionsWithDelay(string[] options)
         {
-            if (showWaitingAnimation)
-                yield return new WaitForSeconds(optionsDelay);
-            else
-                yield return new WaitForSeconds(optionsDelay);
-            chatUIController.ClearAllOptions();
-            chatUIController.ShowOptions(options);
             isWaitingForInput = true;
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
+
+            if (showWaitingAnimation) yield return new WaitForSeconds(optionsDelay);
+            else yield return new WaitForSeconds(optionsDelay);
+
+            if (currentChatIndex == 1)
+            {
+                novellUIController?.ClearAllOptions();
+                novellUIController?.ShowOptions(options);
+            }
+            else
+            {
+                chatUIController?.ClearAllOptions();
+                chatUIController?.ShowOptions(options);
+            }
+
+            yield return new WaitUntil(() => !isWaitingForInput);
         }
 
         private void ProcessIntCondition(IntConditionNodeData intCondition)
@@ -1392,13 +1423,28 @@ namespace DialogueSystem
         private void HandleOptionSelection(int index, string optionText)
         {
             var context = CurrentContext;
+
             if (context == null || !isWaitingForInput || index < 0 || index >= currentOptions.Count)
                 return;
+
             isWaitingForInput = false;
-            chatUIController.SendUserMessage(optionText);
-            chatUIController.ClearAllOptions();
+
+            if (currentChatIndex == 0)
+            {
+                chatUIController.SendUserMessage(optionText);
+                chatUIController.ClearAllOptions();
+            }
+            else if (currentChatIndex == 1)
+            {
+                novellUIController?.ClearAllOptions();
+            }
+
             string nextNodeGuid = currentOptions[index].NextNodeGuid;
             context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
+
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(true);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(true);
+
             ProcessNextNode();
         }
 
