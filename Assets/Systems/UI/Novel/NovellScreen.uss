@@ -186,3 +186,31 @@
     display: none;
     visibility: hidden;
 }
+
+/* Анимации растворения спрайтов персонажей */
+.CharFadeIn {
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 2000ms;
+    transition-timing-function: ease-in-out;
+}
+
+.CharFadeInActive {
+    opacity: 1;
+}
+
+.CharFadeOut {
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 2000ms;
+    transition-timing-function: ease-in-out;
+}
+
+.CharFadeOutComplete {
+    opacity: 0;
+}
+
+/* Для мгновенного отображения без анимации */
+.CharInstant {
+    transition-property: none;
+}
