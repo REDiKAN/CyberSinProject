@@ -1,8 +1,10 @@
+using DialogueSystem.Editor;
 using System;
+using System.Linq;
 using UnityEditor;
+using UnityEditor.PackageManager.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
-using DialogueSystem.Editor;
 
 namespace DialogueSystem.Editor
 {
@@ -20,6 +22,8 @@ namespace DialogueSystem.Editor
         private Action<string> _onTextChanged;
 
         private const string PREF_KEY_RECT = "RDS_DialogueSystem.TextEditorWindow_Rect";
+        private const string PREF_KEY_IS_OPEN = "RDS_DialogueSystem.TextEditor_IsOpen";
+        private const string PREF_KEY_LAST_NODE = "RDS_DialogueSystem.TextEditor_LastNode";
 
         /// <summary>
         /// ќткрывает или обновл€ет существующее окно редактора.
@@ -60,6 +64,10 @@ namespace DialogueSystem.Editor
             newWindow.Show();
 
             _instance = newWindow;
+
+            EditorPrefs.SetBool(PREF_KEY_IS_OPEN, true);
+            EditorPrefs.SetString(PREF_KEY_LAST_NODE, nodeGuid);
+
             return newWindow;
         }
 
@@ -154,10 +162,39 @@ namespace DialogueSystem.Editor
             }
             rootVisualElement.UnregisterCallback<KeyDownEvent>(OnGlobalKeyDown);
 
-            // —брасываем ссылку только если уничтожаемое окно Ч это наш экземпл€р
             if (_instance == this) _instance = null;
 
+            if (EditorPrefs.GetBool(PREF_KEY_IS_OPEN, false))
+            {
+                EditorPrefs.SetBool(PREF_KEY_IS_OPEN, false);
+                EditorPrefs.DeleteKey(PREF_KEY_LAST_NODE);
+            }
+
+            _instance = null;
             _graphView?.Focus();
+        }
+
+        /// <summary>
+        /// ¬осстанавливает окно, если оно было открыто в прошлой сессии.
+        /// </summary>
+        public static bool TryRestoreSession(DialogueGraphView graphView, Func<string, string> getTextByGuid)
+        {
+            bool wasOpen = EditorPrefs.GetBool(PREF_KEY_IS_OPEN, false);
+            string lastNodeGuid = EditorPrefs.GetString(PREF_KEY_LAST_NODE, "");
+
+            if (!wasOpen || string.IsNullOrEmpty(lastNodeGuid))
+                return false;
+
+            bool nodeExists = graphView.nodes.Any(n => n is BaseNode bn && bn.GUID == lastNodeGuid);
+            if (!nodeExists)
+            {
+                EditorPrefs.SetBool(PREF_KEY_IS_OPEN, false);
+                return false;
+            }
+
+            string initialText = getTextByGuid?.Invoke(lastNodeGuid) ?? "";
+            Show(graphView, initialText, lastNodeGuid, newText => graphView.MarkUnsavedChangeWithoutFile());
+            return true;
         }
 
         [Serializable]

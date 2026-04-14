@@ -31,10 +31,14 @@ public class DialogueGraphView : GraphView
     public TextEditorModalWindow _activeTextEditorWindow;
     private Port _draggedOutputPort;
     private Vector2 _dragReleasePosition;
+    private bool _isBlackboardVisible = true;
 
     private VisualElement _editorClickMask;
     public DialogueContainer containerCache { get; set; }
     public UndoManager undoManager;
+
+    private BlackboardSection IntSection;
+    private BlackboardSection StringSection;
     public string BaseCharacterGuid
     {
         get => _baseCharacterGuid;
@@ -702,6 +706,25 @@ public class DialogueGraphView : GraphView
             }
         };
 
+        var closeBtn = new Button(HideBlackboard)
+        {
+            text = "✕",
+            tooltip = "Закрыть Exposed Properties"
+        };
+        closeBtn.style.position = Position.Absolute;
+        closeBtn.style.top = 6;
+        closeBtn.style.right = 6;
+        closeBtn.style.width = 22;
+        closeBtn.style.height = 22;
+        closeBtn.style.fontSize = 12;
+        closeBtn.style.backgroundColor = new StyleColor(new Color(0.65f, 0.25f, 0.25f));
+        closeBtn.style.color = Color.white;
+        closeBtn.pickingMode = PickingMode.Position;
+        Blackboard.Add(closeBtn);
+
+        Add(Blackboard);
+        UpdateSectionTitles();
+
         var clearButton = new Button(ClearAllProperties)
         {
             text = "Clear All Properties"
@@ -716,8 +739,6 @@ public class DialogueGraphView : GraphView
         UpdateSectionTitles();
     }
 
-    private BlackboardSection IntSection;
-    private BlackboardSection StringSection;
 
     public void AddIntPropertyToBlackBoard(IntExposedProperty intProperty)
     {
@@ -1343,5 +1364,54 @@ public class DialogueGraphView : GraphView
     {
         var command = new CreateNodeCommand(this, nodeType, position);
         undoManager.ExecuteCommand(command);
+    }
+
+    public void ToggleBlackboard()
+    {
+        if (_isBlackboardVisible) HideBlackboard();
+        else ShowBlackboard();
+    }
+
+    /// <summary>
+    /// Показывает панель, сохраняя все данные и обработчики.
+    /// </summary>
+    public void ShowBlackboard()
+    {
+        if (Blackboard != null)
+        {
+            Blackboard.style.display = DisplayStyle.Flex;
+            _isBlackboardVisible = true;
+        }
+    }
+
+    /// <summary>
+    /// Скрывает панель без удаления из иерархии.
+    /// </summary>
+    public void HideBlackboard()
+    {
+        if (Blackboard != null)
+        {
+            Blackboard.style.display = DisplayStyle.None;
+            _isBlackboardVisible = false;
+        }
+    }
+
+    /// <summary>
+    /// Пытается восстановить плавающий редактор текста, если он был открыт до перезапуска Unity.
+    /// </summary>
+    public void TryRestoreFloatingEditor()
+    {
+        if (!LoadDialogueSettings()?.UI.EnableFloatingTextEditor ?? false)
+            return;
+
+        TextEditorFloatingWindow.TryRestoreSession(this, (guid) =>
+        {
+            var targetNode = nodes.FirstOrDefault(n => n is BaseNode bn && bn.GUID == guid);
+            if (targetNode is SpeechNodeText speechNode) return speechNode.DialogueText;
+            if (targetNode is OptionNodeText optionNode) return optionNode.ResponseText;
+            if (targetNode is SpeechMessageNode msgNode) return msgNode.DialogueText;
+            if (targetNode is SpeechNovellNode novNode) return novNode.DialogueText;
+            return "";
+        });
     }
 }

@@ -445,9 +445,19 @@ namespace DialogueSystem.Editor
                     applyButton.SetEnabled(character != null);
                 }
             });
-
             toolbar.Add(baseCharacterField);
             toolbar.Add(applyButton);
+
+            var propsButton = new Button(() => graphView.ToggleBlackboard())
+            {
+                text = "📋 Props",
+                tooltip = "Показать/скрыть Exposed Properties",
+                style = { marginLeft = 10 }
+            };
+            toolbar.Add(propsButton);
+
+            rootVisualElement.Add(toolbar);
+
 
             var statsButton = new Button(ToggleStatisticsWindow)
             {
@@ -713,10 +723,8 @@ namespace DialogueSystem.Editor
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.LoadGraphFromContainer(container);
 
-            // Обновляем GUID базового персонажа в графе
             graphView.BaseCharacterGuid = container.BaseCharacterGuid;
 
-            // Обновляем отображение Base Character в тулбаре
             var baseCharField = rootVisualElement.Q<ObjectField>("Base Character");
             if (baseCharField != null)
             {
@@ -724,6 +732,8 @@ namespace DialogueSystem.Editor
                     AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(container.BaseCharacterGuid)
                 );
             }
+
+            graphView.TryRestoreFloatingEditor();
         }
 
         /// <summary>
