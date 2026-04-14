@@ -72,7 +72,7 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Обновляет данные окна без его пересоздания.
+        /// Обновляет контент окна при переключении на другую ноду без пересоздания.
         /// </summary>
         private void UpdateContent(DialogueGraphView graphView, string initialText, string nodeGuid, Action<string> onTextChanged)
         {
@@ -81,12 +81,8 @@ namespace DialogueSystem.Editor
             _onTextChanged = onTextChanged;
 
             if (_textEditorUI != null)
-            {
-                _textEditorUI.UpdateText(initialText);
-                _textEditorUI.SetNodeGuid(nodeGuid);
-            }
+                _textEditorUI.RefreshContent(initialText, nodeGuid, onTextChanged);
 
-            // Визуально показываем, какой узел сейчас редактируется
             string shortGuid = nodeGuid.Length > 8 ? nodeGuid.Substring(0, 8) + "..." : nodeGuid;
             titleContent = new GUIContent($"Text Editor [{shortGuid}]");
         }
@@ -95,7 +91,6 @@ namespace DialogueSystem.Editor
         {
             _textEditorUI = new TextEditorModalWindow(_graphView, initialText, _nodeGuid, _onTextChanged);
 
-            // Отключаем масштабирование, растягиваем на 100%
             _textEditorUI.style.minWidth = 0;
             _textEditorUI.style.maxWidth = float.MaxValue;
             _textEditorUI.style.minHeight = 0;

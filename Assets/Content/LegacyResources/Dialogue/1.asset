@@ -20,6 +20,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: 9af8eab6-565a-4b65-9c73-91dedacef680
+    TargetPortName: Input
+  - BaseNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
+    PortName: Next
+    TargetNodeGuid: fb83c79e-78e4-4a98-8950-2f2e3fdfe9b8
+    TargetPortName: Input
+  - BaseNodeGuid: c4257621-d182-4f17-9e10-7f9b71533e60
+    PortName: Next
+    TargetNodeGuid: 333675c2-aed2-484a-9553-b025b660c7a8
+    TargetPortName: Input
   - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     PortName: Output
     TargetNodeGuid: 702b6761-9c87-4fae-92e0-254d0081c0b9
@@ -76,18 +88,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
     TargetPortName: Input
-  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    PortName: Next
-    TargetNodeGuid: 9af8eab6-565a-4b65-9c73-91dedacef680
-    TargetPortName: Input
-  - BaseNodeGuid: c4257621-d182-4f17-9e10-7f9b71533e60
-    PortName: Next
-    TargetNodeGuid: 333675c2-aed2-484a-9553-b025b660c7a8
-    TargetPortName: Input
-  - BaseNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
-    PortName: Next
-    TargetNodeGuid: fb83c79e-78e4-4a98-8950-2f2e3fdfe9b8
-    TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 3e76aac5-fbfa-4352-8703-8b919354b379
     Position: {x: 1961, y: 323}
@@ -98,18 +98,18 @@ MonoBehaviour:
     NodeType: SpeechNodeText
   OptionNodeDatas:
   - Guid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    Position: {x: 1193, y: 43}
-    ResponseText: 1
+    Position: {x: 1098, y: 95}
+    ResponseText: "1\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     NodeType: OptionNodeText
   - Guid: 59b57bb4-841e-4800-98a3-664f73d80090
-    Position: {x: 1193, y: 247}
-    ResponseText: 3
+    Position: {x: 1098, y: 299}
+    ResponseText: "3\u0432\u044B\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     NodeType: OptionNodeText
   - Guid: c4257621-d182-4f17-9e10-7f9b71533e60
-    Position: {x: 1193, y: 145}
-    ResponseText: 2
+    Position: {x: 1098, y: 197}
+    ResponseText: "2\u044B\u0432\u0430\u044B\u0432\u0430\u044B"
     AudioClipGuid: 
     NodeType: OptionNodeText
   ExposedProperties: []
@@ -140,7 +140,7 @@ MonoBehaviour:
   CharacterButtonPressNodeDatas: []
   SwitchUIModeNodeDatas:
   - Guid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
-    Position: {x: 209, y: 110}
+    Position: {x: 229, y: 95}
     TargetUIModeIndex: 1
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
@@ -226,33 +226,39 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
+  - Guid: fad098dd-3daa-48c5-99da-2fc18c647fc5
+    Position: {x: 785, y: 95}
+    DialogueText: "2\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
+    AudioClipGuid: 
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
   - Guid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    Position: {x: 476, y: 110}
+    Position: {x: 481, y: 95}
     DialogueText: 1
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
-  - Guid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    Position: {x: 804, y: 110}
-    DialogueText: 2
+  - Guid: fb83c79e-78e4-4a98-8950-2f2e3fdfe9b8
+    Position: {x: 1410, y: 323}
+    DialogueText: New Dialogue3
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
   - Guid: 9af8eab6-565a-4b65-9c73-91dedacef680
-    Position: {x: 1513, y: 13}
-    DialogueText: New Dialogue1
+    Position: {x: 1410, y: 92}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
   - Guid: 333675c2-aed2-484a-9553-b025b660c7a8
-    Position: {x: 1551, y: 134}
+    Position: {x: 1410, y: 205}
     DialogueText: New Dialogue2
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
-  - Guid: fb83c79e-78e4-4a98-8950-2f2e3fdfe9b8
-    Position: {x: 1566, y: 247}
-    DialogueText: New Dialogue3
+  - Guid: 86f1b04f-65d9-4dd0-9236-08f904b9acc3
+    Position: {x: 1721, y: 92}
+    DialogueText: "New Dialogue\u0444\u044B\u0432\u0444\u0432\u0432\u0444\u044B\u04322"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
