@@ -218,7 +218,6 @@
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\OptionNodeAudio.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\DebugErrorNode.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\OptionNodeText.uss" />
-    <None Include="Assets\Systems\UI\Novel\NovellScreen.uxml.txt" />
     <None Include="Assets\Content\LegacyResources\USS\DebugErrorNode.uss" />
     <None Include="Assets\World.uss" />
     <None Include="Assets\Systems\UI\Messenger\Components\Messages\UserMessage_BG.uxml" />
@@ -245,7 +244,6 @@
     <None Include="Assets\Content\LegacyResources\USS\SpeechMessageNode.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\StartNode 1.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\StartNode.uss" />
-    <None Include="Assets\Systems\UI\Novel\NovellScreen.uss.txt" />
     <None Include="Assets\Systems\UI\Messenger\Components\Buttons\OptionButton\ButtonWhithIcon.uss" />
   </ItemGroup>
   <ItemGroup>
