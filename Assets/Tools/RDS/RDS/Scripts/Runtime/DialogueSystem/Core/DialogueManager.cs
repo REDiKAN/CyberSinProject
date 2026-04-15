@@ -1,15 +1,16 @@
+using CustomLogger;
+using DialogueSystem.ResourceLoading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using CustomLogger;
-using DialogueSystem.ResourceLoading;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using Random = System.Random;
 
 namespace DialogueSystem
@@ -37,7 +38,23 @@ namespace DialogueSystem
         [SerializeField] private UnityEvent startDialogueEvent;
         [SerializeField] private UnityEvent endDialogueEvent;
 
+        [Header("Fast-Forward / Skip")]
+        [Tooltip("Разрешить игроку пропускать задержки диалога удержанием Left Ctrl")]
+        [SerializeField] private bool _fastForwardEnabled = true;
+
         private const float UI_TRANSITION_DELAY = 3f;
+
+        /// <summary>
+        /// Текущее состояние: удерживается ли модификатор быстрого пропуска.
+        /// Только для чтения извне.
+        /// </summary>
+        public bool IsFastForwardActive { get; private set; }
+
+        /// <summary>
+        /// Минимальная задержка в миллисекундах при активном режиме быстрого пропуска.
+        /// Значение 30мс достаточно для стабильной работы корутин без визуальных артефактов.
+        /// </summary>
+        private const int FAST_FORWARD_DELAY_MS = 30;
 
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
         private DialogueContext CurrentContext => dialogueStack.Count > 0 ? dialogueStack.Peek() : null;
@@ -124,9 +141,38 @@ namespace DialogueSystem
                 StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
         }
 
+        /// <summary>
+        /// Обрабатывает ввод модификатора быстрого пропуска (Left Ctrl).
+        /// Вызывается каждый кадр, если компонент активен.
+        /// </summary>
+        private void Update()
+        {
+            if (!_fastForwardEnabled || isWaitingForInput)
+            {
+                if (IsFastForwardActive)
+                {
+                    IsFastForwardActive = false;
+                    OnFastForwardStopped();
+                }
+                return;
+            }
+
+            bool ctrlPressed = Keyboard.current != null && Keyboard.current.leftCtrlKey.isPressed;
+
+            if (ctrlPressed && !IsFastForwardActive)
+            {
+                IsFastForwardActive = true;
+                OnFastForwardStarted();
+            }
+            else if (!ctrlPressed && IsFastForwardActive)
+            {
+                IsFastForwardActive = false;
+                OnFastForwardStopped();
+            }
+        }
+
         private IEnumerator StartDialogueAfterUIReady(DialogueContainer dialogueContainer)
         {
-            // Ждём пока UIManager завершит начальную анимацию
             if (uiManager != null && uiManager.IsTransitioning)
             {
                 Debug.Log("[DialogueManager] Ожидание завершения UI перехода...");
@@ -134,10 +180,28 @@ namespace DialogueSystem
                 Debug.Log("[DialogueManager] UI готов, запускаем диалог");
             }
 
-            // Дополнительная задержка для гарантии инициализации контроллеров
             yield return new WaitForSeconds(0.1f);
 
             StartDialogue(dialogueContainer);
+        }
+
+        /// <summary>
+        /// Вызывается при начале удержания модификатора быстрого пропуска.
+        /// Немедленно прерывает текущие ожидания печати текста и задержек сообщений.
+        /// </summary>
+        private void OnFastForwardStarted()
+        {
+            if (novellUIController != null)
+                novellUIController.SkipTyping();
+
+            _skipMessageWait = true;
+
+            _advanceInputReceived = true;
+        }
+
+        private void OnFastForwardStopped()
+        {
+
         }
 
         private void OnDestroy()
@@ -306,9 +370,11 @@ namespace DialogueSystem
         private IEnumerator DelayedUISwitch(SwitchUIModeNodeData nodeData)
         {
             yield return new WaitForSeconds(UI_TRANSITION_DELAY);
+
             int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
             SwitchChat(targetIndex);
             Debug.Log($"[UI Switch] Режим переключен на {(targetIndex == 0 ? "Messenger" : "VisualNovel")} (Delay: {UI_TRANSITION_DELAY:F1}s)");
+
             GoToNextNode(nodeData.Guid);
         }
 
@@ -373,15 +439,34 @@ namespace DialogueSystem
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
         }
 
+        /// <summary>
+        /// Корутина ожидания завершения печати текста в режиме новеллы перед продолжением.
+        /// Поддерживает режим быстрого пропуска (Fast-Forward).
+        /// </summary>
+        /// <param name="node">Текущий узел диалога</param>
+        /// <param name="text">Текст сообщения для расчёта задержки</param>
         private IEnumerator WaitForNovellTextThenContinue(BaseNodeData node, string text)
         {
+            if (IsFastForwardActive)
+            {
+                yield return new WaitForSeconds(0.02f);
+
+                if (novellUIController != null)
+                    novellUIController.SetAdvanceInputEnabled(false);
+
+                ProcessOptionsAfterSpeechNode(node);
+                yield break;
+            }
+
             if (_isAdvanceInputBlocking)
-                while (!_advanceInputReceived) yield return null;
+            {
+                while (!_advanceInputReceived)
+                    yield return null;
+            }
             else
                 yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
 
             novellUIController?.SetAdvanceInputEnabled(false);
-
             ProcessOptionsAfterSpeechNode(node);
         }
 
@@ -702,19 +787,21 @@ namespace DialogueSystem
         private void ProcessPauseNode(PauseNodeData pauseNode)
             => StartCoroutine(DelayedGoToNextNode(pauseNode));
 
-        private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
+        private IEnumerator DelayedGoToNextNode(string nextNodeGuid, float delay = -1f)
         {
-            yield return new WaitForSeconds(pauseNode.DurationSeconds);
+            if (delay < 0f)
+                delay = defaultMessageDelay;
+
+            if (IsFastForwardActive)
+                delay = 0.01f;
+
+            yield return new WaitForSeconds(delay);
+
             var context = CurrentContext;
-            if (context != null)
+            if (context != null && !isWaitingForInput)
             {
-                var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == pauseNode.Guid);
-                if (nextLink != null)
-                {
-                    context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
-                    ProcessNextNode();
-                }
-                else context.CurrentNode = null;
+                context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
+                ProcessNextNode();
             }
         }
 
@@ -910,8 +997,27 @@ namespace DialogueSystem
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
 
+        /// <summary>
+        /// Корутина ожидания завершения отображения сообщения перед обработкой опций.
+        /// Поддерживает режим быстрого пропуска (Fast-Forward).
+        /// </summary>
+        /// <param name="node">Текущий узел диалога</param>
+        /// <param name="totalDelayMs">Общая задержка в миллисекундах</param>
         private IEnumerator WaitForMessageDisplayThenProcessOptions(BaseNodeData node, int totalDelayMs)
         {
+            if (IsFastForwardActive && !_isAdvanceInputBlocking)
+            {
+                yield return new WaitForSeconds(0.02f);
+
+                if (chatUIController != null)
+                    chatUIController.SetAdvanceInputEnabled(false);
+                if (novellUIController != null)
+                    novellUIController.SetAdvanceInputEnabled(false);
+
+                ProcessOptionsAfterSpeechNode(node);
+                yield break;
+            }
+
             float waitTime = totalDelayMs / 1000f + 0.2f;
             float elapsed = 0f;
 
@@ -926,13 +1032,11 @@ namespace DialogueSystem
                 {
                     if (_skipMessageWait || _advanceInputReceived)
                         break;
-
                     elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
             }
 
-            // Сброс флагов после завершения ожидания
             if (chatUIController != null)
                 chatUIController.SetAdvanceInputEnabled(false);
             if (novellUIController != null)
@@ -1237,11 +1341,14 @@ namespace DialogueSystem
         private IEnumerator ShowOptionsWithDelay(string[] options)
         {
             isWaitingForInput = true;
-            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
-            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
 
-            if (showWaitingAnimation) yield return new WaitForSeconds(optionsDelay);
-            else yield return new WaitForSeconds(optionsDelay);
+            if (chatUIController != null)
+                chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null)
+                novellUIController.SetAdvanceInputEnabled(false);
+
+            float actualDelay = IsFastForwardActive ? 0f : optionsDelay;
+            yield return new WaitForSeconds(actualDelay);
 
             if (currentChatIndex == 1)
             {
@@ -1448,15 +1555,22 @@ namespace DialogueSystem
             ProcessNextNode();
         }
 
-        private IEnumerator DelayedGoToNextNode(string nextNodeGuid, float delay = -1f)
+        private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
         {
-            if (delay < 0f) delay = defaultMessageDelay;
-            yield return new WaitForSeconds(delay);
+            float duration = IsFastForwardActive ? 0.01f : pauseNode.DurationSeconds;
+            yield return new WaitForSeconds(duration);
+
             var context = CurrentContext;
-            if (context != null && !isWaitingForInput)
+            if (context != null)
             {
-                context.CurrentNode = context.GetNodeByGuid(nextNodeGuid);
-                ProcessNextNode();
+                var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == pauseNode.Guid);
+                if (nextLink != null)
+                {
+                    context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
+                    ProcessNextNode();
+                }
+                else
+                    context.CurrentNode = null;
             }
         }
 
@@ -1662,10 +1776,15 @@ namespace DialogueSystem
 
         private int CalculateMessageDelay(string messageText)
         {
+            if (IsFastForwardActive)
+            { return FAST_FORWARD_DELAY_MS; }
+
             if (string.IsNullOrEmpty(messageText))
                 return (int)(defaultMessageDelay * 1000);
+
             float charDelay = messageText.Length * 50f;
             float totalDelayMs = defaultMessageDelay * 1000f + charDelay;
+
             return (int)Mathf.Min(totalDelayMs, 5000f);
         }
 
@@ -1675,13 +1794,10 @@ namespace DialogueSystem
             if (CharacterManager.Instance != null)
             {
                 var allCharacters = CharacterManager.Instance.GetAllCharacters();
+
                 foreach (var character in allCharacters)
-                {
                     if (!_originalButtonPressStates.ContainsKey(character.name))
-                    {
                         _originalButtonPressStates[character.name] = character.RequireButtonPressForMessages;
-                    }
-                }
             }
         }
 
