@@ -31,7 +31,7 @@ public class DialogueGraphView : GraphView
     public TextEditorModalWindow _activeTextEditorWindow;
     private Port _draggedOutputPort;
     private Vector2 _dragReleasePosition;
-    private bool _isBlackboardVisible = true;
+    private bool _isBlackboardVisible;
 
     private VisualElement _editorClickMask;
     public DialogueContainer containerCache { get; set; }
@@ -590,22 +590,18 @@ public class DialogueGraphView : GraphView
                            !IsOptionNode(e.input.node as BaseNode))
                 .ToList();
 
-            // Если есть соединения с обычными узлами, удаляем их все
             foreach (var edge in regularNodeConnections)
             {
                 DeleteConnection(edge);
             }
         }
 
-        // Случай 3: Wire Node меняет свое поведение
         else if (startNode is WireNode wireNode)
         {
             bool behavesAsOption = IsWireNodeBehavingAsOptionNode(wireNode);
 
-            // Если Wire Node должен вести себя как обычный узел (только одно соединение)
             if (!behavesAsOption)
             {
-                // Удаляем все существующие соединения кроме нового
                 foreach (var edge in existingConnections.ToList())
                 {
                     DeleteConnection(edge);
@@ -652,7 +648,6 @@ public class DialogueGraphView : GraphView
 
         scrollView.Add(intSection);
         scrollView.Add(stringSection);
-
         Blackboard.Add(scrollView);
 
         IntSection = intSection;
@@ -681,6 +676,7 @@ public class DialogueGraphView : GraphView
         Blackboard.editTextRequested = (blackboard, element, newValue) =>
         {
             var oldPropertyName = ((BlackboardField)element).text;
+
             if (IntExposedProperties.Any(x => x.PropertyName == newValue) ||
                 StringExposedProperties.Any(x => x.PropertyName == newValue))
             {
@@ -722,9 +718,6 @@ public class DialogueGraphView : GraphView
         closeBtn.pickingMode = PickingMode.Position;
         Blackboard.Add(closeBtn);
 
-        Add(Blackboard);
-        UpdateSectionTitles();
-
         var clearButton = new Button(ClearAllProperties)
         {
             text = "Clear All Properties"
@@ -736,6 +729,9 @@ public class DialogueGraphView : GraphView
         Blackboard.Add(clearButton);
 
         Add(Blackboard);
+
+        HideBlackboard();
+
         UpdateSectionTitles();
     }
 

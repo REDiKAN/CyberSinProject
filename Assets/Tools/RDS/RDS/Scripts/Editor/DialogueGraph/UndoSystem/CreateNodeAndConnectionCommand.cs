@@ -26,7 +26,6 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 
     public override void Execute()
     {
-        // === Логика удаления конфликтующих соединений (без изменений) ===
         bool isCreatingOptionNode = IsOptionNodeType(_nodeType);
         bool isCreatingSpeechNode = IsSpeechNodeType(_nodeType);
 
@@ -66,17 +65,14 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             }
         }
 
-        // === Создание узла ===
         _createdNode = NodeFactory.CreateNode(_nodeType, _position);
         if (_createdNode == null) return;
 
         _createdNode.GUID = _newGuid;
         graphView.AddElement(_createdNode);
 
-        // === НОВОЕ: Авто-заполнение Base Character (как в CreateNodeCommand) ===
         TryApplyBaseCharacterToNode(_createdNode);
 
-        // === Создание соединения ===
         if (_createdNode.inputContainer.childCount > 0)
         {
             Port inputPort = _createdNode.inputContainer[0] as Port;
@@ -93,70 +89,79 @@ public class CreateNodeAndConnectionCommand : GraphCommand
     }
 
     /// <summary>
-    /// Применяет Base Character к узлу, если это узел с Character/Speaker и поле пусто
+    /// Автоматически назначает Base Character новым узлам, если поле Speaker или CharacterAsset пустое.
+    /// Вызывается строго после AddElement(node) в методе Execute().
     /// </summary>
     private void TryApplyBaseCharacterToNode(BaseNode node)
     {
-        // Проверяем, выбран ли Base Character
+        if (node == null) return;
+
         if (string.IsNullOrEmpty(graphView.BaseCharacterGuid))
             return;
 
-        // Загружаем персонажа по GUID
         var character = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid);
         if (character == null)
             return;
 
         bool wasApplied = false;
 
-        // === Узлы с полем Speaker (Сначала конкретные типы, потом базовые!) ===
-        if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
+        if (node is SpeechNodeText speechText && speechText.Speaker == null)
         {
-            speechTextNode.SetSpeaker(character);
+            speechText.SetSpeaker(character);
             wasApplied = true;
         }
-        else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
+        else if (node is SpeechNodeImage speechImg && speechImg.Speaker == null)
         {
-            speechImageNode.SetSpeaker(character);
+            speechImg.SetSpeaker(character);
             wasApplied = true;
         }
-        else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
+        else if (node is SpeechNodeRandText speechRand && speechRand.Speaker == null)
         {
-            speechRandNode.SetSpeaker(character);
+            speechRand.SetSpeaker(character);
             wasApplied = true;
         }
-        else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+        else if (node is SpeechNodeAudio speechAudio && speechAudio.Speaker == null)
         {
-            speechAudioNode.SetSpeaker(character);
+            speechAudio.SetSpeaker(character);
             wasApplied = true;
         }
-        else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+        else if (node is SpeechMessageNode msgNode && msgNode.Speaker == null)
         {
-            speechNode.SetSpeaker(character);
+            msgNode.SetSpeaker(character);
             wasApplied = true;
         }
-        // === Узлы с полем CharacterAsset ===
+        else if (node is SpeechNovellNode novNode && novNode.Speaker == null)
+        {
+            novNode.SetSpeaker(character);
+            wasApplied = true;
+        }
+        else if (node is SpeechNode speechBase && speechBase.Speaker == null)
+        {
+            speechBase.SetSpeaker(character);
+            wasApplied = true;
+        }
         else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
         {
             charIntCond.CharacterAsset = character;
             charIntCond.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterModifyIntNode charModifyInt && charModifyInt.CharacterAsset == null)
+        else if (node is CharacterModifyIntNode charModInt && charModInt.CharacterAsset == null)
         {
-            charModifyInt.CharacterAsset = character;
-            charModifyInt.UpdateUIFromData();
+            charModInt.CharacterAsset = character;
+            charModInt.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterStringConditionNode charStringCond && charStringCond.CharacterAsset == null)
+        else if (node is CharacterStringConditionNode charStrCond && charStrCond.CharacterAsset == null)
         {
-            charStringCond.CharacterAsset = character;
-            charStringCond.UpdateUIFromData();
+            charStrCond.CharacterAsset = character;
+            charStrCond.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterModifyStringNode charModifyString && charModifyString.CharacterAsset == null)
+        else if (node is CharacterModifyStringNode charModStr && charModStr.CharacterAsset == null)
         {
-            charModifyString.CharacterAsset = character;
-            charModifyString.UpdateUIFromData();
+            charModStr.CharacterAsset = character;
+            charModStr.UpdateUIFromData();
             wasApplied = true;
         }
         else if (node is CharacterFloatConditionNode charFloatCond && charFloatCond.CharacterAsset == null)
@@ -165,10 +170,10 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             charFloatCond.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterModifyFloatNode charModifyFloat && charModifyFloat.CharacterAsset == null)
+        else if (node is CharacterModifyFloatNode charModFloat && charModFloat.CharacterAsset == null)
         {
-            charModifyFloat.CharacterAsset = character;
-            charModifyFloat.UpdateUIFromData();
+            charModFloat.CharacterAsset = character;
+            charModFloat.UpdateUIFromData();
             wasApplied = true;
         }
         else if (node is CharacterBoolConditionNode charBoolCond && charBoolCond.CharacterAsset == null)
@@ -177,22 +182,26 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             charBoolCond.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterModifyBoolNode charModifyBool && charModifyBool.CharacterAsset == null)
+        else if (node is CharacterModifyBoolNode charModBool && charModBool.CharacterAsset == null)
         {
-            charModifyBool.CharacterAsset = character;
-            charModifyBool.UpdateUIFromData();
+            charModBool.CharacterAsset = character;
+            charModBool.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
+        else if (node is CharacterButtonPressNode charBtn && charBtn.CharacterAsset == null)
         {
-            charButtonPress.CharacterAsset = character;
-            if (charButtonPress.characterField != null)
-                charButtonPress.characterField.SetValueWithoutNotify(character);
+            charBtn.CharacterAsset = character;
+            if (charBtn.characterField != null)
+                charBtn.characterField.SetValueWithoutNotify(character);
             wasApplied = true;
         }
 
+        // 5. Фиксация изменений в графе
         if (wasApplied)
+        {
             graphView.MarkUnsavedChangeWithoutFile();
+            Debug.Log($"[BaseCharacter] Applied '{character.name}' to {node.GetType().Name}");
+        }
     }
 
     public override void Undo()

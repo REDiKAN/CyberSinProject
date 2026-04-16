@@ -435,15 +435,18 @@ namespace DialogueSystem.Editor
             baseCharacterField.RegisterValueChangedCallback(evt =>
             {
                 var character = evt.newValue as CharacterData;
-                graphView.BaseCharacterGuid = AssetDatabaseHelper.GetAssetGuid(character);
+
+                string newGuid = AssetDatabaseHelper.GetAssetGuid(character);
+                if (graphView.BaseCharacterGuid != newGuid)
+                {
+                    graphView.BaseCharacterGuid = newGuid;
+                    Debug.Log($"[BaseCharacter] Toolbar updated GUID to: {newGuid}");
+                }
 
                 graphView.MarkUnsavedChangeWithoutFile();
 
-                // Обновляем состояние кнопки
                 if (applyButton != null)
-                {
                     applyButton.SetEnabled(character != null);
-                }
             });
             toolbar.Add(baseCharacterField);
             toolbar.Add(applyButton);
@@ -720,20 +723,20 @@ namespace DialogueSystem.Editor
         {
             if (container == null) return;
 
-            var saveUtility = GraphSaveUtility.GetInstance(graphView);
-            saveUtility.LoadGraphFromContainer(container);
-
             graphView.BaseCharacterGuid = container.BaseCharacterGuid;
 
             var baseCharField = rootVisualElement.Q<ObjectField>("Base Character");
             if (baseCharField != null)
             {
-                baseCharField.SetValueWithoutNotify(
-                    AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(container.BaseCharacterGuid)
-                );
+                var charData = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(container.BaseCharacterGuid);
+                baseCharField.SetValueWithoutNotify(charData);
             }
 
+            var saveUtility = GraphSaveUtility.GetInstance(graphView);
+            saveUtility.LoadGraphFromContainer(container);
             graphView.TryRestoreFloatingEditor();
+
+            Debug.Log($"[BaseCharacter] Loaded from container: {container.BaseCharacterGuid}");
         }
 
         /// <summary>
