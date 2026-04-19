@@ -64,10 +64,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
     TargetPortName: Input
-  - BaseNodeGuid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    PortName: Next
-    TargetNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    TargetPortName: Input
   - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
     PortName: Next
     TargetNodeGuid: 30b16ffa-174f-48da-98d6-cd3c85667736
@@ -144,21 +140,11 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 12bd540a-b511-4280-848c-c88da79c37a3
     TargetPortName: Input
-  SpeechNodeDatas:
-  - Guid: 4316685a-1ae1-445f-8a5f-7688fda7b426
-    Position: {x: 1047, y: 540}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-    NodeType: SpeechNodeText
-  - Guid: cf13739b-dccb-4c62-ada3-ccfb22400128
-    Position: {x: 1222, y: 598}
-    DialogueText: New Dialogue
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-    NodeType: SpeechNodeText
+  - BaseNodeGuid: 702b6761-9c87-4fae-92e0-254d0081c0b9
+    PortName: Next
+    TargetNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
+    TargetPortName: Input
+  SpeechNodeDatas: []
   OptionNodeDatas:
   - Guid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
     Position: {x: 1098, y: 95}
@@ -240,80 +226,80 @@ MonoBehaviour:
     Position: {x: 785, y: 95}
     DialogueText: "2\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
     Position: {x: 1709, y: 197}
     DialogueText: 2
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: 30b16ffa-174f-48da-98d6-cd3c85667736
     Position: {x: 2016, y: 197}
     DialogueText: 3
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: b86d73de-ffa2-4048-9ed2-f425e3dacd3c
     Position: {x: 2657, y: 197}
     DialogueText: 5
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: f2716d65-c225-4152-9b30-df6f33f2cf0e
     Position: {x: 2970, y: 197}
     DialogueText: 6
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: e3b63fdd-5eeb-4a50-9344-3fc199779ac4
     Position: {x: 3277, y: 197}
     DialogueText: 7
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: f620e131-6bfb-40d2-b5a8-3a6a1e19473a
     Position: {x: 3590, y: 197}
     DialogueText: 8
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: 9af8eab6-565a-4b65-9c73-91dedacef680
     Position: {x: 1396, y: 197}
     DialogueText: 1
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: e27adcf1-dd12-421d-a090-6ea205dd959e
     Position: {x: 2329, y: 197}
     DialogueText: 4
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: 30a83472-9160-415d-947f-2547b52cfb9e
     Position: {x: 4249, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: e968dab9-49dc-48a4-95f8-e7c4b00cb5cb
     Position: {x: 4562, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: fe81f112-6b11-4e96-bc16-284ada4a6520
     Position: {x: 4886, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
     Position: {x: 5199, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   - Guid: 1131c797-0252-4271-bedf-f44c549f146e
     Position: {x: 5512, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
@@ -350,27 +336,9 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
-  - Guid: 213e62bf-2d20-4101-86e9-0ae834684770
-    Position: {x: 562, y: 279}
-    DialogueText: 1
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-  - Guid: f99c605d-b9b5-44b2-9e84-0eda64967b55
-    Position: {x: 692, y: 413}
-    DialogueText: 1
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
   - Guid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    Position: {x: 527, y: 110}
+    Position: {x: 494, y: 95}
     DialogueText: 1
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-  - Guid: 89110ace-6ea7-457a-9d08-6147f0add35b
-    Position: {x: 1337, y: 451}
-    DialogueText: New Dialogue
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
