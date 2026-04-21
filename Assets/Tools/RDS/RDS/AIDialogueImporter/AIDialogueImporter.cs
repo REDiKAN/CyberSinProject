@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -109,12 +110,142 @@ namespace DialogueSystem.Editor
             {
                 ExportDialogueToJson();
             }
+            if (GUILayout.Button("Export Script to .md", GUILayout.Height(32)))
+            {
+                ExportDialogueToMarkdown();
+            }
             EditorGUI.EndDisabledGroup();
             if (GUILayout.Button("Clear Source", GUILayout.Height(32)))
             {
                 _exportSource = null;
             }
             EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>
+        /// Экспортирует только реплики персонажей в формат Markdown (.md).
+        /// Игнорирует логику, условия, изображения и системные узлы.
+        /// </summary>
+        private void ExportDialogueToMarkdown()
+        {
+            if (_exportSource == null) return;
+
+            try
+            {
+                string mdContent = BuildMarkdownScript(_exportSource);
+                if (string.IsNullOrEmpty(mdContent) || mdContent.Trim() == "# Dialogue Script")
+                {
+                    ShowStatus("Dialogue contains no extractable speech nodes.", MessageType.Warning);
+                    return;
+                }
+
+                string savePath = EditorUtility.SaveFilePanel(
+                    "Export Dialogue Script",
+                    Application.dataPath,
+                    $"{_exportSource.name}_Script",
+                    "md"
+                );
+
+                if (!string.IsNullOrEmpty(savePath))
+                {
+                    // UTF-8 без BOM для совместимости с большинством LLM и парсеров
+                    File.WriteAllText(savePath, mdContent, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+                    ShowStatus($"Successfully exported to: {savePath}", MessageType.Info);
+                    EditorUtility.RevealInFinder(savePath);
+                }
+            }
+            catch (Exception e)
+            {
+                ShowStatus($"Markdown export failed: {e.Message}", MessageType.Error);
+                Debug.LogError($"[MD Exporter] Critical failure: {e}");
+            }
+        }
+
+        /// <summary>
+        /// Строит Markdown-скрипт, обходя граф от EntryNode в порядке связей (BFS).
+        /// </summary>
+        private static string BuildMarkdownScript(DialogueContainer container)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("# Dialogue Script");
+            sb.AppendLine();
+
+            var visited = new HashSet<string>();
+            var queue = new Queue<string>();
+
+            if (container.EntryNodeData != null && !string.IsNullOrEmpty(container.EntryNodeData.Guid))
+                queue.Enqueue(container.EntryNodeData.Guid);
+
+            while (queue.Count > 0)
+            {
+                string currentGuid = queue.Dequeue();
+
+                if (!visited.Add(currentGuid)) continue;
+
+                ExtractAndFormatSpeechNode(container, currentGuid, sb);
+
+                var outgoingLinks = container.NodeLinks.Where(l => l.BaseNodeGuid == currentGuid);
+                foreach (var link in outgoingLinks)
+                {
+                    if (!visited.Contains(link.TargetNodeGuid))
+                        queue.Enqueue(link.TargetNodeGuid);
+                }
+            }
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Проверяет, является ли узел речевым, и добавляет отформатированную строку в StringBuilder.
+        /// </summary>
+        private static void ExtractAndFormatSpeechNode(DialogueContainer container, string guid, StringBuilder sb)
+        {
+            string speaker = "Unknown";
+            string text = null;
+
+            var speechNode = container.SpeechNodeDatas.FirstOrDefault(n => n.Guid == guid);
+            if (speechNode != null)
+            {
+                speaker = speechNode.SpeakerName;
+                text = speechNode.DialogueText;
+            }
+
+            if (text == null)
+            {
+                var msgNode = container.SpeechMessageNodeDatas.FirstOrDefault(n => n.Guid == guid);
+                if (msgNode != null)
+                {
+                    speaker = msgNode.SpeakerName;
+                    text = msgNode.DialogueText;
+                }
+            }
+
+            if (text == null)
+            {
+                var novNode = container.SpeechNovellNodeDatas.FirstOrDefault(n => n.Guid == guid);
+                if (novNode != null)
+                {
+                    speaker = novNode.SpeakerName;
+                    text = novNode.DialogueText;
+                }
+            }
+
+            if (text == null)
+            {
+                var randNode = container.SpeechRandNodeDatas.FirstOrDefault(n => n.Guid == guid);
+                if (randNode != null && randNode.Variants.Count > 0)
+                {
+                    speaker = randNode.SpeakerName;
+                    text = randNode.Variants[0].Text;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(text))
+            {
+                speaker = string.IsNullOrWhiteSpace(speaker) ? "NPC" : speaker.Trim();
+                sb.AppendLine($"**{speaker}:** {text.Trim()}");
+                sb.AppendLine();
+            }
         }
 
         private void ExportDialogueToJson()

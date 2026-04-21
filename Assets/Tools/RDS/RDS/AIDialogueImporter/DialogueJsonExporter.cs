@@ -72,7 +72,7 @@ namespace DialogueSystem.Editor
             AddGuids(container.SpeechNovellNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.OptionNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.OptionNodeImageDatas, allGuids, n => n.Guid);
-            AddGuids(container.IntConditionNodeDatas, allGuids, n => n.Guid); // ? Èñïğàâëåíî
+            AddGuids(container.IntConditionNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.StringConditionNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.ModifyIntNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.EndNodeDatas, allGuids, n => n.Guid);
