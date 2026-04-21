@@ -24,13 +24,23 @@ MonoBehaviour:
     EnableEntryNodeMovement: 1
     EnableLogPrefix: 0
     CustomLogPrefix: '[DialogueSystem] '
+    AutoSaveIntervalSeconds: 120
+    AutoSaveOnGraphChange: 1
+    AutoSaveDebounceSeconds: 5
+    AutoSaveOnPlayMode: 1
+    AutoSaveOnDomainReload: 1
+    AutoSaveMaxBackupCount: 10
+    ShowAutoSaveNotification: 1
+    EnableBackupBeforeOverwrite: 1
   UI:
     UseCustomBackgroundColor: 0
-    CustomBackgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+    CustomBackgroundColor: {r: 0.014195444, g: 0.16681436, b: 0.2735849, a: 1}
     EditorTextFontSize: 14
     LimitSpeechNodeWidth: 1
     CloseTextEditorOnBackgroundClick: 0
     EnableFloatingTextEditor: 1
+    MinZoomScale: 0.3
+    MaxZoomScale: 2
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:

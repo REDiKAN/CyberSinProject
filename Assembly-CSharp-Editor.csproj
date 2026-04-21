@@ -64,6 +64,7 @@
     <Analyzer Include="F:\Project Repositories\CyberSinProject\CyberSinProject\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\SourceGenerators\netstandard2.0\MVVMSourceGenerators.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\SafeZoomManipulator.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueGraphView.cs" />

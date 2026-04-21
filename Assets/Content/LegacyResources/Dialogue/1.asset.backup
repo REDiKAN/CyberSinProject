@@ -36,6 +36,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
     TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    TargetPortName: Input
   - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     PortName: Output
     TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
@@ -135,7 +139,7 @@ MonoBehaviour:
     AudioClipGuid: 
     NodeType: OptionNodeText
   - Guid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    Position: {x: 1098, y: 95}
+    Position: {x: 1088, y: 95}
     ResponseText: "1\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     NodeType: OptionNodeText
@@ -173,7 +177,14 @@ MonoBehaviour:
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
-  ShowSpriteInSlotNodeDatas: []
+  ShowSpriteInSlotNodeDatas:
+  - Guid: caec89ef-715f-46ef-91d8-84ce5d020291
+    Position: {x: 3628, y: 387}
+    SpriteGuid: 
+    SlotIndex: 0
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
   SetBackgroundNodeDatas: []
   ClearBackgroundNodeDatas: []
   CharacterStringConditionNodeDatas: []

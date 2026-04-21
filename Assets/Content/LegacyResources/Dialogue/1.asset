@@ -36,6 +36,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
     TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    TargetPortName: Input
   - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     PortName: Output
     TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
@@ -112,10 +116,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 12bd540a-b511-4280-848c-c88da79c37a3
     TargetPortName: Input
-  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    PortName: Next
-    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
-    TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
   - Guid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
@@ -139,7 +139,7 @@ MonoBehaviour:
     AudioClipGuid: 
     NodeType: OptionNodeText
   - Guid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    Position: {x: 1098, y: 95}
+    Position: {x: 1088, y: 95}
     ResponseText: "1\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     NodeType: OptionNodeText
@@ -177,7 +177,14 @@ MonoBehaviour:
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
-  ShowSpriteInSlotNodeDatas: []
+  ShowSpriteInSlotNodeDatas:
+  - Guid: caec89ef-715f-46ef-91d8-84ce5d020291
+    Position: {x: 3628, y: 387}
+    SpriteGuid: 
+    SlotIndex: 0
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
   SetBackgroundNodeDatas: []
   ClearBackgroundNodeDatas: []
   CharacterStringConditionNodeDatas: []
@@ -200,12 +207,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
-  - Guid: b86d73de-ffa2-4048-9ed2-f425e3dacd3c
-    Position: {x: 2657, y: 197}
-    DialogueText: 5
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
   - Guid: f2716d65-c225-4152-9b30-df6f33f2cf0e
     Position: {x: 2970, y: 197}
     DialogueText: 6
@@ -215,12 +216,6 @@ MonoBehaviour:
   - Guid: e3b63fdd-5eeb-4a50-9344-3fc199779ac4
     Position: {x: 3277, y: 197}
     DialogueText: 7
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
-  - Guid: f620e131-6bfb-40d2-b5a8-3a6a1e19473a
-    Position: {x: 3590, y: 197}
-    DialogueText: 8
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
@@ -290,4 +285,16 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
+  - Guid: f620e131-6bfb-40d2-b5a8-3a6a1e19473a
+    Position: {x: 3590, y: 197}
+    DialogueText: 8
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+  - Guid: b86d73de-ffa2-4048-9ed2-f425e3dacd3c
+    Position: {x: 2656, y: 197}
+    DialogueText: 5
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
   PreviewDialogueNodeDatas: []

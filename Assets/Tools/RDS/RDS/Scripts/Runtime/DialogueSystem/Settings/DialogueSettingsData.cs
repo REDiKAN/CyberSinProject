@@ -149,11 +149,19 @@ public class DialogueSettingsData : ScriptableObject
 
         public bool LimitSpeechNodeWidth = true;
 
-        [Tooltip("Закрывать окно редактирования текста при клике по пустому фону графа")]
+        [Tooltip("Закрывает окно редактирования текста при клике по пустому фону графа")]
         public bool CloseTextEditorOnBackgroundClick = true;
 
-        [Tooltip("True: TextEditor открывается в независимом плавающем окне (EditorWindow).\nFalse: TextEditor встраивается в граф (поведение по умолчанию).")]
+        [Tooltip("True: TextEditor открывается в независимом плавающем окне (EditorWindow). False: TextEditor встроен в граф (панель).")]
         public bool EnableFloatingTextEditor = false;
+
+        [Tooltip("Минимальный масштаб зума (отдаление). Значения < 0.05f могут вызвать NaN в UI Toolkit.")]
+        [Range(0.05f, 1.0f)]
+        public float MinZoomScale = 0.1f;
+
+        [Tooltip("Максимальный масштаб зума (приближение). Значения > 10.0f могут вызвать переполнение буфера рендера.")]
+        [Range(1.0f, 15.0f)]
+        public float MaxZoomScale = 4.0f;
     }
 
     [System.Serializable]

@@ -2,11 +2,11 @@ using UnityEditor.Experimental.GraphView;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
+using DialogueSystem.Editor;
 using UnityEngine;
 using System.Linq;
 using UnityEditor;
 using System;
-using DialogueSystem.Editor;
 
 /// <summary>
 /// Граф для редактирования диалогов с новой логикой соединений
@@ -58,17 +58,17 @@ public class DialogueGraphView : GraphView
         styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DialogueGraph"));
         //SetupZoom(ContentZoomer.DefaultMinScale, ContentZoomer.DefaultMaxScale);
 
+        this.AddManipulator(new SafeZoomManipulator(this));
         this.AddManipulator(new ContentDragger());
         this.AddManipulator(new SelectionDragger());
         this.AddManipulator(new RectangleSelector());
+
         undoManager = new UndoManager(this);
 
-        // Инициализация фонов
         _gridBackground = new GridBackground();
         _customBackground = new VisualElement();
         _customBackground.StretchToParentSize();
 
-        // Показываем сетку по умолчанию
         Insert(0, _gridBackground);
         _gridBackground.StretchToParentSize();
 
@@ -79,7 +79,6 @@ public class DialogueGraphView : GraphView
         this.RegisterCallback<KeyDownEvent>(OnKeyDown);
         RegisterCallback<KeyDownEvent>(OnGlobalKeyDown);
 
-        // Добавляем обработчик изменения графа
         this.graphViewChanged += OnGraphViewChanged;
 
         EnsureGridIsVisible();
@@ -98,20 +97,16 @@ public class DialogueGraphView : GraphView
 
     public void EnsureGridIsVisible()
     {
-        // Проверяем, есть ли у нас настройки
         var settings = LoadDialogueSettings();
         if (settings == null) return;
 
-        // Если используется пользовательский фон, но мы хотим видеть сетку
         if (settings.UI.UseCustomBackgroundColor)
         {
-            // Добавляем класс для отображения сетки поверх фона
             _gridBackground.AddToClassList("grid-visible");
 
-            // Важно: сетка должна быть над кастомным фоном, но под нодами
             if (_gridBackground.parent == null)
             {
-                Insert(1, _gridBackground); // Вставляем после кастомного фона
+                Insert(1, _gridBackground);
                 _gridBackground.StretchToParentSize();
             }
 
@@ -120,7 +115,6 @@ public class DialogueGraphView : GraphView
 
     private GraphViewChange OnGraphViewChanged(GraphViewChange change)
     {
-        // Обработка добавленных элементов
         if (change.edgesToCreate != null)
         {
             var edgesToRemove = new List<Edge>();
@@ -129,35 +123,30 @@ public class DialogueGraphView : GraphView
             {
                 if (edge.input == null || edge.output == null)
                     continue;
-                // Определяем правильное направление соединения
+
                 Port trueOutput = null;
                 Port trueInput = null;
-                // Если соединение уже идет в правильном направлении (output -> input)
+
                 if (edge.output.direction == Direction.Output && edge.input.direction == Direction.Input)
                 {
                     trueOutput = edge.output;
                     trueInput = edge.input;
                 }
-                // Если соединение идет в обратном направлении (input -> output)
                 else if (edge.output.direction == Direction.Input && edge.input.direction == Direction.Output)
                 {
                     trueOutput = edge.input;
                     trueInput = edge.output;
                 }
-                // Если оба порта одного типа - не создаем соединение
                 else
                 {
                     edgesToRemove.Add(edge);
                     continue;
                 }
-                // Если направление изменилось, создаем новое соединение с правильными портами
                 if (trueOutput != edge.output || trueInput != edge.input)
                 {
                     edgesToRemove.Add(edge);
-                    // Проверка на возможность соединения
                     if (IsConnectionAllowed(trueOutput, trueInput))
                     {
-                        // Создаем команду для создания соединения
                         var newEdge = new Edge { output = trueOutput, input = trueInput };
                         var command = new CreateConnectionCommand(this, newEdge);
                         undoManager.ExecuteCommand(command);
@@ -166,7 +155,6 @@ public class DialogueGraphView : GraphView
                 }
                 else
                 {
-                    // Проверка на возможность соединения для исходного соединения
                     if (!IsConnectionAllowed(trueOutput, trueInput))
                     {
                         edgesToRemove.Add(edge);

@@ -563,6 +563,41 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(floatingEditorToggle);
+
+        var zoomDivider = new VisualElement { style = { height = 1, backgroundColor = new Color(0.3f, 0.3f, 0.3f), marginTop = 15, marginBottom = 10 } };
+        _rightPanel.Add(zoomDivider);
+
+        var zoomHeader = new Label("Graph View Zoom Limits")
+        {
+            style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 8 }
+        };
+        _rightPanel.Add(zoomHeader);
+
+        var minZoomField = new FloatField("Min Zoom Scale (Отдаление)")
+        {
+            value = _settings.UI.MinZoomScale,
+            tooltip = "Минимальный допустимый масштаб. Не рекомендуется < 0.05f"
+        };
+        minZoomField.RegisterValueChangedCallback(evt =>
+        {
+            float clamped = Mathf.Clamp(evt.newValue, 0.01f, _settings.UI.MaxZoomScale - 0.05f);
+            _settings.UI.MinZoomScale = clamped;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(minZoomField);
+
+        var maxZoomField = new FloatField("Max Zoom Scale (Приближение)")
+        {
+            value = _settings.UI.MaxZoomScale,
+            tooltip = "Максимальный допустимый масштаб. Не рекомендуется > 10.0f"
+        };
+        maxZoomField.RegisterValueChangedCallback(evt =>
+        {
+            float clamped = Mathf.Clamp(evt.newValue, _settings.UI.MinZoomScale + 0.05f, 20.0f);
+            _settings.UI.MaxZoomScale = clamped;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(maxZoomField);
     }
 
     private void DrawAudioSettings()
