@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: IC2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: entry-test-001
+    Position: {x: 100, y: 150}
+  NodeLinks:
+  - BaseNodeGuid: entry-test-001
+    PortName: Next
+    TargetNodeGuid: d1d03d55-a025-4fc4-86f9-1da946e58e3d
+    TargetPortName: Input
+  SpeechNodeDatas: []
+  OptionNodeDatas: []
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas: []
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  noteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  SwitchUIModeNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas:
+  - Guid: d1d03d55-a025-4fc4-86f9-1da946e58e3d
+    Position: {x: 202, y: 155}
+    DialogueText: "<size=300%><color=#FF0000>\u0422\u0415\u0421\u0422</color></size>"
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  PreviewDialogueNodeDatas: []
