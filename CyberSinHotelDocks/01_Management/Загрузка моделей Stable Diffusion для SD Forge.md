@@ -13,6 +13,7 @@ https://github.com/zanllp/sd-webui-infinite-image-browsing.git
 https://github.com/Bing-su/adetailer
 https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo.git
 
+https://civitai.com/models/24350/perfectdeliberate
 
 Для флюкс:
 
@@ -29,6 +30,17 @@ supervisorctl restart forge
 mkdir -p /workspace/stable-diffusion-webui-forge/models/Stable-diffusion/
 
 curl -L -o "/workspace/stable-diffusion-webui-forge/models/Stable-diffusion/model.safetensors" \
-  "https://civitai.com/api/download/models/2618128?type=Model&format=SafeTensor&size=pruned&fp=fp16&token=2dda2708bca5687c194361dd7a5e6682"
+
+flux2KleinAIO_flux24BDistilledAIO
+https://civitai.com/api/download/models/2618128?type=Model&format=SafeTensor&size=pruned&fp=fp16&token=2dda2708bca5687c194361dd7a5e6682
+
+z-image - anime fp8
+https://civitai.red/api/download/models/2868643?type=Model&format=SafeTensor&size=pruned&fp=fp8&token=2dda2708bca5687c194361dd7a5e6682
+
+z-image - anime bf16
+https://civitai.red/api/download/models/2868643?type=Model&format=SafeTensor&size=pruned&fp=bf16&token=2dda2708bca5687c194361dd7a5e6682
+
+ill - PerfectDeliberate v8
+https://civitai.com/api/download/models/2725374?type=Model&format=SafeTensor&size=pruned&fp=fp16&token=2dda2708bca5687c194361dd7a5e6682
   
 https://civitai.com/models/1929247/flux1-krea-dev-clip-vae-fp8-single-file

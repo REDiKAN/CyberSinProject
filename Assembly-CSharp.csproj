@@ -245,6 +245,7 @@
     <None Include="Assets\Systems\UI\Messenger\Components\Messages\IncomeMessage_BG.uxml" />
     <None Include="Assets\Content\LegacyResources\USS\DebugWarningNode.uss" />
     <None Include="Assets\Content\LegacyResources\USS\SpeechNodeText.uss" />
+    <None Include="Assets\DialogueSystem\AITemplate\dialog_template.txt" />
     <None Include="Assets\Systems\UI\Options\SettingsPanel.uss" />
     <None Include="Assets\Content\LegacyResources\USS\DefNode.uss" />
     <None Include="Assets\Content\LegacyResources\UI\IncomeMessageImage_UXML.uxml" />
