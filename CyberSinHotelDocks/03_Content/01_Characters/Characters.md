@@ -5,6 +5,7 @@
 - **Характер:** Бывшая альтушка-бунтарка, сейчас работает на корпорацию, дерзкая, саркастичная
 - **Фансервис:** Дразнящий + "случайный" (наклоны, тесные пространства, "ой, рука сама...")
 - **Отношение к ГГ:** Глубокая история, сейчас помогает ему с отелем и пытается вернуть память
+girl,bob cut dark blue gradient hair,cyan gradient hair tips,blue eyes,beautiful face,white semi-transparent blouse,navel,knee skirt,flat belly,black necktie,black,tights,belt,black tech choker with cyan glow,cybernetic neck details,futuristic,cyberpunk
   ![[12.png]]
 
 ## Элли ELLI
@@ -12,7 +13,8 @@
 - **Характер:** Дочь важного корпората, избалованная, но нуждающаяся в "надёжном парне"
 - **Фансервис:** Основной поставщик откровенного контента
 - **Особенность:** Постоянно просит ГГ помогать со съёмками (свет, реквизит, "живой" участие)
-
+(catgirl:1.1), young girl, skinny, solo, half-turned, looking at viewer, long white hair, multicolored hair, red inner hair, golden hair tips, (long tight white tank top:1.2), form-fitting, (white tennis skirt:1.1), (sheer fabric:1.3), translucent skirt, white stockings, b-cup, simple background, black background, best quality, masterpiece, high resolution
+![[1_nobg.png]]
 ## Трис TRIS
 - **Роль:** Нелегальный техник, опциональный персонаж
 - **Характер:** Гик, немного виноватая, показывает разные пути развития
