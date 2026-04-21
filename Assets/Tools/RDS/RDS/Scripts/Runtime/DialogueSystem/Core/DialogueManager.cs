@@ -64,7 +64,7 @@ namespace DialogueSystem
         private List<OptionData> currentOptions = new List<OptionData>();
         private OptionNodeData _pendingOptionNode;
         private OptionNodeImageData _pendingOptionImageNode;
-        private Dictionary<string, bool> _originalButtonPressStates = new Dictionary<string, bool>();
+        private bool _originalRequireButtonPress = false;
 
         private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
         private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
@@ -214,7 +214,7 @@ namespace DialogueSystem
             if (novellUIController != null)
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
 
-            RestoreOriginalCharacterStates();
+            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
             if (CurrentContext?.CurrentNode != null)
                 endDialogueEvent?.Invoke();
 
@@ -225,7 +225,7 @@ namespace DialogueSystem
                 novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
 
-            RestoreOriginalCharacterStates();
+            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
             if (CurrentContext?.CurrentNode != null) endDialogueEvent?.Invoke();
         }
 
@@ -239,7 +239,7 @@ namespace DialogueSystem
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
             dialogueStack.Push(context);
-            SaveOriginalCharacterStates();
+            _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
             ProcessNextNode();
@@ -403,7 +403,7 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
             chatUIController?.SetAdvanceInputEnabled(true);
@@ -426,7 +426,7 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
             novellUIController?.SetAdvanceInputEnabled(true);
@@ -807,16 +807,7 @@ namespace DialogueSystem
 
         private void ProcessCharacterButtonPressNode(CharacterButtonPressNodeData nodeData)
         {
-            var character = CharacterManager.Instance.GetCharacter(nodeData.CharacterName);
-            if (character == null)
-            {
-                Debug.LogError($"Character '{nodeData.CharacterName}' not found");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
-            if (!_originalButtonPressStates.ContainsKey(nodeData.CharacterName))
-                _originalButtonPressStates[nodeData.CharacterName] = character.RequireButtonPressForMessages;
-            character.RequireButtonPressForMessages = nodeData.RequireButtonPress;
+            DialogueGlobalSettings.Instance.SetRequireButtonPress(nodeData.RequireButtonPress);
             GoToNextNode(nodeData.Guid);
         }
 
@@ -977,7 +968,7 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(speechNode.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
 
@@ -993,7 +984,6 @@ namespace DialogueSystem
             else if (currentChatIndex == 1)
                 novellUIController.Say(messageText, speaker.FirstName);
 
-            // Запускаем корутину ожидания с учетом нового режима
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
 
@@ -1008,12 +998,8 @@ namespace DialogueSystem
             if (IsFastForwardActive && !_isAdvanceInputBlocking)
             {
                 yield return new WaitForSeconds(0.02f);
-
-                if (chatUIController != null)
-                    chatUIController.SetAdvanceInputEnabled(false);
-                if (novellUIController != null)
-                    novellUIController.SetAdvanceInputEnabled(false);
-
+                if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+                if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
                 ProcessOptionsAfterSpeechNode(node);
                 yield break;
             }
@@ -1025,6 +1011,8 @@ namespace DialogueSystem
             {
                 while (!_advanceInputReceived)
                     yield return null;
+
+                _advanceInputReceived = false;
             }
             else
             {
@@ -1037,11 +1025,8 @@ namespace DialogueSystem
                 }
             }
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(false);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(false);
-
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
             ProcessOptionsAfterSpeechNode(node);
         }
 
@@ -1091,7 +1076,7 @@ namespace DialogueSystem
                 if (currentOptions.Count > 0)
                 {
                     string[] options = currentOptions.Select(o => o.Text).ToArray();
-                    StartCoroutine(ShowOptionsWithDelay(options));
+                    StartCoroutine(ShowOptionsWithDelay(options, skipDelay: _isAdvanceInputBlocking));
                     return;
                 }
                 else
@@ -1139,8 +1124,7 @@ namespace DialogueSystem
                 return;
             }
 
-            // === НОВОЕ: Определение режима ввода на основе персонажа ===
-            _isAdvanceInputBlocking = speaker.RequireButtonPressForMessages;
+            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
 
@@ -1149,7 +1133,6 @@ namespace DialogueSystem
             if (novellUIController != null)
                 novellUIController.SetAdvanceInputEnabled(true);
 
-            // Запускаем корутину для асинхронной загрузки изображения
             StartCoroutine(LoadAndProcessSpeechImageAsync(speechImageNode, speaker));
         }
 
@@ -1338,16 +1321,13 @@ namespace DialogueSystem
             }
         }
 
-        private IEnumerator ShowOptionsWithDelay(string[] options)
+        private IEnumerator ShowOptionsWithDelay(string[] options, bool skipDelay = false)
         {
             isWaitingForInput = true;
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(false);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(false);
-
-            float actualDelay = IsFastForwardActive ? 0f : optionsDelay;
+            float actualDelay = (skipDelay || IsFastForwardActive) ? 0f : optionsDelay;
             yield return new WaitForSeconds(actualDelay);
 
             if (currentChatIndex == 1)
@@ -1590,7 +1570,7 @@ namespace DialogueSystem
 
         public void ResetDialogue()
         {
-            RestoreOriginalCharacterStates();
+            RestoreOriginalGlobalSettings();
             dialogueStack.Clear();
             currentOptions.Clear();
             isWaitingForInput = false;
@@ -1599,16 +1579,8 @@ namespace DialogueSystem
                 chatUIController.ClearAllMessages();
         }
 
-        private void RestoreOriginalCharacterStates()
-        {
-            foreach (var kvp in _originalButtonPressStates)
-            {
-                var character = CharacterManager.Instance.GetCharacter(kvp.Key);
-                if (character != null)
-                    character.RequireButtonPressForMessages = kvp.Value;
-            }
-            _originalButtonPressStates.Clear();
-        }
+        private void RestoreOriginalGlobalSettings()
+            => DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
 
         private CharacterData GetCharacterByName(string characterName)
         {
@@ -1788,18 +1760,9 @@ namespace DialogueSystem
             return (int)Mathf.Min(totalDelayMs, 5000f);
         }
 
-        private void SaveOriginalCharacterStates()
-        {
-            _originalButtonPressStates.Clear();
-            if (CharacterManager.Instance != null)
-            {
-                var allCharacters = CharacterManager.Instance.GetAllCharacters();
+        private void SaveOriginalGlobalSettings()
+            => _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
 
-                foreach (var character in allCharacters)
-                    if (!_originalButtonPressStates.ContainsKey(character.name))
-                        _originalButtonPressStates[character.name] = character.RequireButtonPressForMessages;
-            }
-        }
 
         // === НОВОЕ: Обработчик события ввода от UI ===
         private void HandleDialogueAdvanceInput()

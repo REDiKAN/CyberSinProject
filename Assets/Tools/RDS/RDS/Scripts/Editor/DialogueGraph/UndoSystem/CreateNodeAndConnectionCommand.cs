@@ -188,13 +188,6 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             charModBool.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterButtonPressNode charBtn && charBtn.CharacterAsset == null)
-        {
-            charBtn.CharacterAsset = character;
-            if (charBtn.characterField != null)
-                charBtn.characterField.SetValueWithoutNotify(character);
-            wasApplied = true;
-        }
 
         // 5. Фиксация изменений в графе
         if (wasApplied)

@@ -10,7 +10,7 @@ public class DialogueSettingsWindow : EditorWindow
     private DialogueSettingsData _settings;
     private VisualElement _root;
     private VisualElement _rightPanel;
-    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics" };
+    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics", "Testing" };
     private int _selectedCategoryIndex = 0;
 
     // Словарь для хранения всех переключателей
@@ -112,7 +112,39 @@ public class DialogueSettingsWindow : EditorWindow
             case 5:
                 DrawStatisticsSettings();
                 break;
+            case 6:
+                DrawTestingSettings();
+                break;
         }
+    }
+
+    private void DrawTestingSettings()
+    {
+        _rightPanel.Add(new Label("Testing Settings")
+        {
+            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
+        });
+
+        var requireButtonPressToggle = new Toggle("Require Button Press (Testing)")
+        {
+            value = _settings.Testing.RequireButtonPress,
+            tooltip = "Глобальное значение Require Button Press для тестирования диалогов в Editor.\n" +
+                      "В runtime-сборке значение берётся из JSON-файла настроек игры (DialogueGlobalSettings)."
+        };
+
+        requireButtonPressToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.Testing.RequireButtonPress = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+
+        _rightPanel.Add(requireButtonPressToggle);
+
+        _rightPanel.Add(new HelpBox(
+    "Это значение используется только для тестирования в Editor.\n" +
+    "В runtime-сборке значение берётся из JSON-файла настроек игры (DialogueGlobalSettings).",
+    HelpBoxMessageType.Info
+));
     }
 
     private void DrawFavoriteNodesSettings()

@@ -583,14 +583,6 @@ namespace DialogueSystem.Editor
                     wasUpdated = true;
                     characterCount++;
                 }
-                else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
-                {
-                    charButtonPress.CharacterAsset = character;
-                    if (charButtonPress.characterField != null)
-                        charButtonPress.characterField.SetValueWithoutNotify(character);
-                    wasUpdated = true;
-                    characterCount++;
-                }
 
                 if (wasUpdated)
                     updatedCount++;

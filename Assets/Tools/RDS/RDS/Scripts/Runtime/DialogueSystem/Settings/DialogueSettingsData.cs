@@ -16,6 +16,16 @@ public class DialogueSettingsData : ScriptableObject
 
     [SerializeField] private List<string> _favoriteNodeTypes = new List<string>();
 
+    public TestingSettings Testing = new TestingSettings();
+
+    [System.Serializable]
+    public class TestingSettings
+    {
+        [Tooltip("Глобальное значение Require Button Press для тестирования в Editor. " +
+                 "В runtime это значение загружается из JSON-файла настроек игры.")]
+        public bool RequireButtonPress = false;
+    }
+
     [Tooltip("Закрывать окно редактирования текста при клике по пустому фону графа")]
     public bool CloseTextEditorOnBackgroundClick = true;
     public List<string> FavoriteNodeTypes

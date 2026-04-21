@@ -145,13 +145,6 @@ public class CreateNodeCommand : GraphCommand
             charModifyBool.UpdateUIFromData();
             wasApplied = true;
         }
-        else if (node is CharacterButtonPressNode charButtonPress && charButtonPress.CharacterAsset == null)
-        {
-            charButtonPress.CharacterAsset = character;
-            if (charButtonPress.characterField != null)
-                charButtonPress.characterField.SetValueWithoutNotify(character);
-            wasApplied = true;
-        }
 
         if (wasApplied)
         {
