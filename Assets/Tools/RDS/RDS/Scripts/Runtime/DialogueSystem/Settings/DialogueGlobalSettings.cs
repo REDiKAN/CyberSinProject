@@ -7,6 +7,9 @@ using UnityEditor;
 
 public class DialogueGlobalSettings : MonoBehaviour
 {
+    [HideInInspector] public bool RequireButtonPress = false;
+    private string _settingsFilePath;
+
     private static DialogueGlobalSettings _instance;
     public static DialogueGlobalSettings Instance
     {
@@ -21,9 +24,6 @@ public class DialogueGlobalSettings : MonoBehaviour
             return _instance;
         }
     }
-
-    [HideInInspector] public bool RequireButtonPress = false;
-    private string _settingsFilePath;
 
     private void Awake()
     {

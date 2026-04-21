@@ -48,22 +48,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
     TargetPortName: Input
-  - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
-    PortName: Output
-    TargetNodeGuid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    TargetPortName: Input
-  - BaseNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    PortName: Next
-    TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    TargetPortName: Input
-  - BaseNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    PortName: Next
-    TargetNodeGuid: c4257621-d182-4f17-9e10-7f9b71533e60
-    TargetPortName: Input
-  - BaseNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    PortName: Next
-    TargetNodeGuid: 59b57bb4-841e-4800-98a3-664f73d80090
-    TargetPortName: Input
   - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
     PortName: Next
     TargetNodeGuid: 30b16ffa-174f-48da-98d6-cd3c85667736
@@ -140,9 +124,9 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 12bd540a-b511-4280-848c-c88da79c37a3
     TargetPortName: Input
-  - BaseNodeGuid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    PortName: Next
-    TargetNodeGuid: fad098dd-3daa-48c5-99da-2fc18c647fc5
+  - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
+    PortName: Output
+    TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -182,7 +166,11 @@ MonoBehaviour:
     AudioClipGuid: 
     NodeType: OptionNodeText
   ExposedProperties: []
-  IntExposedProperties: []
+  IntExposedProperties:
+  - PropertyName: New Int Property
+    IntValue: 0
+    MinValue: 0
+    MaxValue: 100
   StringExposedProperties: []
   IntConditionNodeDatas: []
   StringConditionNodeDatas: []
@@ -222,12 +210,6 @@ MonoBehaviour:
   CharacterModifyBoolNodeDatas: []
   SpeechMessageNodeDatas: []
   SpeechNovellNodeDatas:
-  - Guid: fad098dd-3daa-48c5-99da-2fc18c647fc5
-    Position: {x: 785, y: 95}
-    DialogueText: "2\u044B\u0432\u0430\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
   - Guid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
     Position: {x: 1709, y: 197}
     DialogueText: 2
@@ -336,10 +318,4 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
     SpeakerName: Alise
-  - Guid: 702b6761-9c87-4fae-92e0-254d0081c0b9
-    Position: {x: 494, y: 95}
-    DialogueText: 1
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
   PreviewDialogueNodeDatas: []

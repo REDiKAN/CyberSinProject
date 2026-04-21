@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 21.04.2026 13:32:07
+// Generation Time: 21.04.2026 14:13:24
 // Encoding: Unicode (UTF-8)
 // Total Files: 178
 // =================================
@@ -16273,7 +16273,6 @@ namespace DialogueSystem
             else if (currentChatIndex == 1)
                 novellUIController.Say(messageText, speaker.FirstName);
 
-            // Запускаем корутину ожидания с учетом нового режима
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
 
@@ -16288,12 +16287,8 @@ namespace DialogueSystem
             if (IsFastForwardActive && !_isAdvanceInputBlocking)
             {
                 yield return new WaitForSeconds(0.02f);
-
-                if (chatUIController != null)
-                    chatUIController.SetAdvanceInputEnabled(false);
-                if (novellUIController != null)
-                    novellUIController.SetAdvanceInputEnabled(false);
-
+                if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+                if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
                 ProcessOptionsAfterSpeechNode(node);
                 yield break;
             }
@@ -16305,6 +16300,8 @@ namespace DialogueSystem
             {
                 while (!_advanceInputReceived)
                     yield return null;
+
+                _advanceInputReceived = false;
             }
             else
             {
@@ -16317,11 +16314,8 @@ namespace DialogueSystem
                 }
             }
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(false);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(false);
-
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
             ProcessOptionsAfterSpeechNode(node);
         }
 
@@ -16371,7 +16365,7 @@ namespace DialogueSystem
                 if (currentOptions.Count > 0)
                 {
                     string[] options = currentOptions.Select(o => o.Text).ToArray();
-                    StartCoroutine(ShowOptionsWithDelay(options));
+                    StartCoroutine(ShowOptionsWithDelay(options, skipDelay: _isAdvanceInputBlocking));
                     return;
                 }
                 else
@@ -16616,16 +16610,13 @@ namespace DialogueSystem
             }
         }
 
-        private IEnumerator ShowOptionsWithDelay(string[] options)
+        private IEnumerator ShowOptionsWithDelay(string[] options, bool skipDelay = false)
         {
             isWaitingForInput = true;
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(false);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(false);
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(false);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(false);
-
-            float actualDelay = IsFastForwardActive ? 0f : optionsDelay;
+            float actualDelay = (skipDelay || IsFastForwardActive) ? 0f : optionsDelay;
             yield return new WaitForSeconds(actualDelay);
 
             if (currentChatIndex == 1)
@@ -17805,6 +17796,9 @@ using UnityEditor;
 
 public class DialogueGlobalSettings : MonoBehaviour
 {
+    [HideInInspector] public bool RequireButtonPress = false;
+    private string _settingsFilePath;
+
     private static DialogueGlobalSettings _instance;
     public static DialogueGlobalSettings Instance
     {
@@ -17819,9 +17813,6 @@ public class DialogueGlobalSettings : MonoBehaviour
             return _instance;
         }
     }
-
-    [HideInInspector] public bool RequireButtonPress = false;
-    private string _settingsFilePath;
 
     private void Awake()
     {
@@ -17846,35 +17837,44 @@ public class DialogueGlobalSettings : MonoBehaviour
         if (string.IsNullOrEmpty(_settingsFilePath))
             _settingsFilePath = Path.Combine(Application.persistentDataPath, "dialogue_settings.json");
 
-        if (File.Exists(_settingsFilePath))
+        bool loaded = false;
+
+#if UNITY_EDITOR
+        string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+        if (guids.Length > 0)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+            var settingsData = AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+
+            if (settingsData != null)
+            {
+                RequireButtonPress = settingsData.Testing.RequireButtonPress;
+                Debug.Log($"[DialogueGlobalSettings] Loaded from SO (Testing): {RequireButtonPress}");
+                loaded = true;
+            }
+        }
+#endif
+
+        if (!loaded && File.Exists(_settingsFilePath))
         {
             try
             {
                 string json = File.ReadAllText(_settingsFilePath);
                 var data = JsonUtility.FromJson<DialogueSettingsJson>(json);
                 RequireButtonPress = data.RequireButtonPress;
-                Debug.Log($"[DialogueGlobalSettings] Loaded from JSON: {_settingsFilePath}");
+                Debug.Log($"[DialogueGlobalSettings] Loaded from JSON: {RequireButtonPress}");
+                loaded = true;
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[DialogueGlobalSettings] JSON parse failed: {e.Message}. Using defaults.");
-                RequireButtonPress = false;
+                Debug.LogWarning($"[DialogueGlobalSettings] JSON parse failed: {e.Message}");
             }
         }
-        else
+
+        if (!loaded)
         {
-#if UNITY_EDITOR
-            // ������� ��� Editor: ������ �� DialogueSettingsData.Testing
-            var settingsData = ScriptableObject.FindObjectOfType<DialogueSettingsData>();
-            if (settingsData != null)
-            {
-                RequireButtonPress = settingsData.Testing.RequireButtonPress;
-                Debug.Log($"[DialogueGlobalSettings] Editor fallback: Loaded from DialogueSettingsData.Testing = {RequireButtonPress}");
-                return;
-            }
-#endif
-            Debug.Log($"[DialogueGlobalSettings] Settings file not found. Using defaults (false).");
             RequireButtonPress = false;
+            Debug.Log("[DialogueGlobalSettings] Using defaults (RequireButtonPress = false).");
         }
     }
 
@@ -24136,9 +24136,9 @@ public class WireNodeData : BaseNodeData
 
 // ============ Statistics =============
 // Total Files: 178
-// Total Size: 926,43 KB
+// Total Size: 926,55 KB
 // Total Lines: 24302
 // Classes: 246
-// Methods: 1654
-// Comments (Blocks): 1893
+// Methods: 1657
+// Comments (Blocks): 1891
 // =====================================

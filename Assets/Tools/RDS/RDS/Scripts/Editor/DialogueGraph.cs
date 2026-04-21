@@ -252,52 +252,45 @@ namespace DialogueSystem.Editor
 
         private void ShowSaveDialogOnClose()
         {
-            // Проверка: окно действительно закрывается (не переключение фокуса)
             if (EditorWindow.focusedWindow == this)
             {
                 _isClosingWithUnsavedChanges = false;
                 return;
             }
 
-            var result = EditorUtility.DisplayDialogComplex(
+            bool shouldSave = EditorUtility.DisplayDialog(
                 "Несохраненные изменения",
                 "Диалог содержит несохраненные изменения. Сохранить перед закрытием?",
                 "Сохранить",
-                "Не сохранять",
-                "Отмена"
+                "Не сохранять"
             );
 
-            switch (result)
+            if (shouldSave)
             {
-                case 0: // Сохранить
-                    var container = GetCurrentLoadedContainer();
-                    if (container != null)
-                    {
-                        SaveCurrentDialogueSync(); // Синхронное сохранение
-                    }
-                    else
-                    {
-                        CreateNewDialogueSync(); // Синхронное создание + сохранение
-                    }
-                    CloseWindowGracefully();
-                    break;
-
-                case 1: // Не сохранять
-                        // Сбрасываем флаги изменений
-                    if (graphView != null)
-                    {
-                        graphView._hasUnsavedChangesWithoutFile = false;
-                        graphView._unsavedChangesWarningShown = false;
-                    }
-                    CloseWindowGracefully();
-                    break;
-
-                case 2: // Отмена
-                    _isClosingWithUnsavedChanges = false;
-                    this.Show();
-                    this.Focus();
-                    break;
+                var container = GetCurrentLoadedContainer();
+                if (container != null)
+                {
+                    SaveCurrentDialogueSync();
+                }
+                else
+                {
+                    CreateNewDialogueSync();
+                }
             }
+            else
+            {
+                // Пользователь выбрал "Не сохранять" или закрыл диалог крестиком.
+                // В обоих случаях мы НЕ сохраняем и закрываем окно.
+                if (graphView != null)
+                {
+                    graphView._hasUnsavedChangesWithoutFile = false;
+                    graphView._unsavedChangesWarningShown = false;
+                }
+            }
+
+            // Гарантированное завершение сессии после выбора пользователя.
+            // Кнопки "Отмена" (возврата к редактированию) здесь нет.
+            CloseWindowGracefully();
         }
 
         private void CreateNewDialogueSync()
@@ -305,7 +298,6 @@ namespace DialogueSystem.Editor
             DialogueSettingsData settings = LoadDialogueSettings();
             string path = null;
 
-            // Автоматический путь при включённом автосохранении
             if (settings != null && settings.General.enableAutoSaveLocation &&
                 !string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
                 settings.IsValidSavePath(settings.General.autoSaveFolderPath))
@@ -317,7 +309,6 @@ namespace DialogueSystem.Editor
             }
             else
             {
-                // Диалог выбора пути (блокирующий)
                 path = EditorUtility.SaveFilePanelInProject(
                     "Save New Dialogue",
                     "NewDialogue",
@@ -329,7 +320,6 @@ namespace DialogueSystem.Editor
                     return;
             }
 
-            // Создание и сохранение контейнера
             var newContainer = ScriptableObject.CreateInstance<DialogueContainer>();
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(newContainer);
@@ -337,7 +327,6 @@ namespace DialogueSystem.Editor
             AssetDatabase.CreateAsset(newContainer, path);
             AssetDatabase.SaveAssets();
 
-            // Обновление UI
             var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
             if (assetField != null)
                 assetField.SetValueWithoutNotify(newContainer);
