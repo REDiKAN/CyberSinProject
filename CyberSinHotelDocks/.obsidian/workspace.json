@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03_Content/ГДЗ.md",
+                "file": "Без названия 1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ГДЗ"
+              "title": "Без названия 1"
             }
           },
           {
@@ -213,6 +213,8 @@
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
+    "03_Content/ГДЗ.md",
+    "Без названия 1.md",
     "03_Content/01_Characters/Characters.md",
     "01_Management/Roadmap.md",
     "01_Management/To-Do List.md",
@@ -227,7 +229,6 @@
     "03_Content/Без названия.md",
     "03_Content/03_Scenes/Вступление.md",
     "03_Content/Новелла ЯДРО.md",
-    "03_Content/ГДЗ.md",
     "03_Content/Глава 1.md",
     "Без названия.base",
     "02_GameDesign/Система ивентов и сезонов.md",
@@ -243,7 +244,6 @@
     "02_GameDesign/Здания.md",
     "02_GameDesign/Project Overview.md",
     "02_GameDesign/OLD экономика.md",
-    "02_GameDesign/Game Loop.md",
     "02_GameDesign/Визуализация игрового цикла.canvas",
     "downloader.sh",
     "Текстовый документ.txt",
