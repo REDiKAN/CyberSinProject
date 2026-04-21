@@ -52,7 +52,7 @@ namespace DialogueSystem.Editor
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),
             ("Variables", new[] { "ModifyIntNode" }),
             ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
-            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode" }),
+            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })
         };

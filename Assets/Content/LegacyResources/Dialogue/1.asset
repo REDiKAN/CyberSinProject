@@ -112,6 +112,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 12bd540a-b511-4280-848c-c88da79c37a3
     TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
   - Guid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
