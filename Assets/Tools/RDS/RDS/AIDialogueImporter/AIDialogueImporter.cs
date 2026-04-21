@@ -12,6 +12,9 @@ namespace DialogueSystem.Editor
 {
     public class AIDialogueImporter : EditorWindow
     {
+        private DialogueContainer _exportSource;
+        private bool _validateBeforeExport = true;
+
         private string dialogueJson = "";
         private Vector2 scrollPosition;
         private string statusMessage = "";
@@ -37,7 +40,6 @@ namespace DialogueSystem.Editor
         {
             GUILayout.Label("AI Dialogue Importer", EditorStyles.boldLabel);
 
-            // Инструкции
             EditorGUILayout.HelpBox(
                 "1. Create dialogue using AI with the template file\n" +
                 "2. Paste the generated JSON below (must be valid format)\n" +
@@ -45,31 +47,25 @@ namespace DialogueSystem.Editor
                 MessageType.Info
             );
 
-            // Кнопка для открытия шаблона
             EditorGUILayout.BeginHorizontal();
             GUILayout.FlexibleSpace();
             if (GUILayout.Button("✎ Open Template File", GUILayout.Width(150)))
             {
                 if (!File.Exists(templatePath))
-                {
                     CreateTemplateFile();
-                }
+
                 EditorUtility.RevealInFinder(templatePath);
             }
             EditorGUILayout.EndHorizontal();
 
-            // Поле для вставки JSON
             EditorGUILayout.LabelField("Generated Dialogue JSON:", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             scrollPosition = EditorGUILayout.BeginScrollView(scrollPosition, GUILayout.Height(300));
             dialogueJson = EditorGUILayout.TextArea(dialogueJson, EditorStyles.textArea);
             EditorGUILayout.EndScrollView();
             if (EditorGUI.EndChangeCheck())
-            {
                 ClearStatus();
-            }
 
-            // Кнопки загрузки/очистки
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Load JSON File"))
             {
@@ -88,18 +84,71 @@ namespace DialogueSystem.Editor
             }
             EditorGUILayout.EndHorizontal();
 
-            // Кнопка импорта
             EditorGUI.BeginDisabledGroup(string.IsNullOrEmpty(dialogueJson));
             if (GUILayout.Button("Import Dialogue", GUILayout.Height(40)))
-            {
                 ImportDialogue();
-            }
+
             EditorGUI.EndDisabledGroup();
 
-            // Статус сообщение
             if (!string.IsNullOrEmpty(statusMessage))
-            {
                 EditorGUILayout.HelpBox(statusMessage, statusType);
+
+            // === AI EXPORT SECTION ===
+            EditorGUILayout.Space(12);
+            EditorGUILayout.LabelField("AI Export Module", EditorStyles.boldLabel);
+
+            _exportSource = EditorGUILayout.ObjectField("Source Dialogue", _exportSource, typeof(DialogueContainer), false) as DialogueContainer;
+
+            EditorGUILayout.BeginHorizontal();
+            _validateBeforeExport = EditorGUILayout.ToggleLeft("Validate graph before export", _validateBeforeExport, GUILayout.Width(200));
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            EditorGUI.BeginDisabledGroup(_exportSource == null);
+            if (GUILayout.Button("Export to AI JSON", GUILayout.Height(32)))
+            {
+                ExportDialogueToJson();
+            }
+            EditorGUI.EndDisabledGroup();
+            if (GUILayout.Button("Clear Source", GUILayout.Height(32)))
+            {
+                _exportSource = null;
+            }
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private void ExportDialogueToJson()
+        {
+            if (_exportSource == null) return;
+
+            try
+            {
+                string json = DialogueJsonExporter.ExportToJson(_exportSource, _validateBeforeExport);
+
+                if (string.IsNullOrEmpty(json))
+                {
+                    ShowStatus("Export cancelled due to validation errors. Check Console for details.", MessageType.Warning);
+                    return;
+                }
+
+                string savePath = EditorUtility.SaveFilePanel(
+                    "Export AI Dialogue JSON",
+                    Application.dataPath,
+                    $"{_exportSource.name}_AI_Export",
+                    "json"
+                );
+
+                if (!string.IsNullOrEmpty(savePath))
+                {
+                    System.IO.File.WriteAllText(savePath, json, new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+                    ShowStatus($"Successfully exported to: {savePath}", MessageType.Info);
+                    EditorUtility.RevealInFinder(savePath);
+                }
+            }
+            catch (Exception e)
+            {
+                ShowStatus($"Export failed: {e.Message}", MessageType.Error);
+                Debug.LogError($"[AI Exporter] Critical failure: {e}");
             }
         }
 

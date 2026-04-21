@@ -93,26 +93,20 @@ namespace DialogueSystem.Editor
             {
                 var settings = LoadSettings();
                 if (settings != null && settings.General.AutoSaveOnPlayMode)
-                {
                     PerformAutoSave(isForced: true, settings: settings);
-                }
             }
         }
         private static void OnBeforeAssemblyReload()
         {
             var settings = LoadSettings();
             if (settings != null && settings.General.AutoSaveOnDomainReload)
-            {
                 PerformAutoSave(isForced: true, settings: settings);
-            }
         }
         private static void OnUnityQuitting()
         {
             var settings = LoadSettings();
             if (settings != null && settings.General.AutoSaveOnUnityClose)
-            {
                 PerformAutoSave(isForced: true, settings: settings);
-            }
 
             CreateSessionCompleteMarker(settings);
         }
@@ -187,9 +181,7 @@ namespace DialogueSystem.Editor
 
             if (settings == null) return false;
             if (!settings.General.AutoSaveOnUnityClose && !settings.General.AutoSaveOnGraphChange)
-            {
                 return false;
-            }
 
             if (!window.HasUnsavedChanges()) return true;
 

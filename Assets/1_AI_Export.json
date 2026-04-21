@@ -1,0 +1,177 @@
+{
+    "EntryNodeData": {
+        "Guid": "4604be4c-bd18-488d-8444-1485779d5874",
+        "Position": "(100.0,100.0)"
+    },
+    "NodeLinks": [
+        {
+            "BaseNodeGuid": "4604be4c-bd18-488d-8444-1485779d5874",
+            "PortName": "Next",
+            "TargetNodeGuid": "ce3111e6-db57-4c74-9dee-e4a435b90cb0"
+        },
+        {
+            "BaseNodeGuid": "b12a376b-9b1d-4cfe-b896-5a186cdaf5d9",
+            "PortName": "Next",
+            "TargetNodeGuid": "30a83472-9160-415d-947f-2547b52cfb9e"
+        },
+        {
+            "BaseNodeGuid": "22143e28-b90a-4167-84c5-801afadee699",
+            "PortName": "Next",
+            "TargetNodeGuid": "30a83472-9160-415d-947f-2547b52cfb9e"
+        },
+        {
+            "BaseNodeGuid": "35fa0611-1149-45e0-9bc0-08af7e792be3",
+            "PortName": "Next",
+            "TargetNodeGuid": "bc914c11-da91-4efe-afd6-ba1e63c8f3ea"
+        },
+        {
+            "BaseNodeGuid": "6fe28e0f-bc8d-424f-b2c0-cebb34b4ae23",
+            "PortName": "Next",
+            "TargetNodeGuid": "bc914c11-da91-4efe-afd6-ba1e63c8f3ea"
+        },
+        {
+            "BaseNodeGuid": "ce3111e6-db57-4c74-9dee-e4a435b90cb0",
+            "PortName": "Output",
+            "TargetNodeGuid": "707eeed6-b32d-4f65-a2fa-15668c2e8e8b"
+        },
+        {
+            "BaseNodeGuid": "fe811ca8-5de7-4c77-a3b9-f9d9677c31e7",
+            "PortName": "Next",
+            "TargetNodeGuid": "30b16ffa-174f-48da-98d6-cd3c85667736"
+        },
+        {
+            "BaseNodeGuid": "30b16ffa-174f-48da-98d6-cd3c85667736",
+            "PortName": "Next",
+            "TargetNodeGuid": "e27adcf1-dd12-421d-a090-6ea205dd959e"
+        },
+        {
+            "BaseNodeGuid": "b86d73de-ffa2-4048-9ed2-f425e3dacd3c",
+            "PortName": "Next",
+            "TargetNodeGuid": "f2716d65-c225-4152-9b30-df6f33f2cf0e"
+        },
+        {
+            "BaseNodeGuid": "f2716d65-c225-4152-9b30-df6f33f2cf0e",
+            "PortName": "Next",
+            "TargetNodeGuid": "e3b63fdd-5eeb-4a50-9344-3fc199779ac4"
+        },
+        {
+            "BaseNodeGuid": "e3b63fdd-5eeb-4a50-9344-3fc199779ac4",
+            "PortName": "Next",
+            "TargetNodeGuid": "f620e131-6bfb-40d2-b5a8-3a6a1e19473a"
+        },
+        {
+            "BaseNodeGuid": "f620e131-6bfb-40d2-b5a8-3a6a1e19473a",
+            "PortName": "Next",
+            "TargetNodeGuid": "b12a376b-9b1d-4cfe-b896-5a186cdaf5d9"
+        },
+        {
+            "BaseNodeGuid": "f620e131-6bfb-40d2-b5a8-3a6a1e19473a",
+            "PortName": "Next",
+            "TargetNodeGuid": "22143e28-b90a-4167-84c5-801afadee699"
+        },
+        {
+            "BaseNodeGuid": "e27adcf1-dd12-421d-a090-6ea205dd959e",
+            "PortName": "Next",
+            "TargetNodeGuid": "b86d73de-ffa2-4048-9ed2-f425e3dacd3c"
+        },
+        {
+            "BaseNodeGuid": "30a83472-9160-415d-947f-2547b52cfb9e",
+            "PortName": "Next",
+            "TargetNodeGuid": "e968dab9-49dc-48a4-95f8-e7c4b00cb5cb"
+        },
+        {
+            "BaseNodeGuid": "e968dab9-49dc-48a4-95f8-e7c4b00cb5cb",
+            "PortName": "Next",
+            "TargetNodeGuid": "fe81f112-6b11-4e96-bc16-284ada4a6520"
+        },
+        {
+            "BaseNodeGuid": "fe81f112-6b11-4e96-bc16-284ada4a6520",
+            "PortName": "Next",
+            "TargetNodeGuid": "fff7aa0b-71d9-418c-97a8-06ac481dfde2"
+        },
+        {
+            "BaseNodeGuid": "fff7aa0b-71d9-418c-97a8-06ac481dfde2",
+            "PortName": "Next",
+            "TargetNodeGuid": "1131c797-0252-4271-bedf-f44c549f146e"
+        },
+        {
+            "BaseNodeGuid": "1131c797-0252-4271-bedf-f44c549f146e",
+            "PortName": "Next",
+            "TargetNodeGuid": "eb8ed961-8f53-437b-bea3-b3041491ae04"
+        },
+        {
+            "BaseNodeGuid": "eb8ed961-8f53-437b-bea3-b3041491ae04",
+            "PortName": "Next",
+            "TargetNodeGuid": "acc0fdf9-fe82-4181-983d-0de0dcdbadec"
+        },
+        {
+            "BaseNodeGuid": "acc0fdf9-fe82-4181-983d-0de0dcdbadec",
+            "PortName": "Next",
+            "TargetNodeGuid": "c3550240-d26a-435a-a480-3281886ee774"
+        },
+        {
+            "BaseNodeGuid": "c3550240-d26a-435a-a480-3281886ee774",
+            "PortName": "Next",
+            "TargetNodeGuid": "35fa0611-1149-45e0-9bc0-08af7e792be3"
+        },
+        {
+            "BaseNodeGuid": "c3550240-d26a-435a-a480-3281886ee774",
+            "PortName": "Next",
+            "TargetNodeGuid": "6fe28e0f-bc8d-424f-b2c0-cebb34b4ae23"
+        },
+        {
+            "BaseNodeGuid": "bc914c11-da91-4efe-afd6-ba1e63c8f3ea",
+            "PortName": "Next",
+            "TargetNodeGuid": "12bd540a-b511-4280-848c-c88da79c37a3"
+        },
+        {
+            "BaseNodeGuid": "707eeed6-b32d-4f65-a2fa-15668c2e8e8b",
+            "PortName": "Next",
+            "TargetNodeGuid": "fe811ca8-5de7-4c77-a3b9-f9d9677c31e7"
+        }
+    ],
+    "SpeechNodeDatas": [],
+    "OptionNodeDatas": [
+        {
+            "Guid": "b12a376b-9b1d-4cfe-b896-5a186cdaf5d9",
+            "Position": "(3936.0,166.0)",
+            "ResponseText": "New Response",
+            "NodeType": "OptionNodeText"
+        },
+        {
+            "Guid": "22143e28-b90a-4167-84c5-801afadee699",
+            "Position": "(3936.0,268.0)",
+            "ResponseText": "New Response",
+            "NodeType": "OptionNodeText"
+        },
+        {
+            "Guid": "35fa0611-1149-45e0-9bc0-08af7e792be3",
+            "Position": "(6813.0,200.0)",
+            "ResponseText": "New Response",
+            "NodeType": "OptionNodeText"
+        },
+        {
+            "Guid": "6fe28e0f-bc8d-424f-b2c0-cebb34b4ae23",
+            "Position": "(6813.0,302.0)",
+            "ResponseText": "New Response",
+            "NodeType": "OptionNodeText"
+        },
+        {
+            "Guid": "707eeed6-b32d-4f65-a2fa-15668c2e8e8b",
+            "Position": "(1098.0,95.0)",
+            "ResponseText": "1ываываыва",
+            "NodeType": "OptionNodeText"
+        }
+    ],
+    "EndNodeDatas": [],
+    "IntExposedProperties": [
+        {
+            "PropertyName": "New Int Property",
+            "IntValue": 0,
+            "MinValue": 0,
+            "MaxValue": 100
+        }
+    ],
+    "StringExposedProperties": [],
+    "BaseCharacterGuid": "3a1ec005e0d02b64894bcc932a4e8333"
+}

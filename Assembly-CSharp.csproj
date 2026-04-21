@@ -161,6 +161,7 @@
     <Compile Include="Assets\Systems\UI\Messenger\Components\Buttons\OptionButton\IconButton.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyStringNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\AIDialogueImporter\DialogueJsonExporter.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs" />
     <Compile Include="Assets\Systems\Rooms\RoomSystem\RoomManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs" />
@@ -226,7 +227,6 @@
     <None Include="Assets\Content\LegacyResources\USS\DialogueGraph.uss" />
     <None Include="Assets\Systems\UI\Core\Fade.uss" />
     <None Include="Assets\Content\LegacyResources\USS\NoteNode.uss" />
-    <None Include="Assets\Tools\RDS\RDS\CombinedScripts_Unicode (UTF-8).txt" />
     <None Include="Assets\Content\LegacyResources\USS\DebugLogNode.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\OptionNodeAudio.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\DebugErrorNode.uss" />
