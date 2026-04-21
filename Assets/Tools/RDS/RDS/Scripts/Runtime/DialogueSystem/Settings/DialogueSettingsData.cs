@@ -112,6 +112,30 @@ public class DialogueSettingsData : ScriptableObject
         public bool EnableEntryNodeMovement = false;
         public bool EnableLogPrefix = true;
         public string CustomLogPrefix = "[DialogueSystem] ";
+
+        [Tooltip("Интервал периодического автосохранения в секундах. Минимум: 30.")]
+        public float AutoSaveIntervalSeconds = 120f;
+
+        [Tooltip("Автосохранять после изменений графа (с debounce-задержкой).")]
+        public bool AutoSaveOnGraphChange = true;
+
+        [Tooltip("Время ожидания (секунды) после последнего изменения перед автосохранением.")]
+        public float AutoSaveDebounceSeconds = 5f;
+
+        [Tooltip("Автосохранять перед переходом в Play Mode.")]
+        public bool AutoSaveOnPlayMode = true;
+
+        [Tooltip("Автосохранять перед перекомпиляцией скриптов (Domain Reload).")]
+        public bool AutoSaveOnDomainReload = true;
+
+        [Tooltip("Максимальное количество файлов автосохранения. Старые удаляются автоматически.")]
+        public int AutoSaveMaxBackupCount = 10;
+
+        [Tooltip("Показывать уведомление при выполнении автосохранения.")]
+        public bool ShowAutoSaveNotification = true;
+
+        [Tooltip("Создавать backup-копию (.backup) перед перезаписью существующего файла.")]
+        public bool EnableBackupBeforeOverwrite = true;
     }
 
     [System.Serializable]

@@ -45,56 +45,50 @@ namespace DialogueSystem.Editor
                 graphView.graphViewChanged += (changes) =>
                 {
                     OnGraphChanged();
+                    AutoSaveHandler.NotifyGraphChanged(this);
                     return changes;
                 };
-
                 graphView.UpdateGraphBackgroundInternal();
             }
         }
 
         private void OnDisable()
         {
-            // Предотвращаем рекурсивный вызов при отмене закрытия
             if (_isClosingWithUnsavedChanges)
                 return;
 
-            // Проверяем наличие несохраненных изменений
+            if (AutoSaveHandler.TrySaveOnWindowClose(this))
+            {
+                CleanupResources();
+                return;
+            }
+
             if (HasUnsavedChanges())
             {
                 _isClosingWithUnsavedChanges = true;
 
-                // ДВОЙНАЯ ЗАДЕРЖКА: даёт редактору время завершить переход состояний
                 EditorApplication.delayCall += () =>
-                {
-                    EditorApplication.delayCall += ShowSaveDialogOnClose;
-                };
-
-                // БЛОКИРУЕМ немедленную очистку ресурсов — они будут очищены после выбора пользователя
+                    { EditorApplication.delayCall += ShowSaveDialogOnClose; };
                 return;
             }
 
-            // Нормальная очистка при отсутствии изменений
             CleanupResources();
         }
 
         private void OnKeyDownEvent(KeyDownEvent evt)
         {
-            // Проверяем комбинацию Ctrl + S (только Windows)
             if (!evt.ctrlKey || evt.keyCode != KeyCode.S)
                 return;
 
-            // Проверяем, что окно редактора активно
             if (EditorWindow.focusedWindow != this)
                 return;
 
-            evt.StopPropagation(); // Предотвращаем системное сохранение сцены
+            evt.StopPropagation();
             var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
             var container = assetField?.value as DialogueContainer;
 
-            // Случай: нет привязанного файла
             if (container == null)
             {
-                // Проверяем, есть ли хоть какой-то контент помимо EntryNode
                 bool hasContent = graphView?.nodes != null &&
                                   graphView.nodes.OfType<BaseNode>().Any(n => !n.EntryPoint);
                 if (!hasContent)
@@ -106,12 +100,10 @@ namespace DialogueSystem.Editor
                 DialogueSettingsData settings = LoadDialogueSettings();
                 string path = null;
 
-                // Проверяем настройки автосохранения
                 if (settings != null && settings.General.enableAutoSaveLocation &&
                     !string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
                     settings.IsValidSavePath(settings.General.autoSaveFolderPath))
                 {
-                    // Используем папку автосохранения
                     string folderPath = settings.GetFullPath();
                     string timestamp = System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
                     string fileName = $"Dialogue_{timestamp}.asset";
@@ -120,7 +112,6 @@ namespace DialogueSystem.Editor
                 }
                 else
                 {
-                    // ВСЕГДА показываем диалог при отключенном автосохранении
                     path = EditorUtility.SaveFilePanelInProject(
                         "Save Dialogue As",
                         "NewDialogue",
@@ -131,7 +122,6 @@ namespace DialogueSystem.Editor
                         return;
                 }
 
-                // Запускаем асинхронное создание и сохранение
                 AsyncOperationManager.GetInstance(this).StartCoroutine(CreateAndSaveNewDialogueAsync(path));
                 return;
             }
@@ -141,7 +131,6 @@ namespace DialogueSystem.Editor
                 return;
             }
 
-            // Случай: файл уже задан — просто сохраняем асинхронно
             SaveCurrentDialogueAsync();
         }
 
@@ -185,7 +174,6 @@ namespace DialogueSystem.Editor
 
             _statisticsWindow.ToggleVisibility();
 
-            // Управление маской для закрытия по клику
             if (_statisticsWindow.IsVisible())
                 CreateClickMask();
             else
@@ -244,10 +232,10 @@ namespace DialogueSystem.Editor
         }
 
 
-        private bool HasUnsavedChanges()
+        public bool HasUnsavedChanges()
         {
-            return graphView?._hasUnsavedChangesWithoutFile == true ||
-           (graphView != null && graphView.undoManager != null && graphView.undoManager.CanUndo());
+            return graphView?._hasUnsavedChangesWithoutFile == true || 
+                (graphView != null && graphView.undoManager != null && graphView.undoManager.CanUndo());
         }
 
         private void ShowSaveDialogOnClose()

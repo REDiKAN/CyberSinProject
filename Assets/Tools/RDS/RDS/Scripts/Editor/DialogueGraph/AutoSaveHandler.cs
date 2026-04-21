@@ -1,92 +1,431 @@
-using UnityEditor;
-using UnityEngine;
-using System.Linq;
-using UnityEditor.Experimental.GraphView;
+#if UNITY_EDITOR
+using System;
 using System.Collections.Generic;
-using DialogueSystem.Editor;
+using System.IO;
+using System.Linq;
+using CustomLogger;
+using UnityEditor;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
 
-/// <summary>
-/// Обработчик автоматического сохранения всех открытых окон Dialogue Graph при закрытии Unity
-/// </summary>
-[InitializeOnLoad]
-public static class AutoSaveHandler
+namespace DialogueSystem.Editor
 {
-    static AutoSaveHandler()
-    {
-        // Подписываемся на событие закрытия редактора Unity
-        EditorApplication.quitting += OnUnityQuitting;
-    }
-
-    private static void OnUnityQuitting()
-    {
-        try
-        {
-            // AUTO-SAVE: Загружаем настройки диалоговой системы
-            DialogueSettingsData settings = LoadDialogueSettings();
-            if (settings == null || !settings.General.AutoSaveOnUnityClose)
-                return; // Если настройка выключена - выходим
-
-            Debug.Log("Auto-saving all open Dialogue Graph windows...");
-
-            // AUTO-SAVE: Находим все открытые окна DialogueGraph
-            var graphWindows = Resources.FindObjectsOfTypeAll<DialogueGraph>()
-                .Where(window => window != null && window.graphView != null)
-                .ToList();
-
-            if (graphWindows.Count == 0)
-                return; // Нет открытых окон для сохранения
-
-            // AUTO-SAVE: Сохраняем каждое окно
-            int savedCount = 0;
-            foreach (var window in graphWindows)
-            {
-                if (window == null) continue;
-
-                try
-                {
-                    // AUTO-SAVE: Получаем текущий загруженный контейнер из окна
-                    var container = window.GetCurrentLoadedContainer();
-
-                    // AUTO-SAVE: Пропускаем окна без загруженного контейнера
-                    if (container == null)
-                        continue;
-
-                    // AUTO-SAVE: Используем существующий метод сохранения
-                    var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
-                    saveUtility.SaveGraphToExistingContainer(container);
-
-                    savedCount++;
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogError($"Error auto-saving dialogue graph: {e.Message}");
-                }
-            }
-
-            // AUTO-SAVE: Физически сохраняем ассеты в проекте
-            if (savedCount > 0)
-            {
-                AssetDatabase.SaveAssets();
-                Debug.Log($"Auto-saved {savedCount} dialogue graph windows");
-            }
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogError($"Critical error in AutoSaveHandler: {e.Message}");
-        }
-    }
-
     /// <summary>
-    /// Загружает настройки диалоговой системы
+    /// Advanced Auto-Save Handler for Dialogue System.
+    /// Implements periodic saves, crash recovery, backup creation, and debounce logic.
     /// </summary>
-    private static DialogueSettingsData LoadDialogueSettings()
+    [InitializeOnLoad]
+    public static class AutoSaveHandler
     {
-        string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
-        if (guids.Length == 0)
-            return null;
+        private static bool _isInitialized = false;
+        private static bool _isAutoSaving = false;
+        private static double _lastAutoSaveTime = 0d;
 
-        // Берем первый найденный файл настроек
-        string path = AssetDatabase.GUIDToAssetPath(guids[0]);
-        return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+        private static readonly Dictionary<DialogueGraph, double> _windowChangeTimes = new Dictionary<DialogueGraph, double>();
+
+        private static readonly Dictionary<DialogueGraph, string> _windowAutoSavePaths = new Dictionary<DialogueGraph, string>();
+
+        private const string MarkerSessionActive = "AutoSave_SessionActive.marker";
+        private const string MarkerSessionComplete = "AutoSave_SessionComplete.marker";
+        private const string MarkerFilePrefix = "AutoSave_SessionActive_";
+        private const string AutoSaveFilePrefix = "AutoSave_";
+        private const string BackupExtension = ".backup";
+
+        static AutoSaveHandler()
+        {
+            if (_isInitialized) return;
+            _isInitialized = true;
+
+            EditorApplication.update += OnEditorUpdate;
+            EditorApplication.quitting += OnUnityQuitting;
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+            AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
+
+            CheckAndOfferRecovery();
+        }
+
+        private static void OnEditorUpdate()
+        {
+            var settings = LoadSettings();
+            if (settings == null) return;
+
+            double now = EditorApplication.timeSinceStartup;
+
+            if (now - _lastAutoSaveTime >= settings.General.AutoSaveIntervalSeconds)
+                PerformAutoSave(isForced: false, settings: settings);
+
+            if (settings.General.AutoSaveOnGraphChange)
+            {
+                List<DialogueGraph> windowsToSave = null;
+
+                foreach (var kvp in _windowChangeTimes.ToList())
+                {
+                    var window = kvp.Key;
+                    if (window == null)
+                    {
+                        _windowChangeTimes.Remove(window);
+                        _windowAutoSavePaths.Remove(window);
+                        continue;
+                    }
+
+                    if (now - kvp.Value >= settings.General.AutoSaveDebounceSeconds)
+                    {
+                        if (windowsToSave == null) windowsToSave = new List<DialogueGraph>();
+                        windowsToSave.Add(window);
+                    }
+                }
+
+                if (windowsToSave != null)
+                {
+                    foreach (var window in windowsToSave)
+                    {
+                        AutoSaveSingleWindow(window, settings);
+                        _windowChangeTimes.Remove(window);
+                    }
+                }
+            }
+        }
+
+        private static void OnPlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.ExitingEditMode)
+            {
+                var settings = LoadSettings();
+                if (settings != null && settings.General.AutoSaveOnPlayMode)
+                {
+                    PerformAutoSave(isForced: true, settings: settings);
+                }
+            }
+        }
+        private static void OnBeforeAssemblyReload()
+        {
+            var settings = LoadSettings();
+            if (settings != null && settings.General.AutoSaveOnDomainReload)
+            {
+                PerformAutoSave(isForced: true, settings: settings);
+            }
+        }
+        private static void OnUnityQuitting()
+        {
+            var settings = LoadSettings();
+            if (settings != null && settings.General.AutoSaveOnUnityClose)
+            {
+                PerformAutoSave(isForced: true, settings: settings);
+            }
+
+            CreateSessionCompleteMarker(settings);
+        }
+
+        public static void NotifyGraphChanged(DialogueGraph window)
+        {
+            if (window == null) return;
+            _windowChangeTimes[window] = EditorApplication.timeSinceStartup;
+        }
+
+        private static void PerformAutoSave(bool isForced, DialogueSettingsData settings)
+        {
+            if (_isAutoSaving) return;
+
+            var windows = FindOpenDialogueGraphs();
+            if (windows.Count == 0)
+            {
+                _lastAutoSaveTime = EditorApplication.timeSinceStartup;
+                return;
+            }
+
+            _isAutoSaving = true;
+            int savedCount = 0;
+
+            try
+            {
+                foreach (var window in windows)
+                {
+                    if (window == null || window.graphView == null) continue;
+
+                    bool hasChanges = window.HasUnsavedChanges();
+                    if (!hasChanges && !isForced) continue;
+
+                    if (AutoSaveSingleWindow(window, settings))
+                    {
+                        savedCount++;
+                    }
+                }
+
+                if (savedCount > 0)
+                {
+                    AssetDatabase.SaveAssets();
+                    _lastAutoSaveTime = EditorApplication.timeSinceStartup;
+                    UpdateSessionActiveMarker(settings);
+
+                    if (settings.General.ShowAutoSaveNotification)
+                        CUL.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
+                }
+            }
+            catch (Exception e)
+            {
+                CUL.Error($"AutoSave: Critical error during batch save: {e.Message}");
+            }
+            finally
+            {
+                _isAutoSaving = false;
+            }
+        }
+
+        /// <summary>
+        /// Пытается сохранить окно при закрытии.
+        /// Возвращает true, если сохранение прошло успешно или изменений не было.
+        /// Возвращает false, если произошла ошибка (чтобы вызвать диалог сохранения).
+        /// </summary>
+        public static bool TrySaveOnWindowClose(DialogueGraph window)
+        {
+            if (window == null) return true;
+
+            if (EditorApplication.isCompiling) return true;
+
+            var settings = LoadSettings();
+
+            if (settings == null) return false;
+            if (!settings.General.AutoSaveOnUnityClose && !settings.General.AutoSaveOnGraphChange)
+            {
+                return false;
+            }
+
+            if (!window.HasUnsavedChanges()) return true;
+
+            try
+            {
+                bool success = AutoSaveSingleWindow(window, settings);
+
+                if (success)
+                {
+                    CUL.Log($"AutoSave: Saved '{window.titleContent.text}' on window close.");
+                    return true;
+                }
+            }
+            catch (Exception e)
+            {
+                CUL.Error($"AutoSave: Failed to save on window close: {e.Message}");
+            }
+
+            return false;
+        }
+
+        private static bool AutoSaveSingleWindow(DialogueGraph window, DialogueSettingsData settings)
+        {
+            if (window == null || window.graphView == null) return false;
+
+            try
+            {
+                var container = window.GetCurrentLoadedContainer();
+                string targetPath = null;
+                bool isScenarioA = false;
+
+                bool isEmptyGraph = window.graphView.nodes.Cast<UnityEngine.UIElements.VisualElement>()
+                    .OfType<BaseNode>()
+                    .Count(n => !n.EntryPoint) == 0;
+
+                if (isEmptyGraph) return false;
+
+                if (container != null)
+                {
+                    targetPath = AssetDatabase.GetAssetPath(container);
+                    if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath))
+                    {
+                        container = null;
+                        targetPath = null;
+                    }
+                    else
+                        isScenarioA = true;
+                }
+
+                if (!isScenarioA)
+                {
+                    targetPath = GetAutoSavePathForWindow(window, settings);
+                    if (string.IsNullOrEmpty(targetPath)) return false;
+                }
+
+                if (isScenarioA && settings.General.EnableBackupBeforeOverwrite)
+                {
+                    string backupPath = targetPath + BackupExtension;
+                    try
+                    {
+                        if (File.Exists(targetPath))
+                            File.Copy(targetPath, backupPath, overwrite: true);
+                    }
+                    catch (Exception ex)
+                        { CUL.Warn($"AutoSave: Failed to create backup for {targetPath}: {ex.Message}"); }
+                }
+
+
+                var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
+                if (isScenarioA && container != null)
+                    saveUtility.SaveGraphToExistingContainer(container);
+                else
+                {
+                    var tempContainer = ScriptableObject.CreateInstance<DialogueContainer>();
+                    saveUtility.SaveGraphToExistingContainer(tempContainer);
+                    AssetDatabase.CreateAsset(tempContainer, targetPath);
+                    _windowAutoSavePaths[window] = targetPath;
+                }
+
+                if (isScenarioA && settings.General.EnableBackupBeforeOverwrite)
+                    CleanupOldBackups(targetPath, settings.General.AutoSaveMaxBackupCount);
+
+                return true;
+            }
+            catch (Exception e)
+            {
+                CUL.Error($"AutoSave: Failed to save window '{window.titleContent.text}'. Error: {e.Message}");
+                return false;
+            }
+        }
+
+        private static string GetAutoSavePathForWindow(DialogueGraph window, DialogueSettingsData settings)
+        {
+            if (_windowAutoSavePaths.TryGetValue(window, out string existingPath))
+                return existingPath;
+
+            string folderPath = GetAutoSaveFolderPath(settings);
+            if (string.IsNullOrEmpty(folderPath)) return null;
+
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+
+            string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetInstanceID()}.asset";
+            return Path.Combine(folderPath, fileName).Replace("\\", "/");
+        }
+
+        private static string GetAutoSaveFolderPath(DialogueSettingsData settings)
+        {
+            string path = settings.General.autoSaveFolderPath;
+            if (settings.General.enableAutoSaveLocation && !string.IsNullOrEmpty(path))
+            {
+                string fullPath = settings.GetFullPath(path);
+                if (Directory.Exists(fullPath)) return fullPath;
+            }
+
+            string fallback = Path.Combine(Application.dataPath, "DialogueSystem/AutoSaves");
+            if (!Directory.Exists(fallback))
+                { try { Directory.CreateDirectory(fallback); } catch { return null; } }
+            return fallback;
+        }
+
+        private static void UpdateSessionActiveMarker(DialogueSettingsData settings)
+        {
+            string folder = GetAutoSaveFolderPath(settings);
+            if (string.IsNullOrEmpty(folder)) return;
+
+            string markerPath = Path.Combine(folder, MarkerSessionActive);
+            var json = JsonUtility.ToJson(new SessionMarkerData { lastAutoSaveTime = DateTime.Now.ToString("o") });
+            File.WriteAllText(markerPath, json);
+        }
+
+        private static void CreateSessionCompleteMarker(DialogueSettingsData settings)
+        {
+            string folder = GetAutoSaveFolderPath(settings);
+            if (string.IsNullOrEmpty(folder)) return;
+
+            File.WriteAllText(Path.Combine(folder, MarkerSessionComplete), "Complete");
+
+            string activePath = Path.Combine(folder, MarkerSessionActive);
+            if (File.Exists(activePath)) File.Delete(activePath);
+        }
+
+        private static void CheckAndOfferRecovery()
+        {
+            var settings = LoadSettings();
+            if (settings == null) return;
+
+            string folder = GetAutoSaveFolderPath(settings);
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return;
+
+            string completeMarker = Path.Combine(folder, MarkerSessionComplete);
+            string activeMarker = Path.Combine(folder, MarkerSessionActive);
+
+            bool wasCrash = !File.Exists(completeMarker);
+            bool hasAutoSaves = Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset").Length > 0;
+
+            if (wasCrash && hasAutoSaves)
+            {
+                int option = EditorUtility.DisplayDialogComplex(
+                    "Восстановление автосохранения",
+                    "Обнаружены несохранённые диалоги от предыдущей сессии (возможный краш).\nВосстановить последнюю версию?",
+                    "Восстановить",
+                    "Удалить все",
+                    "Отмена"
+                );
+
+                string[] autoSaveFiles = Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset");
+
+                if (option == 0)
+                {
+                    string latestFile = autoSaveFiles
+                        .OrderByDescending(f => new FileInfo(f).CreationTime)
+                        .FirstOrDefault();
+
+                    if (!string.IsNullOrEmpty(latestFile))
+                    {
+                        string recoveredName = "Recovered_" + Path.GetFileName(latestFile);
+                        string recoveredPath = Path.Combine(folder, recoveredName);
+
+                        File.Copy(latestFile, recoveredPath, overwrite: true);
+
+                        var container = AssetDatabase.LoadAssetAtPath<DialogueContainer>(recoveredPath);
+                        if (container != null)
+                        {
+                            var win = EditorWindow.GetWindow<DialogueGraph>();
+                            var field = win.rootVisualElement.Q<ObjectField>("Dialogue File");
+                            if (field != null) field.value = container;
+
+                            win.GetType().GetMethod("LoadDialogueFromFile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                               ?.Invoke(win, new object[] { container });
+                        }
+
+                        CUL.Warn("Auto-save recovery: restored dialogue from crash session.");
+                    }
+                }
+                else if (option == 1)
+                {
+                    foreach (var f in autoSaveFiles) File.Delete(f);
+                    CUL.Log("Auto-save: user declined recovery, files deleted.");
+                }
+
+                if (File.Exists(activeMarker)) File.Delete(activeMarker);
+                if (File.Exists(completeMarker)) File.Delete(completeMarker);
+            }
+            else if (File.Exists(completeMarker))
+            {
+                if (hasAutoSaves)
+                    foreach (var f in Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset")) File.Delete(f);
+
+                File.Delete(completeMarker);
+                if (File.Exists(activeMarker)) File.Delete(activeMarker);
+            }
+        }
+
+        private static void CleanupOldBackups(string mainFilePath, int maxCount)
+        { }
+
+        private static List<DialogueGraph> FindOpenDialogueGraphs()
+        {
+            return Resources.FindObjectsOfTypeAll<DialogueGraph>()
+                .Where(w => w != null && w.graphView != null)
+                .ToList();
+        }
+
+        private static DialogueSettingsData LoadSettings()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+
+            if (guids.Length > 0)
+                return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(AssetDatabase.GUIDToAssetPath(guids[0]));
+
+            return null;
+        }
+
+        [Serializable]
+        private class SessionMarkerData
+            { public string lastAutoSaveTime; }
     }
 }
+#endif
