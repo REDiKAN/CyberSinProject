@@ -38,5 +38,5 @@ MonoBehaviour:
   - DebugWarningNode
   - DebugErrorNode
   Testing:
-    RequireButtonPress: 0
+    RequireButtonPress: 1
   CloseTextEditorOnBackgroundClick: 1
