@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CustomLogger;
 using DialogueSystem.ResourceLoading;
+using Systems.ResourceLoading.Core;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
@@ -135,11 +136,30 @@ namespace DialogueSystem
 
         private async void Start()
         {
-            // Ждем полной инициализации провайдера
+            // Ждем полной инициализации провайдера через асинхронное ожидание
             if (_resourceProvider == null)
             {
                 Debug.LogWarning("[DialogueManager] ResourceProvider ещё не готов в Start(). Ожидание...");
-                await Task.Delay(100);
+                
+                // Пытаемся получить кэш и создать провайдер
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                if (cache != null)
+                {
+                    while (!cache.IsInitialized)
+                    {
+                        await Task.Yield();
+                    }
+                    
+                    try
+                    {
+                        _resourceProvider = new ProjectResourceLoader(cache);
+                        Debug.Log("[DialogueManager] ResourceProvider успешно создан в Start().");
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogError($"[DialogueManager] Ошибка создания ResourceProvider: {e.Message}");
+                    }
+                }
             }
             
             if (_resourceProvider == null)
