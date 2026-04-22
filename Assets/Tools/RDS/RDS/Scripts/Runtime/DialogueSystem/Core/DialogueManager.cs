@@ -1,10 +1,10 @@
-using CustomLogger;
-using DialogueSystem.ResourceLoading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CustomLogger;
+using DialogueSystem.ResourceLoading;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
@@ -72,6 +72,7 @@ namespace DialogueSystem
         
         // Новый провайдер ресурсов
         private IDialogueResourceProvider _resourceProvider;
+        private Task _initializationTask;
 
         [Serializable]
         private class OptionData
@@ -86,7 +87,7 @@ namespace DialogueSystem
             public ChatHandler chatHandler;
         }
 
-        private void Awake()
+        private async void Awake()
         {
             // Инициализация CharacterManager
             if (CharacterManager.Instance == null)
@@ -100,89 +101,72 @@ namespace DialogueSystem
                 DontDestroyOnLoad(managerObject);
             }
             
-            // Инициализация провайдера ресурсов - используем ProjectAssetCache.Instance вместо FindObjectOfType
-            InitializeResourceProvider();
+            // Асинхронная инициализация провайдера ресурсов
+            await InitializeResourceProviderAsync();
         }
 
-        private void InitializeResourceProvider()
+        private async Task InitializeResourceProviderAsync()
         {
-            var assetCache = ProjectAssetCache.Instance;
-            if (assetCache == null)
+            try
             {
-                Debug.LogWarning("[DialogueManager] ProjectAssetCache.Instance ещё не готов. Повторная попытка...");
-                _resourceProvider = null;
-                return;
-            }
-            
-            var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
-            _resourceProvider = new DialogueResourceProvider(resourceLoader);
-            Debug.Log("[DialogueManager] ResourceProvider успешно инициализирован.");
-        }
-
-        private async System.Threading.Tasks.Task WaitForResourceProviderAsync()
-        {
-            const int maxRetries = 20;
-            const float retryDelay = 0.25f;
-            
-            for (int i = 0; i < maxRetries; i++)
-            {
-                if (_resourceProvider != null && ProjectAssetCache.Instance != null)
+                Debug.Log("[DialogueManager] Ожидание инициализации ProjectAssetCache...");
+                
+                // Используем современный асинхронный метод получения инстанса
+                var assetCache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (assetCache == null)
                 {
+                    Debug.LogError("[DialogueManager] Не удалось получить ProjectAssetCache.Instance.");
                     return;
                 }
                 
-                InitializeResourceProvider();
+                Debug.Log("[DialogueManager] ProjectAssetCache готов. Создание ResourceLoader...");
                 
-                if (_resourceProvider != null)
-                {
-                    return;
-                }
+                var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
+                _resourceProvider = new DialogueResourceProvider(resourceLoader);
                 
-                await Task.Delay(TimeSpan.FromSeconds(retryDelay));
+                Debug.Log("[DialogueManager] ResourceProvider успешно инициализирован.");
             }
-            
-            Debug.LogError($"[DialogueManager] Не удалось инициализировать ResourceProvider после {maxRetries} попыток.");
+            catch (Exception e)
+            {
+                Debug.LogError($"[DialogueManager] Ошибка инициализации ResourceProvider: {e.Message}");
+            }
         }
 
         private async void Start()
         {
-            // Ждем инициализации ProjectAssetCache, если он еще не готов
-            if (_resourceProvider == null || ProjectAssetCache.Instance == null)
+            // Ждем полной инициализации провайдера
+            if (_resourceProvider == null)
             {
-                Debug.Log("[DialogueManager] Ожидание инициализации ProjectAssetCache...");
-                await WaitForResourceProviderAsync();
-                
-                if (_resourceProvider == null)
-                {
-                    Debug.LogError("DialogueManager: Не удалось инициализировать ResourceProvider после ожидания. Диалоги не будут работать.");
-                    return;
-                }
+                Debug.LogWarning("[DialogueManager] ResourceProvider ещё не готов в Start(). Ожидание...");
+                await Task.Delay(100);
             }
             
-            if (chatUIController == null)
+            if (_resourceProvider == null)
             {
-                Debug.LogError("ChatUIController не назначен в инспекторе!");
+                Debug.LogError("[DialogueManager] ResourceProvider не инициализирован. Диалоги не будут работать.");
                 return;
             }
-
+            
+            // Подписка на события UI
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected += HandleOptionSelection;
             }
 
-            chatUIController.OnOptionSelected += HandleOptionSelection;
-
+            if (chatUIController != null)
+                chatUIController.OnOptionSelected += HandleOptionSelection;
             if (chatUIController != null)
                 chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
-            if (novellUIController != null)
-                novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
 
             if (chatConfigurations.Count == 0)
                 Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
 
+            // Ждем инициализации Addressables
             await _resourceProvider.WaitUntilInitializedAsync();
 
+            // Запуск диалога после готовности UI
             if (currentDialogue != null)
                 StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
         }
@@ -252,31 +236,48 @@ namespace DialogueSystem
 
         private void OnDestroy()
         {
+            // Отписка от событий UI
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
-            if (novellUIController != null)
-                novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
-
-            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-            if (CurrentContext?.CurrentNode != null)
-                endDialogueEvent?.Invoke();
-
-
+            
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
 
-            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-            if (CurrentContext?.CurrentNode != null) endDialogueEvent?.Invoke();
+            // Сброс настроек и вызов события окончания только если диалог активен
+            if (CurrentContext?.CurrentNode != null)
+            {
+                try
+                {
+                    DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
+                    endDialogueEvent?.Invoke();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
+                }
+            }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
         {
+            if (dialogueContainer == null)
+            {
+                Debug.LogError("[DialogueManager] StartDialogue: dialogueContainer is null!");
+                return;
+            }
+            
+            if (chatUIController == null)
+            {
+                Debug.LogError("[DialogueManager] StartDialogue: chatUIController is null!");
+                return;
+            }
+            
             var context = new DialogueContext(dialogueContainer);
             foreach (var prop in dialogueContainer.IntExposedProperties)
                 context.IntVariables[prop.PropertyName] = prop.IntValue;
@@ -285,7 +286,17 @@ namespace DialogueSystem
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
             dialogueStack.Push(context);
-            _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
+            
+            try
+            {
+                _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[DialogueManager] Failed to get DialogueGlobalSettings: {e.Message}");
+                _originalRequireButtonPress = false;
+            }
+            
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
             ProcessNextNode();

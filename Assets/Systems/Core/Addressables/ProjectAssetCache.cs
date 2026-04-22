@@ -2,11 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-[DefaultExecutionOrder(-1000)] // Инициализируется раньше всех остальных скриптов
+/// <summary>
+/// Централизованная система кэширования ассетов на основе Addressables.
+/// Использует паттерн Async Singleton для гарантии корректной инициализации.
+/// </summary>
+[DefaultExecutionOrder(-1000)]
 public sealed class ProjectAssetCache : MonoBehaviour
 {
     public const string PreloadLabel = "project-preload";
@@ -14,6 +19,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
     private static ProjectAssetCache _instance;
     private static bool _isShuttingDown;
+    private static TaskCompletionSource<ProjectAssetCache> _initializationTcs;
 
     private readonly Dictionary<string, UnityEngine.Object> _assetsByAddress = new(StringComparer.Ordinal);
     private readonly Dictionary<Type, List<UnityEngine.Object>> _assetsByType = new();
@@ -22,7 +28,56 @@ public sealed class ProjectAssetCache : MonoBehaviour
     private ProjectGuidMap _guidMap;
     private bool _isInitializing;
 
-        public static ProjectAssetCache Instance
+    /// <summary>
+    /// Асинхронное получение инстанса с ожиданием инициализации.
+    /// Это предпочтительный способ получения доступа к кэшу в современном коде.
+    /// </summary>
+    public static async Task<ProjectAssetCache> GetInstanceAsync()
+    {
+        if (_isShuttingDown) return null;
+        
+        // Если уже есть инициализированный инстанс - возвращаем сразу
+        if (_instance != null && _instance.IsInitialized)
+            return _instance;
+        
+        // Если идёт инициализация - ждём её завершения
+        if (_initializationTcs != null)
+            return await _initializationTcs.Task;
+        
+        // Если инстанс есть но не инициализирован - запускаем инициализацию
+        if (_instance != null)
+        {
+            _instance.BeginInitialize();
+            if (_initializationTcs != null)
+                return await _initializationTcs.Task;
+            return _instance;
+        }
+        
+        // Инстанса нет - ищем на сцене или создаём
+        _instance = FindObjectOfType<ProjectAssetCache>();
+        if (_instance == null && !_isShuttingDown && Application.isPlaying)
+        {
+            var go = new GameObject("[ProjectAssetCache]");
+            _instance = go.AddComponent<ProjectAssetCache>();
+            go.hideFlags = HideFlags.HideAndDontSave;
+            DontDestroyOnLoad(go);
+        }
+        
+        if (_instance != null && Application.isPlaying)
+        {
+            _instance.BeginInitialize();
+            if (_initializationTcs != null)
+                return await _initializationTcs.Task;
+        }
+        
+        return _instance;
+    }
+
+    /// <summary>
+    /// Синхронный доступ к инстансу (legacy, может вернуть null если не готов).
+    /// Для нового кода используйте GetInstanceAsync().
+    /// </summary>
+    public static ProjectAssetCache Instance
     {
         get
         {
@@ -33,7 +88,6 @@ public sealed class ProjectAssetCache : MonoBehaviour
                 _instance = FindObjectOfType<ProjectAssetCache>();
                 if (_instance == null && !_isShuttingDown && Application.isPlaying)
                 {
-                    Debug.LogWarning("[ProjectAssetCache] Instance not found in scene. Creating fallback instance...");
                     var go = new GameObject("[ProjectAssetCache]");
                     _instance = go.AddComponent<ProjectAssetCache>();
                     go.hideFlags = HideFlags.HideAndDontSave;
@@ -51,19 +105,10 @@ public sealed class ProjectAssetCache : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
-        // Сброс состояния перед запуском - критически важно для повторных запусков в редакторе
-        if (_isShuttingDown)
-        {
-            _isShuttingDown = false;
-            _instance = null;
-        }
-        
-        // Проверяем, есть ли уже объект на сцене или создаём новый
-        var cache = Instance;
-        if (Application.isPlaying && cache != null) 
-        {
-            cache.BeginInitialize();
-        }
+        // Полный сброс состояния перед запуском - критически важно для повторных запусков в редакторе
+        _isShuttingDown = false;
+        _instance = null;
+        _initializationTcs = null;
     }
 
     private void Awake()
@@ -76,9 +121,14 @@ public sealed class ProjectAssetCache : MonoBehaviour
         
         _instance = this;
         
-        // Если этот объект был создан через FindObjectOfType, он уже имеет правильную настройку
-        // Если это объект на сцене, начинаем инициализацию
-        if (!IsInitialized && Application.isPlaying)
+        // Сбрасываем флаг shutting down при создании объекта
+        _isShuttingDown = false;
+        
+        // Настраиваем объект для работы между сценами
+        gameObject.hideFlags = HideFlags.HideAndDontSave;
+        DontDestroyOnLoad(gameObject);
+        
+        if (!IsInitialized && Application.isPlaying && !_isInitializing)
         {
             BeginInitialize();
         }
@@ -87,6 +137,10 @@ public sealed class ProjectAssetCache : MonoBehaviour
     public void BeginInitialize()
     {
         if (IsInitialized || _isInitializing || !Application.isPlaying) return;
+        
+        // Создаём TaskCompletionSource для отслеживания инициализации
+        _initializationTcs = new TaskCompletionSource<ProjectAssetCache>();
+        
         StartCoroutine(InitializeCoroutine());
     }
 
@@ -121,20 +175,37 @@ public sealed class ProjectAssetCache : MonoBehaviour
     private IEnumerator InitializeCoroutine()
     {
         _isInitializing = true;
-        var handle = Addressables.LoadAssetAsync<ProjectGuidMap>(GuidMapAddress);
-        yield return handle;
-
-        if (handle.Status == AsyncOperationStatus.Succeeded)
+        
+        try
         {
-            _guidMap = handle.Result;
-            _handles.Add(handle);
-        }
-        else Debug.LogWarning($"[{nameof(ProjectAssetCache)}] Failed to load guid map.");
+            var handle = Addressables.LoadAssetAsync<ProjectGuidMap>(GuidMapAddress);
+            yield return handle;
 
-        IsInitialized = true;
-        _isInitializing = false;
-        Initialized?.Invoke();
-        StartCoroutine(WarmupPreloadAssetsCoroutine());
+            if (handle.Status == AsyncOperationStatus.Succeeded)
+            {
+                _guidMap = handle.Result;
+                _handles.Add(handle);
+            }
+            else
+            {
+                Debug.LogWarning($"[{nameof(ProjectAssetCache)}] Failed to load guid map.");
+            }
+
+            IsInitialized = true;
+            _isInitializing = false;
+            
+            // Сообщаем ожидающим задачам об успешной инициализации
+            _initializationTcs?.TrySetResult(this);
+            Initialized?.Invoke();
+            
+            StartCoroutine(WarmupPreloadAssetsCoroutine());
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[{nameof(ProjectAssetCache)}] Initialization failed: {e.Message}");
+            _initializationTcs?.TrySetException(e);
+            _isInitializing = false;
+        }
     }
 
     private void CacheAsset(string address, UnityEngine.Object asset)
@@ -176,7 +247,11 @@ public sealed class ProjectAssetCache : MonoBehaviour
     {
         var handle = Addressables.LoadResourceLocationsAsync(PreloadLabel);
         yield return handle;
-        if (handle.Status != AsyncOperationStatus.Succeeded) { Addressables.Release(handle); yield break; }
+        if (handle.Status != AsyncOperationStatus.Succeeded) 
+        { 
+            Addressables.Release(handle); 
+            yield break; 
+        }
 
         var locations = handle.Result;
         Addressables.Release(handle);
@@ -203,28 +278,19 @@ public sealed class ProjectAssetCache : MonoBehaviour
             _instance = null;
         }
         
-        // Не выгружаем ассеты при уничтожении объекта, если приложение ещё работает
-        // Это предотвращает проблемы при смене сцен
-        if (!_isShuttingDown && Application.isPlaying)
+        // Выгружаем все загруженные ассеты при уничтожении
+        foreach (var h in _handles) 
         {
-            foreach (var h in _handles) 
-            {
-                if (h.IsValid()) Addressables.Release(h);
-            }
+            if (h.IsValid()) Addressables.Release(h);
         }
         _handles.Clear();
         
-        // Сбрасываем флаг shutting down при уничтожении объекта в редакторе
-        // Это позволяет корректно работать при повторном запуске игры
-        if (!Application.isPlaying || _isShuttingDown)
-        {
-            _isShuttingDown = false;
-        }
+        // Сбрасываем TCS чтобы новые запросы могли запустить новую инициализацию
+        _initializationTcs = null;
     }
 
     private void OnApplicationQuit() 
     {
         _isShuttingDown = true;
-        // Сброс instance произойдёт в OnDestroy
     }
 }

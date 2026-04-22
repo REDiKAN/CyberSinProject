@@ -1,90 +1,61 @@
-# Unity project specific ignores
+```
+# Unity-specific ignores
 Library/
 Temp/
 Obj/
 Build/
-Builds/
-*.unityproj
-*.user
-*.sln
-*.csproj
-*.pidb
-*.suo
-*.userprefs
-*.usermeta
-*.asmdef
-*.rsp
-*.meta
-!Assets/Plugins/Android/AndroidManifest.xml
-
-# Build output
-[Bb]uild/
-[Bb]uilds/
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Uu]nityGenerated/
-sysroot/
-
-# Visual Studio
-*.csproj
+Logs/
 *.unityproj
 *.sln
-*.suo
+*.csproj
 *.user
 *.userprefs
 *.pidb
 *.booproj
+*.svd
+*.cache
+*.meta
+*.prefab
+*.asset
+*.mat
+*.anim
+*.controller
+*.unity
+*.unitypackage
+*.log
+*.tmp
 
-# Rider
-.idea/
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+*.manifest
+
+# Dependencies
+Packages/
+node_modules/
 
 # Environment
 .env
 .env.local
-.env.*
+.env.
 
-# Logs
-*.log
-crashlytics-build.properties
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-desktop.ini
-
-# Temp files
-*.tmp
-*.temp
-*.bak
-*.backup
-*~
+# Editors
+.vscode/
+.idea/
 *.swp
 *.swo
 
-# Compressed archives
-*.zip
-*.tar
-*.gz
-*.rar
-*.7z
-*.bz2
-*.xz
-*.tgz
-*.tbz2
-*.txz
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+```

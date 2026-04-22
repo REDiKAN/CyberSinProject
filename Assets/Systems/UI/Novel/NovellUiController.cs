@@ -127,21 +127,20 @@ namespace UI.NovellScreen
             }
         }
 
-        private void Start()
+        private async void Start()
         {
             if (_resourceLoader == null)
             {
                 Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
                 
-                // Начинаем процесс ожидания и инициализации
-                StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                // Начинаем процесс асинхронного ожидания и инициализации
+                await WaitForAssetCacheAndCreateLoaderAsync();
             }
 
             // Убеждаемся, что загрузчик инициализирован
             if (_resourceLoader != null && !_resourceLoader.IsInitialized)
             {
                 Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
-                ProjectAssetCache.Instance?.BeginInitialize();
             }
 
             if (_uiManager == null)
@@ -166,30 +165,36 @@ namespace UI.NovellScreen
             _characterSprites = new Sprite[_characterSlotsCount];
         }
 
-        private IEnumerator WaitForAssetCacheAndCreateLoader()
+        private async Task WaitForAssetCacheAndCreateLoaderAsync()
         {
-            const int maxRetries = 20;
-            const float retryDelay = 0.25f;
-            
-            for (int i = 0; i < maxRetries; i++)
+            try
             {
-                var cache = ProjectAssetCache.Instance;
-                if (cache != null)
+                Debug.Log("[NovellUiController] Ожидание инициализации ProjectAssetCache...");
+                
+                // Используем современный асинхронный метод получения инстанса
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (cache == null)
                 {
-                    // Ждём полной инициализации кэша
-                    yield return cache.WaitUntilInitialized();
-
-                    // Теперь безопасно создаём загрузчик
-                    _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
-                    Debug.Log("[NovellUiController] ProjectResourceLoader успешно создан.");
-                    yield break;
+                    Debug.LogError("[NovellUiController] Не удалось получить ProjectAssetCache.Instance.");
+                    return;
                 }
                 
-                Debug.LogWarning($"[NovellUiController] Ожидание ProjectAssetCache.Instance (попытка {i + 1}/{maxRetries})...");
-                yield return new WaitForSeconds(retryDelay);
+                // Ждём полной инициализации кэша
+                await Task.Run(() => 
+                {
+                    var enumerator = cache.WaitUntilInitialized();
+                    while (enumerator.MoveNext()) { }
+                });
+
+                // Теперь безопасно создаём загрузчик
+                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
+                Debug.Log("[NovellUiController] ProjectResourceLoader успешно создан.");
             }
-            
-            Debug.LogError("[NovellUiController] ProjectAssetCache.Instance не появился после ожидания. Загрузка ресурсов невозможна.");
+            catch (Exception e)
+            {
+                Debug.LogError($"[NovellUiController] Ошибка создания ProjectResourceLoader: {e.Message}");
+            }
         }
 
         private void TryInitializeFromCurrentScreen()

@@ -9,11 +9,12 @@ namespace Systems.ResourceLoading.Core
 {
     /// <summary>
     /// Реализация IResourceLoader на основе ProjectAssetCache и Addressables.
-    /// Использует существующую инфраструктуру кэширования и добавляет асинхронный API.
+    /// Использует современный асинхронный API для корректной инициализации.
     /// </summary>
     public class ProjectResourceLoader : IResourceLoader
     {
         private readonly ProjectAssetCache _assetCache;
+        private Task _initializationTask;
 
         public bool IsInitialized => _assetCache != null && _assetCache.IsInitialized;
 
@@ -29,6 +30,12 @@ namespace Systems.ResourceLoading.Core
                 await WaitUntilInitialized();
             }
 
+            if (!IsInitialized)
+            {
+                Debug.LogError($"[ProjectResourceLoader] Failed to load '{address}': loader not initialized.");
+                return null;
+            }
+
             // Используем существующий синхронный метод, но оборачиваем в Task
             // В будущем можно переделать на полностью асинхронную загрузку
             return await Task.FromResult(_assetCache.GetAsset<T>(address));
@@ -39,6 +46,12 @@ namespace Systems.ResourceLoading.Core
             if (!IsInitialized)
             {
                 await WaitUntilInitialized();
+            }
+
+            if (!IsInitialized)
+            {
+                Debug.LogError($"[ProjectResourceLoader] Failed to load by guid '{guid}': loader not initialized.");
+                return null;
             }
 
             return await Task.FromResult(_assetCache.GetAssetByGuid<T>(guid));

@@ -5,12 +5,18 @@ using System.IO;
 using UnityEditor;
 #endif
 
+/// <summary>
+/// Глобальные настройки системы диалогов.
+/// Использует правильный порядок инициализации с ожиданием ProjectAssetCache.
+/// </summary>
 public class DialogueGlobalSettings : MonoBehaviour
 {
     [HideInInspector] public bool RequireButtonPress = false;
     private string _settingsFilePath;
 
     private static DialogueGlobalSettings _instance;
+    private static bool _isShuttingDown = false;
+
     public static DialogueGlobalSettings Instance
     {
         get
@@ -21,14 +27,12 @@ public class DialogueGlobalSettings : MonoBehaviour
             {
                 var go = new GameObject("[DialogueGlobalSettings]");
                 _instance = go.AddComponent<DialogueGlobalSettings>();
-                go.hideFlags = HideFlags.HideAndDontSave;
                 DontDestroyOnLoad(go);
+                go.hideFlags = HideFlags.HideAndDontSave;
             }
             return _instance;
         }
     }
-
-    private static bool _isShuttingDown = false;
 
     private void Awake()
     {
@@ -39,13 +43,10 @@ public class DialogueGlobalSettings : MonoBehaviour
         }
         _instance = this;
         DontDestroyOnLoad(gameObject);
+        gameObject.hideFlags = HideFlags.HideAndDontSave;
         
-        // Принудительно запускаем инициализацию ProjectAssetCache до загрузки настроек
-        if (Application.isPlaying)
-        {
-            ProjectAssetCache.Instance?.BeginInitialize();
-        }
-        
+        // Не пытаемся инициализировать ProjectAssetCache здесь - это вызывает проблемы порядка инициализации
+        // Настройки будут загружены когда они понадобятся
         LoadSettings();
     }
 
