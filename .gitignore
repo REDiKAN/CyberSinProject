@@ -125,3 +125,6 @@ workspace.json
 #User Settings 
 UserSettings/EditorUserSettings.asset
 DialogueSettings.asset
+
+#AutosaveIgnore
+**/AutoSave_*
