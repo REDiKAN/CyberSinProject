@@ -504,13 +504,23 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
+            // Безопасное получение настроек с проверкой на null
+            try
+            {
+                _isAdvanceInputBlocking = DialogueGlobalSettings.Instance?.RequireButtonPress ?? false;
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"[DialogueManager] Failed to get DialogueGlobalSettings: {e.Message}");
+                _isAdvanceInputBlocking = false;
+            }
+            
             _advanceInputReceived = false;
             _skipMessageWait = false;
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
 
-            novellUIController.Say(messageText, speaker.FirstName);
+            novellUIController?.Say(messageText, speaker.FirstName);
 
             // В Novell режиме опции обрабатываются через отдельный механизм, 
             // но для совместимости вызываем стандартный переход после завершения печати
