@@ -255,6 +255,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6707ee704b93e5345b23dbde7f36dca3
+    m_Address: Characters/Elly
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 68d3b99134ed5e64e8363ca1922768db
     m_Address: USS/NoteNode
     m_ReadOnly: 0
@@ -287,6 +293,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7974780f9e5d7bc4e9247273117c5582
     m_Address: RDS/OptionNodeText
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b0448c64aa08e9449f7846692590708
+    m_Address: Characters/Elly/Sprites/1_nobg
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload

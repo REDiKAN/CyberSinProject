@@ -117,13 +117,13 @@ MonoBehaviour:
     Address: Characters/Backgrounds/shop
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: 3a1ec005e0d02b64894bcc932a4e8333
-    Address: Characters/Lora
+  - Guid: 6707ee704b93e5345b23dbde7f36dca3
+    Address: Characters/Elly
     AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: 40e935b07d2b8694186b4a4f9dc1c539
-    Address: Characters/Pantera
-    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+  - Guid: 7b0448c64aa08e9449f7846692590708
+    Address: Characters/Elly/Sprites/1_nobg
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: c8b7b23c754dff644b78362fc82d0095
     Address: Characters/Player
@@ -164,10 +164,6 @@ MonoBehaviour:
   - Guid: 425a2a9b0fffd894dbd95e5c34af7a54
     Address: MobilePhoneMessager/Avatars/DefaultAvatar
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-  - Guid: eb7e5333a8793864eba308de5006fc7b
-    Address: RDS/Characters/Alise
-    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: 69c2cb1c5d952f84eaa9bf10ff8ce206
     Address: RDS/DebugErrorNode
