@@ -109,36 +109,52 @@ namespace DialogueSystem
             var assetCache = ProjectAssetCache.Instance;
             if (assetCache == null)
             {
-                Debug.LogError("ProjectAssetCache.Instance равен null! Проверьте настройки Addressables.");
+                Debug.LogWarning("[DialogueManager] ProjectAssetCache.Instance ещё не готов. Повторная попытка...");
                 _resourceProvider = null;
                 return;
             }
             
             var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
             _resourceProvider = new DialogueResourceProvider(resourceLoader);
+            Debug.Log("[DialogueManager] ResourceProvider успешно инициализирован.");
+        }
+
+        private async System.Threading.Tasks.Task WaitForResourceProviderAsync()
+        {
+            const int maxRetries = 20;
+            const float retryDelay = 0.25f;
+            
+            for (int i = 0; i < maxRetries; i++)
+            {
+                if (_resourceProvider != null && ProjectAssetCache.Instance != null)
+                {
+                    return;
+                }
+                
+                InitializeResourceProvider();
+                
+                if (_resourceProvider != null)
+                {
+                    return;
+                }
+                
+                await Task.Delay(TimeSpan.FromSeconds(retryDelay));
+            }
+            
+            Debug.LogError($"[DialogueManager] Не удалось инициализировать ResourceProvider после {maxRetries} попыток.");
         }
 
         private async void Start()
         {
             // Ждем инициализации ProjectAssetCache, если он еще не готов
-            if (ProjectAssetCache.Instance == null)
+            if (_resourceProvider == null || ProjectAssetCache.Instance == null)
             {
-                Debug.LogError("DialogueManager: ProjectAssetCache.Instance равен null. Повторная попытка через секунду...");
-                await Task.Delay(1000);
-                if (ProjectAssetCache.Instance == null)
-                {
-                    Debug.LogError("DialogueManager: ProjectAssetCache.Instance всё ещё null. Диалоги не будут работать.");
-                    return;
-                }
-            }
-            
-            if (_resourceProvider == null)
-            {
-                Debug.LogError("DialogueManager: ResourceProvider не инициализирован. Повторная попытка...");
-                InitializeResourceProvider();
+                Debug.Log("[DialogueManager] Ожидание инициализации ProjectAssetCache...");
+                await WaitForResourceProviderAsync();
+                
                 if (_resourceProvider == null)
                 {
-                    Debug.LogError("DialogueManager: Не удалось инициализировать ResourceProvider. Диалоги не будут работать.");
+                    Debug.LogError("DialogueManager: Не удалось инициализировать ResourceProvider после ожидания. Диалоги не будут работать.");
                     return;
                 }
             }

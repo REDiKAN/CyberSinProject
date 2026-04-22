@@ -51,8 +51,19 @@ public sealed class ProjectAssetCache : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
+        // Сброс состояния перед запуском - критически важно для повторных запусков в редакторе
+        if (_isShuttingDown)
+        {
+            _isShuttingDown = false;
+            _instance = null;
+        }
+        
+        // Проверяем, есть ли уже объект на сцене или создаём новый
         var cache = Instance;
-        if (Application.isPlaying && cache != null) cache.BeginInitialize();
+        if (Application.isPlaying && cache != null) 
+        {
+            cache.BeginInitialize();
+        }
     }
 
     private void Awake()
@@ -187,7 +198,10 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_instance == this) _instance = null;
+        if (_instance == this) 
+        {
+            _instance = null;
+        }
         
         // Не выгружаем ассеты при уничтожении объекта, если приложение ещё работает
         // Это предотвращает проблемы при смене сцен
@@ -199,7 +213,18 @@ public sealed class ProjectAssetCache : MonoBehaviour
             }
         }
         _handles.Clear();
+        
+        // Сбрасываем флаг shutting down при уничтожении объекта в редакторе
+        // Это позволяет корректно работать при повторном запуске игры
+        if (!Application.isPlaying || _isShuttingDown)
+        {
+            _isShuttingDown = false;
+        }
     }
 
-    private void OnApplicationQuit() => _isShuttingDown = true;
+    private void OnApplicationQuit() 
+    {
+        _isShuttingDown = true;
+        // Сброс instance произойдёт в OnDestroy
+    }
 }
