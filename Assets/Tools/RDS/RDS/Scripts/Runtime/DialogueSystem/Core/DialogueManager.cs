@@ -152,7 +152,8 @@ namespace DialogueSystem
                     
                     try
                     {
-                        _resourceProvider = new ProjectResourceLoader(cache);
+                        var resourceLoader = new ProjectResourceLoader(cache);
+                        _resourceProvider = new DialogueResourceProvider(resourceLoader);
                         Debug.Log("[DialogueManager] ResourceProvider успешно создан в Start().");
                     }
                     catch (Exception e)
