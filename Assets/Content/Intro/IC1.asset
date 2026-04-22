@@ -32,10 +32,6 @@ MonoBehaviour:
     PortName: Output
     TargetNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
     TargetPortName: Input
-  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
-    PortName: Next
-    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
-    TargetPortName: Input
   - BaseNodeGuid: feef6491-f406-49c9-88f2-ba55879b1dc3
     PortName: Next
     TargetNodeGuid: faefc3c1-43a7-456e-9fb7-681b6894bb98
@@ -48,6 +44,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: f6a8ad28-6f26-48e9-a372-4c2c85d80d50
     TargetPortName: Input
+  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    PortName: Next
+    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
+    TargetPortName: Input
+  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    PortName: Next
+    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
+    TargetPortName: Input
+  - BaseNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
+    PortName: Next
+    TargetNodeGuid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
+    TargetPortName: Input
   - BaseNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
     PortName: Next
     TargetNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
@@ -55,6 +63,10 @@ MonoBehaviour:
   - BaseNodeGuid: d27c2475-4d66-416e-a544-d1db7fdc32d1
     PortName: Next
     TargetNodeGuid: b842696d-44d3-48ab-83c6-5a914fc1040b
+    TargetPortName: Input
+  - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
+    PortName: Next
+    TargetNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
     TargetPortName: Input
   - BaseNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
     PortName: Next
@@ -84,10 +96,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
     TargetPortName: Input
-  - BaseNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
-    PortName: Next
-    TargetNodeGuid: fffcc194-4b7d-400b-961d-d5f28fd17dde
-    TargetPortName: Input
   - BaseNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     PortName: Next
     TargetNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
@@ -95,10 +103,6 @@ MonoBehaviour:
   - BaseNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
     PortName: Next
     TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
-    TargetPortName: Input
-  - BaseNodeGuid: fffcc194-4b7d-400b-961d-d5f28fd17dde
-    PortName: Next
-    TargetNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
     TargetPortName: Input
   - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
     PortName: Next
@@ -352,21 +356,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: ae580e15-8773-40df-8fae-3b6b869cc64b
     TargetPortName: Input
+  - BaseNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
+    PortName: Next
+    TargetNodeGuid: fffcc194-4b7d-400b-961d-d5f28fd17dde
+    TargetPortName: Input
   - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
     PortName: Next
     TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
     TargetPortName: Input
-  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+  - BaseNodeGuid: fffcc194-4b7d-400b-961d-d5f28fd17dde
     PortName: Next
-    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
-    TargetPortName: Input
-  - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
-    PortName: Next
-    TargetNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
-    TargetPortName: Input
-  - BaseNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
-    PortName: Next
-    TargetNodeGuid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
+    TargetNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:

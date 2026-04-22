@@ -833,7 +833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  currentDialogue: {fileID: 11400000, guid: 4b675dce49b830b42bf288af0399f2b8, type: 2}
+  currentDialogue: {fileID: 11400000, guid: 1ce417c83ee82184e9df92e4c4f85b03, type: 2}
   uiManager: {fileID: 1814901149}
   chatUIController: {fileID: 1814901146}
   novellUIController: {fileID: 1814901150}

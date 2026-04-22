@@ -159,12 +159,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3a1ec005e0d02b64894bcc932a4e8333
-    m_Address: Characters/Lora
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3aaeec93cebbf6d40aab77f425f3e937
     m_Address: USS/DebugErrorNode
     m_ReadOnly: 0
@@ -185,12 +179,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 40abae04ede9e9248aeafdd2bbdb2371
     m_Address: Characters/PlayerT
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 40e935b07d2b8694186b4a4f9dc1c539
-    m_Address: Characters/Pantera
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -539,12 +527,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea6558e6b583f4f4283747427aadf3ef
     m_Address: Characters/Alise/Sprites/10
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eb7e5333a8793864eba308de5006fc7b
-    m_Address: RDS/Characters/Alise
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
