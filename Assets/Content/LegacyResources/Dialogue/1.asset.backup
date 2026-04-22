@@ -16,6 +16,14 @@ MonoBehaviour:
     Guid: 4604be4c-bd18-488d-8444-1485779d5874
     Position: {x: 100, y: 100}
   NodeLinks:
+  - BaseNodeGuid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
+    PortName: Next
+    TargetNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
+    TargetPortName: Input
+  - BaseNodeGuid: 22143e28-b90a-4167-84c5-801afadee699
+    PortName: Next
+    TargetNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
+    TargetPortName: Input
   - BaseNodeGuid: 35fa0611-1149-45e0-9bc0-08af7e792be3
     PortName: Next
     TargetNodeGuid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
@@ -23,6 +31,14 @@ MonoBehaviour:
   - BaseNodeGuid: 6fe28e0f-bc8d-424f-b2c0-cebb34b4ae23
     PortName: Next
     TargetNodeGuid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
+    TargetPortName: Input
+  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
+    PortName: Next
+    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    TargetPortName: Input
+  - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
+    PortName: Output
+    TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
     TargetPortName: Input
   - BaseNodeGuid: f2716d65-c225-4152-9b30-df6f33f2cf0e
     PortName: Next
@@ -51,22 +67,6 @@ MonoBehaviour:
   - BaseNodeGuid: f620e131-6bfb-40d2-b5a8-3a6a1e19473a
     PortName: Next
     TargetNodeGuid: 22143e28-b90a-4167-84c5-801afadee699
-    TargetPortName: Input
-  - BaseNodeGuid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
-    PortName: Next
-    TargetNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
-    TargetPortName: Input
-  - BaseNodeGuid: 22143e28-b90a-4167-84c5-801afadee699
-    PortName: Next
-    TargetNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
-    TargetPortName: Input
-  - BaseNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    PortName: Next
-    TargetNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
-    TargetPortName: Input
-  - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
-    PortName: Output
-    TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:

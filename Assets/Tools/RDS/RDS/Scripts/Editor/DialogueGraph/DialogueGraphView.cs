@@ -58,6 +58,8 @@ public class DialogueGraphView : GraphView
         this.editorWindow = editorWindow;
         styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DialogueGraph"));
 
+        this.focusable = true;
+
         this.AddManipulator(new SafeZoomManipulator(this));
         this.AddManipulator(new ContentDragger());
         this.AddManipulator(new SelectionDragger());
@@ -78,7 +80,7 @@ public class DialogueGraphView : GraphView
         AddSearchWindow();
         this.RegisterCallback<PointerDownEvent>(OnPortPointerDown, TrickleDown.TrickleDown);
         GenerateBlackBoard();
-        this.RegisterCallback<KeyDownEvent>(OnKeyDown);
+        this.RegisterCallback<KeyDownEvent>(OnKeyDown, TrickleDown.TrickleDown);
         RegisterCallback<KeyDownEvent>(OnGlobalKeyDown);
 
         this.graphViewChanged += OnGraphViewChanged;
@@ -443,29 +445,47 @@ public class DialogueGraphView : GraphView
     {
         if (evt.keyCode == KeyCode.Delete)
         {
-            // существующий код удаления
             DeleteSelection();
             evt.StopPropagation();
         }
-        // Новое: обработка Ctrl+D для копирования в пределах файла
         else if (evt.ctrlKey && evt.keyCode == KeyCode.D)
         {
             DuplicateSelectedNodes();
             evt.StopPropagation();
         }
-        // Новое: обработка Ctrl+C для копирования в буфер обмена
         else if (evt.ctrlKey && evt.keyCode == KeyCode.C)
         {
             CopySelectedNodes();
             evt.StopPropagation();
         }
-        // Новое: обработка Ctrl+V для вставки из буфера обмена
         else if (evt.ctrlKey && evt.keyCode == KeyCode.V)
         {
             Vector2 pastePosition = GetMousePositionInGraphSpace();
             PasteNodesAtPosition(pastePosition);
             evt.StopPropagation();
         }
+        else if (evt.ctrlKey && evt.keyCode == KeyCode.Comma)
+        {
+            FocusOnStartNode();
+            evt.StopPropagation();
+        }
+    }
+
+    /// <summary>
+    /// Мгновенно центрирует камеру на узле EntryNode (Start Node).
+    /// Переиспользует существующую логику навигации для сохранения консистентности.
+    /// </summary>
+    private void FocusOnStartNode()
+    {
+        var entryNode = nodes.OfType<BaseNode>().FirstOrDefault(n => n.EntryPoint);
+
+        if (entryNode == null)
+        {
+            Debug.LogWarning("[DialogueGraphView] Start Node (EntryNode) не найден в графе.");
+            return;
+        }
+
+        ScrollToNode(entryNode.GUID);
     }
 
     /// <summary>
@@ -481,7 +501,6 @@ public class DialogueGraphView : GraphView
                 return true;
         }
 
-        // Проверяем входящие соединения
         foreach (var edge in wireNode.inputContainer[0].Query<Edge>().ToList())
         {
             var sourceNode = edge.output?.node as BaseNode;
@@ -490,30 +509,6 @@ public class DialogueGraphView : GraphView
         }
 
         return false;
-    }
-
-    /// <summary>
-    /// Определяет, является ли узел "обычным" с точки зрения соединений
-    /// (включая WireNode с обычным поведением)
-    /// </summary>
-    private bool IsRegularConnectionType(BaseNode node)
-    {
-        if (node is WireNode wireNode)
-            return !IsWireNodeBehavingAsOptionNode(wireNode);
-
-        return IsRegularNode(node);
-    }
-
-    /// <summary>
-    /// Определяет, является ли узел "опциональным" с точки зрения соединений
-    /// (включая WireNode с опциональным поведением)
-    /// </summary>
-    private bool IsOptionConnectionType(BaseNode node)
-    {
-        if (node is WireNode wireNode)
-            return IsWireNodeBehavingAsOptionNode(wireNode);
-
-        return IsOptionNode(node);
     }
 
     /// <summary>
@@ -526,15 +521,12 @@ public class DialogueGraphView : GraphView
         if (startNode == null || targetNode == null)
             return false;
 
-        // Проверяем направление портов
         if (startPort.direction != Direction.Output || targetPort.direction != Direction.Input)
             return false;
 
-        // Правило 1: Нельзя соединять узел сам с собой
         if (startNode == targetNode)
             return false;
 
-        // Все остальные соединения разрешены - конфликты будут обработаны в HandleConflictingConnections
         return true;
     }
 
@@ -557,11 +549,9 @@ public class DialogueGraphView : GraphView
             if (targetNode == null)
                 return;
 
-            // Пропускаем порт того же узла
             if (startPort.node == port.node)
                 return;
 
-            // Определяем правильное направление для проверки
             Port checkOutput;
             Port checkInput;
 
@@ -575,26 +565,18 @@ public class DialogueGraphView : GraphView
                 checkOutput = port;
                 checkInput = startPort;
             }
-            else
-            {
-                return;
-            }
+            else return;
 
-            // Проверяем направление целевого порта
             if (checkOutput.direction != Direction.Output || checkInput.direction != Direction.Input)
                 return;
 
-            // Проверяем, не является ли один из узлов EntryPoint (EntryNode)
             if (startNode.EntryPoint && targetNode.EntryPoint)
                 return;
 
-            // === СТРОГАЯ ВАЛИДАЦИЯ ДЛЯ PREVIEWDIALOGUENODE ===
             bool isPreviewStart = startNode is PreviewDialogueNode;
             bool isPreviewTarget = targetNode is PreviewDialogueNode;
             if (isPreviewStart || isPreviewTarget)
             {
-                // [ИСПРАВЛЕНИЕ] PreviewDialogueNode имеет ТОЛЬКО входные порты.
-                // Его порт ВСЕГДА находится в checkInput, независимо от направления drag.
                 Port previewPort = checkInput;
                 BaseNode otherNode = isPreviewStart ? targetNode : startNode;
 
@@ -605,93 +587,28 @@ public class DialogueGraphView : GraphView
                     allowed = true;
 
                 if (!allowed)
-                    return; // Блокируем соединение, если тип узла не соответствует порту
+                    return;
             }
 
-            // Для входных портов Option Nodes разрешаем множественные соединения
             if (checkInput.direction == Direction.Input && IsOptionNode(targetNode))
             {
                 compatiblePorts.Add(port);
                 return;
             }
 
-            // Проверка ёмкости целевого порта
             if (checkInput.direction == Direction.Input &&
                 checkInput.capacity == Port.Capacity.Single &&
                 checkInput.connections.Count() >= 1)
             {
-                // Разрешаем замену существующих соединений только для Option Nodes
                 if (!IsOptionNode(targetNode))
                     return;
             }
 
-            // Проверка общих ограничений на соединения узлов
             if (IsConnectionAllowed(checkOutput, checkInput))
-            {
                 compatiblePorts.Add(port);
-            }
         });
 
         return compatiblePorts;
-    }
-
-    /// <summary>
-    /// Обрабатывает конфликтующие соединения при создании нового соединения
-    /// </summary>
-    private void HandleConflictingConnections(Edge newEdge, BaseNode startNode)
-    {
-        var outputPort = newEdge.output;
-        var targetNode = newEdge.input.node as BaseNode;
-        if (outputPort == null || targetNode == null)
-            return;
-
-        // Определяем тип нового соединения
-        bool isNewConnectionOptionNode = IsOptionNode(targetNode);
-        bool isNewConnectionRegularNode = !isNewConnectionOptionNode; // Любая нода, не являющаяся option
-
-        // Получаем все существующие соединения от этого порта (кроме нового)
-        var existingConnections = outputPort.connections
-            .Where(e => e != newEdge)
-            .ToList();
-
-        // Случай 1: Новое соединение - обычный узел (любой, не option)
-        if (isNewConnectionRegularNode)
-        {
-            // Удаляем все существующие соединения (включая Option)
-            foreach (var edge in existingConnections.ToList())
-            {
-                DeleteConnection(edge);
-            }
-        }
-
-        // Случай 2: Новое соединение - Option Node
-        else if (isNewConnectionOptionNode)
-        {
-            // Проверяем, есть ли среди существующих соединений соединения с обычными узлами (не Option)
-            var regularNodeConnections = existingConnections
-                .Where(e => e.input != null &&
-                           e.input.node != null &&
-                           !IsOptionNode(e.input.node as BaseNode))
-                .ToList();
-
-            foreach (var edge in regularNodeConnections)
-            {
-                DeleteConnection(edge);
-            }
-        }
-
-        else if (startNode is WireNode wireNode)
-        {
-            bool behavesAsOption = IsWireNodeBehavingAsOptionNode(wireNode);
-
-            if (!behavesAsOption)
-            {
-                foreach (var edge in existingConnections.ToList())
-                {
-                    DeleteConnection(edge);
-                }
-            }
-        }
     }
 
     /// <summary>
@@ -1178,10 +1095,8 @@ public class DialogueGraphView : GraphView
     {
         if (_activeTextEditorWindow == null) return;
 
-        // Критично: блокируем передачу события ContentDragger и другим манипуляторам графа
         evt.StopPropagation();
-        
-        // Стандартный жизненный цикл закрытия уже вызывает ClearNodeHighlight()
+
         _activeTextEditorWindow.Close();
         RemoveEditorClickMask();
     }
@@ -1190,18 +1105,18 @@ public class DialogueGraphView : GraphView
     {
         var targetNode = nodes.ToList().FirstOrDefault(n => n is BaseNode node && node.GUID == guid);
         if (targetNode == null) return;
+
         var nodeRect = targetNode.GetPosition();
         var center = nodeRect.center;
 
-        float viewWidth = this.layout.width;
-        float viewHeight = this.layout.height;
+        float viewWidth = layout.width > 0 ? layout.width : 800f;
+        float viewHeight = layout.height > 0 ? layout.height : 600f;
 
-        Vector2 targetScroll = center - new Vector2(viewWidth * 0.5f - 50f, viewHeight * 0.5f - 50f);
+        Vector3 position = new Vector3(viewWidth * 0.5f - center.x, viewHeight * 0.5f - center.y, 0f);
 
-        contentViewContainer.schedule.Execute(() =>
-        {
-            SetViewScroll(targetScroll);
-        }).ExecuteLater(50);
+        UpdateViewTransform(position, viewTransform.scale);
+
+        MarkDirtyRepaint();
     }
 
     private void SetViewScroll(Vector2 scrollPosition)

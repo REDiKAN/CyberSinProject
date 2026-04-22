@@ -593,12 +593,10 @@ namespace DialogueSystem.Editor
             DialogueSettingsData settings = LoadDialogueSettings();
             string path = null;
 
-            // Проверяем настройки автосохранения ПЕРЕД определением пути
             if (settings != null && settings.General.enableAutoSaveLocation &&
                 !string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
                 settings.IsValidSavePath(settings.General.autoSaveFolderPath))
             {
-                // Используем папку автосохранения
                 string folderPath = settings.GetFullPath();
                 string timestamp = System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
                 string fileName = $"Dialogue_{timestamp}.asset";
@@ -607,7 +605,6 @@ namespace DialogueSystem.Editor
             }
             else
             {
-                // Показываем диалог выбора папки, если автосохранение отключено
                 path = EditorUtility.SaveFilePanelInProject(
                     "Save New Dialogue",
                     "NewDialogue",
@@ -618,7 +615,6 @@ namespace DialogueSystem.Editor
                     return;
             }
 
-            // Запускаем асинхронное создание
             AsyncOperationManager.GetInstance(this).StartCoroutine(CreateAndSaveNewDialogueAsync(path));
         }
 
@@ -706,6 +702,8 @@ namespace DialogueSystem.Editor
             graphView.TryRestoreFloatingEditor();
 
             Debug.Log($"[BaseCharacter] Loaded from container: {container.BaseCharacterGuid}");
+
+            graphView.Focus();
         }
 
         /// <summary>
