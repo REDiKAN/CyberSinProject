@@ -16,6 +16,7 @@ public class DialogueGlobalSettings : MonoBehaviour
 
     private static DialogueGlobalSettings _instance;
     private static bool _isShuttingDown = false;
+    private static bool _isInitializating = false;
 
     public static DialogueGlobalSettings Instance
     {
@@ -23,12 +24,13 @@ public class DialogueGlobalSettings : MonoBehaviour
         {
             if (_isShuttingDown) return null;
             
-            if (_instance == null)
+            if (_instance == null && !_isInitializating)
             {
                 var go = new GameObject("[DialogueGlobalSettings]");
                 _instance = go.AddComponent<DialogueGlobalSettings>();
                 DontDestroyOnLoad(go);
                 go.hideFlags = HideFlags.HideAndDontSave;
+                _isInitializating = true;
             }
             return _instance;
         }
@@ -42,6 +44,7 @@ public class DialogueGlobalSettings : MonoBehaviour
             return;
         }
         _instance = this;
+        _isInitializating = false; // Сбрасываем флаг, так как инициализация завершена
         DontDestroyOnLoad(gameObject);
         gameObject.hideFlags = HideFlags.HideAndDontSave;
         
@@ -55,6 +58,7 @@ public class DialogueGlobalSettings : MonoBehaviour
         if (_instance == this)
         {
             _instance = null;
+            _isInitializating = false;
         }
     }
 

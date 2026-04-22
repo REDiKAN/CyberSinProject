@@ -1,45 +1,87 @@
 ```
+# Unity-specific ignores
+Library/
+Temp/
+Obj/
+Build/
+Logs/
+*.unityproj
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.meta
+!Assets/**/.gitignore
+
 # Build artifacts
 *.dll
 *.exe
 *.pdb
-*.meta
-*.unitypackage
-Library/
-Temp/
-Obj/
-
-# Dependencies
-Packages/
-node_modules/
-*.unity
-*.unityproj
-
-# Configuration
-.vscode/
-.idea/
+*.mdb
+*.exe.config
 *.userprefs
-*.suo
-*.user
-*.userosscache
-*.pidb
-*.prefab
-*.asset
-*.mat
-*.anim
-*.controller
-*.meta
+*.unity3d
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Environment variables
+.env
+.env.local
+*.env.*
 
 # Logs
 *.log
 crashlytics-build.properties
 
-# Environment
-.env
-.env.local
-*.env.*
+# Dependencies
+Packages/
+node_modules/
 
-# OS generated files
-.DS_Store
-Thumbs.db
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage and testing
+coverage/
+htmlcov/
+.coverage
+*.gcda
+*.gcno
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
 ```
