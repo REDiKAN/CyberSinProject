@@ -16,7 +16,7 @@ MonoBehaviour:
   LastName: Character
   Icon: {fileID: 7834472733720478268, guid: 7b0448c64aa08e9449f7846692590708, type: 3}
   Description: 
-  NameColor: {r: 1, g: 1, b: 1, a: 1}
+  NameColor: {r: 1, g: 0.24827123, b: 0, a: 1}
   Variables: []
   SpeechTextMessagePrefab: {fileID: 0}
   SpeechImageMessagePrefab: {fileID: 0}

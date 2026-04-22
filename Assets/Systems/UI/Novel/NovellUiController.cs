@@ -97,6 +97,7 @@ namespace UI.NovellScreen
         // Очередь команд для инициализации
         private Queue<Action> _pendingCommands = new Queue<Action>();
 
+        private Color _currentNameColor = Color.white; // Цвет по умолчанию
         #endregion
 
         #region Initialization
@@ -298,25 +299,38 @@ namespace UI.NovellScreen
 
         #region Public API: Text and Speaker
 
-        public void Say(string text, string speakerName = null, Sprite characterSprite = null)
+        public void Say(string text, string speakerName = null, Color? nameColor = null, Sprite characterSprite = null)
         {
             if (!_isUIInitialized || _textLabel == null)
             {
                 Debug.LogWarning($"[NovellUiController] Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
-                _pendingCommands.Enqueue(() => SayInternal(text, speakerName, characterSprite));
+                // Сохраняем цвет в замыкание для отложенного вызова
+                Color cachedColor = nameColor ?? Color.white;
+                _pendingCommands.Enqueue(() => SayInternal(text, speakerName, cachedColor, characterSprite));
                 return;
             }
-            SayInternal(text, speakerName, characterSprite);
+            
+            // Если цвет не передан, используем белый по умолчанию (можно изменить на _currentNameColor, если нужно сохранять цвет)
+            Color finalColor = nameColor ?? Color.white;
+            SayInternal(text, speakerName, finalColor, characterSprite);
         }
 
-        private void SayInternal(string text, string speakerName = null, Sprite characterSprite = null)
+        private void SayInternal(string text, string speakerName = null, Color nameColor = default, Sprite characterSprite = null)
         {
+            // Если color не передан явно (равен default/черный при перегрузке без nullable), ставим белый
+            if (nameColor == default && nameColor != Color.black) 
+            {
+                // Эта проверка нужна, если вызов идет из очереди без цвета. 
+                // Лучше всегда передавать явный цвет.
+                nameColor = Color.white;
+            }
+
             if (characterSprite != null)
             {
                 SetCharacterSprite(0, characterSprite);
             }
 
-            SetSpeakerName(speakerName);
+            SetSpeakerName(speakerName, nameColor);
 
             if (_typingCoroutine != null) StopCoroutine(_typingCoroutine);
             _typingCoroutine = StartCoroutine(TypeTextRoutine(text));
@@ -324,10 +338,16 @@ namespace UI.NovellScreen
 
         public void SkipTyping() => _isSkipping = true;
 
-        public void SetSpeakerName(string name)
+        public void SetSpeakerName(string name, Color? color = null)
         {
             if (_nameLabel != null)
             {
+                // Если цвет передан, обновляем текущий сохраненный цвет
+                if (color.HasValue)
+                {
+                    _currentNameColor = color.Value;
+                }
+
                 if (string.IsNullOrEmpty(name))
                 {
                     _nameLabel.style.display = DisplayStyle.None;
@@ -336,9 +356,12 @@ namespace UI.NovellScreen
                 {
                     _nameLabel.text = name;
                     _nameLabel.style.display = DisplayStyle.Flex;
+                    
+                    // Применяем цвет через UI Toolkit Style API
+                    _nameLabel.style.color = new StyleColor(_currentNameColor);
                 }
             }
-        }
+}
 
         #endregion
 
@@ -627,7 +650,7 @@ namespace UI.NovellScreen
                 Debug.LogError("[NovellUiController] DemoRoutine: sprite2 равен NULL! Пропускаем установку второго персонажа.");
             }
             
-            Say("А я второй! Нас теперь двое.", "Персонаж 2");
+            Say("А я второй! Нас теперь двое.", "Персонаж 2", Color.red);
             while (_typingCoroutine != null) yield return null;
 
             // 3. Диалог 1: Фокус на первом

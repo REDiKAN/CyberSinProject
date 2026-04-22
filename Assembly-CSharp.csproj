@@ -202,6 +202,7 @@
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\OptionNodeImage.uss" />
     <None Include="Assets\Systems\UI\Novel\NovellScreen.uxml" />
     <None Include="Assets\Tools\CustomLogger\UI\LogWindow.uxml" />
+    <None Include="Assets\Systems\UI\Novel\NovellUiController.cs.txt" />
     <None Include="Assets\Tools\CustomLogger\UI\LogWindow.uss" />
     <None Include="Assets\Systems\UI\Messenger\Components\Messages\UserMessage_UXML.uxml" />
     <None Include="Assets\Systems\UI\Messenger\Components\MessagerUI\ScrollViewReversed.uss" />
