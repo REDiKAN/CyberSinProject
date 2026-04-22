@@ -15,15 +15,20 @@ public class DialogueGlobalSettings : MonoBehaviour
     {
         get
         {
+            if (_isShuttingDown) return null;
+            
             if (_instance == null)
             {
                 var go = new GameObject("[DialogueGlobalSettings]");
                 _instance = go.AddComponent<DialogueGlobalSettings>();
+                go.hideFlags = HideFlags.HideAndDontSave;
                 DontDestroyOnLoad(go);
             }
             return _instance;
         }
     }
+
+    private static bool _isShuttingDown = false;
 
     private void Awake()
     {
@@ -34,7 +39,27 @@ public class DialogueGlobalSettings : MonoBehaviour
         }
         _instance = this;
         DontDestroyOnLoad(gameObject);
+        
+        // Принудительно запускаем инициализацию ProjectAssetCache до загрузки настроек
+        if (Application.isPlaying)
+        {
+            ProjectAssetCache.Instance?.BeginInitialize();
+        }
+        
         LoadSettings();
+    }
+
+    private void OnDestroy()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        _isShuttingDown = true;
     }
 
     public void SetSettingsFilePath(string path)

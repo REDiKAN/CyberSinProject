@@ -100,11 +100,11 @@ namespace DialogueSystem
                 DontDestroyOnLoad(managerObject);
             }
             
-            // Инициализация провайдера ресурсов
-            var assetCache = FindObjectOfType<ProjectAssetCache>();
+            // Инициализация провайдера ресурсов - используем ProjectAssetCache.Instance вместо FindObjectOfType
+            var assetCache = ProjectAssetCache.Instance;
             if (assetCache == null)
             {
-                Debug.LogError("ProjectAssetCache не найден в сцене!");
+                Debug.LogError("ProjectAssetCache.Instance равен null! Проверьте настройки Addressables.");
                 return;
             }
             var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
@@ -659,6 +659,14 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
+            // Проверяем, что novellUIController существует
+            if (novellUIController == null)
+            {
+                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен!");
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
+
             var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
             while (!loadTask.IsCompleted) yield return null;
             

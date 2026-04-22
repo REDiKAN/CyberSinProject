@@ -35,7 +35,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
                 {
                     var go = new GameObject("[ProjectAssetCache]");
                     _instance = go.AddComponent<ProjectAssetCache>();
-                    go.hideFlags = HideFlags.NotEditable;
+                    go.hideFlags = HideFlags.HideAndDontSave;
                     if (Application.isPlaying) DontDestroyOnLoad(go);
                 }
             }
@@ -174,7 +174,16 @@ public sealed class ProjectAssetCache : MonoBehaviour
     private void OnDestroy()
     {
         if (_instance == this) _instance = null;
-        foreach (var h in _handles) if (h.IsValid()) Addressables.Release(h);
+        
+        // Не выгружаем ассеты при уничтожении объекта, если приложение ещё работает
+        // Это предотвращает проблемы при смене сцен
+        if (!_isShuttingDown && Application.isPlaying)
+        {
+            foreach (var h in _handles) 
+            {
+                if (h.IsValid()) Addressables.Release(h);
+            }
+        }
         _handles.Clear();
     }
 

@@ -162,7 +162,9 @@ namespace UI.MobilePhoneMessager
             if (_resourceLoader == null)
             {
                 Debug.Log("[ChatUIController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
-                _resourceLoader = new ProjectResourceLoader(ProjectAssetCache.Instance);
+                
+                // Ждём инициализации ProjectAssetCache перед созданием ProjectResourceLoader
+                StartCoroutine(WaitForAssetCacheAndCreateLoader());
             }
 
             if (_uiManager == null)
@@ -181,6 +183,23 @@ namespace UI.MobilePhoneMessager
             }
 
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
+        }
+
+        private IEnumerator WaitForAssetCacheAndCreateLoader()
+        {
+            // Ждём появления ProjectAssetCache.Instance
+            var cache = ProjectAssetCache.Instance;
+            while (cache == null)
+            {
+                yield return null;
+                cache = ProjectAssetCache.Instance;
+            }
+
+            // Ждём полной инициализации кэша
+            yield return cache.WaitUntilInitialized();
+
+            // Теперь безопасно создаём загрузчик
+            _resourceLoader = new ProjectResourceLoader(cache);
         }
 
         private void TryInitializeFromCurrentScreen()
