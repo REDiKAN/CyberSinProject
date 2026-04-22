@@ -605,6 +605,54 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(maxZoomField);
+
+        var lodDivider = new VisualElement { style = { height = 1, backgroundColor = new Color(0.3f, 0.3f, 0.3f), marginTop = 15, marginBottom = 10 } };
+        _rightPanel.Add(lodDivider);
+
+        var lodHeader = new Label("Text Preview LOD (Performance)")
+        {
+            style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 8 }
+        };
+        _rightPanel.Add(lodHeader);
+
+        var lodToggle = new Toggle("Enable Text LOD (Optimization)")
+        {
+            value = _settings.UI.EnableTextLOD,
+            tooltip = "Скрывает текстовые превью при сильном отдалении графа для оптимизации layout."
+        };
+        lodToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.EnableTextLOD = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+            DialogueGraphView.UpdateTextLODSettingsForAllInstances();
+        });
+        _rightPanel.Add(lodToggle);
+
+        var hideThresholdField = new FloatField("Hide Threshold (Zoom Out)")
+        {
+            value = _settings.UI.TextLODHideThreshold,
+            tooltip = "Текст скрывается при масштабе <= этого значения."
+        };
+        hideThresholdField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.TextLODHideThreshold = Mathf.Min(evt.newValue, _settings.UI.TextLODShowThreshold - 0.05f);
+            EditorUtility.SetDirty(_settings);
+            DialogueGraphView.UpdateTextLODSettingsForAllInstances();
+        });
+        _rightPanel.Add(hideThresholdField);
+
+        var showThresholdField = new FloatField("Show Threshold (Zoom In)")
+        {
+            value = _settings.UI.TextLODShowThreshold,
+            tooltip = "Текст возвращается при масштабе >= этого значения (гистерезис)."
+        };
+        showThresholdField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.TextLODShowThreshold = Mathf.Max(evt.newValue, _settings.UI.TextLODHideThreshold + 0.05f);
+            EditorUtility.SetDirty(_settings);
+            DialogueGraphView.UpdateTextLODSettingsForAllInstances();
+        });
+        _rightPanel.Add(showThresholdField);
     }
 
     private void DrawAudioSettings()

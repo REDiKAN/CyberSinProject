@@ -152,6 +152,7 @@ namespace DialogueSystem.Editor
             _bgStatusLabel.style.color = Color.gray;
         }
 
+        [System.Obsolete]
         private void UpdateSpriteLayer(Port port)
         {
             var spriteNode = port?.connections.FirstOrDefault()?.output?.node as ShowSpriteInSlot;

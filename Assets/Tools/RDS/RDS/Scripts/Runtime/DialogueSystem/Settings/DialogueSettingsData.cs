@@ -165,6 +165,17 @@ public class DialogueSettingsData : ScriptableObject
         [Tooltip("Максимальный масштаб зума (приближение). Значения > 10.0f могут вызвать переполнение буфера рендера.")]
         [Range(1.0f, 15.0f)]
         public float MaxZoomScale = 4.0f;
+
+        [Tooltip("Включает оптимизацию UI: скрытие текстовых превью при отдалении графа для повышения FPS Editor при 500+ узлах.")]
+        public bool EnableTextLOD = true;
+
+        [Tooltip("Масштаб, при котором текст скрывается. Рекомендуемое значение: 0.30")]
+        [Range(0.05f, 0.50f)]
+        public float TextLODHideThreshold = 0.30f;
+
+        [Tooltip("Масштаб, при котором текст возвращается обратно (гистерезис). Должен быть > HideThreshold.")]
+        [Range(0.35f, 0.80f)]
+        public float TextLODShowThreshold = 0.45f;
     }
 
     [System.Serializable]

@@ -23,9 +23,7 @@ public class GraphSaveUtility
     /// Получение экземпляра утилиты для сохранения
     /// </summary>
     public static GraphSaveUtility GetInstance(DialogueGraphView targetGraphView)
-    {
-        return new GraphSaveUtility { targetGraphView = targetGraphView };
-    }
+        { return new GraphSaveUtility { targetGraphView = targetGraphView }; }
 
     #region Saving
     /// <summary>
@@ -56,7 +54,6 @@ public class GraphSaveUtility
         }
         else
         {
-            // Всегда показываем диалог выбора пути, если автосохранение отключено
             savePath = EditorUtility.SaveFilePanelInProject(
                 "Save Dialogue",
                 fileName,
@@ -68,16 +65,12 @@ public class GraphSaveUtility
         if (string.IsNullOrEmpty(savePath))
             return;
 
-        // Создаем контейнер для данных диалога
         var dialogueContainer = ScriptableObject.CreateInstance<DialogueContainer>();
 
-        // Сохраняем узлы и связи
         SaveNodes(dialogueContainer);
 
-        // Сохраняем свойства черной доски
         SaveExposedProperties(dialogueContainer);
 
-        // Сохраняем ассет
         AssetDatabase.CreateAsset(dialogueContainer, savePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Success", $"Graph saved as {fileName}", "OK");
@@ -90,7 +83,6 @@ public class GraphSaveUtility
     {
         dialogueContainer.BaseCharacterGuid = targetGraphView.BaseCharacterGuid;
 
-        // Сохраняем связи между узлами
         var edgesList = targetGraphView.edges.ToList();
         var connectedPorts = edgesList.Where(x => x.input.node != null).ToArray();
 
@@ -107,7 +99,6 @@ public class GraphSaveUtility
             });
         }
 
-        // Сохраняем данные узлов
         foreach (var node in GetNodes())
         {
             if (node.EntryPoint)
@@ -136,7 +127,7 @@ public class GraphSaveUtility
                 dialogueContainer.SpeechNodeDatas.Add(new SpeechNodeData
                 {
                     Guid = speechNodeAudio.GUID,
-                    DialogueText = "", // Аудио-ноды не используют текст
+                    DialogueText = "",
                     Position = node.GetPosition().position,
                     AudioClipGuid = speechNodeAudio.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(speechNodeAudio.AudioClip)) : "",
                     SpeakerGuid = speechNodeAudio.Speaker ? AssetDatabaseHelper.GetAssetGuid(speechNodeAudio.Speaker) : "",
@@ -1557,6 +1548,8 @@ public class GraphSaveUtility
         CreateNodes();
         ConnectNodes();
         CreateExposedProperties();
+
+        targetGraphView._textLodController?.InvalidateCache();
     }
 
     private DialogueSettingsData LoadDialogueSettings()

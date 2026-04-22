@@ -32,6 +32,7 @@ public class DialogueGraphView : GraphView
     private Port _draggedOutputPort;
     private Vector2 _dragReleasePosition;
     private bool _isBlackboardVisible;
+    public GraphViewTextLOD _textLodController;
 
     private VisualElement _editorClickMask;
     public DialogueContainer containerCache { get; set; }
@@ -65,6 +66,8 @@ public class DialogueGraphView : GraphView
 
         undoManager = new UndoManager(this);
 
+        _textLodController = new GraphViewTextLOD(this);
+
         _gridBackground = new GridBackground();
         _customBackground = new VisualElement();
         _customBackground.StretchToParentSize();
@@ -82,7 +85,12 @@ public class DialogueGraphView : GraphView
         this.graphViewChanged += OnGraphViewChanged;
 
         EnsureGridIsVisible();
+
+        this.RegisterCallback<DetachFromPanelEvent>(OnGraphViewDetach);
     }
+
+    private void OnGraphViewDetach(DetachFromPanelEvent evt)
+        => _textLodController?.Cleanup();
 
     /// <summary>
     /// Выравнивает все узлы в графе для удобного просмотра.
@@ -93,6 +101,42 @@ public class DialogueGraphView : GraphView
         MarkUnsavedChangeWithoutFile();
 
         Debug.Log("[Align] Nodes aligned successfully");
+    }
+
+    /// <summary>
+    /// Обновляет настройки LOD для всех активных экземпляров DialogueGraphView.
+    /// Вызывается при изменении настроек в редакторе.
+    /// </summary>
+    public static void UpdateTextLODSettingsForAllInstances()
+    {
+        var settings = LoadDialogueSettingsStatic();
+        if (settings == null) return;
+
+        var graphWindows = Resources.FindObjectsOfTypeAll<DialogueGraph>();
+        foreach (var window in graphWindows)
+        {
+            if (window?.graphView?._textLodController != null)
+            {
+                if (settings.UI.EnableTextLOD)
+                {
+                    window.graphView._textLodController.SetThresholds(settings.UI.TextLODHideThreshold, settings.UI.TextLODShowThreshold);
+                    window.graphView._textLodController.SetEnabled(true);
+                }
+                else
+                    window.graphView._textLodController.SetEnabled(false);
+            }
+        }
+    }
+
+    private static DialogueSettingsData LoadDialogueSettingsStatic()
+    {
+        var guids = UnityEditor.AssetDatabase.FindAssets("t:DialogueSettingsData");
+        if (guids.Length > 0)
+        {
+            var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+            return UnityEditor.AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+        }
+        return null;
     }
 
     public void EnsureGridIsVisible()

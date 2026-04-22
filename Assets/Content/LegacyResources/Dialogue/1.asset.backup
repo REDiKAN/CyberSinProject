@@ -44,10 +44,6 @@ MonoBehaviour:
     PortName: Output
     TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
     TargetPortName: Input
-  - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
-    PortName: Next
-    TargetNodeGuid: 30b16ffa-174f-48da-98d6-cd3c85667736
-    TargetPortName: Input
   - BaseNodeGuid: 30b16ffa-174f-48da-98d6-cd3c85667736
     PortName: Next
     TargetNodeGuid: e27adcf1-dd12-421d-a090-6ea205dd959e
@@ -115,6 +111,10 @@ MonoBehaviour:
   - BaseNodeGuid: fe81f112-6b11-4e96-bc16-284ada4a6520
     PortName: Next
     TargetNodeGuid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
+    TargetPortName: Input
+  - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    PortName: Next
+    TargetNodeGuid: 30b16ffa-174f-48da-98d6-cd3c85667736
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -221,7 +221,7 @@ MonoBehaviour:
     SpeakerName: Lora
   - Guid: 30a83472-9160-415d-947f-2547b52cfb9e
     Position: {x: 4249, y: 212}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430asdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddadssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
@@ -239,12 +239,6 @@ MonoBehaviour:
     SpeakerName: Lora
   - Guid: 1131c797-0252-4271-bedf-f44c549f146e
     Position: {x: 5512, y: 212}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
-    SpeakerName: Alise
-  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
-    Position: {x: 5825, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
@@ -285,16 +279,22 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
-  - Guid: fe81f112-6b11-4e96-bc16-284ada4a6520
-    Position: {x: 4879, y: 212}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
-    SpeakerName: Lora
   - Guid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
     Position: {x: 1709, y: 197}
     DialogueText: 2
     AudioClipGuid: 
     SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
     SpeakerName: Lora
+  - Guid: fe81f112-6b11-4e96-bc16-284ada4a6520
+    Position: {x: 4879, y: 212}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
+    AudioClipGuid: 
+    SpeakerGuid: 3a1ec005e0d02b64894bcc932a4e8333
+    SpeakerName: Lora
+  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
+    Position: {x: 5825, y: 212}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
+    AudioClipGuid: 
+    SpeakerGuid: eb7e5333a8793864eba308de5006fc7b
+    SpeakerName: Alise
   PreviewDialogueNodeDatas: []
