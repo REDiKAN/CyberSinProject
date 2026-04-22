@@ -23,11 +23,12 @@ public class CharacterManager : MonoBehaviour
 
     private IEnumerator InitializeAndLoadCharactersAsync()
     {
+        // Ждём появления ProjectAssetCache.Instance (может ещё не быть создан)
         var cache = ProjectAssetCache.Instance;
-        if (cache == null)
+        while (cache == null)
         {
-            Debug.LogError("[CharacterManager] ProjectAssetCache.Instance равен null! Проверьте наличие скрипта в сцене или настройки Addressables.");
-            yield break;
+            yield return null;
+            cache = ProjectAssetCache.Instance;
         }
 
         // Ждём полной инициализации Addressables и загрузки карты GUID

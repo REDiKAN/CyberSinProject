@@ -132,14 +132,16 @@ namespace UI.NovellScreen
             if (_resourceLoader == null)
             {
                 Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
-                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(ProjectAssetCache.Instance);
+                
+                // Ждём инициализации ProjectAssetCache перед созданием ProjectResourceLoader
+                StartCoroutine(WaitForAssetCacheAndCreateLoader());
             }
 
             // Убеждаемся, что загрузчик инициализирован
-            if (!_resourceLoader.IsInitialized)
+            if (_resourceLoader != null && !_resourceLoader.IsInitialized)
             {
                 Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
-                ProjectAssetCache.Instance.BeginInitialize();
+                ProjectAssetCache.Instance?.BeginInitialize();
             }
 
             if (_uiManager == null)
@@ -162,6 +164,23 @@ namespace UI.NovellScreen
             _characterSlots = new VisualElement[_characterSlotsCount];
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
+        }
+
+        private IEnumerator WaitForAssetCacheAndCreateLoader()
+        {
+            // Ждём появления ProjectAssetCache.Instance
+            var cache = ProjectAssetCache.Instance;
+            while (cache == null)
+            {
+                yield return null;
+                cache = ProjectAssetCache.Instance;
+            }
+
+            // Ждём полной инициализации кэша
+            yield return cache.WaitUntilInitialized();
+
+            // Теперь безопасно создаём загрузчик
+            _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
         }
 
         private void TryInitializeFromCurrentScreen()
