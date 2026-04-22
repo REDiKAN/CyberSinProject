@@ -10,15 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71b8807f077013447b3a6744d0fb19c4, type: 3}
-  m_Name: Alise
+  m_Name: Elly
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  FirstName: "\u0410\u043B\u0438\u0441\u0430"
+  FirstName: "\u042D\u043B\u043B\u0438"
   LastName: Character
-  Icon: {fileID: 0}
+  Icon: {fileID: 7834472733720478268, guid: 7b0448c64aa08e9449f7846692590708, type: 3}
   Description: 
   NameColor: {r: 1, g: 1, b: 1, a: 1}
   Variables: []
-  SpeechTextMessagePrefab: {fileID: 3713886175979679301, guid: 0110fc194df2bd2449b6128658dab362, type: 3}
-  SpeechImageMessagePrefab: {fileID: 3713886175979679301, guid: e2e2077b0c1a3ab4383bbd0eadbb41ce, type: 3}
+  SpeechTextMessagePrefab: {fileID: 0}
+  SpeechImageMessagePrefab: {fileID: 0}
   SpeechAudioMessagePrefab: {fileID: 0}
-  RequireButtonPressForMessages: 1

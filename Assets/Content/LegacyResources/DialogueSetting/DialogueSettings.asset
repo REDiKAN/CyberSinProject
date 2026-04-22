@@ -15,7 +15,7 @@ MonoBehaviour:
   EnableHotkeyUndoRedo: 0
   General:
     DefaultMessageDelay: 0.5
-    AutoScrollEnabled: 1
+    AutoScrollEnabled: 0
     EnableQuickNodeCreationOnDragDrop: 1
     EnableHotkeyUndoRedo: 0
     AutoSaveOnUnityClose: 1
@@ -41,7 +41,7 @@ MonoBehaviour:
     CloseTextEditorOnBackgroundClick: 0
     EnableFloatingTextEditor: 1
     MinZoomScale: 0.3
-    MaxZoomScale: 2
+    MaxZoomScale: 20
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:

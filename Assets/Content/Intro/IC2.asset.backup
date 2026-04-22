@@ -1,0 +1,671 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: IC2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: entry-test-001
+    Position: {x: 100, y: 150}
+  NodeLinks:
+  - BaseNodeGuid: entry-test-001
+    PortName: Next
+    TargetNodeGuid: 8c22059a-691c-4d5e-ae0a-44772f354ebf
+    TargetPortName: Input
+  - BaseNodeGuid: 8c22059a-691c-4d5e-ae0a-44772f354ebf
+    PortName: Output
+    TargetNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
+    TargetPortName: Input
+  - BaseNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
+    PortName: Next
+    TargetNodeGuid: b54a8d1c-f113-423a-acd5-b9f1f128147a
+    TargetPortName: Input
+  - BaseNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
+    PortName: Next
+    TargetNodeGuid: 0fe4c39b-b3ab-45a7-bca2-6b6b93df89cf
+    TargetPortName: Input
+  - BaseNodeGuid: faf6d527-7c64-4e84-8f78-c535066380e0
+    PortName: Next
+    TargetNodeGuid: 2e34a075-84b3-4b88-bf02-450121781cbc
+    TargetPortName: Input
+  - BaseNodeGuid: b54a8d1c-f113-423a-acd5-b9f1f128147a
+    PortName: Next
+    TargetNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
+    TargetPortName: Input
+  - BaseNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
+    PortName: Next
+    TargetNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
+    TargetPortName: Input
+  - BaseNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
+    PortName: Next
+    TargetNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
+    TargetPortName: Input
+  - BaseNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
+    PortName: Next
+    TargetNodeGuid: 1c291089-e8a2-4c89-b20f-fbfa0c39df4c
+    TargetPortName: Input
+  - BaseNodeGuid: 1c291089-e8a2-4c89-b20f-fbfa0c39df4c
+    PortName: Next
+    TargetNodeGuid: ba64cde0-8fa3-455d-aedc-e3bab30c7b86
+    TargetPortName: Input
+  - BaseNodeGuid: ba64cde0-8fa3-455d-aedc-e3bab30c7b86
+    PortName: Next
+    TargetNodeGuid: adc68cab-e891-44e1-a08f-dea622ffdeda
+    TargetPortName: Input
+  - BaseNodeGuid: adc68cab-e891-44e1-a08f-dea622ffdeda
+    PortName: Next
+    TargetNodeGuid: 0d83e055-2083-4c40-8878-5e4fe9f53aa2
+    TargetPortName: Input
+  - BaseNodeGuid: 0d83e055-2083-4c40-8878-5e4fe9f53aa2
+    PortName: Next
+    TargetNodeGuid: 45f4006f-6b0f-47ea-8154-11e72ec3e110
+    TargetPortName: Input
+  - BaseNodeGuid: 45f4006f-6b0f-47ea-8154-11e72ec3e110
+    PortName: Next
+    TargetNodeGuid: a5cb9ddc-a9da-4e93-8b48-9436428b68d5
+    TargetPortName: Input
+  - BaseNodeGuid: a5cb9ddc-a9da-4e93-8b48-9436428b68d5
+    PortName: Next
+    TargetNodeGuid: 859791b5-2eec-4900-acfc-5cea12683cc1
+    TargetPortName: Input
+  - BaseNodeGuid: 859791b5-2eec-4900-acfc-5cea12683cc1
+    PortName: Next
+    TargetNodeGuid: 6374ceb4-ba2d-4953-81de-451f193cf17b
+    TargetPortName: Input
+  - BaseNodeGuid: 6374ceb4-ba2d-4953-81de-451f193cf17b
+    PortName: Next
+    TargetNodeGuid: 0e2b3b16-8283-48dd-bc60-81737d96e838
+    TargetPortName: Input
+  - BaseNodeGuid: 0e2b3b16-8283-48dd-bc60-81737d96e838
+    PortName: Next
+    TargetNodeGuid: e04b1138-df3b-4489-bb06-36fdd3e2567e
+    TargetPortName: Input
+  - BaseNodeGuid: e04b1138-df3b-4489-bb06-36fdd3e2567e
+    PortName: Next
+    TargetNodeGuid: 00735d70-6ca4-45c5-a852-5f0af6041b2f
+    TargetPortName: Input
+  - BaseNodeGuid: 00735d70-6ca4-45c5-a852-5f0af6041b2f
+    PortName: Next
+    TargetNodeGuid: fad19ebc-b509-4bb0-8513-8b78aebd083a
+    TargetPortName: Input
+  - BaseNodeGuid: fad19ebc-b509-4bb0-8513-8b78aebd083a
+    PortName: Next
+    TargetNodeGuid: ac89af92-1721-4d43-bbea-68125060630f
+    TargetPortName: Input
+  - BaseNodeGuid: ac89af92-1721-4d43-bbea-68125060630f
+    PortName: Next
+    TargetNodeGuid: 025153fd-1423-4c67-afdf-3a7b551b17c8
+    TargetPortName: Input
+  - BaseNodeGuid: 025153fd-1423-4c67-afdf-3a7b551b17c8
+    PortName: Next
+    TargetNodeGuid: 2ac4cbc4-49f5-4e05-901f-0f1e383a3766
+    TargetPortName: Input
+  - BaseNodeGuid: 2ac4cbc4-49f5-4e05-901f-0f1e383a3766
+    PortName: Next
+    TargetNodeGuid: 21355bca-0590-4aa1-8e04-8428fd418a9a
+    TargetPortName: Input
+  - BaseNodeGuid: 21355bca-0590-4aa1-8e04-8428fd418a9a
+    PortName: Next
+    TargetNodeGuid: 73a62ac6-a171-4026-804a-2aeb551f05d1
+    TargetPortName: Input
+  - BaseNodeGuid: 73a62ac6-a171-4026-804a-2aeb551f05d1
+    PortName: Next
+    TargetNodeGuid: c1223aec-e698-49e9-a765-5cba6aa70ba3
+    TargetPortName: Input
+  - BaseNodeGuid: c1223aec-e698-49e9-a765-5cba6aa70ba3
+    PortName: Next
+    TargetNodeGuid: bf704f89-cfd7-4782-ab68-89c375bc0f24
+    TargetPortName: Input
+  - BaseNodeGuid: bf704f89-cfd7-4782-ab68-89c375bc0f24
+    PortName: Next
+    TargetNodeGuid: 0436a136-da1b-4dde-89c6-2f506581c48e
+    TargetPortName: Input
+  - BaseNodeGuid: 0436a136-da1b-4dde-89c6-2f506581c48e
+    PortName: Next
+    TargetNodeGuid: 9a061d91-458d-4ab3-8b5f-438fb658d9bf
+    TargetPortName: Input
+  - BaseNodeGuid: 9a061d91-458d-4ab3-8b5f-438fb658d9bf
+    PortName: Next
+    TargetNodeGuid: 05833b18-3fff-4844-80bc-5e25988a51ff
+    TargetPortName: Input
+  - BaseNodeGuid: 05833b18-3fff-4844-80bc-5e25988a51ff
+    PortName: Next
+    TargetNodeGuid: d59a1486-6beb-4bdb-b523-85984c2b8f33
+    TargetPortName: Input
+  - BaseNodeGuid: d59a1486-6beb-4bdb-b523-85984c2b8f33
+    PortName: Next
+    TargetNodeGuid: 09711c47-23b6-43f4-9668-b390357ba795
+    TargetPortName: Input
+  - BaseNodeGuid: 09711c47-23b6-43f4-9668-b390357ba795
+    PortName: Next
+    TargetNodeGuid: 78ab1977-d8ac-4d2c-9654-a79eb9e340b2
+    TargetPortName: Input
+  - BaseNodeGuid: 78ab1977-d8ac-4d2c-9654-a79eb9e340b2
+    PortName: Next
+    TargetNodeGuid: 78d07221-c1a2-4540-bd8f-ff0f6011ca25
+    TargetPortName: Input
+  - BaseNodeGuid: 78d07221-c1a2-4540-bd8f-ff0f6011ca25
+    PortName: Next
+    TargetNodeGuid: 69dccafe-c0ea-4019-bec8-de5c67bc3ff5
+    TargetPortName: Input
+  - BaseNodeGuid: 69dccafe-c0ea-4019-bec8-de5c67bc3ff5
+    PortName: Next
+    TargetNodeGuid: 5d16c9e4-9c69-46f1-bc2c-11ba150b1eb2
+    TargetPortName: Input
+  - BaseNodeGuid: 5d16c9e4-9c69-46f1-bc2c-11ba150b1eb2
+    PortName: Next
+    TargetNodeGuid: 71eff562-8ee6-4f2e-ac53-dec2ee8f6937
+    TargetPortName: Input
+  - BaseNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
+    PortName: Next
+    TargetNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
+    TargetPortName: Input
+  - BaseNodeGuid: 0fe4c39b-b3ab-45a7-bca2-6b6b93df89cf
+    PortName: Next
+    TargetNodeGuid: 0b09cf84-b8c1-4ed6-8e1c-675b5f52c273
+    TargetPortName: Input
+  - BaseNodeGuid: 0b09cf84-b8c1-4ed6-8e1c-675b5f52c273
+    PortName: Next
+    TargetNodeGuid: faf6d527-7c64-4e84-8f78-c535066380e0
+    TargetPortName: Input
+  - BaseNodeGuid: 2e34a075-84b3-4b88-bf02-450121781cbc
+    PortName: Next
+    TargetNodeGuid: 19a6a637-a83f-497e-bf9c-afcebade2c0e
+    TargetPortName: Input
+  - BaseNodeGuid: 19a6a637-a83f-497e-bf9c-afcebade2c0e
+    PortName: Next
+    TargetNodeGuid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
+    TargetPortName: Input
+  - BaseNodeGuid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
+    PortName: Next
+    TargetNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
+    TargetPortName: Input
+  - BaseNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
+    PortName: Next
+    TargetNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
+    TargetPortName: Input
+  SpeechNodeDatas: []
+  OptionNodeDatas: []
+  ExposedProperties: []
+  IntExposedProperties:
+  - PropertyName: New Int Property
+    IntValue: 0
+    MinValue: 0
+    MaxValue: 100
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas: []
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas: []
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  noteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  SwitchUIModeNodeDatas:
+  - Guid: 8c22059a-691c-4d5e-ae0a-44772f354ebf
+    Position: {x: 200, y: 154}
+    TargetUIModeIndex: 1
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas:
+  - Guid: 0fe4c39b-b3ab-45a7-bca2-6b6b93df89cf
+    Position: {x: 695, y: 154}
+    SpriteGuid: ea6558e6b583f4f4283747427aadf3ef
+    SlotIndex: 1
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
+  - Guid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
+    Position: {x: 3019, y: 154}
+    SpriteGuid: 7b0448c64aa08e9449f7846692590708
+    SlotIndex: 2
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
+  SetBackgroundNodeDatas:
+  - Guid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
+    Position: {x: 446, y: 154}
+    SpriteGuid: 8c568547e99e4e64c9592b1ad9fd0a4b
+    SpritePath: 
+  - Guid: d8e5b93a-43cb-451f-afd6-cf462134c274
+    Position: {x: 2788, y: 154}
+    SpriteGuid: ffa295c9c62a21240be09a803e36e4fa
+    SpritePath: 
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas:
+  - Guid: 0d83e055-2083-4c40-8878-5e4fe9f53aa2
+    Position: {x: 5544, y: 154}
+    DialogueText: "\u0410\u043B\u0438\u0441\u0430. \u0423\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0430\u044F.
+      \u0418 \u0442\u0430, \u043A\u0442\u043E \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442,
+      \u0435\u0441\u043B\u0438 \u043E\u043D \u043D\u0430\u0447\u043D\u0451\u0442
+      \u0442\u0443\u043F\u0438\u0442\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: 45f4006f-6b0f-47ea-8154-11e72ec3e110
+    Position: {x: 5835, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u043E\u0431\u043E\u0433\u043D\u0430\u043B\u0430
+      \u043C\u0435\u043D\u044F \u0438 \u043E\u043F\u0435\u0440\u043B\u0430\u0441\u044C
+      \u043E \u0441\u0442\u043E\u0439\u043A\u0443 \u0440\u0435\u0441\u0435\u043F\u0448\u0435\u043D\u0430,
+      \u0441\u043A\u0440\u0435\u0441\u0442\u0438\u0432 \u0440\u0443\u043A\u0438 \u043D\u0430
+      \u0433\u0440\u0443\u0434\u0438. \u0415\u0451 \u043C\u043E\u043A\u0440\u044B\u0435
+      \u0432\u043E\u043B\u043E\u0441\u044B \u0435\u0449\u0451 \u043A\u0430\u043F\u0430\u043B\u0438,
+      \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044F \u0442\u0451\u043C\u043D\u044B\u0435
+      \u043F\u044F\u0442\u043D\u0430 \u043D\u0430 \u0442\u043A\u0430\u043D\u0438
+      \u0431\u043B\u0443\u0437\u043A\u0438, \u043D\u043E \u043E\u043D\u0430 \u044D\u0442\u043E
+      \u0438\u0433\u043D\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043B\u0430."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: a5cb9ddc-a9da-4e93-8b48-9436428b68d5
+    Position: {x: 6186, y: 154}
+    DialogueText: "\u0422\u044B \u043F\u0440\u0438\u0435\u0445\u0430\u043B\u0430
+      \u0440\u0430\u043D\u044C\u0448\u0435, \u0447\u0435\u043C \u043C\u044B \u043E\u0436\u0438\u0434\u0430\u043B\u0438.
+      \u041D\u043E\u043C\u0435\u0440 \u0435\u0449\u0451 \u043D\u0435 \u0441\u043E\u0432\u0441\u0435\u043C
+      \u0433\u043E\u0442\u043E\u0432, \u043D\u043E \u043C\u044B \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u0438\u043B\u0438
+      \u0434\u043B\u044F \u0442\u0435\u0431\u044F \u043F\u0435\u0440\u0432\u0443\u044E
+      \u043A\u043E\u043C\u043D\u0430\u0442\u0443. \u0412\u0442\u043E\u0440\u043E\u0439
+      \u044D\u0442\u0430\u0436, \u0432\u0438\u0434 \u043D\u0430 \u0437\u0430\u0434\u043D\u0438\u0439
+      \u0434\u0432\u043E\u0440, \u0448\u0443\u043C\u043E\u0438\u0437\u043E\u043B\u044F\u0446\u0438\u044F
+      \u2014 \u0432\u0441\u0451 \u043A\u0430\u043A \u0434\u043E\u0433\u043E\u0432\u0430\u0440\u0438\u0432\u0430\u043B\u0438\u0441\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: 859791b5-2eec-4900-acfc-5cea12683cc1
+    Position: {x: 6493, y: 154}
+    DialogueText: "\u0428\u0443\u043C\u043E\u0438\u0437\u043E\u043B\u044F\u0446\u0438\u044F
+      \u2014 \u044D\u0442\u043E \u0445\u043E\u0440\u043E\u0448\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: 6374ceb4-ba2d-4953-81de-451f193cf17b
+    Position: {x: 6788, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u0447\u0443\u0442\u044C \u043F\u043E\u043A\u0440\u0430\u0441\u043D\u0435\u043B\u0430
+      \u0438 \u0441\u043F\u0440\u044B\u0433\u043D\u0443\u043B\u0430 \u0441\u043E
+      \u0441\u0442\u0443\u043B\u0430. \u0414\u0432\u0438\u0436\u0435\u043D\u0438\u044F
+      \u0431\u044B\u043B\u0438 \u043F\u043B\u0430\u0432\u043D\u044B\u043C\u0438,
+      \u043F\u043E\u0447\u0442\u0438 \u043A\u043E\u0448\u0430\u0447\u044C\u0438\u043C\u0438,
+      \u043D\u043E \u0441 \u0440\u0430\u0441\u0447\u0451\u0442\u043B\u0438\u0432\u043E\u0439
+      \u0433\u0440\u0430\u0446\u0438\u0435\u0439. "
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 0e2b3b16-8283-48dd-bc60-81737d96e838
+    Position: {x: 7118, y: 154}
+    DialogueText: "\u041A\u043E\u0440\u043E\u0431\u043A\u0438 \u0440\u044F\u0434\u043E\u043C
+      \u0441 \u043D\u0435\u0439 \u2014 \u0442\u0440\u0438 \u0448\u0442\u0443\u043A\u0438,
+      \u0432\u0441\u0435 \u0441 \u0433\u043E\u043B\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u043C\u0438
+      \u043C\u0430\u0440\u043A\u0435\u0440\u0430\u043C\u0438 \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0442\u0438\u0432\u043D\u043E\u0433\u043E
+      \u043A\u043B\u0430\u0441\u0441\u0430 \u2014 \u043E\u0441\u0442\u0430\u043B\u0438\u0441\u044C
+      \u043D\u0435\u0442\u0440\u043E\u043D\u0443\u0442\u044B\u043C\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: e04b1138-df3b-4489-bb06-36fdd3e2567e
+    Position: {x: 7456, y: 154}
+    DialogueText: "\u041C\u0435\u043D\u044F \u0437\u043E\u0432\u0443\u0442 \u042D\u043B\u043B\u0438.
+      \u0418 \u0434\u0430, \u044F \u0442\u0430 \u0441\u0430\u043C\u0430\u044F \u042D\u043B\u043B\u0438,
+      \u0435\u0441\u043B\u0438 \u0432\u0434\u0440\u0443\u0433 \u0432\u044B \u0441\u043C\u043E\u0442\u0440\u0435\u043B\u0438
+      \u043C\u043E\u0438 \u0441\u0442\u0440\u0438\u043C\u044B."
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: 00735d70-6ca4-45c5-a852-5f0af6041b2f
+    Position: {x: 7757, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0442\u044F\u043D\u0443\u043B\u0430
+      \u0440\u0443\u043A\u0443. \u0422\u043E\u043D\u043A\u0438\u0435 \u043F\u0430\u043B\u044C\u0446\u044B,
+      \u0431\u0435\u0437 \u0438\u043C\u043F\u043B\u0430\u043D\u0442\u043E\u0432,
+      \u0431\u0435\u0437 \u043A\u0438\u0431\u0435\u0440\u043D\u0435\u0442\u0438\u043A\u0438.
+      \u041F\u0440\u043E\u0441\u0442\u043E \u043A\u043E\u0436\u0430 \u0438 \u043B\u0451\u0433\u043A\u0438\u0439
+      \u043C\u0430\u043D\u0438\u043A\u044E\u0440 \u0446\u0432\u0435\u0442\u0430 \u043C\u043E\u043B\u043E\u043A\u0430."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: fad19ebc-b509-4bb0-8513-8b78aebd083a
+    Position: {x: 8089, y: 154}
+    DialogueText: "\u041D\u0435 \u0441\u043C\u043E\u0442\u0440\u0435\u043B. \u0410
+      \u0442\u0430\u043C \u0447\u0442\u043E-\u0442\u043E \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u043E\u0435?"
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+  - Guid: ac89af92-1721-4d43-bbea-68125060630f
+    Position: {x: 8396, y: 154}
+    DialogueText: "\u042F \u043F\u043E\u0436\u0430\u043B \u0440\u0443\u043A\u0443.
+      \u041E\u043D\u0430 \u0431\u044B\u043B\u0430 \u0442\u0451\u043F\u043B\u043E\u0439,
+      \u043F\u043E\u0447\u0442\u0438 \u0433\u043E\u0440\u044F\u0447\u0435\u0439.
+      \u041A\u043E\u0448\u0430\u0447\u044C\u0438 \u0443\u0448\u0438 \u0434\u0435\u0440\u043D\u0443\u043B\u0438\u0441\u044C
+      \u0441\u043D\u043E\u0432\u0430 \u2014 \u043D\u0430 \u044D\u0442\u043E\u0442
+      \u0440\u0430\u0437 \u044F \u0442\u043E\u0447\u043D\u043E \u0443\u0432\u0438\u0434\u0435\u043B."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 025153fd-1423-4c67-afdf-3a7b551b17c8
+    Position: {x: 8737, y: 154}
+    DialogueText: "\u041E\u0443, \u0445\u0435\u0445\u0435, \u0434\u0430, \u0442\u0430\u043C
+      \u043E\u0447\u0435\u043D\u044C \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u043E.
+      \u041F\u0440\u0430\u0432\u0434\u0430 \u043D\u0435 \u0437\u043D\u0430\u044E
+      \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0443\u043C\u0435\u0441\u0442\u043D\u044B\u043C
+      \u0431\u0443\u0434\u0435\u0442 \u0445\u043E\u0437\u044F\u0438\u043D\u0443 \u044D\u0442\u043E
+      \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: 2ac4cbc4-49f5-4e05-901f-0f1e383a3766
+    Position: {x: 9095, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u043D\u0435 \u043E\u0442\u043F\u0443\u0441\u043A\u0430\u043B\u0430
+      \u043C\u043E\u044E \u0440\u0443\u043A\u0443 \u0441\u0435\u043A\u0443\u043D\u0434\u0443
+      \u0434\u043E\u043B\u044C\u0448\u0435, \u0447\u0435\u043C \u043D\u0443\u0436\u043D\u043E.
+      \u0413\u043B\u0430\u0437\u0430 \u2014 \u0441\u0435\u0440\u044B\u0435, \u0441
+      \u0443\u0437\u043A\u0438\u043C\u0438 \u0437\u0440\u0430\u0447\u043A\u0430\u043C\u0438
+      \u2014 \u043E\u0446\u0435\u043D\u0438\u0432\u0430\u044E\u0449\u0435 \u0441\u043A\u043E\u043B\u044C\u0437\u043D\u0443\u043B\u0438
+      \u043F\u043E \u043C\u043D\u0435 \u0441\u043D\u0438\u0437\u0443 \u0432\u0432\u0435\u0440\u0445. "
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 21355bca-0590-4aa1-8e04-8428fd418a9a
+    Position: {x: 9430, y: 154}
+    DialogueText: "\u041F\u043E\u0442\u043E\u043C \u043E\u043D\u0430 \u043F\u0440\u043E\u0431\u0435\u0436\u0430\u043B\u0430\u0441\u044C
+      \u0432\u0437\u0433\u043B\u044F\u0434\u043E\u043C \u043F\u043E \u0410\u043B\u0438\u0441\u0435,
+      \u043D\u0430 \u0442\u0435\u043B\u0435 \u043A\u043E\u0442\u043E\u0440\u043E\u0439
+      \u0432\u0441\u0451 \u0435\u0449\u0451 \u0431\u044B\u043B\u0438 \u0441\u043B\u0435\u0434\u044B
+      \u0432\u043B\u0430\u0433\u0438, \u0430 \u0432\u043E\u043B\u043E\u0441\u044B
+      \u0435\u0449\u0451 \u0431\u044B\u043B\u0438 \u043C\u043E\u043A\u0440\u044B\u043C\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 73a62ac6-a171-4026-804a-2aeb551f05d1
+    Position: {x: 9772, y: 154}
+    DialogueText: "\u0412\u044B \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u043E
+      \u0438\u0437 \u0434\u0443\u0448\u0430? \u0412\u0434\u0432\u043E\u0451\u043C?"
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: c1223aec-e698-49e9-a765-5cba6aa70ba3
+    Position: {x: 10115, y: 154}
+    DialogueText: "\u0423 \u043D\u0430\u0441 \u0442\u0443\u0442 \u043C\u043E\u0442\u0435\u043B\u044C,
+      \u0430 \u043D\u0435 \u043C\u043E\u043D\u0430\u0441\u0442\u044B\u0440\u044C.
+      \u0414\u0430 \u0438 \u0432\u043E\u0434\u0438\u0447\u043A\u0430 \u043E\u0442\u043B\u0438\u0447\u043D\u0430\u044F.
+      \u0425\u043E\u0447\u0435\u0448\u044C \u2014 \u043C\u043E\u0436\u0435\u0448\u044C
+      \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043B\u0438\u0447\u043D\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: bf704f89-cfd7-4782-ab68-89c375bc0f24
+    Position: {x: 10424, y: 154}
+    DialogueText: "\u042D\u043B\u043B\u0438 \u043D\u0430\u043A\u043E\u043D\u0435\u0446
+      \u043E\u0442\u043F\u0443\u0441\u0442\u0438\u043B\u0430 \u043C\u043E\u044E \u0440\u0443\u043A\u0443.
+      \u0423\u043B\u044B\u0431\u043A\u0430 \u0441\u0442\u0430\u043B\u0430 \u0448\u0438\u0440\u0435,
+      \u0432 \u043D\u0435\u0439 \u043F\u043E\u044F\u0432\u0438\u043B\u0430\u0441\u044C
+      \u0438\u0441\u043A\u043E\u0440\u043A\u0430 \u2014 \u0442\u0430 \u0441\u0430\u043C\u0430\u044F,
+      \u0447\u0442\u043E, \u043D\u0430\u0432\u0435\u0440\u043D\u043E\u0435, \u0437\u0430\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u043B\u0430
+      \u0435\u0439 \u043C\u0438\u043B\u043B\u0438\u043E\u043D\u044B \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u043E\u0432."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 0436a136-da1b-4dde-89c6-2f506581c48e
+    Position: {x: 10775, y: 154}
+    DialogueText: "\u041C\u043E\u0436\u0435\u0442, \u043F\u0440\u043E\u0432\u0435\u0440\u044E.
+      \u041F\u043E\u0437\u0436\u0435. \u0410 \u043F\u043E\u043A\u0430, \u043C\u043E\u0436\u0435\u0442
+      \u043A\u0442\u043E-\u0442\u043E \u043F\u043E\u0434\u0441\u043A\u0430\u0436\u0435\u0442
+      \u0433\u0434\u0435 \u043C\u043E\u0439 \u043D\u043E\u043C\u0435\u0440?"
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 9a061d91-458d-4ab3-8b5f-438fb658d9bf
+    Position: {x: 11169, y: 154}
+    DialogueText: "\u0421\u043B\u0435\u0434\u0443\u0439 \u0437\u0430 \u043C\u043D\u043E\u0439.
+      \u0410 \u0410\u043B\u0435\u043A\u0441 \u043F\u0443\u0441\u0442\u044C \u043F\u043E\u043A\u0430\u0436\u0435\u0442
+      \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u043D \u043C\u0443\u0436\u0447\u0438\u043D\u0430,
+      \u0438 \u043F\u043E\u043C\u043E\u0436\u0435\u0442 \u0441 \u043A\u043E\u0440\u043E\u0431\u043A\u0430\u043C\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: 05833b18-3fff-4844-80bc-5e25988a51ff
+    Position: {x: 11473, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u0443\u0436\u0435 \u0448\u043B\u0430 \u043A
+      \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435, \u043D\u0435 \u043E\u0433\u043B\u044F\u0434\u044B\u0432\u0430\u044F\u0441\u044C.
+      \u042D\u043B\u043B\u0438 \u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043B\u0430
+      \u0437\u0430 \u043D\u0435\u0439, \u0431\u043E\u0441\u044B\u0435 \u043D\u043E\u0433\u0438
+      \u0432 \u0431\u0435\u043B\u044B\u0445 \u0447\u0443\u043B\u043A\u0430\u0445
+      \u0431\u0435\u0441\u0448\u0443\u043C\u043D\u043E \u0441\u0442\u0443\u043F\u0430\u043B\u0438
+      \u043F\u043E \u043F\u043B\u0438\u0442\u043A\u0435. \u041D\u0430 \u043F\u043E\u043B\u043F\u0443\u0442\u0438
+      \u043E\u043D\u0430 \u043E\u0431\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: d59a1486-6beb-4bdb-b523-85984c2b8f33
+    Position: {x: 11807, y: 154}
+    DialogueText: "\u0412\u044B \u043D\u0435 \u043F\u043E\u0445\u043E\u0436\u0438
+      \u043D\u0430 \u043E\u0431\u044B\u0447\u043D\u044B\u0445 \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0435\u0432
+      \u043C\u043E\u0442\u0435\u043B\u044F, \u0410\u043B\u0435\u043A\u0441. \u0412\u044B
+      \u043E\u0431\u0430\u2026 \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435.
+      \u041C\u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F."
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: 09711c47-23b6-43f4-9668-b390357ba795
+    Position: {x: 12091, y: 154}
+    DialogueText: "\u0423\u0448\u0438 \u0435\u0451 \u0441\u043B\u0435\u0433\u043A\u0430
+      \u043F\u0440\u0438\u0436\u0430\u043B\u0438\u0441\u044C, \u043F\u043E\u0442\u043E\u043C
+      \u0440\u0430\u0441\u043F\u0440\u0430\u0432\u0438\u043B\u0438\u0441\u044C. \u041E\u043D\u0430
+      \u0438\u0441\u0447\u0435\u0437\u043B\u0430 \u043D\u0430 \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435,
+      \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044F \u043F\u043E\u0441\u043B\u0435
+      \u0441\u0435\u0431\u044F \u0435\u0434\u0432\u0430 \u0443\u043B\u043E\u0432\u0438\u043C\u044B\u0439
+      \u0437\u0430\u043F\u0430\u0445 \u2014 \u043D\u0435 \u0434\u0435\u0448\u0451\u0432\u044B\u0445
+      \u0434\u0443\u0445\u043E\u0432, \u0430 \u0447\u0435\u0433\u043E-\u0442\u043E
+      \u0442\u0451\u043F\u043B\u043E\u0433\u043E, \u043C\u0443\u0441\u043A\u0443\u0441\u043D\u043E\u0433\u043E,
+      \u043F\u043E\u0447\u0442\u0438 \u0436\u0438\u0432\u043E\u0442\u043D\u043E\u0433\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 78ab1977-d8ac-4d2c-9654-a79eb9e340b2
+    Position: {x: 12496, y: 154}
+    DialogueText: "\u042F \u043E\u0441\u0442\u0430\u043B\u0441\u044F \u043E\u0434\u0438\u043D
+      \u0432 \u043A\u043E\u0440\u0438\u0434\u043E\u0440\u0435, \u0441 \u0442\u0440\u0435\u043C\u044F
+      \u043A\u043E\u0440\u043E\u0431\u043A\u0430\u043C\u0438 \u0443 \u043D\u043E\u0433
+      \u0438 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435\u043C \u043D\u0430
+      \u043F\u043B\u0435\u0447\u0435. \u0418\u0437 \u0434\u0443\u0448\u0435\u0432\u043E\u0439
+      \u0435\u0449\u0451 \u0448\u0451\u043B \u043F\u0430\u0440. \u0418\u0437 \u0438\u043C\u043F\u043B\u0430\u043D\u0442\u0430
+      \u2014 \u0442\u0438\u0448\u0438\u043D\u0430. \u041D\u043E \u0433\u0434\u0435-\u0442\u043E
+      \u0432 \u0437\u0430\u0442\u044B\u043B\u043A\u0435, \u0432 \u0442\u043E\u043C
+      \u043C\u0435\u0441\u0442\u0435, \u0433\u0434\u0435 \u043E\u043D \u0434\u043E\u043B\u0436\u0435\u043D
+      \u0431\u044B\u043B \u0449\u0435\u043A\u043E\u0442\u0430\u0442\u044C \u0438
+      \u0436\u0435\u0447\u044C, \u043F\u0440\u043E\u0431\u0435\u0436\u0430\u043B
+      \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0439 \u0445\u043E\u043B\u043E\u0434\u043E\u043A."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 78d07221-c1a2-4540-bd8f-ff0f6011ca25
+    Position: {x: 12818, y: 154}
+    DialogueText: "\u0421\u0442\u0440\u0430\u043D\u043D\u044B\u0435, \u0433\u043E\u0432\u043E\u0440\u0438\u0442\u2026"
+    AudioClipGuid: 
+    SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
+    SpeakerName: PlayerT
+  - Guid: 69dccafe-c0ea-4019-bec8-de5c67bc3ff5
+    Position: {x: 13137, y: 154}
+    DialogueText: "\u042F \u043F\u043E\u0434\u043D\u044F\u043B \u043F\u0435\u0440\u0432\u0443\u044E
+      \u043A\u043E\u0440\u043E\u0431\u043A\u0443. \u041E\u043D\u0430 \u0431\u044B\u043B\u0430
+      \u0442\u044F\u0436\u0435\u043B\u0435\u0435, \u0447\u0435\u043C \u0432\u044B\u0433\u043B\u044F\u0434\u0435\u043B\u0430."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 5d16c9e4-9c69-46f1-bc2c-11ba150b1eb2
+    Position: {x: 13459, y: 154}
+    DialogueText: "\u0414\u043E\u0431\u0440\u043E \u043F\u043E\u0436\u0430\u043B\u043E\u0432\u0430\u0442\u044C
+      \u0432 \u043E\u0442\u0435\u043B\u044C \xAB\u0423 \u0410\u043B\u0435\u043A\u0441\u0430\xBB.
+      \u041F\u0435\u0440\u0432\u044B\u0439 \u043A\u043B\u0438\u0435\u043D\u0442 \u2014
+      \u043A\u043E\u0448\u043A\u043E\u0434\u0435\u0432\u043A\u0430-\u043F\u043E\u0440\u043D\u043E\u0437\u0432\u0435\u0437\u0434\u0430,
+      \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0430\u044F \u2014 \u043C\u043E\u043A\u0440\u0430\u044F
+      \u0438 \u0434\u0435\u0440\u0437\u043A\u0430\u044F, \u0430 \u044F \u2014 \u0447\u0443\u0432\u0430\u043A
+      \u0441 \u0432\u044B\u0437\u0436\u0435\u043D\u043D\u044B\u043C\u0438 \u043C\u043E\u0437\u0433\u0430\u043C\u0438
+      \u0441 \u043C\u0451\u0440\u0442\u0432\u044B\u043C \u0438\u043C\u043F\u043B\u0430\u043D\u0442\u043E\u043C.
+      \u0427\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u043F\u043E\u0439\u0442\u0438
+      \u043D\u0435 \u0442\u0430\u043A?"
+    AudioClipGuid: 
+    SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
+    SpeakerName: PlayerT
+  - Guid: 71eff562-8ee6-4f2e-ac53-dec2ee8f6937
+    Position: {x: 13793, y: 154}
+    DialogueText: "\u0421\u0432\u0435\u0440\u0445\u0443 \u0440\u0430\u0437\u0434\u0430\u043B\u0441\u044F
+      \u0441\u043C\u0435\u0445 \u042D\u043B\u043B\u0438 \u2014 \u0437\u0432\u043E\u043D\u043A\u0438\u0439,
+      \u043D\u0435\u043F\u0440\u0438\u043D\u0443\u0436\u0434\u0451\u043D\u043D\u044B\u0439,
+      \u2014 \u0438 \u0433\u043E\u043B\u043E\u0441 \u0410\u043B\u0438\u0441\u044B,
+      \u0447\u0442\u043E-\u0442\u043E \u0435\u0439 \u043E\u0431\u044A\u044F\u0441\u043D\u044F\u044E\u0449\u0438\u0439
+      \u043F\u0440\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u0430 \u0434\u043E\u043C\u0430.
+      \u042F \u043F\u043E\u0442\u0430\u0449\u0438\u043B \u043A\u043E\u0440\u043E\u0431\u043A\u0438
+      \u043A \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435, \u0441\u0442\u0430\u0440\u0430\u044F\u0441\u044C
+      \u043D\u0435 \u0434\u0443\u043C\u0430\u0442\u044C \u043E \u0442\u043E\u043C,
+      \u043A\u0430\u043A\u043E\u0433\u043E \u0447\u0451\u0440\u0442\u0430 \u044F
+      \u0432\u043E\u043E\u0431\u0449\u0435 \u0437\u0430\u0442\u0435\u044F\u043B \u044D\u0442\u043E\u0442
+      \u043E\u0442\u0435\u043B\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
+    Position: {x: 3687, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043D\u044F\u043B\u0430
+      \u0433\u043B\u0430\u0437\u0430 \u043E\u0442 \u0433\u043E\u043B\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E
+      \u044D\u043A\u0440\u0430\u043D\u0430 \u0441\u043C\u0430\u0440\u0442\u0444\u043E\u043D\u0430.
+      \u0411\u0435\u043B\u044B\u0435 \u0432\u043E\u043B\u043E\u0441\u044B \u0441\u043F\u0430\u0434\u0430\u043B\u0438
+      \u043D\u0430 \u043F\u043B\u0435\u0447\u0438 \u043F\u0440\u044F\u0434\u044F\u043C\u0438,
+      \u043A\u0440\u0430\u0441\u043D\u044B\u0435 \u043F\u0440\u044F\u0434\u0438 \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0435\u0433\u043E
+      \u0441\u043B\u043E\u044F \u0432\u043E\u043B\u043E\u0441 \u043C\u0435\u043B\u044C\u043A\u0430\u043B\u0438,
+      \u043A\u0430\u043A \u0442\u043B\u0435\u044E\u0449\u0438\u0435 \u0443\u0433\u043B\u0438
+      \u043F\u043E\u0434 \u0441\u043D\u0435\u0433\u043E\u043C. "
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: b4503acd-972e-4b2b-ac9a-e2cb61754299
+    Position: {x: 4009, y: 154}
+    DialogueText: "\u0422\u0435\u043D\u043D\u0438\u0441\u043D\u0430\u044F \u044E\u0431\u043A\u0430
+      \u0435\u0434\u0432\u0430 \u043F\u0440\u0438\u043A\u0440\u044B\u0432\u0430\u043B\u0430
+      \u0431\u0451\u0434\u0440\u0430, \u0442\u043E\u043D\u043A\u0438\u0439 \u0442\u043E\u043F
+      \u043E\u0431\u0442\u044F\u0433\u0438\u0432\u0430\u043B \u0433\u0440\u0443\u0434\u044C
+      \u0442\u0430\u043A, \u0447\u0442\u043E \u044F \u043D\u0430 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u0438\u0435
+      \u0437\u0430\u0431\u044B\u043B, \u043A\u0430\u043A \u0434\u044B\u0448\u0430\u0442\u044C.
+      \u0423\u0448\u0438 \u2014 \u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0438\u0435,
+      \u043F\u0443\u0448\u0438\u0441\u0442\u044B\u0435, \u0431\u0435\u043B\u044B\u0435
+      \u0441 \u0440\u043E\u0437\u043E\u0432\u044B\u043C \u0432\u043D\u0443\u0442\u0440\u0438
+      \u2014 \u0441\u043B\u0435\u0433\u043A\u0430 \u0434\u0435\u0440\u043D\u0443\u043B\u0438\u0441\u044C
+      \u0432 \u043C\u043E\u044E \u0441\u0442\u043E\u0440\u043E\u043D\u0443."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
+    Position: {x: 4348, y: 154}
+    DialogueText: "\u0417\u043D\u0430\u0447\u0438\u0442, \u0432\u044B \u0438 \u0435\u0441\u0442\u044C
+      \u043C\u043E\u0439 \u043D\u043E\u0432\u044B\u0439\u2026 \u0445\u043E\u0437\u044F\u0438\u043D?"
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: 1c291089-e8a2-4c89-b20f-fbfa0c39df4c
+    Position: {x: 4632, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u0443\u043B\u044B\u0431\u043D\u0443\u043B\u0430\u0441\u044C.
+      \u041D\u0435 \u0448\u0438\u0440\u043E\u043A\u043E, \u043D\u0435 \u043F\u043E-\u0434\u0435\u0442\u0441\u043A\u0438.
+      \u0422\u0430\u043A, \u043A\u0430\u043A \u0443\u043B\u044B\u0431\u0430\u044E\u0442\u0441\u044F
+      \u0442\u0435, \u043A\u0442\u043E \u0437\u043D\u0430\u0435\u0442 \u0446\u0435\u043D\u0443
+      \u0441\u0432\u043E\u0435\u0439 \u0443\u043B\u044B\u0431\u043A\u0435."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: ba64cde0-8fa3-455d-aedc-e3bab30c7b86
+    Position: {x: 4967, y: 154}
+    DialogueText: "\u0412 \u0441\u043C\u044B\u0441\u043B\u0435, \u0436\u0438\u043B\u044C\u044F,
+      \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: adc68cab-e891-44e1-a08f-dea622ffdeda
+    Position: {x: 5251, y: 154}
+    DialogueText: "\u0410\u043B\u0435\u043A\u0441. \u041F\u0440\u043E\u0441\u0442\u043E
+      \u0410\u043B\u0435\u043A\u0441. \u0410 \u044D\u0442\u043E\u2026"
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+  - Guid: b54a8d1c-f113-423a-acd5-b9f1f128147a
+    Position: {x: 3403, y: 154}
+    DialogueText: "\u041E\u0439"
+    AudioClipGuid: 
+    SpeakerGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SpeakerName: Elly
+  - Guid: faf6d527-7c64-4e84-8f78-c535066380e0
+    Position: {x: 1418, y: 154}
+    DialogueText: "\u041E\u043D\u0430 \u0432\u044B\u0442\u0435\u0440\u043B\u0430
+      \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044E\u044E \u043A\u0430\u043F\u043B\u044E
+      \u0432\u043E\u0434\u044B \u0441 \u0437\u0430\u0442\u044B\u043B\u043A\u0430
+      \u0438 \u0431\u0440\u043E\u0441\u0438\u043B\u0430 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435
+      \u043C\u043D\u0435 \u043D\u0430 \u043F\u043B\u0435\u0447\u043E. \u042F \u043F\u043E\u0439\u043C\u0430\u043B
+      \u0435\u0433\u043E \u043D\u0430 \u0440\u0435\u0444\u043B\u0435\u043A\u0441\u0435."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 0b09cf84-b8c1-4ed6-8e1c-675b5f52c273
+    Position: {x: 1089, y: 154}
+    DialogueText: "\u041C\u044B \u0432\u044B\u0448\u043B\u0438 \u0432 \u043A\u043E\u0440\u0438\u0434\u043E\u0440"
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: 2e34a075-84b3-4b88-bf02-450121781cbc
+    Position: {x: 1740, y: 154}
+    DialogueText: " \u041F\u043E\u0448\u043B\u0438. \u0418 \u0443\u043B\u044B\u0431\u0430\u0439\u0441\u044F.
+      \u0422\u044B \u0436\u0435 \u0445\u043E\u0437\u044F\u0438\u043D \u043E\u0442\u0435\u043B\u044F,
+      \u0430 \u043D\u0435 \u0435\u0451 \u0431\u044B\u0432\u0448\u0438\u0439 \u043D\u0430\u0434\u0437\u0438\u0440\u0430\u0442\u0435\u043B\u044C. "
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: 19a6a637-a83f-497e-bf9c-afcebade2c0e
+    Position: {x: 2031, y: 154}
+    DialogueText: "\u0410 \u0442\u043E \u043C\u043E\u0440\u0434\u0430 \u0443 \u0442\u0435\u0431\u044F
+      \u0431\u043E\u043B\u044C\u043D\u043E \u0443\u0436 \u043A\u0438\u0441\u043B\u0430\u044F."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
+  - Guid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
+    Position: {x: 2294, y: 337}
+    DialogueText: "\u042F \u043D\u0435\u0434\u043E\u0432\u043E\u043B\u044C\u043D\u043E
+      \u0444\u044B\u0440\u043A\u043D\u0443\u043B \u0432\u044B\u0440\u0430\u0436\u0430\u044F
+      \u0441\u0432\u043E\u0451 \u043C\u043D\u0435\u043D\u0438\u0435 \u043D\u0430
+      \u044D\u0442\u0443 \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044E \u043F\u043E\u043A\u0430
+      \u043C\u044B \u0434\u043E\u0448\u043B\u0438 \u0434\u043E \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u044B
+      \u0438 \u0441\u043F\u0443\u0441\u0442\u0438\u043B\u0438\u0441\u044C \u0432
+      \u0433\u043B\u0430\u0432\u043D\u044B\u0439 \u0445\u043E\u043B\u043B."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
+    Position: {x: 1995, y: 337}
+    DialogueText: "\u0410 \u0447\u0435\u0433\u043E \u0431 \u0435\u0439 \u043D\u0435
+      \u0431\u044B\u0442\u044C \u043A\u0438\u0441\u043B\u043E\u0439? \u0427\u0443\u0432\u0441\u0442\u0432\u0443\u044E
+      \u0441\u0435\u0431\u044F \u043A\u0430\u043A\u0438\u043C-\u0442\u043E \u0443\u0449\u0435\u0440\u0431\u043D\u044B\u043C. "
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+  PreviewDialogueNodeDatas: []

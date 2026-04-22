@@ -12,6 +12,9 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+№ Ingnore all .backup files 
+*.backup
+
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
 *.blend1.meta
@@ -121,3 +124,4 @@ workspace.json
 
 #User Settings 
 UserSettings/EditorUserSettings.asset
+DialogueSettings.asset
