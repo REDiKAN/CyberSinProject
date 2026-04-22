@@ -176,36 +176,27 @@ public sealed class ProjectAssetCache : MonoBehaviour
     {
         _isInitializing = true;
         
-        try
-        {
-            var handle = Addressables.LoadAssetAsync<ProjectGuidMap>(GuidMapAddress);
-            yield return handle;
+        var handle = Addressables.LoadAssetAsync<ProjectGuidMap>(GuidMapAddress);
+        yield return handle;
 
-            if (handle.Status == AsyncOperationStatus.Succeeded)
-            {
-                _guidMap = handle.Result;
-                _handles.Add(handle);
-            }
-            else
-            {
-                Debug.LogWarning($"[{nameof(ProjectAssetCache)}] Failed to load guid map.");
-            }
-
-            IsInitialized = true;
-            _isInitializing = false;
-            
-            // Сообщаем ожидающим задачам об успешной инициализации
-            _initializationTcs?.TrySetResult(this);
-            Initialized?.Invoke();
-            
-            StartCoroutine(WarmupPreloadAssetsCoroutine());
-        }
-        catch (Exception e)
+        if (handle.Status == AsyncOperationStatus.Succeeded)
         {
-            Debug.LogError($"[{nameof(ProjectAssetCache)}] Initialization failed: {e.Message}");
-            _initializationTcs?.TrySetException(e);
-            _isInitializing = false;
+            _guidMap = handle.Result;
+            _handles.Add(handle);
         }
+        else
+        {
+            Debug.LogWarning($"[{nameof(ProjectAssetCache)}] Failed to load guid map.");
+        }
+
+        IsInitialized = true;
+        _isInitializing = false;
+        
+        // Сообщаем ожидающим задачам об успешной инициализации
+        _initializationTcs?.TrySetResult(this);
+        Initialized?.Invoke();
+        
+        StartCoroutine(WarmupPreloadAssetsCoroutine());
     }
 
     private void CacheAsset(string address, UnityEngine.Object asset)
