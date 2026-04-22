@@ -646,7 +646,6 @@ namespace DialogueSystem
                 GoToNextNode(nodeData.Guid);
                 return;
             }
-            // Проверяем наличие спрайта
             if (string.IsNullOrEmpty(nodeData.SpriteGuid))
             {
                 Debug.LogError("[ShowSpriteInSlot] Спрайт не выбран! (SpriteGuid пустой)");
@@ -654,38 +653,8 @@ namespace DialogueSystem
                 return;
             }
 
-            // Загружаем спрайт
-            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
-            if (sprite == null)
-            {
-                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
-
-            // Валидация индекса слота
-            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-
-            // Проверяем, есть ли цветокоррекция
-            if (nodeData.HasColorCorrection)
-            {
-                novellUIController.SetCharacterSpriteWithColorCorrection(
-                    slotIndex,
-                    sprite,
-                    nodeData.Hue,
-                    nodeData.Saturation,
-                    nodeData.Brightness
-                );
-                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex} с коррекцией (H:{nodeData.Hue:F1}, S:{nodeData.Saturation:F2}, B:{nodeData.Brightness:F2})");
-            }
-            else
-            {
-                novellUIController.SetCharacterSprite(slotIndex, sprite);
-                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex}");
-            }
-
-            // Переходим к следующей ноде
-            GoToNextNode(nodeData.Guid);
+            // Запускаем асинхронную загрузку вместо синхронной
+            StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
         }
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
@@ -714,32 +683,6 @@ namespace DialogueSystem
             GoToNextNode(nodeData.Guid);
         }
 
-        /// <summary>
-        /// Загружает спрайт по GUID. В редакторе использует AssetDatabase, в билде — Resources.
-        /// Устаревший метод, используется только для совместимости.
-        /// </summary>
-        [System.Obsolete("Используйте _resourceProvider.LoadSpriteByGuidAsync через корутины")]
-        private Sprite LoadSpriteByGuid(string spriteGuid)
-        {
-            if (string.IsNullOrEmpty(spriteGuid))
-                return null;
-
-            var sprite = ProjectAssetCache.Instance.GetAssetByGuid<Sprite>(spriteGuid);
-            if (sprite != null)
-            {
-                return sprite;
-            }
-
-#if UNITY_EDITOR
-            string assetPath = AssetDatabase.GUIDToAssetPath(spriteGuid);
-            if (!string.IsNullOrEmpty(assetPath))
-            {
-                return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-            }
-#endif
-
-            return null;
-        }
 
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
         {

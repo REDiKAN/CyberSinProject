@@ -54,6 +54,7 @@ namespace UI.NovellScreen
         public event Action OnDemoStarted;
         public event Action OnDemoFinished;
         public event Action OnUserAdvanceInput;
+        
 
         // События для кнопок выбора
         public event Action OnOptionsShown;
@@ -77,6 +78,7 @@ namespace UI.NovellScreen
         private VisualElement _optionBar;
         private VisualElement _bottomBar;
         private Button _hideBottomBarButton;
+        private VisualElement _backgroundOverlay;
 
         // Система персонажей
         private VisualElement[] _characterSlots;
@@ -226,6 +228,13 @@ namespace UI.NovellScreen
             _optionBar = _root.Q<VisualElement>("OptionBar");
             _bottomBar = _root.Q<VisualElement>("BottomBar");
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
+            _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
+
+            if (_backgroundOverlay != null)
+            {
+                _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+                _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
+            }
 
             if (_optionContainer == null)
                 Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
@@ -278,21 +287,79 @@ namespace UI.NovellScreen
 
         #region Public API: Background
 
+        /// <summary>
+        /// Плавно меняет фон через затемнение.
+        /// </summary>
         public void SetBackground(Sprite backgroundSprite)
         {
+            if (!_isUIInitialized)
+            {
+                // Если UI не готов, просто ставим фон без анимации или ставим в очередь
+                if (_backgroundImage != null && backgroundSprite != null)
+                {
+                    _backgroundImage.sprite = backgroundSprite;
+                    OnBackgroundChanged?.Invoke(backgroundSprite);
+                }
+                return;
+            }
+
+            StartCoroutine(SetBackgroundRoutine(backgroundSprite));
+        }
+
+        private IEnumerator SetBackgroundRoutine(Sprite backgroundSprite)
+        {
+            // 1. Включаем затемнение (Fade In Black)
+            yield return FadeOverlayIn();
+
+            // 2. Меняем картинку, пока экран черный
             if (_backgroundImage != null && backgroundSprite != null)
             {
                 _backgroundImage.sprite = backgroundSprite;
                 OnBackgroundChanged?.Invoke(backgroundSprite);
             }
+            else if (_backgroundImage != null)
+            {
+                _backgroundImage.sprite = null;
+            }
+
+            // Небольшая пауза, чтобы убедиться, что кадр отрендерился с новой текстурой
+            yield return null; 
+
+            // 3. Убираем затемнение (Fade Out Black)
+            yield return FadeOverlayOut();
+        }
+
+        /// <summary>
+        /// Анимация появления черной шторки.
+        /// </summary>
+        private IEnumerator FadeOverlayIn()
+        {
+            if (_backgroundOverlay == null) yield break;
+
+            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOff");
+            _backgroundOverlay.AddToClassList("BackscreenBackgroundOn");
+
+            // Ждем длительность анимации (0.5s как в CSS)
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        /// <summary>
+        /// Анимация исчезновения черной шторки.
+        /// </summary>
+        private IEnumerator FadeOverlayOut()
+        {
+            if (_backgroundOverlay == null) yield break;
+
+            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
+            _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+
+            // Ждем длительность анимации
+            yield return new WaitForSeconds(0.5f);
         }
 
         public void ClearBackground()
         {
-            if (_backgroundImage != null)
-            {
-                _backgroundImage.sprite = null;
-            }
+            SetBackground(null);
         }
 
         #endregion

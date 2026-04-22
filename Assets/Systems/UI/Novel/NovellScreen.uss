@@ -214,3 +214,25 @@
 .CharInstant {
     transition-property: none;
 }
+
+.BackgroundOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    /* Начальное состояние прозрачности управляется классами ниже */
+}
+
+/* Плавное появление черного экрана */
+.BackscreenBackgroundOn {
+    transition: opacity 0.5s ease-out;
+    opacity: 1;
+}
+
+/* Плавное исчезновение черного экрана */
+.BackscreenBackgroundOff {
+    transition: opacity 0.5s ease-in;
+    opacity: 0;
+}
