@@ -300,6 +300,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: fc8f9d5f-55ee-414e-8d34-8446045ce01d
     TargetPortName: Input
+  - BaseNodeGuid: 4424afcc-6e35-4008-8966-5bcd6f9c66c7
+    PortName: Next
+    TargetNodeGuid: 5d88c285-f678-4ee6-9417-0cb61dc3883e
+    TargetPortName: Input
   - BaseNodeGuid: 45eb71ea-0f8f-46f4-a1a0-adc429461374
     PortName: Next
     TargetNodeGuid: 89759639-7205-448a-a1dc-2f5fc8588826
@@ -3379,10 +3383,6 @@ MonoBehaviour:
   - BaseNodeGuid: 3d250e4f-782d-42fd-9a0a-0dcfcc514fad
     PortName: Next
     TargetNodeGuid: e91d9247-20b3-4fc8-8ea7-027e0c7d101b
-    TargetPortName: Input
-  - BaseNodeGuid: 4424afcc-6e35-4008-8966-5bcd6f9c66c7
-    PortName: Next
-    TargetNodeGuid: 5d88c285-f678-4ee6-9417-0cb61dc3883e
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -12001,20 +12001,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 9c350932098057440a0ccc790af5da30
     SpeakerName: Alise
-  - Guid: 58549d5f-bc3a-4f88-af8f-b97b793e7089
-    Position: {x: 8023, y: 640}
-    DialogueText: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043D\u044F\u043B\u0430\u0441\u044C
-      \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u0439 \u044D\u0442\u0430\u0436,
-      \u044F \u2014 \u0441\u043B\u0435\u0434\u043E\u043C. \u0410\u043B\u0438\u0441\u0430
-      \u0442\u043E\u043B\u043A\u043D\u0443\u043B\u0430 \u0434\u0432\u0435\u0440\u044C
-      \u0432 \u0431\u043E\u043B\u044C\u0448\u0443\u044E \u0432\u0430\u043D\u043D\u0443\u044E
-      \u043A\u043E\u043C\u043D\u0430\u0442\u0443 \u0441 \u0441\u0442\u0430\u0440\u043E\u0439,
-      \u043D\u043E \u0435\u0449\u0451 \u0440\u0430\u0431\u043E\u0447\u0435\u0439
-      \u0434\u0443\u0448\u0435\u0432\u043E\u0439 \u043A\u0430\u0431\u0438\u043D\u043E\u0439
-      \u0437\u0430 \u043C\u0430\u0442\u043E\u0432\u044B\u043C \u0441\u0442\u0435\u043A\u043B\u043E\u043C."
-    AudioClipGuid: 
-    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
-    SpeakerName: StoryTeller
   - Guid: 998db6c7-38ab-4274-99a6-31b1c0263af4
     Position: {x: 9784, y: 640}
     DialogueText: "\u0421\u043B\u0435\u0434\u043E\u043C \u0410\u043B\u0438\u0441\u0430
@@ -13119,4 +13105,18 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 9c350932098057440a0ccc790af5da30
     SpeakerName: Alise
+  - Guid: 58549d5f-bc3a-4f88-af8f-b97b793e7089
+    Position: {x: 8046, y: 651}
+    DialogueText: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043D\u044F\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u0439 \u044D\u0442\u0430\u0436,
+      \u044F \u2014 \u0441\u043B\u0435\u0434\u043E\u043C. \u0410\u043B\u0438\u0441\u0430
+      \u0442\u043E\u043B\u043A\u043D\u0443\u043B\u0430 \u0434\u0432\u0435\u0440\u044C
+      \u0432 \u0431\u043E\u043B\u044C\u0448\u0443\u044E \u0432\u0430\u043D\u043D\u0443\u044E
+      \u043A\u043E\u043C\u043D\u0430\u0442\u0443 \u0441 \u0441\u0442\u0430\u0440\u043E\u0439,
+      \u043D\u043E \u0435\u0449\u0451 \u0440\u0430\u0431\u043E\u0447\u0435\u0439
+      \u0434\u0443\u0448\u0435\u0432\u043E\u0439 \u043A\u0430\u0431\u0438\u043D\u043E\u0439
+      \u0437\u0430 \u043C\u0430\u0442\u043E\u0432\u044B\u043C \u0441\u0442\u0435\u043A\u043B\u043E\u043C."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
   PreviewDialogueNodeDatas: []

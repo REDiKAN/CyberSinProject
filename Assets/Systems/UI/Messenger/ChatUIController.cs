@@ -1,13 +1,14 @@
 // Assets/UI/MobilePhoneMessager/ChatUIController.cs
-using UI.MobilePhoneMessager.Components.Messages;
-using UI.MobilePhoneMessager.Components.Buttons;
-using UnityEngine.UIElements;
-using System.Collections;
-using UnityEngine;
-using System;
-using System.Threading.Tasks;
 using DialogueSystem.Editor.UI;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Systems.ResourceLoading.Core;
+using UI.MobilePhoneMessager.Components.Buttons;
+using UI.MobilePhoneMessager.Components.Messages;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace UI.MobilePhoneMessager
 {
@@ -98,15 +99,25 @@ namespace UI.MobilePhoneMessager
         private Coroutine _demoCoroutine;
         private bool _isDemoStarted = false;
 
-        // Зависимости
         private IResourceLoader _resourceLoader;
 
-        // === НОВОЕ: Поле для отслеживания состояния ввода ===
         private bool _isAdvanceInputEnabled = false;
+
+        private readonly List<Coroutine> _activeMessageRoutines = new List<Coroutine>();
+
+        /// <summary>
+        /// Безопасный запуск корутин сообщений с автоматическим трекингом.
+        /// Позволяет корректно отменять отложенные сообщения при смене диалога.
+        /// </summary>
+        private void StartTrackedCoroutine(IEnumerator routine)
+        {
+            var coroutine = StartCoroutine(routine);
+            _activeMessageRoutines.Add(coroutine);
+        }
         #endregion
 
         #region Инициализация
-        
+
         /// <summary>
         /// Внедрение зависимости загрузчика ресурсов.
         /// Вызывается при создании контроллера через DI контейнер или фабрику.
@@ -234,33 +245,17 @@ namespace UI.MobilePhoneMessager
         #endregion
 
         #region Публичное API: Сообщения
-        public void SendIncomeMessageImage(
-            Sprite image,
-            string senderName = null,
-            Sprite avatar = null,
-            int? delayMs = null)
-        {
-            StartCoroutine(SendIncomeMessageImageRoutine(image, senderName, avatar, delayMs));
-        }
+        public void SendIncomeMessageImage(Sprite image, string senderName = null, Sprite avatar = null, int? delayMs = null)
+            => StartTrackedCoroutine(SendIncomeMessageImageRoutine(image, senderName, avatar, delayMs));
 
-        public void SendIncomeMessage(
-            string text,
-            string senderName = null,
-            Sprite avatar = null,
-            int? delayMs = null)
-        {
-            StartCoroutine(SendIncomeMessageRoutine(text, senderName, avatar, delayMs));
-        }
+        public void SendIncomeMessage(string text, string senderName = null, Sprite avatar = null, int? delayMs = null)
+            => StartTrackedCoroutine(SendIncomeMessageRoutine(text, senderName, avatar, delayMs));
 
         public void SendUserMessage(string text, int? delayMs = null)
-        {
-            StartCoroutine(SendUserMessageRoutine(text, delayMs));
-        }
+            => StartTrackedCoroutine(SendUserMessageRoutine(text, delayMs));
 
         public void SendIncomeMessageWithDelay(string text, float delaySeconds)
-        {
-            StartCoroutine(SendIncomeMessageRoutine(text, null, null, (int)(delaySeconds * 1000)));
-        }
+            => StartTrackedCoroutine(SendIncomeMessageRoutine(text, null, null, (int)(delaySeconds * 1000)));
 
         private void EnforceMessageLimit()
         {
@@ -296,14 +291,10 @@ namespace UI.MobilePhoneMessager
         {
             VisualElement root;
 
-            // Если screenRoot передан от UIManager — используем его
             if (screenRoot != null)
-            {
                 root = screenRoot;
-            }
             else
             {
-                // Fallback: берём от локального UIDocument (для обратной совместимости)
                 var uidocument = GetComponent<UIDocument>();
                 if (uidocument == null) return;
                 root = uidocument.rootVisualElement;
@@ -315,11 +306,8 @@ namespace UI.MobilePhoneMessager
             _contentContainer = root.Q<VisualElement>("ContentContainer");
 
             if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
-            {
                 Debug.LogWarning("[ChatUIController] Не все UI элементы найдены при инициализации.");
-            }
 
-            // Регистрация клика по фону как триггер продвижения
             if (_rootVisualElement != null)
             {
                 _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
@@ -327,10 +315,26 @@ namespace UI.MobilePhoneMessager
             }
         }
 
+        /// <summary>
+        /// Очищает все сообщения и безопасно отменяет отложенные корутины рендера.
+        /// Устраняет состояние гонки при быстрой смене диалогов.
+        /// </summary>
         public void ClearAllMessages()
         {
-            _messageHandler?.Clear();
+            // 1. Жестко останавливаем все ожидающие сообщения (чтобы они не вызывали ошибку после очистки)
+            foreach (var routine in _activeMessageRoutines)
+            {
+                if (routine != null) StopCoroutine(routine);
+            }
+            _activeMessageRoutines.Clear();
+
+            // 2. Очищаем UI
+            if (_messageHandler != null)
+            {
+                _messageHandler.Clear();
+            }
             _messageCount = 0;
+
             OnMessagesCleared?.Invoke();
         }
 
@@ -338,16 +342,15 @@ namespace UI.MobilePhoneMessager
         {
             var path = $"Characters/{characterName}/Avatars/{avatarId}";
             
-            // Используем новый интерфейс IResourceLoader для загрузки
             if (_resourceLoader == null || !_resourceLoader.IsInitialized)
             {
                 Debug.LogWarning("[ChatUIController] LoadAvatar: ResourceLoader не инициализирован, пробуем загрузить напрямую...");
                 return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
             }
             
-            // Синхронная загрузка через Task (для обратной совместимости)
             var task = _resourceLoader.LoadAsync<Sprite>(path);
             task.Wait();
+
             return task.Result;
         }
         #endregion
@@ -510,31 +513,26 @@ namespace UI.MobilePhoneMessager
         private float CalculateDelay(int? manualDelayMs, string text)
         {
             if (manualDelayMs.HasValue)
-            {
                 return manualDelayMs.Value / 1000f;
-            }
+
             if (_useDynamicTypingDelay)
-            {
                 return Mathf.Max(_defaultDelayBetweenMessages, text.Length * _typingSpeedFactor);
-            }
+
             return _fixedTypingDelay;
         }
 
         private OptionButton CreateOptionButton(string buttonText, System.Action onClick)
         {
             var button = new OptionButton
-            {
-                ButtonText = buttonText
-            };
+                { ButtonText = buttonText };
+
             button.OnClick += onClick;
             _optionContainer.Add(button);
             return button;
         }
 
-        // === ИСПРАВЛЕНО: Добавлена проверка на null перед использованием _messageHandler ===
         private IncomeMessage CreateIncomeMessage(MessagePayload payload)
         {
-            // === ИСПРАВЛЕНИЕ ОШИБКИ 1 ===
             if (_messageHandler == null)
             {
                 Debug.LogWarning("[ChatUIController] _messageHandler is null. Trying to re-initialize UI.");
@@ -557,7 +555,6 @@ namespace UI.MobilePhoneMessager
 
         private IncomeMessageImage CreateIncomeMessageImage(ImageMessagePayload payload)
         {
-            // === ИСПРАВЛЕНИЕ ОШИБКИ 1: Аналогичная проверка ===
             if (_messageHandler == null)
             {
                 Debug.LogWarning("[ChatUIController] _messageHandler is null in CreateIncomeMessageImage. Trying to re-initialize UI.");

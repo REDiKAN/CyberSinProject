@@ -1445,18 +1445,23 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
+
+            // 1. Логика поддиалогов (возврат к родителю)
             if (dialogueStack.Count > 1)
             {
                 Debug.Log($"[SubDialogue] Завершение поддиалога: {context.Container.name} (End: {endNode.DialogueEndName})");
                 string returnPortName = !string.IsNullOrEmpty(endNode.DialogueEndName)
                     ? endNode.DialogueEndName
                     : endNode.Guid;
+
                 dialogueStack.Pop();
                 var parentContext = CurrentContext;
+
                 if (parentContext != null && parentContext.CurrentNode is SubDialogueNodeData subNode)
                 {
                     var nextLink = parentContext.Container.NodeLinks
                         .FirstOrDefault(l => l.BaseNodeGuid == subNode.Guid && l.PortName == returnPortName);
+
                     if (nextLink != null)
                     {
                         Debug.Log($"[SubDialogue] Возврат в родительский граф через порт: {returnPortName}");
@@ -1472,17 +1477,15 @@ namespace DialogueSystem
             }
             else
             {
-                chatUIController.SendIncomeMessage("Диалог завершен", "System");
-                if (!string.IsNullOrEmpty(endNode.NextDialogueName))
+                if (string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
-                    // Запускаем корутину для асинхронной загрузки следующего диалога
-                    StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
-                    return; // Выходим, чтобы не продолжать выполнение сразу
+                    chatUIController.SendIncomeMessage("Диалог завершен", "System");
+                    context.CurrentNode = null;
+                    endDialogueEvent?.Invoke();
                 }
                 else
                 {
-                    context.CurrentNode = null;
-                    endDialogueEvent?.Invoke();
+                    StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
                 }
             }
         }

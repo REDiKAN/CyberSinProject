@@ -37,6 +37,7 @@ MonoBehaviour:
     CustomBackgroundColor: {r: 0.014195444, g: 0.16681436, b: 0.2735849, a: 1}
     EditorTextFontSize: 14
     LimitSpeechNodeWidth: 1
+    EnableZoom: 0
     CloseTextEditorOnBackgroundClick: 0
     EnableFloatingTextEditor: 1
     MinZoomScale: 0.3

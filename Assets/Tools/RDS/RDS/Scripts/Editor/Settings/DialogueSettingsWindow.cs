@@ -13,7 +13,6 @@ public class DialogueSettingsWindow : EditorWindow
     private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics", "Testing" };
     private int _selectedCategoryIndex = 0;
 
-    // Словарь для хранения всех переключателей
     private Dictionary<string, Toggle> _nodeTypeToggles = new Dictionary<string, Toggle>();
 
     [MenuItem("Dialog System/Settings")]
@@ -40,11 +39,12 @@ public class DialogueSettingsWindow : EditorWindow
         else
         {
             _settings = ScriptableObject.CreateInstance<DialogueSettingsData>();
+
             if (!AssetDatabase.IsValidFolder("Assets/Tools/RDS/RDS/Settings"))
-            {
                 AssetDatabase.CreateFolder("Assets/Tools/RDS/RDS", "Settings");
-            }
+
             string path = "Assets/Tools/RDS/RDS/Settings/DialogueSettings.asset";
+
             AssetDatabase.CreateAsset(_settings, path);
             AssetDatabase.SaveAssets();
         }
@@ -62,11 +62,9 @@ public class DialogueSettingsWindow : EditorWindow
         toolbar.Add(saveButton);
         _root.Add(toolbar);
 
-        // Two-panel layout
         var splitView = new TwoPaneSplitView(0, 200, TwoPaneSplitViewOrientation.Horizontal);
         _root.Add(splitView);
 
-        // Left panel: category list
         var leftPanel = new ScrollView();
         for (int i = 0; i < _categories.Length; i++)
         {
@@ -77,16 +75,16 @@ public class DialogueSettingsWindow : EditorWindow
         }
         splitView.Add(leftPanel);
 
-        // Right panel: settings editor
         _rightPanel = new VisualElement();
         splitView.Add(_rightPanel);
+
         RefreshRightPanel();
     }
 
     private void SelectCategory(int index)
     {
         _selectedCategoryIndex = index;
-        CreateGUI(); // Rebuild to update selection highlight
+        CreateGUI();
     }
 
     private void RefreshRightPanel()
@@ -121,9 +119,7 @@ public class DialogueSettingsWindow : EditorWindow
     private void DrawTestingSettings()
     {
         _rightPanel.Add(new Label("Testing Settings")
-        {
-            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
-        });
+            { style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold } });
 
         var requireButtonPressToggle = new Toggle("Require Button Press (Testing)")
         {
@@ -157,12 +153,10 @@ public class DialogueSettingsWindow : EditorWindow
         }
         });
 
-        // ScrollView для списка узлов (без кнопок Select/Deselect All)
         var scrollView = new ScrollView();
         scrollView.style.maxHeight = 400;
         scrollView.style.marginBottom = 10;
 
-        // Сгруппированные категории узлов
         AddNodeCategoryToPanel(scrollView, "Flow Control", new[] {
         "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode"
     });
@@ -572,6 +566,19 @@ public class DialogueSettingsWindow : EditorWindow
             style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 8 }
         };
         _rightPanel.Add(zoomHeader);
+
+        var enableZoomToggle = new Toggle("Enable Zoom")
+        {
+            value = _settings.UI.EnableZoom,
+            tooltip = "Включает или отключает возможность масштабирования графа."
+        };
+        enableZoomToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.EnableZoom = evt.newValue;
+            SafeZoomManipulator.ClearZoomCache();
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(enableZoomToggle);
 
         var minZoomField = new FloatField("Min Zoom Scale (Отдаление)")
         {

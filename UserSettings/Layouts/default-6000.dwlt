@@ -1277,7 +1277,7 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.6654053, y: -1.8838667, z: -11.69486}
+    m_Target: {x: 0.39468533, y: -2.713927, z: -13.490482}
     speed: 2
     m_Value: {x: -2.6654053, y: -1.8838667, z: -11.69486}
   m_RenderMode: 0
@@ -1326,11 +1326,11 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: -0.18505657, y: 0.7768552, z: -0.26636127, w: -0.5397267}
+    m_Target: {x: 0.06632959, y: 0.9198421, z: -0.34340876, w: 0.17766756}
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.2487578
+    m_Target: 3.9498436
     speed: 2
     m_Value: 3.2487578
   m_Ortho:
@@ -1632,23 +1632,23 @@ MonoBehaviour:
       m_Data: 64590
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64618
-    - m_Data: 64620
-    - m_Data: 64622
-    - m_Data: 64624
-    - m_Data: 64626
-    - m_Data: 64628
-    - m_Data: 64630
-    - m_Data: 64632
-    - m_Data: 64634
-    - m_Data: 64636
-    - m_Data: 64638
-    - m_Data: 64640
-    - m_Data: 64642
-    - m_Data: 64644
-    - m_Data: 64646
-    - m_Data: 64648
-    - m_Data: 64650
+    - m_Data: 64782
+    - m_Data: 64784
+    - m_Data: 64786
+    - m_Data: 64788
+    - m_Data: 64790
+    - m_Data: 64792
+    - m_Data: 64794
+    - m_Data: 64796
+    - m_Data: 64798
+    - m_Data: 64800
+    - m_Data: 64802
+    - m_Data: 64804
+    - m_Data: 64806
+    - m_Data: 64808
+    - m_Data: 64810
+    - m_Data: 64812
+    - m_Data: 64814
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1682,23 +1682,23 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64618
-    - m_Data: 64620
-    - m_Data: 64622
-    - m_Data: 64624
-    - m_Data: 64626
-    - m_Data: 64628
-    - m_Data: 64630
-    - m_Data: 64632
-    - m_Data: 64634
-    - m_Data: 64636
-    - m_Data: 64638
-    - m_Data: 64640
-    - m_Data: 64642
-    - m_Data: 64644
-    - m_Data: 64646
-    - m_Data: 64648
-    - m_Data: 64650
+    - m_Data: 64782
+    - m_Data: 64784
+    - m_Data: 64786
+    - m_Data: 64788
+    - m_Data: 64790
+    - m_Data: 64792
+    - m_Data: 64794
+    - m_Data: 64796
+    - m_Data: 64798
+    - m_Data: 64800
+    - m_Data: 64802
+    - m_Data: 64804
+    - m_Data: 64806
+    - m_Data: 64808
+    - m_Data: 64810
+    - m_Data: 64812
+    - m_Data: 64814
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 

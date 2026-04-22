@@ -149,6 +149,9 @@ public class DialogueSettingsData : ScriptableObject
 
         public bool LimitSpeechNodeWidth = true;
 
+        [Tooltip("Включает или отключает возможность масштабирования графа (Zoom). Если false, колесо мыши будет игнорироваться.")]
+        public bool EnableZoom = true;
+
         [Tooltip("Закрывает окно редактирования текста при клике по пустому фону графа")]
         public bool CloseTextEditorOnBackgroundClick = true;
 
