@@ -156,15 +156,15 @@ namespace UI.MobilePhoneMessager
                 _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
         }
 
-        private void Start()
+        private async void Start()
         {
             // Инициализация загрузчика ресурсов по умолчанию, если не был внедрён через Construct
             if (_resourceLoader == null)
             {
                 Debug.Log("[ChatUIController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
                 
-                // Начинаем процесс ожидания и инициализации
-                StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                // Начинаем процесс асинхронного ожидания и инициализации
+                await WaitForAssetCacheAndCreateLoaderAsync();
             }
 
             if (_uiManager == null)
@@ -185,30 +185,36 @@ namespace UI.MobilePhoneMessager
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
         }
 
-        private IEnumerator WaitForAssetCacheAndCreateLoader()
+        private async Task WaitForAssetCacheAndCreateLoaderAsync()
         {
-            const int maxRetries = 20;
-            const float retryDelay = 0.25f;
-            
-            for (int i = 0; i < maxRetries; i++)
+            try
             {
-                var cache = ProjectAssetCache.Instance;
-                if (cache != null)
+                Debug.Log("[ChatUIController] Ожидание инициализации ProjectAssetCache...");
+                
+                // Используем современный асинхронный метод получения инстанса
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (cache == null)
                 {
-                    // Ждём полной инициализации кэша
-                    yield return cache.WaitUntilInitialized();
-
-                    // Теперь безопасно создаём загрузчик
-                    _resourceLoader = new ProjectResourceLoader(cache);
-                    Debug.Log("[ChatUIController] ProjectResourceLoader успешно создан.");
-                    yield break;
+                    Debug.LogError("[ChatUIController] Не удалось получить ProjectAssetCache.Instance.");
+                    return;
                 }
                 
-                Debug.LogWarning($"[ChatUIController] Ожидание ProjectAssetCache.Instance (попытка {i + 1}/{maxRetries})...");
-                yield return new WaitForSeconds(retryDelay);
+                // Ждём полной инициализации кэша
+                await Task.Run(() => 
+                {
+                    var enumerator = cache.WaitUntilInitialized();
+                    while (enumerator.MoveNext()) { }
+                });
+
+                // Теперь безопасно создаём загрузчик
+                _resourceLoader = new ProjectResourceLoader(cache);
+                Debug.Log("[ChatUIController] ProjectResourceLoader успешно создан.");
             }
-            
-            Debug.LogError("[ChatUIController] ProjectAssetCache.Instance не появился после ожидания. Загрузка ресурсов невозможна.");
+            catch (Exception e)
+            {
+                Debug.LogError($"[ChatUIController] Ошибка создания ProjectResourceLoader: {e.Message}");
+            }
         }
 
         private void TryInitializeFromCurrentScreen()
