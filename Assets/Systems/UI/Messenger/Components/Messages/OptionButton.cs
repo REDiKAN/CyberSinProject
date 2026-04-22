@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.MobilePhoneMessager.Components.Buttons
@@ -113,16 +114,15 @@ namespace UI.MobilePhoneMessager.Components.Buttons
             }
         }
 
-        private void TryLoadDefaultTemplate()
+        private async void TryLoadDefaultTemplate()
         {
-            // ПРОВЕРКА: Если кэш еще не создан, не пытаемся его использовать
+            // ПРОВЕРКА: Если кэш еще не создан, ждем его асинхронно
             if (ProjectAssetCache.Instance == null)
             {
-                Debug.LogWarning("[OptionButton] ProjectAssetCache.Instance is null. Cannot load default template yet.");
+                Debug.LogWarning("[OptionButton] ProjectAssetCache.Instance is null. Waiting for initialization...");
                 
-                // В редакторе можно попробовать загрузить через Resources или AssetDatabase, если нужно
-                // Но пока просто выходим, чтобы не крашить редактор.
-                // Шаблон можно будет задать вручную через инспектор/uxml атрибут.
+                // Запускаем асинхронное ожидание и загрузку
+                await LoadTemplateAsync();
                 return;
             }
 
@@ -136,6 +136,43 @@ namespace UI.MobilePhoneMessager.Components.Buttons
             {
                 // Если ассет еще не загружен в кэше, подписываемся на событие инициализации
                 RegisterDeferredTemplateLoad();
+            }
+        }
+
+        private async Task LoadTemplateAsync()
+        {
+            try
+            {
+                // Ждем получения инстанса
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (cache == null)
+                {
+                    Debug.LogError("[OptionButton] Failed to get ProjectAssetCache instance.");
+                    return;
+                }
+                
+                // Ждем полной инициализации
+                while (!cache.IsInitialized)
+                {
+                    await Task.Yield();
+                }
+                
+                // Теперь загружаем шаблон
+                var template = cache.GetAsset<VisualTreeAsset>(BUTTON_TEMPLATE_PATH);
+                
+                if (template != null)
+                {
+                    LoadTemplate(template);
+                }
+                else
+                {
+                    Debug.LogWarning($"[OptionButton] Template '{BUTTON_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[OptionButton] Error loading template: {e.Message}");
             }
         }
 

@@ -200,12 +200,11 @@ namespace UI.MobilePhoneMessager
                     return;
                 }
                 
-                // Ждём полной инициализации кэша
-                await Task.Run(() => 
+                // Ждём полной инициализации кэша через UniTask-подобный паттерн
+                while (!cache.IsInitialized)
                 {
-                    var enumerator = cache.WaitUntilInitialized();
-                    while (enumerator.MoveNext()) { }
-                });
+                    await Task.Yield();
+                }
 
                 // Теперь безопасно создаём загрузчик
                 _resourceLoader = new ProjectResourceLoader(cache);
