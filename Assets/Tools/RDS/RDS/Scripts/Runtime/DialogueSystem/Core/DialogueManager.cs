@@ -101,18 +101,36 @@ namespace DialogueSystem
             }
             
             // Инициализация провайдера ресурсов - используем ProjectAssetCache.Instance вместо FindObjectOfType
+            InitializeResourceProvider();
+        }
+
+        private void InitializeResourceProvider()
+        {
             var assetCache = ProjectAssetCache.Instance;
             if (assetCache == null)
             {
                 Debug.LogError("ProjectAssetCache.Instance равен null! Проверьте настройки Addressables.");
+                _resourceProvider = null;
                 return;
             }
+            
             var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
             _resourceProvider = new DialogueResourceProvider(resourceLoader);
         }
 
         private async void Start()
         {
+            if (_resourceProvider == null)
+            {
+                Debug.LogError("DialogueManager: ResourceProvider не инициализирован. Повторная попытка...");
+                InitializeResourceProvider();
+                if (_resourceProvider == null)
+                {
+                    Debug.LogError("DialogueManager: Не удалось инициализировать ResourceProvider. Диалоги не будут работать.");
+                    return;
+                }
+            }
+            
             if (chatUIController == null)
             {
                 Debug.LogError("ChatUIController не назначен в инспекторе!");
