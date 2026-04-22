@@ -24,7 +24,8 @@ public static class ProjectAddressablesSetup
         ("Assets/Content/LegacyResources", ""),
         ("Assets/Tools/RDS/RDS/Content/LegacyResources", "RDS"),
         ("Assets/Resources", ""),
-        ("Assets/Tools/RDS/RDS/Scripts/Resources", "RDS")
+        ("Assets/Tools/RDS/RDS/Scripts/Resources", "RDS"),
+        ("Assets/Content", "Content")
     };
 
     [MenuItem("CyberSin/Addressables/Setup Project Addressables")]

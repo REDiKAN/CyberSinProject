@@ -87,6 +87,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ce417c83ee82184e9df92e4c4f85b03
+    m_Address: Content/Intro/IC2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1e0cb9c7dbb83044781a1bd07a08fa68
     m_Address: Rooms/Room2
     m_ReadOnly: 0
@@ -197,6 +203,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 47ca1e9621fffca43b277aecc40c9ce7
     m_Address: USS/StartNode 1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b675dce49b830b42bf288af0399f2b8
+    m_Address: Content/Intro/IC1
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
