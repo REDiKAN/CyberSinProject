@@ -163,8 +163,17 @@ namespace UI.MobilePhoneMessager
             {
                 Debug.Log("[ChatUIController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
                 
-                // Ждём инициализации ProjectAssetCache перед созданием ProjectResourceLoader
-                StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                // Проверяем, что ProjectAssetCache.Instance доступен перед запуском корутины
+                var cache = ProjectAssetCache.Instance;
+                if (cache == null)
+                {
+                    Debug.LogWarning("[ChatUIController] ProjectAssetCache.Instance ещё не готов. Повторная попытка через 0.5с...");
+                    Invoke(nameof(TryInitializeResourceLoader), 0.5f);
+                }
+                else
+                {
+                    StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                }
             }
 
             if (_uiManager == null)
@@ -189,10 +198,18 @@ namespace UI.MobilePhoneMessager
         {
             // Ждём появления ProjectAssetCache.Instance
             var cache = ProjectAssetCache.Instance;
-            while (cache == null)
+            int timeout = 0;
+            while (cache == null && timeout < 50) // Максимум 50 кадров (~0.8 сек)
             {
                 yield return null;
                 cache = ProjectAssetCache.Instance;
+                timeout++;
+            }
+
+            if (cache == null)
+            {
+                Debug.LogError("[ChatUIController] ProjectAssetCache.Instance не появился после ожидания. Загрузка ресурсов невозможна.");
+                yield break;
             }
 
             // Ждём полной инициализации кэша
@@ -200,6 +217,22 @@ namespace UI.MobilePhoneMessager
 
             // Теперь безопасно создаём загрузчик
             _resourceLoader = new ProjectResourceLoader(cache);
+            Debug.Log("[ChatUIController] ProjectResourceLoader успешно создан.");
+        }
+
+        private void TryInitializeResourceLoader()
+        {
+            if (_resourceLoader != null) return;
+            
+            var cache = ProjectAssetCache.Instance;
+            if (cache == null)
+            {
+                Debug.LogWarning("[ChatUIController] TryInitializeResourceLoader: ProjectAssetCache.Instance всё ещё null. Повторная попытка через 0.5с...");
+                Invoke(nameof(TryInitializeResourceLoader), 0.5f);
+                return;
+            }
+            
+            StartCoroutine(WaitForAssetCacheAndCreateLoader());
         }
 
         private void TryInitializeFromCurrentScreen()

@@ -31,12 +31,14 @@ public sealed class ProjectAssetCache : MonoBehaviour
             if (_instance == null)
             {
                 _instance = FindObjectOfType<ProjectAssetCache>();
-                if (_instance == null)
+                if (_instance == null && !_isShuttingDown && Application.isPlaying)
                 {
+                    Debug.LogWarning("[ProjectAssetCache] Instance not found in scene. Creating fallback instance...");
                     var go = new GameObject("[ProjectAssetCache]");
                     _instance = go.AddComponent<ProjectAssetCache>();
                     go.hideFlags = HideFlags.HideAndDontSave;
-                    if (Application.isPlaying) DontDestroyOnLoad(go);
+                    DontDestroyOnLoad(go);
+                    _instance.BeginInitialize();
                 }
             }
             return _instance;
@@ -55,8 +57,20 @@ public sealed class ProjectAssetCache : MonoBehaviour
 
     private void Awake()
     {
-        if (_instance != null && _instance != this) { Destroy(gameObject); return; }
+        if (_instance != null && _instance != this) 
+        { 
+            Destroy(gameObject); 
+            return; 
+        }
+        
         _instance = this;
+        
+        // Если этот объект был создан через FindObjectOfType, он уже имеет правильную настройку
+        // Если это объект на сцене, начинаем инициализацию
+        if (!IsInitialized && Application.isPlaying)
+        {
+            BeginInitialize();
+        }
     }
 
     public void BeginInitialize()

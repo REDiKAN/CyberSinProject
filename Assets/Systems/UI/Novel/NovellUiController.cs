@@ -133,8 +133,17 @@ namespace UI.NovellScreen
             {
                 Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
                 
-                // Ждём инициализации ProjectAssetCache перед созданием ProjectResourceLoader
-                StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                // Проверяем, что ProjectAssetCache.Instance доступен перед запуском корутины
+                var cache = ProjectAssetCache.Instance;
+                if (cache == null)
+                {
+                    Debug.LogWarning("[NovellUiController] ProjectAssetCache.Instance ещё не готов. Повторная попытка через 0.5с...");
+                    Invoke(nameof(TryInitializeResourceLoader), 0.5f);
+                }
+                else
+                {
+                    StartCoroutine(WaitForAssetCacheAndCreateLoader());
+                }
             }
 
             // Убеждаемся, что загрузчик инициализирован
@@ -170,10 +179,18 @@ namespace UI.NovellScreen
         {
             // Ждём появления ProjectAssetCache.Instance
             var cache = ProjectAssetCache.Instance;
-            while (cache == null)
+            int timeout = 0;
+            while (cache == null && timeout < 50) // Максимум 50 кадров (~0.8 сек)
             {
                 yield return null;
                 cache = ProjectAssetCache.Instance;
+                timeout++;
+            }
+
+            if (cache == null)
+            {
+                Debug.LogError("[NovellUiController] ProjectAssetCache.Instance не появился после ожидания. Загрузка ресурсов невозможна.");
+                yield break;
             }
 
             // Ждём полной инициализации кэша
@@ -181,6 +198,22 @@ namespace UI.NovellScreen
 
             // Теперь безопасно создаём загрузчик
             _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
+            Debug.Log("[NovellUiController] ProjectResourceLoader успешно создан.");
+        }
+
+        private void TryInitializeResourceLoader()
+        {
+            if (_resourceLoader != null) return;
+            
+            var cache = ProjectAssetCache.Instance;
+            if (cache == null)
+            {
+                Debug.LogWarning("[NovellUiController] TryInitializeResourceLoader: ProjectAssetCache.Instance всё ещё null. Повторная попытка через 0.5с...");
+                Invoke(nameof(TryInitializeResourceLoader), 0.5f);
+                return;
+            }
+            
+            StartCoroutine(WaitForAssetCacheAndCreateLoader());
         }
 
         private void TryInitializeFromCurrentScreen()

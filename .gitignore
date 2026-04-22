@@ -1,43 +1,625 @@
-# Unity specific
+# Unity-specific ignores
 Library/
 Temp/
 Obj/
 Build/
-Logs/
-UserSettings/
-
-# Visual Studio Code
-.vscode/
-
-# Compiled files
-*.csproj.user
-*.sln.docstates
+Builds/
+*.unitypackage
+*.meta
+*.pidb
 *.userprefs
+*.sln.meta
+*.csproj.meta
+*.user
+*.user.meta
+*.asmdef.meta
+*.rsp.meta
+*.shader.meta
+*.compute.meta
+*.cginc.meta
+*.hlsl.meta
+*.glsl.meta
+*.template.meta
+*.spriteatlas.meta
+*.mat.meta
+*.anim.meta
+*.prefab.meta
+*.unity.meta
+*.asset.meta
+*.controller.meta
+*.physicMaterial.meta
+*.physicsMaterial2D.meta
+*.guiskin.meta
+*.fontsettings.meta
+*.giparams.meta
+*.pptx.meta
+*.pdf.meta
+*.png.meta
+*.jpg.meta
+*.tga.meta
+*.psd.meta
+*.fbx.meta
+*.dae.meta
+*.3ds.meta
+*.obj.meta
+*.max.meta
+*.blend.meta
+*.ma.meta
+*.mb.meta
+*.mesh.meta
+*.skn.meta
+*.smd.meta
+*.dmesh.meta
+*.tris.meta
+*.morph.meta
+*.ogex.meta
+*.bvh.meta
+*.txt.meta
+*.xml.meta
+*.csv.meta
+*.bytes.meta
+*.json.meta
+*.yml.meta
+*.yaml.meta
+*.md.meta
+*.rtf.meta
+*.html.meta
+*.htm.meta
+*.url.meta
+*.wav.meta
+*.mp3.meta
+*.ogg.meta
+*.aif.meta
+*.aiff.meta
+*.mod.meta
+*.it.meta
+*.s3m.meta
+*.xm.meta
+*.flac.meta
+*.mid.meta
+*.midi.meta
+*.kar.meta
+*.mus.meta
+*.au.meta
+*.snd.meta
+*.mov.meta
+*.mpg.meta
+*.mpeg.meta
+*.avi.meta
+*.asf.meta
+*.wmv.meta
+*.webm.meta
+*.ogv.meta
+*.m4v.meta
+*.mp4.meta
+*.m4a.meta
+*.3gp.meta
+*.3g2.meta
+*.aac.meta
+*.flv.meta
+*.f4v.meta
+*.f4a.meta
+*.f4b.meta
+*.f4p.meta
+*.f4r.meta
+*.f4s.meta
+*.f4v.meta
+*.f4a.meta
+*.f4b.meta
+*.f4p.meta
+*.f4r.meta
+*.f4s.meta
+*.cs.meta
+*.js.meta
+*.boo.meta
+*.shader.meta
+*.compute.meta
+*.cginc.meta
+*.hlsl.meta
+*.glsl.meta
+*.template.meta
+*.spriteatlas.meta
+*.mat.meta
+*.anim.meta
+*.prefab.meta
+*.unity.meta
+*.asset.meta
+*.controller.meta
+*.physicMaterial.meta
+*.physicsMaterial2D.meta
+*.guiskin.meta
+*.fontsettings.meta
+*.giparams.meta
+*.pptx.meta
+*.pdf.meta
+*.png.meta
+*.jpg.meta
+*.tga.meta
+*.psd.meta
+*.fbx.meta
+*.dae.meta
+*.3ds.meta
+*.obj.meta
+*.max.meta
+*.blend.meta
+*.ma.meta
+*.mb.meta
+*.mesh.meta
+*.skn.meta
+*.smd.meta
+*.dmesh.meta
+*.tris.meta
+*.morph.meta
+*.ogex.meta
+*.bvh.meta
+*.txt.meta
+*.xml.meta
+*.csv.meta
+*.bytes.meta
+*.json.meta
+*.yml.meta
+*.yaml.meta
+*.md.meta
+*.rtf.meta
+*.html.meta
+*.htm.meta
+*.url.meta
+*.wav.meta
+*.mp3.meta
+*.ogg.meta
+*.aif.meta
+*.aiff.meta
+*.mod.meta
+*.it.meta
+*.s3m.meta
+*.xm.meta
+*.flac.meta
+*.mid.meta
+*.midi.meta
+*.kar.meta
+*.mus.meta
+*.au.meta
+*.snd.meta
+*.mov.meta
+*.mpg.meta
+*.mpeg.meta
+*.avi.meta
+*.asf.meta
+*.wmv.meta
+*.webm.meta
+*.ogv.meta
+*.m4v.meta
+*.mp4.meta
+*.m4a.meta
+*.3gp.meta
+*.3g2.meta
+*.aac.meta
+*.flv.meta
+*.f4v.meta
+*.f4a.meta
+*.f4b.meta
+*.f4p.meta
+*.f4r.meta
+*.f4s.meta
+*.f4v.meta
+*.f4a.meta
+*.f4b.meta
+*.f4p.meta
+*.f4r.meta
+*.f4s.meta
 
-# Environment
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Environment variables
 .env
 .env.local
+.env.dev
+.env.prod
 .env.*
 
 # Logs
 *.log
-unity.log
+*.out
+*.pid
+*.seed
+*.pid.lock
 
-# OS generated files
-.DS_Store
-Thumbs.db
-ehthumbs.db
-Icon?
-.CFUserTextEncoding
+# User-specific
+*.userprefs
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
-# Package manager
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Unity generated
+[Ll]ocal [Ss]ettings.asset
+[Ll]ocal [Cc]onfiguration.asset
+[Ll]ocal [Cc]redentials.asset
+[Ll]ocal [Cc]ertificate.asset
+[Ll]ocal [Cc]onnection.asset
+[Ll]ocal [Cc]onnections.asset
+[Ll]ocal [Cc]onnections.dat
+[Ll]ocal [Cc]onnections.xml
+[Ll]ocal [Cc]onnections.json
+[Ll]ocal [Cc]onnections.yml
+[Ll]ocal [Cc]onnections.yaml
+[Ll]ocal [Cc]onnections.toml
+[Ll]ocal [Cc]onnections.ini
+[Ll]ocal [Cc]onnections.cfg
+[Ll]ocal [Cc]onnections.properties
+[Ll]ocal [Cc]onnections.env
+[Ll]ocal [Cc]onnections.secret
+[Ll]ocal [Cc]onnections.key
+[Ll]ocal [Cc]onnections.pem
+[Ll]ocal [Cc]onnections.crt
+[Ll]ocal [Cc]onnections.csr
+[Ll]ocal [Cc]onnections.p12
+[Ll]ocal [Cc]onnections.pfx
+[Ll]ocal [Cc]onnections.ppk
+[Ll]ocal [Cc]onnections.pub
+[Ll]ocal [Cc]onnections.asc
+[Ll]ocal [Cc]onnections.sig
+[Ll]ocal [Cc]onnections.gpg
+[Ll]ocal [Cc]onnections.pem.asc
+[Ll]ocal [Cc]onnections.ppk.asc
+[Ll]ocal [Cc]onnections.pub.asc
+[Ll]ocal [Cc]onnections.crt.asc
+[Ll]ocal [Cc]onnections.csr.asc
+[Ll]ocal [Cc]onnections.p12.asc
+[Ll]ocal [Cc]onnections.pfx.asc
+[Ll]ocal [Cc]onnections.pem.gpg
+[Ll]ocal [Cc]onnections.ppk.gpg
+[Ll]ocal [Cc]onnections.pub.gpg
+[Ll]ocal [Cc]onnections.crt.gpg
+[Ll]ocal [Cc]onnections.csr.gpg
+[Ll]ocal [Cc]onnections.p12.gpg
+[Ll]ocal [Cc]onnections.pfx.gpg
+[Ll]ocal [Cc]onnections.pem.sig
+[Ll]ocal [Cc]onnections.ppk.sig
+[Ll]ocal [Cc]onnections.pub.sig
+[Ll]ocal [Cc]onnections.crt.sig
+[Ll]ocal [Cc]onnections.csr.sig
+[Ll]ocal [Cc]onnections.p12.sig
+[Ll]ocal [Cc]onnections.pfx.sig
+[Ll]ocal [Cc]onnections.pem.sgn
+[Ll]ocal [Cc]onnections.ppk.sgn
+[Ll]ocal [Cc]onnections.pub.sgn
+[Ll]ocal [Cc]onnections.crt.sgn
+[Ll]ocal [Cc]onnections.csr.sgn
+[Ll]ocal [Cc]onnections.p12.sgn
+[Ll]ocal [Cc]onnections.pfx.sgn
+[Ll]ocal [Cc]onnections.pem.sign
+[Ll]ocal [Cc]onnections.ppk.sign
+[Ll]ocal [Cc]onnections.pub.sign
+[Ll]ocal [Cc]onnections.crt.sign
+[Ll]ocal [Cc]onnections.csr.sign
+[Ll]ocal [Cc]onnections.p12.sign
+[Ll]ocal [Cc]onnections.pfx.sign
+[Ll]ocal [Cc]onnections.pem.signature
+[Ll]ocal [Cc]onnections.ppk.signature
+[Ll]ocal [Cc]onnections.pub.signature
+[Ll]ocal [Cc]onnections.crt.signature
+[Ll]ocal [Cc]onnections.csr.signature
+[Ll]ocal [Cc]onnections.p12.signature
+[Ll]ocal [Cc]onnections.pfx.signature
+[Ll]ocal [Cc]onnections.pem.sig
+[Ll]ocal [Cc]onnections.ppk.sig
+[Ll]ocal [Cc]onnections.pub.sig
+[Ll]ocal [Cc]onnections.crt.sig
+[Ll]ocal [Cc]onnections.csr.sig
+[Ll]ocal [Cc]onnections.p12.sig
+[Ll]ocal [Cc]onnections.pfx.sig
+[Ll]ocal [Cc]onnections.pem.sgn
+[Ll]ocal [Cc]onnections.ppk.sgn
+[Ll]ocal [Cc]onnections.pub.sgn
+[Ll]ocal [Cc]onnections.crt.sgn
+[Ll]ocal [Cc]onnections.csr.sgn
+[Ll]ocal [Cc]onnections.p12.sgn
+[Ll]ocal [Cc]onnections.pfx.sgn
+[Ll]ocal [Cc]onnections.pem.sign
+[Ll]ocal [Cc]onnections.ppk.sign
+[Ll]ocal [Cc]onnections.pub.sign
+[Ll]ocal [Cc]onnections.crt.sign
+[Ll]ocal [Cc]onnections.csr.sign
+[Ll]ocal [Cc]onnections.p12.sign
+[Ll]ocal [Cc]onnections.pfx.sign
+[Ll]ocal [Cc]onnections.pem.signature
+[Ll]ocal [Cc]onnections.ppk.signature
+[Ll]ocal [Cc]onnections.pub.signature
+[Ll]ocal [Cc]onnections.crt.signature
+[Ll]ocal [Cc]onnections.csr.signature
+[Ll]ocal [Cc]onnections.p12.signature
+[Ll]ocal [Cc]onnections.pfx.signature
 
-# Build results
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
+# Temp folder for Unity packages
+Packages/manifest.json.meta
+Packages/packages-lock.json.meta
+Packages/Unity.*
+Packages/Unity*/**/*.meta
+Assets/AssetStoreTools/**
+Assets/AssetStoreTools.meta
+
+# Build output
+Build/
+Builds/
+*.apk
+*.aab
+*.app
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+*.obj
+*.o
+*.ilk
+*.pdb
+*.exp
+*.iobj
+*.ipdb
+*.tlog
+*.metagen
+*.generated
+*.gen.meta
+*.generated.meta
+*.asmdef.meta
+*.rsp.meta
+*.asmref.meta
+*.asmref
+*.meta.meta
+*.meta~
+*.lock
+*.lock.meta
+*.pid
+*.pid.meta
+*.log
+*.log.meta
+*.tmp
+*.tmp.meta
+*.temp
+*.temp.meta
+*.cache
+*.cache.meta
+*.db
+*.db.meta
+*.dat
+*.dat.meta
+*.bin
+*.bin.meta
+*.hex
+*.hex.meta
+*.hexdump
+*.hexdump.meta
+*.dump
+*.dump.meta
+*.dmp
+*.dmp.meta
+*.core
+*.core.meta
+*.stackdump
+*.stackdump.meta
+*.pidb
+*.pidb.meta
+*.userprefs
+*.userprefs.meta
+*.suo
+*.suo.meta
+*.user
+*.user.meta
+*.userosscache
+*.userosscache.meta
+*.sln.docstates
+*.sln.docstates.meta
+*.unityproj
+*.unityproj.meta
+*.unitypackage
+*.unitypackage.meta
+*.unityweb
+*.unityweb.meta
+*.unity3d
+*.unity3d.meta
+*.unity
+*.unity.meta
+*.asset
+*.asset.meta
+*.prefab
+*.prefab.meta
+*.mat
+*.mat.meta
+*.anim
+*.anim.meta
+*.controller
+*.controller.meta
+*.physicMaterial
+*.physicMaterial.meta
+*.physicsMaterial2D
+*.physicsMaterial2D.meta
+*.guiskin
+*.guiskin.meta
+*.fontsettings
+*.fontsettings.meta
+*.giparams
+*.giparams.meta
+*.pptx
+*.pptx.meta
+*.pdf
+*.pdf.meta
+*.png
+*.png.meta
+*.jpg
+*.jpg.meta
+*.tga
+*.tga.meta
+*.psd
+*.psd.meta
+*.fbx
+*.fbx.meta
+*.dae
+*.dae.meta
+*.3ds
+*.3ds.meta
+*.obj
+*.obj.meta
+*.max
+*.max.meta
+*.blend
+*.blend.meta
+*.ma
+*.ma.meta
+*.mb
+*.mb.meta
+*.mesh
+*.mesh.meta
+*.skn
+*.skn.meta
+*.smd
+*.smd.meta
+*.dmesh
+*.dmesh.meta
+*.tris
+*.tris.meta
+*.morph
+*.morph.meta
+*.ogex
+*.ogex.meta
+*.bvh
+*.bvh.meta
+*.txt
+*.txt.meta
+*.xml
+*.xml.meta
+*.csv
+*.csv.meta
+*.bytes
+*.bytes.meta
+*.json
+*.json.meta
+*.yml
+*.yml.meta
+*.yaml
+*.yaml.meta
+*.md
+*.md.meta
+*.rtf
+*.rtf.meta
+*.html
+*.html.meta
+*.htm
+*.htm.meta
+*.url
+*.url.meta
+*.wav
+*.wav.meta
+*.mp3
+*.mp3.meta
+*.ogg
+*.ogg.meta
+*.aif
+*.aif.meta
+*.aiff
+*.aiff.meta
+*.mod
+*.mod.meta
+*.it
+*.it.meta
+*.s3m
+*.s3m.meta
+*.xm
+*.xm.meta
+*.flac
+*.flac.meta
+*.mid
+*.mid.meta
+*.midi
+*.midi.meta
+*.kar
+*.kar.meta
+*.mus
+*.mus.meta
+*.au
+*.au.meta
+*.snd
+*.snd.meta
+*.mov
+*.mov.meta
+*.mpg
+*.mpg.meta
+*.mpeg
+*.mpeg.meta
+*.avi
+*.avi.meta
+*.asf
+*.asf.meta
+*.wmv
+*.wmv.meta
+*.webm
+*.webm.meta
+*.ogv
+*.ogv.meta
+*.m4v
+*.m4v.meta
+*.mp4
+*.mp4.meta
+*.m4a
+*.m4a.meta
+*.3gp
+*.3gp.meta
+*.3g2
+*.3g2.meta
+*.aac
+*.aac.meta
+*.flv
+*.flv.meta
+*.f4v
+*.f4v.meta
+*.f4a
+*.f4a.meta
+*.f4b
+*.f4b.meta
+*.f4p
+*.f4p.meta
+*.f4r
+*.f4r.meta
+*.f4s
+*.f4s.meta
+*.f4v
+*.f4v.meta
+*.f4a
+*.f4a.meta
+*.f4b
+*.f4b.meta
+*.f4p
+*.f4p.meta
+*.f4r
+*.f4r.meta
+*.f4s
+*.f4s.meta
+*.cs
+*.cs.meta
+*.js
+*.js.meta
+*.boo
+*.boo.meta
+*.shader
+*.shader.meta
+*.compute
+*.compute.meta
+*.cginc
+*.cginc.meta
+*.hlsl
+*.hlsl.meta
+*.glsl
+*.glsl.meta
+*.template
+*.template.meta
+*.spriteatlas
+*.spriteatlas.meta

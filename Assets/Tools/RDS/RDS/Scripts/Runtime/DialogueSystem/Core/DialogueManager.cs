@@ -120,6 +120,18 @@ namespace DialogueSystem
 
         private async void Start()
         {
+            // Ждем инициализации ProjectAssetCache, если он еще не готов
+            if (ProjectAssetCache.Instance == null)
+            {
+                Debug.LogError("DialogueManager: ProjectAssetCache.Instance равен null. Повторная попытка через секунду...");
+                await Task.Delay(1000);
+                if (ProjectAssetCache.Instance == null)
+                {
+                    Debug.LogError("DialogueManager: ProjectAssetCache.Instance всё ещё null. Диалоги не будут работать.");
+                    return;
+                }
+            }
+            
             if (_resourceProvider == null)
             {
                 Debug.LogError("DialogueManager: ResourceProvider не инициализирован. Повторная попытка...");
