@@ -50,21 +50,33 @@ public class DialogueGlobalSettings : MonoBehaviour
 
         bool loaded = false;
 
-#if UNITY_EDITOR
+        #if UNITY_EDITOR
+
         string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
         if (guids.Length > 0)
         {
             string path = AssetDatabase.GUIDToAssetPath(guids[0]);
             var settingsData = AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
-
             if (settingsData != null)
             {
                 RequireButtonPress = settingsData.Testing.RequireButtonPress;
-                Debug.Log($"[DialogueGlobalSettings] Loaded from SO (Testing): {RequireButtonPress}");
+                Debug.Log($"[DialogueGlobalSettings] Loaded from SO (Editor): {RequireButtonPress}");
                 loaded = true;
             }
         }
-#endif
+
+        #endif
+
+        if (!loaded)
+        {
+            var runtimeSettings = Resources.Load<DialogueSettingsData>("DialogueSettings");
+            if (runtimeSettings != null)
+            {
+                RequireButtonPress = runtimeSettings.Testing.RequireButtonPress;
+                Debug.Log($"[DialogueGlobalSettings] Loaded from Resources: {RequireButtonPress}");
+                loaded = true;
+            }
+        }
 
         if (!loaded && File.Exists(_settingsFilePath))
         {
@@ -77,15 +89,13 @@ public class DialogueGlobalSettings : MonoBehaviour
                 loaded = true;
             }
             catch (System.Exception e)
-            {
-                Debug.LogWarning($"[DialogueGlobalSettings] JSON parse failed: {e.Message}");
-            }
+                { Debug.LogWarning($"[DialogueGlobalSettings] JSON parse failed: {e.Message}"); }
         }
 
         if (!loaded)
         {
             RequireButtonPress = false;
-            Debug.Log("[DialogueGlobalSettings] Using defaults (RequireButtonPress = false).");
+            Debug.LogWarning("[DialogueGlobalSettings] Settings not found. Using default RequireButtonPress = false.");
         }
     }
 
