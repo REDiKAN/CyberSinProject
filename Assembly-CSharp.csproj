@@ -123,6 +123,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs" />
+    <Compile Include="Assets\Systems\ResourceLoading\GameBootstrapper.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\SpriteColorCorrection.cs" />
     <Compile Include="Assets\Systems\UI\Messenger\Components\Notify\Notyfy.cs" />

@@ -848,7 +848,7 @@ MonoBehaviour:
   endDialogueEvent:
     m_PersistentCalls:
       m_Calls: []
-  _fastForwardEnabled: 0
+  _fastForwardEnabled: 1
 --- !u!114 &1814901149
 MonoBehaviour:
   m_ObjectHideFlags: 0

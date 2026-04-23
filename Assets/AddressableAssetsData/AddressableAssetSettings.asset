@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 75b1c1eb749e48d4a9d50b8c2439982d
   m_currentHash:
     serializedVersion: 2
-    Hash: 623e643e36ae4198f10db0d50813cffb
+    Hash: aeade1bc381e86431fdb48869ded97bf
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Id: 
   m_RemoteCatalogLoadPath:
     m_Id: 
-  m_ContentStateBuildPathProfileVariableName: 
+  m_ContentStateBuildPathProfileVariableName: <default settings path>
   m_CustomContentStateBuildPath: 
   m_ContentStateBuildPath: 
   m_BuildAddressablesWithPlayerBuild: 0
@@ -63,6 +63,7 @@ MonoBehaviour:
   m_GroupAssets:
   - {fileID: 11400000, guid: f194882c476c2b148bae90e254e08f44, type: 2}
   - {fileID: 11400000, guid: 31bb952b2e3d9a74ebd76ccad6c9f123, type: 2}
+  - {fileID: 11400000, guid: a6984a79f257a6b429694cdc84830708, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles

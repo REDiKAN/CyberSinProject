@@ -32,23 +32,20 @@ namespace DialogueSystem.ResourceLoading
 
         public async Task<Sprite> LoadSpriteByGuidAsync(string guid)
         {
-            if (string.IsNullOrEmpty(guid))
-                return null;
+            if (string.IsNullOrEmpty(guid)) return null;
 
-            // Сначала пробуем загрузить как Sprite
+            // 1. Пробуем загрузить как Sprite
             var sprite = await _resourceLoader.LoadAsync<Sprite>(guid);
+            if (sprite != null) return sprite;
             
-            // Если не получилось, пробуем загрузить как Texture2D и конвертировать
-            if (sprite == null)
+            // 2. Если не вышло (в кэше лежит Texture2D), пробуем как текстуру
+            var texture = await _resourceLoader.LoadAsync<Texture2D>(guid);
+            if (texture != null)
             {
-                var texture = await _resourceLoader.LoadAsync<UnityEngine.Texture2D>(guid);
-                if (texture != null)
-                {
-                    sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
-                }
+                return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
             }
 
-            return sprite;
+            return null;
         }
 
         public async Task<Sprite> LoadSpriteByPathAsync(string path)
