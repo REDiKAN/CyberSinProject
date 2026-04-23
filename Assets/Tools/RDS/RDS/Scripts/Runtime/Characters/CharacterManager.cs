@@ -1,6 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class CharacterManager : MonoBehaviour
@@ -11,97 +11,62 @@ public class CharacterManager : MonoBehaviour
     private Dictionary<string, CharacterData> characterCache = new Dictionary<string, CharacterData>();
     private bool _isLoaded = false;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        _instance = null;
+    }
+
     private void Awake()
     {
         if (_instance != null && _instance != this) { Destroy(gameObject); return; }
         _instance = this;
-        if (Application.isPlaying) DontDestroyOnLoad(gameObject);
-
-        // Запускаем инициализацию, но не ждём синхронно в Awake
-        StartCoroutine(InitializeAndLoadCharactersAsync());
+        DontDestroyOnLoad(gameObject);
     }
 
-    private IEnumerator InitializeAndLoadCharactersAsync()
+    public async Task InitializeAsync()
     {
-        // Ждём появления ProjectAssetCache.Instance (может ещё не быть создан)
+        if (_isLoaded) return;
+        
         var cache = ProjectAssetCache.Instance;
-        while (cache == null)
-        {
-            yield return null;
-            cache = ProjectAssetCache.Instance;
-        }
+        if (cache == null) return;
 
-        // Ждём полной инициализации Addressables и загрузки карты GUID
-        yield return cache.WaitUntilInitialized();
+        if (!cache.IsInitialized) await cache.InitializeAsync();
 
-        // Только теперь безопасно запрашиваем ассеты
+        // ГАРАНТИРУЕМ, что все персонажи загружены в память
+        await cache.LoadAssetsByTypeAsync<CharacterData>();
+
         var characters = cache.GetAssetsOfType<CharacterData>();
         
         characterCache.Clear();
         foreach (var character in characters)
         {
             if (character != null && !string.IsNullOrEmpty(character.name))
-            {
                 characterCache[character.name] = character;
-            }
         }
         
         _isLoaded = true;
-        Debug.Log($"[CharacterManager] Загружено {characterCache.Count} персонажей.");
-    }
-
-    private IEnumerator LoadAllCharactersCoroutine()
-    {
-        // Ждем, пока ProjectAssetCache полностью инициализируется (загрузит Addressables)
-        yield return ProjectAssetCache.Instance.WaitUntilInitialized();
-
-        // Получаем все ассеты типа CharacterData из кэша
-        var characters = ProjectAssetCache.Instance.GetAssetsOfType<CharacterData>();
-        
-        characterCache.Clear();
-        foreach (var character in characters)
-        {
-            if (character != null && !string.IsNullOrEmpty(character.name))
-            {
-                characterCache[character.name] = character;
-            }
-        }
-        
-        _isLoaded = true;
-        Debug.Log($"[CharacterManager] Загружено {characterCache.Count} персонажей.");
+        Debug.Log($"[CharacterManager] Проиндексировано {characterCache.Count} персонажей.");
     }
 
     public CharacterData GetCharacter(string characterName)
     {
-        if (string.IsNullOrEmpty(characterName))
-            return null;
+        if (string.IsNullOrEmpty(characterName)) return null;
 
-        if (characterCache.TryGetValue(characterName, out var character))
-            return character;
+        // 1. Прямое совпадение
+        if (characterCache.TryGetValue(characterName, out var character)) return character;
 
-        // Если кэш еще не загружен, можно попробовать подождать или вернуть null
-        if (!_isLoaded)
-        {
-            Debug.LogWarning($"[CharacterManager] Кэш персонажей еще не загружен. Попытка получить '{characterName}'.");
-        }
-        else
-        {
-            Debug.LogWarning($"[CharacterManager] Персонаж '{characterName}' не найден в кэше.");
-        }
+        // 2. Поиск по части имени (если ассет называется Alise_Data, а ищем Alise)
+        var partialMatch = characterCache.Values.FirstOrDefault(c => 
+            c.name.Contains(characterName, System.StringComparison.OrdinalIgnoreCase));
         
+        if (partialMatch != null) return partialMatch;
+
         return null;
     }
 
-    public List<CharacterData> GetAllCharacters()
-    {
-        return characterCache.Values.ToList();
-    }
-    
     private void OnDestroy()
     {
-        if (_instance == this)
-        {
-            _instance = null;
-        }
+        if (_instance == this) _instance = null;
     }
 }
