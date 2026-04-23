@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using CustomLogger;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.MobilePhoneMessager.Components.Buttons
@@ -107,7 +108,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         {
             if (uxmlFile == null)
             {
-                Debug.LogWarning("[IconButton] UXML file is null");
+                CUL.Warn("[IconButton] UXML file is null");
                 return;
             }
             
