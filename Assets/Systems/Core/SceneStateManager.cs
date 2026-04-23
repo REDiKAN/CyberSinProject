@@ -1,23 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CustomLogger; // 1. Р”РѕР±Р°РІРёР»Рё namespace Р»РѕРіРіРµСЂР°
 
 /// <summary>
-/// Сущность для управления состоянием сцены в Unity.
+/// РњРµРЅРµРґР¶РµСЂ РґР»СЏ СѓРїСЂР°РІР»РµРЅРёСЏ СЃРѕСЃС‚РѕСЏРЅРёРµРј СЃС†РµРЅС‹ РІ Unity.
 /// </summary>
 public class SceneStateManager : MonoBehaviour
 {
-    [Header("Настройки фона")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё С„РѕРЅР°")]
     [SerializeField] private List<Sprite> _backgrounds;
     private int _currentBackgroundIndex;
 
-    [Header("Данные персонажей")]
+    [Header("Р”Р°РЅРЅС‹Рµ РїРµСЂСЃРѕРЅР°Р¶РµР№")]
     [SerializeField] private List<CharacterData> _characters;
 
-    [Header("Данные интерфейса")]
+    [Header("Р”Р°РЅРЅС‹Рµ СЌР»РµРјРµРЅС‚РѕРІ РёРЅС‚РµСЂС„РµР№СЃР°")]
     [SerializeField] private List<UIElementData> _uiElements;
 
     /// <summary>
-    /// Данные о персонаже на сцене.
+    /// Р”Р°РЅРЅС‹Рµ Рѕ РїРµСЂСЃРѕРЅР°Р¶Рµ РЅР° СЃС†РµРЅРµ.
     /// </summary>
     [System.Serializable]
     public class CharacterData
@@ -28,7 +29,7 @@ public class SceneStateManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Данные элемента интерфейса.
+    /// Р”Р°РЅРЅС‹Рµ СЌР»РµРјРµРЅС‚Р° РёРЅС‚РµСЂС„РµР№СЃР°.
     /// </summary>
     [System.Serializable]
     public class UIElementData
@@ -38,88 +39,110 @@ public class SceneStateManager : MonoBehaviour
         public bool IsActive;
     }
 
-    /// <summary>
-    /// Инициализация коллекций при старте.
-    /// </summary>
     private void Awake()
     {
         if (_backgrounds == null) _backgrounds = new List<Sprite>();
         if (_characters == null) _characters = new List<CharacterData>();
         if (_uiElements == null) _uiElements = new List<UIElementData>();
+
+        CUL.SLog("SceneStateManager: РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃРїРёСЃРєРѕРІ Р·Р°РІРµСЂС€РµРЅР°.", this);
     }
 
     /// <summary>
-    /// Установить задний фон по индексу.
+    /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РёРЅРґРµРєСЃ С„РѕРЅР° РЅР° СЃС†РµРЅРµ.
     /// </summary>
-    /// <param name="index">Индекс фона в списке.</param>
+    /// <param name="index">РРЅРґРµРєСЃ С„РѕРЅР° РІ СЃРїРёСЃРєРµ.</param>
     public void SetBackground(int index)
     {
         if (index < 0 || index >= _backgrounds.Count)
         {
-            Debug.LogWarning("Индекс фона выходит за пределы диапазона.");
+            // РСЃРїРѕР»СЊР·СѓРµРј CUL.Warn СЃ РєРѕРЅС‚РµРєСЃС‚РѕРј РѕР±СЉРµРєС‚Р° РґР»СЏ Р±С‹СЃС‚СЂРѕР№ РЅР°РІРёРіР°С†РёРё
+            CUL.Warn($"РџРѕРїС‹С‚РєР° СѓСЃС‚Р°РЅРѕРІРёС‚СЊ РЅРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РёРЅРґРµРєСЃ С„РѕРЅР°: {index}. Р’СЃРµРіРѕ С„РѕРЅРѕРІ: {_backgrounds.Count}", this);
             return;
         }
+
         _currentBackgroundIndex = index;
-        // Логика применения спрайта к Renderer/Image должна быть вызвана здесь или через событие
+        CUL.Log($"Р¤РѕРЅ СѓСЃРїРµС€РЅРѕ РёР·РјРµРЅРµРЅ РЅР° РёРЅРґРµРєСЃ: {index} (Sprite: {_backgrounds[index].name})", this);
     }
 
-    /// <summary>
-    /// Получить текущий спрайт фона.
-    /// </summary>
-    /// <returns>Спрайт фона.</returns>
     public Sprite GetCurrentBackground()
     {
         if (_currentBackgroundIndex < 0 || _currentBackgroundIndex >= _backgrounds.Count)
+        {
+            CUL.SLog("Р—Р°РїСЂРѕСЃ С„РѕРЅР°: С‚РµРєСѓС‰РёР№ РёРЅРґРµРєСЃ РІРЅРµ РґРёР°РїР°Р·РѕРЅР° РёР»Рё СЃРїРёСЃРѕРє РїСѓСЃС‚.", this);
             return null;
+        }
         return _backgrounds[_currentBackgroundIndex];
     }
 
     /// <summary>
-    /// Добавить или обновить данные персонажа.
+    /// РћР±РЅРѕРІР»СЏРµС‚ РёР»Рё РґРѕР±Р°РІР»СЏРµС‚ РїРѕР·РёС†РёСЋ РїРµСЂСЃРѕРЅР°Р¶Р°.
     /// </summary>
-    /// <param name="id">Уникальный идентификатор персонажа.</param>
-    /// <param name="position">Позиция в мире.</param>
     public void SetCharacterPosition(string id, Vector3 position)
     {
+        if (string.IsNullOrEmpty(id))
+        {
+            CUL.Error("РџРѕРїС‹С‚РєР° СѓСЃС‚Р°РЅРѕРІРёС‚СЊ РїРѕР·РёС†РёСЋ РїРµСЂСЃРѕРЅР°Р¶Р° СЃ РїСѓСЃС‚С‹Рј ID!", this);
+            return;
+        }
+
         var character = _characters.Find(c => c.Id == id);
 
-        if (character != null) character.Position = position;
-        else _characters.Add(new CharacterData { Id = id, Position = position });
+        if (character != null)
+        {
+            character.Position = position;
+            // SLog РѕС‚Р»РёС‡РЅРѕ РїРѕРґС…РѕРґРёС‚ РґР»СЏ С‡Р°СЃС‚С‹С… РѕР±РЅРѕРІР»РµРЅРёР№, С‡С‚РѕР±С‹ РЅРµ СЃРїР°РјРёС‚СЊ РІ РєРѕРЅСЃРѕР»СЊ
+            CUL.SLog($"РћР±РЅРѕРІР»РµРЅР° РїРѕР·РёС†РёСЏ РїРµСЂСЃРѕРЅР°Р¶Р° {id}: {position}", this);
+        }
+        else
+        {
+            _characters.Add(new CharacterData { Id = id, Position = position });
+            CUL.Log($"Р”РѕР±Р°РІР»РµРЅ РЅРѕРІС‹Р№ РїРµСЂСЃРѕРЅР°Р¶ РІ СЃС‚РµР№С‚: {id} РЅР° РїРѕР·РёС†РёСЋ {position}", this);
+        }
+    }
+
+    public List<CharacterData> GetAllCharacters() 
+    { 
+        return new List<CharacterData>(_characters); 
     }
 
     /// <summary>
-    /// Получить данные всех персонажей.
+    /// РћР±РЅРѕРІР»СЏРµС‚ РґР°РЅРЅС‹Рµ СЌР»РµРјРµРЅС‚Р° РёРЅС‚РµСЂС„РµР№СЃР°.
     /// </summary>
-    /// <returns>Список данных персонажей.</returns>
-    public List<CharacterData> GetAllCharacters() { return new List<CharacterData>(_characters); }
-
-    /// <summary>
-    /// Установить позицию элемента интерфейса.
-    /// </summary>
-    /// <param name="type">Тип элемента (например, "Status").</param>
-    /// <param name="position">Позиция в anchored coordinates.</param>
     public void SetUIElementPosition(string type, Vector2 position)
     {
         var element = _uiElements.Find(e => e.ElementType == type);
 
-        if (element != null) element.AnchoredPosition = position;
-        else _uiElements.Add(new UIElementData { ElementType = type, AnchoredPosition = position, IsActive = true });
+        if (element != null)
+        {
+            element.AnchoredPosition = position;
+            CUL.SLog($"UI СЌР»РµРјРµРЅС‚ {type} РїРµСЂРµРјРµС‰РµРЅ РЅР° {position}", this);
+        }
+        else
+        {
+            _uiElements.Add(new UIElementData { ElementType = type, AnchoredPosition = position, IsActive = true });
+            CUL.Log($"Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅ РЅРѕРІС‹Р№ UI СЌР»РµРјРµРЅС‚: {type}", this);
+        }
+    }
+
+    public UIElementData GetUIElement(string type) 
+    { 
+        return _uiElements.Find(e => e.ElementType == type); 
     }
 
     /// <summary>
-    /// Получить данные элемента интерфейса по типу.
-    /// </summary>
-    /// <param name="type">Тип элемента.</param>
-    /// <returns>Данные элемента или null.</returns>
-    public UIElementData GetUIElement(string type) { return _uiElements.Find(e => e.ElementType == type); }
-
-    /// <summary>
-    /// Очистить все данные сцены.
+    /// РџРѕР»РЅР°СЏ РѕС‡РёСЃС‚РєР° РґР°РЅРЅС‹С… СЃС†РµРЅС‹.
     /// </summary>
     public void ClearSceneData()
     {
+        int charCount = _characters.Count;
+        int uiCount = _uiElements.Count;
+
         _characters.Clear();
         _uiElements.Clear();
         _currentBackgroundIndex = 0;
+
+        // РСЃРїРѕР»СЊР·СѓРµРј Success, С‚Р°Рє РєР°Рє СЌС‚Рѕ РІР°Р¶РЅРѕРµ Р·Р°РІРµСЂС€РµРЅРЅРѕРµ РґРµР№СЃС‚РІРёРµ
+        CUL.Success($"Р”Р°РЅРЅС‹Рµ СЃС†РµРЅС‹ СѓСЃРїРµС€РЅРѕ РѕС‡РёС‰РµРЅС‹. РЈРґР°Р»РµРЅРѕ РїРµСЂСЃРѕРЅР°Р¶РµР№: {charCount}, UI СЌР»РµРјРµРЅС‚РѕРІ: {uiCount}", this);
     }
 }

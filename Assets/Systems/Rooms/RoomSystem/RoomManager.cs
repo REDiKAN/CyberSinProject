@@ -5,77 +5,78 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DialogueSystem.Editor.UI;
+using CustomLogger; // Добавлено
 
 /// <summary>
-/// �������� �������� ������� ������
-/// ������������� � UIManager � DialogueSystem
+/// Менеджер управления игровыми комнатами.
+/// Взаимодействует с UIManager и DialogueSystem.
 /// </summary>
 public class RoomManager : MonoBehaviour
 {
     public static RoomManager Instance { get; private set; }
 
-    [Header("������ �� �������")]
-    [Tooltip("������ �� UIManager ��� ������������ �������")]
+    [Header("Ссылки на сервисы")]
+    [Tooltip("Ссылка на UIManager для отображения экранов")]
     [SerializeField] private UIManager _uiManager;
 
-    [Tooltip("������ �� DialogueManager ��� �������� � ��������")]
+    [Tooltip("Ссылка на DialogueManager для работы с диалогами")]
     [SerializeField] private DialogueSystem.DialogueManager _dialogueManager;
 
-    [Header("���������")]
-    [Tooltip("��������� ������� ��� ������� ����")]
+    [Header("Настройки")]
+    [Tooltip("Начальная комната при запуске игры")]
     [SerializeField] private string _startRoomId = "Corridor";
 
-    [Tooltip("������������ �������� �������� ����� ���������")]
+    [Tooltip("Использовать ли анимацию затемнения при переходе")]
     [SerializeField] private bool _useTransitionAnimation = true;
 
-    [Tooltip("����� �������� �������� (���)")]
+    [Tooltip("Время затухания анимации (сек)")]
     [SerializeField] private float _transitionDuration = 1.0f;
 
-    // === ������� ===
+    // === События ===
     public event Action<RoomData> OnRoomEntered;
     public event Action<RoomData, RoomData> OnRoomChanged;
     public event Action<string> OnTransitionClicked;
 
-    // === ��������� ���� ===
+    // === Состояние системы ===
     private RoomData _currentRoom;
     private Dictionary<string, RoomData> _roomCache = new Dictionary<string, RoomData>();
     private VisualElement _roomScreenRoot;
-    private VisualElement _backgroundContainer;
     private bool _isTransitioning = false;
 
-    // === ������������� ===
+    // === Инициализация ===
     private void Awake()
     {
-        // ��������
         if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            CUL.SLog("Экземпляр RoomManager создан и помещен в DontDestroyOnLoad", this);
         }
         else if (Instance != this)
         {
+            CUL.SLog("Найден дубликат RoomManager, уничтожение объекта", this);
             Destroy(gameObject);
             return;
         }
-
-        ProjectAssetCache.Instance.BeginInitialize();
     }
 
     private void Start()
     {
         StartCoroutine(InitializeAfterAssetsReady());
 
-        // ��������� UIManager ���� �� ��������
         if (_uiManager == null)
+        {
             _uiManager = FindAnyObjectByType<UIManager>();
+            if (_uiManager == null) CUL.Warn("UIManager не найден на сцене", this);
+        }
 
         if (_dialogueManager == null)
+        {
             _dialogueManager = FindAnyObjectByType<DialogueSystem.DialogueManager>();
+        }
 
-        // �������� �� ������� UIManager
         if (_uiManager != null)
             _uiManager.OnScreenChanged += HandleScreenChanged;
-
     }
 
     private void OnDestroy()
@@ -84,22 +85,22 @@ public class RoomManager : MonoBehaviour
             _uiManager.OnScreenChanged -= HandleScreenChanged;
     }
 
-    // === ��������� ������ ===
+    // === Публичное API ===
 
     /// <summary>
-    /// ����� � ������� �� ID
+    /// Переход в комнату по её ID.
     /// </summary>
     public void EnterRoom(string roomId)
     {
         if (_isTransitioning)
         {
-            Debug.LogWarning("RoomManager: ������� ��� �����������");
+            CUL.Warn("Попытка входа в комнату отклонена: переход уже выполняется", this);
             return;
         }
 
         if (!_roomCache.TryGetValue(roomId, out RoomData roomData))
         {
-            Debug.LogError($"RoomManager: ������� '{roomId}' �� �������!");
+            CUL.Error($"Комната с ID '{roomId}' не найдена в кэше ресурсов!", this);
             return;
         }
 
@@ -107,22 +108,15 @@ public class RoomManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ����� � ������� � ���������
+    /// Вход в комнату с задержкой.
     /// </summary>
     public void EnterRoomDelayed(string roomId, float delay)
     {
-        // ? ����������: �������� �������� � ���������� ������
         StartCoroutine(EnterRoomDelayedCoroutine(roomId, delay));
     }
 
-    /// <summary>
-    /// �������� ������� �������
-    /// </summary>
     public RoomData GetCurrentRoom() => _currentRoom;
 
-    /// <summary>
-    /// ��������� �������� �� �������
-    /// </summary>
     public bool IsTransitionAvailable(string buttonName)
     {
         if (_currentRoom == null) return false;
@@ -132,25 +126,28 @@ public class RoomManager : MonoBehaviour
             if (transition.ButtonName == buttonName)
             {
                 if (!transition.RequiresItem) return true;
-                // ����� ����� �������� �������� ���������
-                // return InventoryManager.Instance.HasItem(transition.RequiredItemId);
-                return true; // ��������
+                // Заглушка под инвентарь
+                return true; 
             }
         }
         return false;
     }
 
-    // === ��������� ������ ===
+    // === Внутренняя логика ===
 
     private void LoadAllRooms()
     {
         var rooms = ProjectAssetCache.Instance.GetAssetsOfType<RoomData>();
+        int addedCount = 0;
         foreach (var room in rooms)
         {
             if (!_roomCache.ContainsKey(room.RoomId))
+            {
                 _roomCache[room.RoomId] = room;
+                addedCount++;
+            }
         }
-        Debug.Log($"RoomManager: ��������� {rooms.Count} ������");
+        CUL.Log($"Загрузка комнат завершена. Всего в кэше: {_roomCache.Count} (Добавлено: {addedCount})", this);
     }
 
     private IEnumerator InitializeAfterAssetsReady()
@@ -162,11 +159,10 @@ public class RoomManager : MonoBehaviour
 
     private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
     {
-        // ������������� UI ������ ��� ������ ������
         _roomScreenRoot = screenRoot;
+        CUL.SLog($"Экран изменен на {screen}, корневой элемент обновлен", this);
     }
 
-    // ? ����������: �������� ������������� ����� �������� ��������� ���
     private IEnumerator EnterRoomDelayedCoroutine(string roomId, float delay)
     {
         yield return new WaitForSeconds(delay);
@@ -176,47 +172,37 @@ public class RoomManager : MonoBehaviour
     private IEnumerator ChangeRoomCoroutine(RoomData newRoom)
     {
         _isTransitioning = true;
-
         RoomData previousRoom = _currentRoom;
 
-        // ������� ������ ��������
+        CUL.Log($"Начат переход из '{(previousRoom != null ? previousRoom.RoomName : "None")}' в '{newRoom.RoomName}'", this);
         OnRoomChanged?.Invoke(previousRoom, newRoom);
 
-        // ���������� (���� ���� UIManager)
         if (_useTransitionAnimation && _uiManager != null)
         {
             _uiManager.StartLoading();
             yield return new WaitForSeconds(_transitionDuration / 2);
         }
 
-        // ����� ������
         _currentRoom = newRoom;
-
-        // ���������� UI
         UpdateRoomUI(newRoom);
 
-        // �������� �����
         if (newRoom.EnterDelay > 0)
             yield return new WaitForSeconds(newRoom.EnterDelay);
 
-        // ���������� (�����)
         if (_useTransitionAnimation && _uiManager != null)
         {
             yield return new WaitForSeconds(_transitionDuration / 2);
             _uiManager.EndLoading();
         }
 
-        // ������� ����������
         OnRoomEntered?.Invoke(newRoom);
-
         _isTransitioning = false;
 
-        Debug.Log($"RoomManager: ������� � ������� '{newRoom.RoomName}' ��������");
+        CUL.Success($"Успешный вход в комнату: '{newRoom.RoomName}'", this);
     }
 
     private void UpdateRoomUI(RoomData room)
     {
-        // ���������� ���� ����� UIManager ��� ��������
         if (_uiManager != null)
         {
             var screenElement = _uiManager.GetCurrentScreenElement();
@@ -227,16 +213,16 @@ public class RoomManager : MonoBehaviour
                 {
                     background.style.backgroundImage = new StyleBackground(room.BackgroundSprite);
                 }
+                else if (background == null)
+                {
+                    CUL.Warn("Элемент 'RoomBackground' не найден в текущем UI экране", this);
+                }
             }
         }
 
-        // ���������� �������� �������
         UpdateRoomName(room.RoomName);
-
-        // ��������� ������ ���������
         SetupTransitionButtons(room.Transitions);
 
-        // ������ (�����������)
         if (room.RoomMusic != null)
         {
             // AudioManager.Instance.PlayMusic(room.RoomMusic);
@@ -264,14 +250,12 @@ public class RoomManager : MonoBehaviour
         var screenElement = _uiManager.GetCurrentScreenElement();
         if (screenElement == null) return;
 
-        // ������� �������� ��� ������ ���������
         var allButtons = screenElement.Query<Button>(className: "room-transition-btn").ToList();
         foreach (var btn in allButtons)
         {
             btn.style.display = DisplayStyle.None;
         }
 
-        // ���������� ������ ��������� ��������
         foreach (var transition in transitions)
         {
             var button = screenElement.Q<Button>(transition.ButtonName);
@@ -279,37 +263,33 @@ public class RoomManager : MonoBehaviour
             {
                 button.style.display = DisplayStyle.Flex;
 
-                // ��������� ����� ������
                 if (!string.IsNullOrEmpty(transition.ButtonText))
                 {
                     var label = button.Q<Label>();
-                    if (label != null)
-                        label.text = transition.ButtonText;
+                    if (label != null) label.text = transition.ButtonText;
                 }
 
-                // �������� �����������
-                bool isLocked = transition.RequiresItem; // ����� �������� ���������
+                bool isLocked = transition.RequiresItem; 
                 button.SetEnabled(!isLocked);
 
-                // �������� �� ���� (���� ��� �� ���������)
                 button.clicked -= () => HandleTransitionClick(transition);
                 button.clicked += () => HandleTransitionClick(transition);
+            }
+            else
+            {
+                CUL.Warn($"Кнопка с именем '{transition.ButtonName}' не найдена в разметке экрана для перехода", this);
             }
         }
     }
 
     private void HandleTransitionClick(RoomTransitionData transition)
     {
+        CUL.Log($"Нажата кнопка перехода в комнату ID: {transition.TargetRoomId}", this);
         OnTransitionClicked?.Invoke(transition.TargetRoomId);
 
         if (transition.RequiresItem)
         {
-            // �������� �������� (��������)
-            // if (!InventoryManager.Instance.HasItem(transition.RequiredItemId))
-            // {
-            //     ShowLockedMessage(transition.LockedMessage);
-            //     return;
-            // }
+            // Здесь будет проверка инвентаря
         }
 
         EnterRoom(transition.TargetRoomId);
@@ -319,12 +299,11 @@ public class RoomManager : MonoBehaviour
     {
         if (_dialogueManager != null)
         {
-            // ����� �������� ��������� ����� DialogueSystem
-            // _dialogueManager.ShowSystemMessage(message);
+            // Вызов через диалоговую систему
         }
         else
         {
-            Debug.Log($"[�������] {message}");
+            CUL.Log($"[Заблокировано] {message}", this);
         }
     }
 }

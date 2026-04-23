@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using CustomLogger;
+using UnityEngine;
 
 /// <summary>
 /// Контроллер экрана настроек.
@@ -13,7 +14,7 @@ public class SettingsController : MonoBehaviour
         _uiManager = FindAnyObjectByType<UIManager>();
         if (_uiManager == null)
         {
-            Debug.LogError("SettingsController: UIManager не найден!");
+            CUL.Error("UIManager не найден!");
         }
     }
 
@@ -22,7 +23,7 @@ public class SettingsController : MonoBehaviour
     /// </summary>
     public void CloseSettings()
     {
-        Debug.Log("Settings: Закрытие настроек");
+        CUL.Log("Закрытие настроек");
         if (_uiManager != null)
         {
             _uiManager.CloseCurrentOverlay();
@@ -34,7 +35,7 @@ public class SettingsController : MonoBehaviour
     /// </summary>
     public void ApplyAudioSettings(float masterVolume, float musicVolume, float sfxVolume, float voiceVolume)
     {
-        Debug.Log($"Settings: Применение настроек звука - Master: {masterVolume}, Music: {musicVolume}, SFX: {sfxVolume}, Voice: {voiceVolume}");
+        CUL.Log($"Применение настроек звука - Master: {masterVolume}, Music: {musicVolume}, SFX: {sfxVolume}, Voice: {voiceVolume}");
         // Здесь будет логика применения настроек звука
         // Например: AudioMixer.SetFloat("MasterVol", Mathf.Log10(masterVolume) * 20);
     }

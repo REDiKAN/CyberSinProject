@@ -1,3 +1,4 @@
+using CustomLogger;
 using DialogueSystem.Editor.UI;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ public class PauseMenuController : MonoBehaviour
         _uiManager = FindAnyObjectByType<UIManager>();
         if (_uiManager == null)
         {
-            Debug.LogError("PauseMenuController: UIManager не найден!");
+            CUL.Error("PauseMenuController: UIManager не найден!");
         }
     }
 
@@ -23,7 +24,7 @@ public class PauseMenuController : MonoBehaviour
     /// </summary>
     public void ContinueGame()
     {
-        Debug.Log("PauseMenu: Продолжение игры");
+        CUL.Log("Продолжение игры");
         if (_uiManager != null)
         {
             _uiManager.CloseCurrentOverlay();
@@ -35,7 +36,7 @@ public class PauseMenuController : MonoBehaviour
     /// </summary>
     public void OpenSettings()
     {
-        Debug.Log("PauseMenu: Открытие настроек");
+        CUL.Log("Открытие настроек");
         if (_uiManager != null)
         {
             _uiManager.SwitchScreen(GameScreen.Settings);
@@ -47,7 +48,7 @@ public class PauseMenuController : MonoBehaviour
     /// </summary>
     public void ExitToMainMenu()
     {
-        Debug.Log("PauseMenu: Выход в главное меню");
+        CUL.Log("Выход в главное меню");
         if (_uiManager != null)
         {
             _uiManager.SwitchScreen(GameScreen.MainMenu);

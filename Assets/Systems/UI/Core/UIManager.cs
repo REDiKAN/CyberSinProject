@@ -149,7 +149,7 @@ public class UIManager : MonoBehaviour
 
         if (_isTransitioning && _transitionCoroutine != null)
         {
-            Debug.LogWarning($"UIManager: Прерываем переход для переключения на {screen}");
+            CUL.Warn($"Прерываем переход для переключения на {screen}");
             StopCoroutine(_transitionCoroutine);
             _isTransitioning = false;
             _transitionCoroutine = null;
@@ -195,7 +195,7 @@ public class UIManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"UIManager: Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
+        CUL.Log($"Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
         OnOverlayClosed?.Invoke(screenToClose);
     }
 
@@ -203,8 +203,7 @@ public class UIManager : MonoBehaviour
     {
         if (_screens == null) return null;
         if (_screens.TryGetValue(screen, out VisualElement element)) return element;
-        
-        Debug.LogWarning($"UIManager: Экран {screen} не найден в словаре.");
+        CUL.Warn($"UIManager: Экран {screen} не найден в словаре.");
         return null;
     }
 
@@ -213,13 +212,13 @@ public class UIManager : MonoBehaviour
     public void StartLoading()
     {
         _isLoadingResources = true;
-        Debug.Log("UIManager: Началась загрузка. Переход приостановлен.");
+        CUL.Log("Началась загрузка. Переход приостановлен.");
     }
 
     public void EndLoading()
     {
         _isLoadingResources = false;
-        Debug.Log("UIManager: Загрузка завершена. Переход продолжается.");
+        CUL.Log("Загрузка завершена. Переход продолжается.");
     }
 
     #endregion
@@ -236,7 +235,7 @@ public class UIManager : MonoBehaviour
     {
         if (_mainDocument == null)
         {
-            Debug.LogError("UIManager: mainDocument не назначен! Назначьте UIDocument в Inspector.");
+            CUL.Error("mainDocument не назначен! Назначьте UIDocument в Inspector.");
             return;
         }
 
@@ -276,7 +275,7 @@ public class UIManager : MonoBehaviour
     {
         if (_blackScreenUxml == null)
         {
-            Debug.LogError("UIManager: blackScreenUxml не назначен!");
+            CUL.Error("UIManager: blackScreenUxml не назначен!");
             return;
         }
 
@@ -324,7 +323,7 @@ public class UIManager : MonoBehaviour
         {
             if (mapping.Uxml == null)
             {
-                Debug.LogWarning($"UIManager: Пропущен экран {mapping.Type}, так как UXML не назначен.");
+                CUL.Warn($"Пропущен экран {mapping.Type}, так как UXML не назначен.");
                 continue;
             }
 
@@ -346,7 +345,7 @@ public class UIManager : MonoBehaviour
             _screenConfigs[mapping.Type] = mapping;
         }
 
-        Debug.Log($"UIManager: Загружено экранов: {_screens.Count}");
+        CUL.Success($"Загружено экранов: {_screens.Count}");
     }
 
     /// <summary>
