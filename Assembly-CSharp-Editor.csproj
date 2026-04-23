@@ -93,6 +93,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\InsertNodeInBetweenCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiPickerPanel.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs" />
@@ -139,6 +140,7 @@
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\RdsEditorAssetLoader.cs" />
+    <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\SwapNodesCommand.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs" />
     <Compile Include="Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiData.cs" />

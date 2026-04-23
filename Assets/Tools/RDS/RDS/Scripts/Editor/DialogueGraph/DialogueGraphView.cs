@@ -469,6 +469,47 @@ public class DialogueGraphView : GraphView
             FocusOnStartNode();
             evt.StopPropagation();
         }
+        else if (evt.ctrlKey && evt.shiftKey && evt.keyCode == KeyCode.I)
+        {
+            var selectedNodes = selection.OfType<BaseNode>().ToList();
+            if (selectedNodes.Count == 2)
+            {
+                var nodeA = selectedNodes[0];
+                var nodeB = selectedNodes[1];
+
+                Edge edgeBetween = edges.FirstOrDefault(e =>
+                    (e.output.node == nodeA && e.input.node == nodeB) ||
+                    (e.output.node == nodeB && e.input.node == nodeA));
+
+                if (edgeBetween != null && !nodeA.EntryPoint && !nodeB.EntryPoint)
+                {
+                    var midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
+                    var command = new InsertNodeInBetweenCommand(this, edgeBetween, typeof(SpeechNodeText), midPos);
+                    undoManager.ExecuteCommand(command);
+                    evt.StopPropagation();
+                }
+            }
+        }
+        else if (evt.ctrlKey && evt.shiftKey && evt.keyCode == KeyCode.S)
+        {
+            var selectedNodes = selection.OfType<BaseNode>().ToList();
+            if (selectedNodes.Count == 2)
+            {
+                var nodeA = selectedNodes[0];
+                var nodeB = selectedNodes[1];
+
+                Edge edgeBetween = edges.FirstOrDefault(e =>
+                    (e.output.node == nodeA && e.input.node == nodeB) ||
+                    (e.output.node == nodeB && e.input.node == nodeA));
+
+                if (edgeBetween != null && !nodeA.EntryPoint && !nodeB.EntryPoint)
+                {
+                    var command = new SwapNodesCommand(this, nodeA, nodeB);
+                    undoManager.ExecuteCommand(command);
+                    evt.StopPropagation();
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -1408,5 +1449,78 @@ public class DialogueGraphView : GraphView
             if (targetNode is SpeechNovellNode novNode) return novNode.DialogueText;
             return "";
         });
+    }
+
+    public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
+    {
+        base.BuildContextualMenu(evt);
+
+        var selectedNodes = selection.OfType<BaseNode>().ToList();
+        if (selectedNodes.Count != 2) return;
+
+        var nodeA = selectedNodes[0];
+        var nodeB = selectedNodes[1];
+
+        Edge edgeBetween = edges.FirstOrDefault(e =>
+            (e.output.node == nodeA && e.input.node == nodeB) ||
+            (e.output.node == nodeB && e.input.node == nodeA));
+
+        if (edgeBetween == null) return;
+
+        if (nodeA.EntryPoint || nodeB.EntryPoint) return;
+
+        evt.menu.AppendSeparator();
+
+        var nodeTypes = GetInsertableNodeTypes();
+        foreach (var nt in nodeTypes)
+        {
+            Type capturedType = nt.Type;
+            string itemPath = $"Insert the node into the incision/{nt.Name}";
+            evt.menu.AppendAction(itemPath, a =>
+            {
+                Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
+                var command = new InsertNodeInBetweenCommand(this, edgeBetween, capturedType, midPos);
+                undoManager.ExecuteCommand(command);
+            });
+        }
+
+        evt.menu.AppendAction("Swap places", a =>
+        {
+            var command = new SwapNodesCommand(this, nodeA, nodeB);
+            undoManager.ExecuteCommand(command);
+        });
+    }
+
+    private List<(Type Type, string Name)> GetInsertableNodeTypes()
+    {
+        var list = new List<(Type, string)>();
+
+        list.Add((typeof(SpeechNodeText), "Speech (Text)"));
+        list.Add((typeof(SpeechNodeAudio), "Speech (Audio)"));
+        list.Add((typeof(SpeechNodeImage), "Speech (Image)"));
+        list.Add((typeof(SpeechNodeRandText), "Speech (Random)"));
+        list.Add((typeof(SpeechMessageNode), "Speech Message (Text)"));
+        list.Add((typeof(SpeechNovellNode), "Speech Novell (Text)"));
+
+        list.Add((typeof(OptionNodeText), "Option (Text)"));
+        list.Add((typeof(OptionNodeAudio), "Option (Audio)"));
+        list.Add((typeof(OptionNodeImage), "Option (Image)"));
+
+        list.Add((typeof(PauseNode), "Pause"));
+        list.Add((typeof(WireNode), "Wire"));
+
+        list.Add((typeof(ModifyIntNode), "Modify Int"));
+        list.Add((typeof(CharacterModifyIntNode), "Modify Character Int"));
+
+        list.Add((typeof(ChangeChatNameNode), "Change Chat Name"));
+        list.Add((typeof(ChangeChatIconNode), "Change Chat Icon"));
+        list.Add((typeof(SetBackgroundNode), "Set Background"));
+        list.Add((typeof(ClearBackgroundNode), "Clear Background"));
+
+        list.Add((typeof(DebugLogNode), "Debug Log"));
+        list.Add((typeof(DebugWarningNode), "Debug Warning"));
+        list.Add((typeof(DebugErrorNode), "Debug Error"));
+
+        return list;
     }
 }

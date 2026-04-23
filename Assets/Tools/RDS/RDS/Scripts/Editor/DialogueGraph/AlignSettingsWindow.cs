@@ -1,8 +1,4 @@
-﻿// =============================================================================
-// AlignSettingsWindow.cs
-// Окно настроек для автоматического выравнивания узлов
-// =============================================================================
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,14 +9,13 @@ namespace DialogueSystem.Editor
         private AlignSettings _settings = new AlignSettings();
         private System.Action<AlignSettings> _onApply;
 
-        // UI Elements
         private FloatField _horizontalSpacingField;
         private FloatField _verticalSpacingField;
         private FloatField _layerSpacingField;
         private FloatField _startXField;
         private FloatField _startYField;
         private Toggle _minimizeCrossingsToggle;
-        private Toggle _ignoreNoteNodesToggle; // ← ДОБАВЛЕНО: объявление поля
+        private Toggle _ignoreNoteNodesToggle;
 
         public static void ShowWindow(System.Action<AlignSettings> onApply, AlignSettings currentSettings = null)
         {

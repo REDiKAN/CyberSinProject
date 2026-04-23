@@ -137,10 +137,15 @@ public class SpeechNodeText : SpeechNode
     {
         var data = JsonUtility.FromJson<SpeechNodeTextSerializedData>(jsonData);
         DialogueText = data.DialogueText;
+
         if (!string.IsNullOrEmpty(data.SpeakerGuid))
             Speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.SpeakerGuid);
+
         _previewLabel.text = DialogueText;
+
         if (speakerField != null)
             speakerField.SetValueWithoutNotify(Speaker);
+
+        UpdateSpeakerHighlight();
     }
 }

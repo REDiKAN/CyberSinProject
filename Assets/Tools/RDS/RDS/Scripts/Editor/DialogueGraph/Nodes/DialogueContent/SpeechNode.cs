@@ -1,10 +1,7 @@
-// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNode.cs
 using UnityEditor.Experimental.GraphView;
 using UnityEngine.UIElements;
-using UnityEngine;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEditor.UIElements;
+using UnityEngine;
 
 /// <summary>
 /// Базовый узел речи NPC — позволяет выбирать спикера из выпадающего списка персонажей из Resources/Characters
@@ -47,6 +44,7 @@ public class SpeechNode : BaseNode
         speakerField.RegisterValueChangedCallback(evt =>
         {
             Speaker = evt.newValue as CharacterData;
+            UpdateSpeakerHighlight();
         });
         mainContainer.Add(speakerField);
         RefreshExpandedState();
@@ -57,8 +55,11 @@ public class SpeechNode : BaseNode
     public void SetSpeaker(CharacterData speaker)
     {
         Speaker = speaker;
+
         if (speakerField != null)
             speakerField.SetValueWithoutNotify(speaker);
+
+        UpdateSpeakerHighlight();
     }
 
     public virtual void SetDialogueText(string text)
@@ -73,8 +74,15 @@ public class SpeechNode : BaseNode
         return null;
     }
 
+
     public override void DeserializeNodeData(string jsonData)
     {
         // десериализация данных из JSON в узел
+    }
+
+    protected void UpdateSpeakerHighlight()
+    {
+        if (Speaker == null) AddToClassList("node-missing-speaker");
+        else RemoveFromClassList("node-missing-speaker");
     }
 }

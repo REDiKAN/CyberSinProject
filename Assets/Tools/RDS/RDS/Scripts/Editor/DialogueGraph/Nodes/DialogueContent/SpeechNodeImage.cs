@@ -1,4 +1,3 @@
-// Assets/Scripts/Editor/DialogueGraph/Nodes/SpeechNodeImage.cs
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
@@ -27,13 +26,10 @@ public class SpeechNodeImage : SpeechNode
             AudioClip = null;
         }
 
-        // Инициализируем поле класса
         imageField = new ObjectField("Image Sprite");
         imageField.objectType = typeof(Sprite);
         imageField.RegisterValueChangedCallback(evt =>
-        {
-            ImageSprite = evt.newValue as Sprite;
-        });
+            { ImageSprite = evt.newValue as Sprite; });
         mainContainer.Add(imageField);
 
         styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("SpeechNodeImage"));
