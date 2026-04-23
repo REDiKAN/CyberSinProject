@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.AddressableAssets; // Для AssetReference
 using UnityEngine.SceneManagement;
@@ -16,7 +17,7 @@ public class GameBootstrapper : MonoBehaviour
 
     private async void Start()
     {
-        Debug.Log("[Bootstrapper] === НАЧАЛО ГЛОБАЛЬНОЙ ИНИЦИАЛИЗАЦИИ ===");
+        CUL.Log("=== НАЧАЛО ГЛОБАЛЬНОЙ ИНИЦИАЛИЗАЦИИ ===");
 
         try
         {
@@ -25,7 +26,7 @@ public class GameBootstrapper : MonoBehaviour
             if (ProjectAssetCache.Instance != null)
             {
                 await ProjectAssetCache.Instance.InitializeAsync();
-                Debug.Log("[Bootstrapper] 1/3: ProjectAssetCache готов.");
+                CUL.Log("[Bootstrapper] 1/3: ProjectAssetCache готов.");
             }
             else
             {
@@ -37,7 +38,7 @@ public class GameBootstrapper : MonoBehaviour
             if (DialogueGlobalSettings.Instance != null)
             {
                 DialogueGlobalSettings.Instance.LoadSettings();
-                Debug.Log("[Bootstrapper] 2/3: DialogueGlobalSettings загружены.");
+                CUL.Log("[Bootstrapper] 2/3: DialogueGlobalSettings загружены.");
             }
 
             // ШАГ 3: Менеджер персонажей (Уровень данных)
@@ -45,23 +46,23 @@ public class GameBootstrapper : MonoBehaviour
             if (CharacterManager.Instance != null)
             {
                 await CharacterManager.Instance.InitializeAsync();
-                Debug.Log("[Bootstrapper] 3/3: CharacterManager проиндексирован.");
+                CUL.Log("[Bootstrapper] 3/3: CharacterManager проиндексирован.");
             }
 
             // ШАГ 4: Загрузка основной сцены
             if (nextScene != null && nextScene.RuntimeKeyIsValid())
             {
-                Debug.Log("[Bootstrapper] Все системы готовы. Переход к игровой сцене...");
+                CUL.Success("[Bootstrapper] Все системы готовы. Переход к игровой сцене...");
                 await Addressables.LoadSceneAsync(nextScene).Task;
             }
             else
             {
-                Debug.LogError("[Bootstrapper] Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
+                CUL.Error("[Bootstrapper] Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
             }
         }
         catch (Exception e)
         {
-            Debug.LogError($"[Bootstrapper] КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
+            CUL.Error($"[Bootstrapper] КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
             // Здесь игра остановится, и ты сразу увидишь в консоли, где именно произошел сбой
         }
     }

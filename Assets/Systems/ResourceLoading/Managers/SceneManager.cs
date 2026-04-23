@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CustomLogger;
 using Systems.ResourceLoading.Core;
 using UnityEngine;
 
@@ -54,7 +55,7 @@ namespace Systems.ResourceLoading.Managers
         {
             if (_resourceLoader == null || !_resourceLoader.IsInitialized)
             {
-                Debug.LogError("[SceneManager] ResourceLoader не инициализирован");
+                CUL.Error("ResourceLoader не инициализирован");
                 return;
             }
 
@@ -76,7 +77,7 @@ namespace Systems.ResourceLoading.Managers
                 // Проверяем лимит памяти перед загрузкой
                 if (!CanLoadMoreAssets())
                 {
-                    Debug.LogWarning($"[SceneManager] Достигнут лимит памяти. Пропускаем загрузку '{address}'");
+                    CUL.Warn($"Достигнут лимит памяти. Пропускаем загрузку '{address}'");
                     continue;
                 }
 
@@ -95,7 +96,7 @@ namespace Systems.ResourceLoading.Managers
             IsLoading = false;
             LoadingProgress = 1f;
 
-            Debug.Log($"[SceneManager] Загрузка сцены завершена. Использовано памяти: {_currentSceneMemoryUsage / 1024 / 1024} MB");
+            CUL.Success($"Загрузка сцены завершена. Использовано памяти: {_currentSceneMemoryUsage / 1024 / 1024} MB");
         }
 
         /// <summary>
@@ -122,7 +123,7 @@ namespace Systems.ResourceLoading.Managers
             Resources.UnloadUnusedAssets();
             _currentSceneMemoryUsage = 0;
 
-            Debug.Log($"[SceneManager] Выгружено {toUnload.Count} неиспользуемых ассетов");
+            CUL.Log($"Выгружено {toUnload.Count} неиспользуемых ассетов");
         }
 
         private bool CanLoadMoreAssets()
