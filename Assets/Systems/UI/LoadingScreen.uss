@@ -1,0 +1,12 @@
+:root {
+}
+
+.StatusBar {
+    right: 0;
+    bottom: 0;
+    position: absolute;
+    height: 10%;
+    width: auto;
+    aspect-ratio: 1;
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoGearOrange.svg?fileID=7388822144124034973&guid=0fd077621a274a149bb60448cd224a3e&type=3#IcoGearOrange");
+}

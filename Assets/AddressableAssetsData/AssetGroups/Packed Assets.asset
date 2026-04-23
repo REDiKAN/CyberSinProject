@@ -14,17 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Packed Assets
   m_GUID: b4162828df2f96549bfef86698c7ab18
-  m_SerializeEntries:
-  - m_GUID: 1ce417c83ee82184e9df92e4c4f85b03
-    m_Address: Content/Intro/IC2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4b675dce49b830b42bf288af0399f2b8
-    m_Address: Content/Intro/IC1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 8826f7a02457bc741a4500c74052159d, type: 2}
   m_SchemaSet:

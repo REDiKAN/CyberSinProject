@@ -8,93 +8,7 @@ namespace CustomLogger
 {
     public static class CUL
     {
-        // Регулярка для проверки, не написано ли имя класса уже в начале сообщения
-        private static bool IsClassNameAlreadyPresent(string message, string className)
-        {
-            if (string.IsNullOrEmpty(className)) return false;
-            string escapedName = Regex.Escape(className);
-            // Проверяем форматы: [Class], Class:, Class -
-            string pattern = $@"^(\[?{escapedName}\]?([\s\:\-\,\|]+|$))";
-            return Regex.IsMatch(message, pattern, RegexOptions.IgnoreCase);
-        }
-
-        // Метод для очистки имен классов от мусора компилятора (async/coroutines)
-        private static string GetCleanTypeName(Type type)
-        {
-            if (type == null) return "Unknown";
-            string name = type.Name;
-
-            // Если это вложенный тип компилятора для async (<MethodName>d__1)
-            if (name.StartsWith("<") && name.Contains(">") && type.DeclaringType != null)
-            {
-                return type.DeclaringType.Name;
-            }
-            
-            // Если это анонимный тип или лямбда
-            if (name.Contains("<>")) return type.DeclaringType?.Name ?? name;
-
-            return name;
-        }
-
-        private static string GetSmartMessage(string message, UnityEngine.Object context, int frameOffset)
-        {
-            var config = LogConfig.Instance;
-            if (config == null || !config.AutoPrependClassName) return message;
-
-            // 1. Определяем имя класса
-            string className = string.Empty;
-            if (context != null)
-            {
-                className = GetCleanTypeName(context.GetType());
-            }
-            else
-            {
-                try
-                {
-                    var trace = new StackTrace(false);
-                    // Ищем первый кадр в стеке, который не является самим CUL
-                    for (int i = frameOffset; i < trace.FrameCount; i++)
-                    {
-                        var method = trace.GetFrame(i).GetMethod();
-                        var declaringType = method.DeclaringType;
-                        if (declaringType != null && declaringType != typeof(CUL))
-                        {
-                            className = GetCleanTypeName(declaringType);
-                            break;
-                        }
-                    }
-                }
-                catch { }
-            }
-
-            if (string.IsNullOrEmpty(className)) return message;
-
-            // 2. Обработка системных префиксов ([SUCCESS], [SLOG])
-            // Чтобы не было дублей [Success] [SUCCESS], мы можем оставить 
-            // префикс только для работы правил, но сделать его компактнее.
-            string body = message;
-            string sysTag = "";
-
-            if (message.StartsWith("[SUCCESS] ")) {
-                sysTag = "[SUCCESS] ";
-                body = message.Substring(10);
-            } else if (message.StartsWith("[SLOG] ")) {
-                sysTag = "[SLOG] ";
-                body = message.Substring(7);
-            }
-
-            // 3. Проверка на дубликат имени класса
-            if (!IsClassNameAlreadyPresent(body, className))
-            {
-                // Если есть системный тег, ставим его ПЕРЕД именем класса
-                // Это важно для работы LevelRules (они обычно смотрят начало строки)
-                return $"{sysTag}[{className}] {body}";
-            }
-
-            return message;
-        }
-
-        // --- ПУБЛИЧНЫЙ API ---
+        // Убрали проблемное статическое поле _classNamePresentRegex
 
         [Conditional("UNITY_EDITOR")] [Conditional("DEVELOPMENT_BUILD")]
         public static void Log(string message, UnityEngine.Object context = null)
@@ -117,7 +31,6 @@ namespace CustomLogger
         [Conditional("UNITY_EDITOR")] [Conditional("DEVELOPMENT_BUILD")]
         public static void Success(string message, UnityEngine.Object context = null)
         {
-            // Передаем с префиксом для работы правил раскраски
             LogCore.LogDirect(GetSmartMessage($"[SUCCESS] {message}", context, 1), CaptureFullStackTrace(2), LogType.Log, context);
         }
 
@@ -127,7 +40,87 @@ namespace CustomLogger
             LogCore.LogDirect(GetSmartMessage($"[SLOG] {message}", context, 1), CaptureFullStackTrace(2), LogType.Log, context);
         }
 
-        private static string CaptureFullStackTrace(int frameOffset = 2)
+        private static string GetSmartMessage(string message, UnityEngine.Object context, int frameOffset)
+        {
+            var config = LogConfig.Instance;
+            if (config == null || !config.AutoPrependClassName) return message;
+
+            string className = string.Empty;
+            if (context != null)
+            {
+                className = GetCleanTypeName(context.GetType());
+            }
+            else
+            {
+                var frame = new StackFrame(frameOffset + 1, false);
+                var method = frame.GetMethod();
+                if (method != null && method.DeclaringType != null)
+                {
+                    className = GetCleanTypeName(method.DeclaringType);
+                }
+            }
+
+            if (string.IsNullOrEmpty(className) || className == "CUL") return message;
+
+            string sysTag = "";
+            string body = message;
+
+            if (message.StartsWith("[SUCCESS]"))
+            {
+                sysTag = "[SUCCESS] ";
+                body = message.Substring(9).Trim();
+            }
+            else if (message.StartsWith("[SLOG]"))
+            {
+                sysTag = "[SLOG] ";
+                body = message.Substring(6).Trim();
+            }
+
+            // ПРОВЕРКА: Не добавлено ли имя класса уже?
+            if (!IsClassNameAlreadyPresent(body, className))
+            {
+                return $"{sysTag}[{className}] {body}";
+            }
+
+            return message;
+        }
+
+        private static bool IsClassNameAlreadyPresent(string message, string className)
+        {
+            if (string.IsNullOrEmpty(message)) return false;
+
+            // 1. Быстрая проверка на самые частые случаи без Regex
+            if (message.StartsWith("[" + className + "]", StringComparison.OrdinalIgnoreCase)) return true;
+            if (message.StartsWith(className + ":", StringComparison.OrdinalIgnoreCase)) return true;
+
+            // 2. Более сложная проверка через динамический Regex
+            try
+            {
+                string escapedName = Regex.Escape(className);
+                // Ищем: начало строки, возможная скобка [, имя класса, возможная скобка ], затем разделитель или конец строки
+                string pattern = $@"^\[?{escapedName}\]?(?:[\s\:\-\,\|]|$)";
+                return Regex.IsMatch(message, pattern, RegexOptions.IgnoreCase);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string GetCleanTypeName(Type type)
+        {
+            if (type == null) return "Unknown";
+            while (type.IsDefined(typeof(System.Runtime.CompilerServices.CompilerGeneratedAttribute), false) && type.DeclaringType != null)
+            {
+                type = type.DeclaringType;
+            }
+            string name = type.Name;
+            int tickIndex = name.IndexOf('`');
+            if (tickIndex > 0) name = name.Substring(0, tickIndex);
+            return name;
+        }
+
+        private static string CaptureFullStackTrace(int frameOffset)
         {
             try
             {
@@ -139,11 +132,15 @@ namespace CustomLogger
                     if (frame == null) continue;
                     var method = frame.GetMethod();
                     if (method == null) continue;
-                    string methodFullName = method.DeclaringType?.FullName ?? method.DeclaringType?.Name ?? "Unknown";
+                    string typeName = method.DeclaringType?.FullName ?? "UnknownType";
+                    string methodName = method.Name;
                     string filePath = frame.GetFileName();
-                    int lineNumber = frame.GetFileLineNumber();
-                    if (string.IsNullOrEmpty(filePath)) sb.AppendLine($"at {methodFullName}.{method.Name}");
-                    else sb.AppendLine($"at {methodFullName}.{method.Name} (in {filePath}:{lineNumber})");
+                    int line = frame.GetFileLineNumber();
+
+                    if (!string.IsNullOrEmpty(filePath))
+                        sb.AppendLine($"at {typeName}.{methodName} (in {filePath}:{line})");
+                    else
+                        sb.AppendLine($"at {typeName}.{methodName}");
                 }
                 return sb.ToString();
             }

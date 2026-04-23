@@ -188,6 +188,7 @@
     <None Include="Assets\Message.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\RandomBranchNode.uss" />
     <None Include="Assets\Content\LegacyResources\USS\OptionNodeImage.uss" />
+    <None Include="Assets\Systems\UI\LoadingScreen.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\OptionNodeImage.uss" />
     <None Include="Assets\Systems\UI\Novel\NovellScreen.uxml" />
     <None Include="Assets\Tools\CustomLogger\UI\LogWindow.uxml" />
@@ -203,6 +204,7 @@
     <None Include="Assets\Systems\UI\Messenger\Components\Notify\Notify.uxml" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\NoteNode.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\SpeechNodeText 1.uss" />
+    <None Include="Assets\Systems\UI\LoadingScreen.uxml" />
     <None Include="Assets\Systems\UI\Options\PauseMenu.uxml" />
     <None Include="Assets\Systems\UI\MainMenu\MainMenu.uss" />
     <None Include="Assets\Systems\UI\Messenger\Components\MessagerUI\MobilePhoneBGPattern.uxml" />
@@ -229,7 +231,6 @@
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\SpeechNodeImage.uss" />
     <None Include="Assets\Tools\RDS\RDS\Content\LegacyResources\SpeechNodeText.uss" />
     <None Include="Assets\Systems\UI\Messenger\Components\Buttons\ReplyButtonBG.uxml" />
-    <None Include="Assets\КодДиалоговуойСистемы.txt" />
     <None Include="Assets\CombinedScripts_Unicode (UTF-8).txt" />
     <None Include="Assets\Tools\CustomLogger\UI\devLogWindow.uxml" />
     <None Include="Assets\Systems\UI\Messenger\Components\Messages\IncomeMessage_BG.uxml" />
