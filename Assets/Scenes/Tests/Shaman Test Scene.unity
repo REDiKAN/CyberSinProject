@@ -848,6 +848,7 @@ MonoBehaviour:
   endDialogueEvent:
     m_PersistentCalls:
       m_Calls: []
+  _fastForwardEnabled: 1
 --- !u!114 &1814901149
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -893,7 +894,7 @@ MonoBehaviour:
   _uiManager: {fileID: 1814901149}
   _typingSpeed: 0.05
   _startDelay: 0.1
-  _demoOn: 0
+  _demoOn: 1
   _scrollDebounceMs: 250
   _characterSlotsCount: 4
 --- !u!1 &1965012784

@@ -64,6 +64,7 @@ namespace CustomLogger.Editor
 
         private void OnEnable()
         {
+            EditorConsoleImporter.ImportExistingLogs();
             _instance = this;
             LogCore.OnLogsUpdated += HandleLogsUpdated;
             EditorApplication.update += OnEditorUpdate;

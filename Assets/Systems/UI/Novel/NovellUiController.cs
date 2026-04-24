@@ -3,6 +3,7 @@ using DialogueSystem.Editor.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Systems.ResourceLoading.Core;
 using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
@@ -54,6 +55,7 @@ namespace UI.NovellScreen
         public event Action OnDemoStarted;
         public event Action OnDemoFinished;
         public event Action OnUserAdvanceInput;
+        
 
         // События для кнопок выбора
         public event Action OnOptionsShown;
@@ -77,6 +79,7 @@ namespace UI.NovellScreen
         private VisualElement _optionBar;
         private VisualElement _bottomBar;
         private Button _hideBottomBarButton;
+        private VisualElement _backgroundOverlay;
 
         // Система персонажей
         private VisualElement[] _characterSlots;
@@ -125,19 +128,20 @@ namespace UI.NovellScreen
             }
         }
 
-        private void Start()
+        private async void Start()
         {
             if (_resourceLoader == null)
             {
                 Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
-                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(ProjectAssetCache.Instance);
+                
+                // Начинаем процесс асинхронного ожидания и инициализации
+                await WaitForAssetCacheAndCreateLoaderAsync();
             }
 
             // Убеждаемся, что загрузчик инициализирован
-            if (!_resourceLoader.IsInitialized)
+            if (_resourceLoader != null && !_resourceLoader.IsInitialized)
             {
                 Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
-                ProjectAssetCache.Instance.BeginInitialize();
             }
 
             if (_uiManager == null)
@@ -160,6 +164,37 @@ namespace UI.NovellScreen
             _characterSlots = new VisualElement[_characterSlotsCount];
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
+        }
+
+        private async Task WaitForAssetCacheAndCreateLoaderAsync()
+        {
+            try
+            {
+                Debug.Log("[NovellUiController] Ожидание инициализации ProjectAssetCache...");
+                
+                // Используем современный асинхронный метод получения инстанса
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (cache == null)
+                {
+                    Debug.LogError("[NovellUiController] Не удалось получить ProjectAssetCache.Instance.");
+                    return;
+                }
+                
+                // Ждём полной инициализации кэша через UniTask-подобный паттерн
+                while (!cache.IsInitialized)
+                {
+                    await Task.Yield();
+                }
+
+                // Теперь безопасно создаём загрузчик
+                _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
+                Debug.Log("[NovellUiController] ProjectResourceLoader успешно создан.");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[NovellUiController] Ошибка создания ProjectResourceLoader: {e.Message}");
+            }
         }
 
         private void TryInitializeFromCurrentScreen()
@@ -226,6 +261,13 @@ namespace UI.NovellScreen
             _optionBar = _root.Q<VisualElement>("OptionBar");
             _bottomBar = _root.Q<VisualElement>("BottomBar");
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
+            _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
+
+            if (_backgroundOverlay != null)
+            {
+                _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+                _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
+            }
 
             if (_optionContainer == null)
                 Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
@@ -278,21 +320,79 @@ namespace UI.NovellScreen
 
         #region Public API: Background
 
+        /// <summary>
+        /// Плавно меняет фон через затемнение.
+        /// </summary>
         public void SetBackground(Sprite backgroundSprite)
         {
+            if (!_isUIInitialized)
+            {
+                // Если UI не готов, просто ставим фон без анимации или ставим в очередь
+                if (_backgroundImage != null && backgroundSprite != null)
+                {
+                    _backgroundImage.sprite = backgroundSprite;
+                    OnBackgroundChanged?.Invoke(backgroundSprite);
+                }
+                return;
+            }
+
+            StartCoroutine(SetBackgroundRoutine(backgroundSprite));
+        }
+
+        private IEnumerator SetBackgroundRoutine(Sprite backgroundSprite)
+        {
+            // 1. Включаем затемнение (Fade In Black)
+            yield return FadeOverlayIn();
+
+            // 2. Меняем картинку, пока экран черный
             if (_backgroundImage != null && backgroundSprite != null)
             {
                 _backgroundImage.sprite = backgroundSprite;
                 OnBackgroundChanged?.Invoke(backgroundSprite);
             }
+            else if (_backgroundImage != null)
+            {
+                _backgroundImage.sprite = null;
+            }
+
+            // Небольшая пауза, чтобы убедиться, что кадр отрендерился с новой текстурой
+            yield return null; 
+
+            // 3. Убираем затемнение (Fade Out Black)
+            yield return FadeOverlayOut();
+        }
+
+        /// <summary>
+        /// Анимация появления черной шторки.
+        /// </summary>
+        private IEnumerator FadeOverlayIn()
+        {
+            if (_backgroundOverlay == null) yield break;
+
+            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOff");
+            _backgroundOverlay.AddToClassList("BackscreenBackgroundOn");
+
+            // Ждем длительность анимации (0.5s как в CSS)
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        /// <summary>
+        /// Анимация исчезновения черной шторки.
+        /// </summary>
+        private IEnumerator FadeOverlayOut()
+        {
+            if (_backgroundOverlay == null) yield break;
+
+            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
+            _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+
+            // Ждем длительность анимации
+            yield return new WaitForSeconds(0.5f);
         }
 
         public void ClearBackground()
         {
-            if (_backgroundImage != null)
-            {
-                _backgroundImage.sprite = null;
-            }
+            SetBackground(null);
         }
 
         #endregion

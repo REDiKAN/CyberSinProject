@@ -17,6 +17,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:Image>
+    <ui:VisualElement name="BackgroundOverlay" class="BackgroundOverlay BackscreenBackgroundOff" style="flex-grow: 1;"/>
     <ui:VisualElement name="OptionBar" class="OptionBar OptionBarSizes">
         <ui:Instance template="SettingsPanel" class="vertical"/>
     </ui:VisualElement>

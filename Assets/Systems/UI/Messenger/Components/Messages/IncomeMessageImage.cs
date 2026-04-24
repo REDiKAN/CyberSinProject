@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.MobilePhoneMessager.Components.Messages
@@ -13,12 +14,41 @@ namespace UI.MobilePhoneMessager.Components.Messages
         /// </summary>
         public IncomeMessageImage()
         {
-            // Загружаем правильный шаблон напрямую, т.к. базовый конструктор
+            // Загружаем правильный шаблон асинхронно, т.к. базовый конструктор
             // вызывается до инициализации MESSAGE_TEMPLATE_PATH
-            var template = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
-            if (template != null)
+            _ = LoadTemplateAsync();
+        }
+
+        private async Task LoadTemplateAsync()
+        {
+            try
             {
-                LoadTemplate(template);
+                var cache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (cache == null)
+                {
+                    Debug.LogWarning($"[IncomeMessageImage] Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
+                    return;
+                }
+                
+                while (!cache.IsInitialized)
+                {
+                    await Task.Yield();
+                }
+                
+                var template = cache.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+                if (template != null)
+                {
+                    LoadTemplate(template);
+                }
+                else
+                {
+                    Debug.LogWarning($"[IncomeMessageImage] Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[IncomeMessageImage] Error loading template: {e.Message}");
             }
         }
         

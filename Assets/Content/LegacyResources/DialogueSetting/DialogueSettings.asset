@@ -42,6 +42,9 @@ MonoBehaviour:
     EnableFloatingTextEditor: 1
     MinZoomScale: 0.3
     MaxZoomScale: 20
+    EnableTextLOD: 1
+    TextLODHideThreshold: 0.3
+    TextLODShowThreshold: 0.45
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:

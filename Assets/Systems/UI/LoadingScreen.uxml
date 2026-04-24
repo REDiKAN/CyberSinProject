@@ -1,0 +1,5 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Systems/UI/LoadingScreen.uss?fileID=7433441132597879392&amp;guid=a3bf50f5e9027044caef3cb7b98b0e03&amp;type=3#LoadingScreen"/>
+    <ui:VisualElement name="BG" style="flex-grow: 1; top: 0; left: 0; bottom: 0; right: 0; position: absolute; background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex&quot;);"/>
+    <ui:VisualElement name="StatusBar" class="StatusBar"/>
+</ui:UXML>

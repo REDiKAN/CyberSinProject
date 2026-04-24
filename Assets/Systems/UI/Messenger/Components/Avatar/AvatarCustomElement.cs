@@ -1,3 +1,4 @@
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -97,7 +98,7 @@ namespace MobilePhoneMessager.Components
         {
             if (uxmlFile == null)
             {
-                Debug.LogWarning("[AvatarCustomElement] UXML file is null");
+                CUL.Warn("[AvatarCustomElement] UXML file is null");
                 return;
             }
             
@@ -115,7 +116,7 @@ namespace MobilePhoneMessager.Components
             
             if (_avatarImage == null)
             {
-                Debug.LogWarning("[AvatarCustomElement] Image element with name 'Avatar' not found in template");
+                CUL.Warn("[AvatarCustomElement] Image element with name 'Avatar' not found in template");
             }
             
             _isTemplateLoaded = true;

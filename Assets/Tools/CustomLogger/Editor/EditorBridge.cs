@@ -1,26 +1,46 @@
 using UnityEditor;
+using UnityEditor.Compilation;
+using UnityEngine;
+using System.Linq;
 
 namespace CustomLogger.Editor
 {
-    /// <summary>
-    /// Drives LogCore.ProcessQueue() in the Editor and wires up side-effects
-    /// (PauseOnError, LogWindow refresh).
-    ///
-    /// [InitializeOnLoad] ensures the static ctor runs on every domain reload
-    /// so log capture is active before the user presses Play.
-    /// </summary>
     [InitializeOnLoad]
     public static class EditorBridge
     {
         static EditorBridge()
         {
-            // Initialize the pipeline on the main thread so _configCache is set
-            // before background threads start arriving.
-            LogCore.Initialize();
-            EditorConsoleImporter.ImportExistingLogs();
+            Initialize();
+        }
 
-            EditorApplication.update  += OnEditorUpdate;
-            LogCore.OnErrorReceived   += OnErrorReceived;
+        private static void Initialize()
+        {
+            LogCore.Initialize();
+            
+            EditorApplication.update -= OnEditorUpdate;
+            EditorApplication.update += OnEditorUpdate;
+
+            LogCore.OnErrorReceived -= OnErrorReceived;
+            LogCore.OnErrorReceived += OnErrorReceived;
+
+            // ИСПРАВЛЕНО: Подписываемся на завершение компиляции, чтобы ловить ошибки 
+            // даже если домен не перезагружается из-за сбоя в синтаксисе.
+            CompilationPipeline.assemblyCompilationFinished -= OnCompilationFinished;
+            CompilationPipeline.assemblyCompilationFinished += OnCompilationFinished;
+
+            EditorApplication.delayCall += () => 
+            {
+                EditorConsoleImporter.ImportExistingLogs();
+            };
+        }
+
+        private static void OnCompilationFinished(string assemblyPath, CompilerMessage[] messages)
+        {
+            // Если компиляция провалилась, заставляем импортер вытащить логи ошибок
+            if (messages.Any(m => m.type == CompilerMessageType.Error))
+            {
+                EditorApplication.delayCall += EditorConsoleImporter.ImportExistingLogs;
+            }
         }
 
         private static void OnEditorUpdate()
@@ -32,7 +52,10 @@ namespace CustomLogger.Editor
         {
             var config = LogConfig.Instance;
             if (config != null && config.PauseOnError && !EditorApplication.isPaused)
+            {
                 EditorApplication.isPaused = true;
+                Debug.LogWarning("[CUL] Editor paused due to an error log.");
+            }
         }
     }
 }

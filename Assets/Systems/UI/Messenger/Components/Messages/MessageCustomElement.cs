@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MobilePhoneMessager.Components;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -75,34 +76,47 @@ public partial class MessageCustomElement : VisualElement
         _isTemplateLoaded = true;
     }
 
-    private void TryLoadDefaultTemplate()
+    private async void TryLoadDefaultTemplate()
     {
-        var template = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
-        if (template != null)
-        {
-            LoadTemplate(template);
-            return;
-        }
-
-        RegisterDeferredTemplateLoad();
+        // Ждем асинхронной инициализации кэша
+        await LoadTemplateAsync();
     }
 
-    private void RegisterDeferredTemplateLoad()
+    private async Task LoadTemplateAsync()
     {
-        void LoadWhenReady()
+        try
         {
-            var deferredTemplate = ProjectAssetCache.Instance.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
-            if (deferredTemplate == null)
+            // Ждем получения инстанса
+            var cache = await ProjectAssetCache.GetInstanceAsync();
+            
+            if (cache == null)
             {
+                Debug.LogWarning($"[MessageCustomElement] Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
                 return;
             }
-
-            ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
-            LoadTemplate(deferredTemplate);
+            
+            // Ждем полной инициализации
+            while (!cache.IsInitialized)
+            {
+                await Task.Yield();
+            }
+            
+            // Теперь загружаем шаблон
+            var template = cache.GetAsset<VisualTreeAsset>(MESSAGE_TEMPLATE_PATH);
+            
+            if (template != null)
+            {
+                LoadTemplate(template);
+            }
+            else
+            {
+                Debug.LogWarning($"[MessageCustomElement] Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+            }
         }
-
-        ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
-        ProjectAssetCache.Instance.Initialized += LoadWhenReady;
+        catch (System.Exception e)
+        {
+            Debug.LogError($"[MessageCustomElement] Error loading template: {e.Message}");
+        }
     }
 
     [UxmlAttribute]     

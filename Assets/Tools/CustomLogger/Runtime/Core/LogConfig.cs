@@ -16,6 +16,7 @@ namespace CustomLogger
         [Header("Behaviour")]
         [Tooltip("Aggregate identical logs instead of duplicating them.")]
         public bool CollapseDuplicates = true;
+        public bool AutoPrependClassName = true;
 
         [Tooltip("Pause the editor/timescale when an Error is received.")]
         public bool PauseOnError = false;

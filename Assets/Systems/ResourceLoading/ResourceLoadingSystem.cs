@@ -60,7 +60,7 @@ namespace Systems.ResourceLoading
         /// Инициализирует систему загрузки ресурсов.
         /// Вызывается автоматически при старте, но можно вызвать вручную.
         /// </summary>
-        public void Initialize()
+        public async void Initialize()
         {
             if (IsInitialized)
             {
@@ -70,8 +70,20 @@ namespace Systems.ResourceLoading
 
             Debug.Log("[ResourceLoadingSystem] Начало инициализации...");
 
-            // 1. Получаем ProjectAssetCache (уже существует в проекте)
-            var assetCache = ProjectAssetCache.Instance;
+            // 1. Получаем ProjectAssetCache асинхронно с ожиданием готовности
+            var assetCache = await ProjectAssetCache.GetInstanceAsync();
+            
+            if (assetCache == null)
+            {
+                Debug.LogError("[ResourceLoadingSystem] Не удалось получить ProjectAssetCache!");
+                return;
+            }
+            
+            // Ждем полной инициализации кэша
+            while (!assetCache.IsInitialized)
+            {
+                await System.Threading.Tasks.Task.Yield();
+            }
 
             // 2. Создаём ResourceLoader
             _resourceLoader = new ProjectResourceLoader(assetCache);

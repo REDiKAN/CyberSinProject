@@ -1,10 +1,11 @@
-using CustomLogger;
-using DialogueSystem.ResourceLoading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CustomLogger;
+using DialogueSystem.ResourceLoading;
+using Systems.ResourceLoading.Core;
 using UI.MobilePhoneMessager;
 using UI.NovellScreen;
 using UnityEditor;
@@ -69,9 +70,19 @@ namespace DialogueSystem
         private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
         private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
         private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
+
+        private bool GetRequireButtonPress()
+        {
+            try {
+                if (DialogueGlobalSettings.Instance != null)
+                    return DialogueGlobalSettings.Instance.RequireButtonPress;
+            } catch { }
+            return false; // По умолчанию false, если настроек нет
+        }
         
         // Новый провайдер ресурсов
         private IDialogueResourceProvider _resourceProvider;
+        private Task _initializationTask;
 
         [Serializable]
         private class OptionData
@@ -86,57 +97,67 @@ namespace DialogueSystem
             public ChatHandler chatHandler;
         }
 
-        private void Awake()
+        private async void Awake()
         {
-            // Инициализация CharacterManager
-            if (CharacterManager.Instance == null)
+
+        }
+
+        private async Task InitializeResourceProviderAsync()
+        {
+            try
             {
-                GameObject managerObject = GameObject.Find("CharacterManager");
-                if (managerObject == null)
+                Debug.Log("[DialogueManager] Ожидание инициализации ProjectAssetCache...");
+                
+                // Используем современный асинхронный метод получения инстанса
+                var assetCache = await ProjectAssetCache.GetInstanceAsync();
+                
+                if (assetCache == null)
                 {
-                    managerObject = new GameObject("CharacterManager");
-                    managerObject.AddComponent<CharacterManager>();
+                    Debug.LogError("[DialogueManager] Не удалось получить ProjectAssetCache.Instance.");
+                    return;
                 }
-                DontDestroyOnLoad(managerObject);
+                
+                Debug.Log("[DialogueManager] ProjectAssetCache готов. Создание ResourceLoader...");
+                
+                var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
+                _resourceProvider = new DialogueResourceProvider(resourceLoader);
+                
+                Debug.Log("[DialogueManager] ResourceProvider успешно инициализирован.");
             }
-            
-            // Инициализация провайдера ресурсов
-            var assetCache = FindObjectOfType<ProjectAssetCache>();
-            if (assetCache == null)
+            catch (Exception e)
             {
-                Debug.LogError("ProjectAssetCache не найден в сцене!");
-                return;
+                Debug.LogError($"[DialogueManager] Ошибка инициализации ResourceProvider: {e.Message}");
             }
-            var resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(assetCache);
-            _resourceProvider = new DialogueResourceProvider(resourceLoader);
         }
 
         private async void Start()
         {
-            if (chatUIController == null)
-            {
-                Debug.LogError("ChatUIController не назначен в инспекторе!");
-                return;
-            }
+            // 1. Ждем когда все глобальные системы (Кэш и Персонажи) будут готовы
+            if (ProjectAssetCache.Instance != null)
+                await ProjectAssetCache.Instance.InitializeAsync();
+                
+            if (CharacterManager.Instance != null)
+                await CharacterManager.Instance.InitializeAsync();
 
+            // 2. Создаем провайдер ресурсов
+            var assetCache = ProjectAssetCache.Instance;
+            var resourceLoader = new ProjectResourceLoader(assetCache);
+            _resourceProvider = new DialogueResourceProvider(resourceLoader);
+            await _resourceProvider.WaitUntilInitializedAsync();
+
+            // 3. Подписки на UI
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected += HandleOptionSelection;
             }
-
-            chatUIController.OnOptionSelected += HandleOptionSelection;
-
             if (chatUIController != null)
+            {
+                chatUIController.OnOptionSelected += HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
-            if (novellUIController != null)
-                novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
+            }
 
-            if (chatConfigurations.Count == 0)
-                Debug.LogWarning("No ChatHandlers configured in DialogueManager. Chat switching will not work.");
-
-            await _resourceProvider.WaitUntilInitializedAsync();
-
+            // 4. Запуск диалога
             if (currentDialogue != null)
                 StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
         }
@@ -206,31 +227,58 @@ namespace DialogueSystem
 
         private void OnDestroy()
         {
+            // Отписка от событий UI
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
-            if (novellUIController != null)
-                novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
-
-            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-            if (CurrentContext?.CurrentNode != null)
-                endDialogueEvent?.Invoke();
-
-
+            
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
 
-            DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-            if (CurrentContext?.CurrentNode != null) endDialogueEvent?.Invoke();
+            // Сброс настроек и вызов события окончания только если диалог активен
+            if (CurrentContext?.CurrentNode != null)
+            {
+                try
+                {
+                    DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
+                    endDialogueEvent?.Invoke();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
+                }
+            }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
         {
+             var settings = DialogueGlobalSettings.Instance;
+            if (settings != null)
+            {
+                _originalRequireButtonPress = settings.RequireButtonPress;
+            }
+            else
+            {
+                Debug.LogWarning("[DialogueManager] DialogueGlobalSettings не найден. Использую false.");
+                _originalRequireButtonPress = false;
+            }
+            if (dialogueContainer == null)
+            {
+                Debug.LogError("[DialogueManager] StartDialogue: dialogueContainer is null!");
+                return;
+            }
+            
+            if (chatUIController == null)
+            {
+                Debug.LogError("[DialogueManager] StartDialogue: chatUIController is null!");
+                return;
+            }
+            
             var context = new DialogueContext(dialogueContainer);
             foreach (var prop in dialogueContainer.IntExposedProperties)
                 context.IntVariables[prop.PropertyName] = prop.IntValue;
@@ -239,7 +287,17 @@ namespace DialogueSystem
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
             dialogueStack.Push(context);
-            _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
+            
+            try
+            {
+                _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[DialogueManager] Failed to get DialogueGlobalSettings: {e.Message}");
+                _originalRequireButtonPress = false;
+            }
+            
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
             ProcessNextNode();
@@ -418,27 +476,26 @@ namespace DialogueSystem
 
         private void ProcessSpeechNovellNode(SpeechNovellNodeData node)
         {
-            // Fail-fast: если активен режим Chat, мгновенно переходим дальше
             if (currentChatIndex != 1) { GoToNextNode(node.Guid); return; }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-            if (speaker == null) { Debug.LogError($"Speaker not found for NovellNode {node.Guid}"); GoToNextNode(node.Guid); return; }
-
+            
+            // Если персонаж не найден, используем имя из ноды вместо того чтобы вылетать
+            string displayName = speaker != null ? speaker.FirstName : node.SpeakerName;
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
-            _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
+            _isAdvanceInputBlocking = GetRequireButtonPress();
             _advanceInputReceived = false;
             _skipMessageWait = false;
+            
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
 
-            novellUIController.Say(messageText, speaker.FirstName);
+            // Даже если speaker null, мы всё равно показываем текст!
+            novellUIController?.Say(messageText, displayName);
 
-            // В Novell режиме опции обрабатываются через отдельный механизм, 
-            // но для совместимости вызываем стандартный переход после завершения печати
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
         }
-
         /// <summary>
         /// Корутина ожидания завершения печати текста в режиме новеллы перед продолжением.
         /// Поддерживает режим быстрого пропуска (Fast-Forward).
@@ -646,7 +703,6 @@ namespace DialogueSystem
                 GoToNextNode(nodeData.Guid);
                 return;
             }
-            // Проверяем наличие спрайта
             if (string.IsNullOrEmpty(nodeData.SpriteGuid))
             {
                 Debug.LogError("[ShowSpriteInSlot] Спрайт не выбран! (SpriteGuid пустой)");
@@ -654,42 +710,20 @@ namespace DialogueSystem
                 return;
             }
 
-            // Загружаем спрайт
-            Sprite sprite = LoadSpriteByGuid(nodeData.SpriteGuid);
-            if (sprite == null)
-            {
-                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
-
-            // Валидация индекса слота
-            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-
-            // Проверяем, есть ли цветокоррекция
-            if (nodeData.HasColorCorrection)
-            {
-                novellUIController.SetCharacterSpriteWithColorCorrection(
-                    slotIndex,
-                    sprite,
-                    nodeData.Hue,
-                    nodeData.Saturation,
-                    nodeData.Brightness
-                );
-                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex} с коррекцией (H:{nodeData.Hue:F1}, S:{nodeData.Saturation:F2}, B:{nodeData.Brightness:F2})");
-            }
-            else
-            {
-                novellUIController.SetCharacterSprite(slotIndex, sprite);
-                Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' в слоте {slotIndex}");
-            }
-
-            // Переходим к следующей ноде
-            GoToNextNode(nodeData.Guid);
+            // Запускаем асинхронную загрузку вместо синхронной
+            StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
         }
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
+            // Проверяем, что novellUIController существует
+            if (novellUIController == null)
+            {
+                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен!");
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
+
             var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
             while (!loadTask.IsCompleted) yield return null;
             
@@ -714,32 +748,6 @@ namespace DialogueSystem
             GoToNextNode(nodeData.Guid);
         }
 
-        /// <summary>
-        /// Загружает спрайт по GUID. В редакторе использует AssetDatabase, в билде — Resources.
-        /// Устаревший метод, используется только для совместимости.
-        /// </summary>
-        [System.Obsolete("Используйте _resourceProvider.LoadSpriteByGuidAsync через корутины")]
-        private Sprite LoadSpriteByGuid(string spriteGuid)
-        {
-            if (string.IsNullOrEmpty(spriteGuid))
-                return null;
-
-            var sprite = ProjectAssetCache.Instance.GetAssetByGuid<Sprite>(spriteGuid);
-            if (sprite != null)
-            {
-                return sprite;
-            }
-
-#if UNITY_EDITOR
-            string assetPath = AssetDatabase.GUIDToAssetPath(spriteGuid);
-            if (!string.IsNullOrEmpty(assetPath))
-            {
-                return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-            }
-#endif
-
-            return null;
-        }
 
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
         {
@@ -1588,19 +1596,21 @@ namespace DialogueSystem
         private CharacterData GetCharacterByName(string characterName)
         {
             if (string.IsNullOrEmpty(characterName)) return null;
+            
             var character = CharacterManager.Instance?.GetCharacter(characterName);
             if (character != null) return character;
+
+            // Если не нашли в менеджере, попробуем поискать среди ВСЕХ загруженных ассетов в кэше
+            var allCharacters = ProjectAssetCache.Instance.GetAssetsOfType<CharacterData>();
+            var found = allCharacters.FirstOrDefault(c => c.name.Contains(characterName, StringComparison.OrdinalIgnoreCase));
             
-            // Пытаемся загрузить персонажа асинхронно (в синхронном режиме для совместимости)
-            var loadTask = _resourceProvider.LoadCharacterAsync(characterName);
-            // В текущей реализации ждём завершения загрузки (блокирующе)
-            // В будущем можно переделать все вызовы на async/await
-            while (!loadTask.IsCompleted) { }
-            character = loadTask.Result;
+            if (found == null)
+            {
+                // Выводим только один раз, чтобы не спамить
+                Debug.LogWarning($"[DialogueManager] Персонаж '{characterName}' не найден в кэше. Проверь Addressables!");
+            }
             
-            if (character == null)
-                Debug.LogError($"Character '{characterName}' not found");
-            return character;
+            return found;
         }
 
         private void ProcessCharacterIntCondition(CharacterIntConditionNodeData condition)

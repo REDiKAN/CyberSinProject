@@ -1,6 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class CharacterManager : MonoBehaviour
@@ -9,48 +9,64 @@ public class CharacterManager : MonoBehaviour
     public static CharacterManager Instance => _instance;
 
     private Dictionary<string, CharacterData> characterCache = new Dictionary<string, CharacterData>();
+    private bool _isLoaded = false;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        _instance = null;
+    }
 
     private void Awake()
     {
-        if (_instance != null)
-            Destroy(gameObject);
-        else
-        {
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
-            ProjectAssetCache.Instance.BeginInitialize();
-            StartCoroutine(LoadAllCharactersCoroutine());
-        }
+        if (_instance != null && _instance != this) { Destroy(gameObject); return; }
+        _instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
-    /// <summary>
-    /// ��������� ���� ���������� �� Resources/Characters
-    /// </summary>
-    private IEnumerator LoadAllCharactersCoroutine()
+    public async Task InitializeAsync()
     {
-        yield return ProjectAssetCache.Instance.WaitUntilInitialized();
+        if (_isLoaded) return;
+        
+        var cache = ProjectAssetCache.Instance;
+        if (cache == null) return;
 
-        var characters = ProjectAssetCache.Instance.GetAssetsOfType<CharacterData>();
+        if (!cache.IsInitialized) await cache.InitializeAsync();
+
+        // ГАРАНТИРУЕМ, что все персонажи загружены в память
+        await cache.LoadAssetsByTypeAsync<CharacterData>();
+
+        var characters = cache.GetAssetsOfType<CharacterData>();
+        
+        characterCache.Clear();
         foreach (var character in characters)
-            characterCache[character.name] = character;
+        {
+            if (character != null && !string.IsNullOrEmpty(character.name))
+                characterCache[character.name] = character;
+        }
+        
+        _isLoaded = true;
+        Debug.Log($"[CharacterManager] Проиндексировано {characterCache.Count} персонажей.");
     }
 
-    /// <summary>
-    /// �������� ��������� �� �����
-    /// </summary>
-    /// <param name="characterName">��� ���������</param>
-    /// <returns>CharacterData ��� null</returns>
     public CharacterData GetCharacter(string characterName)
     {
-        if (characterCache.TryGetValue(characterName, out var character))
-            return character;
+        if (string.IsNullOrEmpty(characterName)) return null;
 
-        Debug.LogError($"�������� {characterName} �� ������ � Resources/Characters");
+        // 1. Прямое совпадение
+        if (characterCache.TryGetValue(characterName, out var character)) return character;
+
+        // 2. Поиск по части имени (если ассет называется Alise_Data, а ищем Alise)
+        var partialMatch = characterCache.Values.FirstOrDefault(c => 
+            c.name.Contains(characterName, System.StringComparison.OrdinalIgnoreCase));
+        
+        if (partialMatch != null) return partialMatch;
+
         return null;
     }
 
-    public List<CharacterData> GetAllCharacters()
+    private void OnDestroy()
     {
-        return characterCache.Values.ToList();
+        if (_instance == this) _instance = null;
     }
 }
