@@ -50,6 +50,9 @@ namespace DialogueSystem.Editor
 
         private static void OnEditorUpdate()
         {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+                return;
+
             _cachedSettings ??= LoadSettings();
             if (_cachedSettings == null) return;
 
@@ -68,7 +71,6 @@ namespace DialogueSystem.Editor
                     {
                         _windowChangeTimes.Remove(window);
                         _windowAutoSavePaths.Remove(window);
-
                         continue;
                     }
 
@@ -140,7 +142,7 @@ namespace DialogueSystem.Editor
 
         private static void PerformAutoSave(bool isForced, DialogueSettingsData settings)
         {
-            if (_isAutoSaving) return;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating || _isAutoSaving) return;
 
             var windows = FindOpenDialogueGraphs();
             if (windows.Count == 0)
