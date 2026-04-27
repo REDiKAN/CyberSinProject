@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 27.04.2026 15:42:56
+// Generation Time: 27.04.2026 23:00:17
 // Encoding: Unicode (UTF-8)
 // Total Files: 201
 // =================================
@@ -6730,11 +6730,13 @@ namespace DialogueSystem.Editor
     {
         private static bool _isInitialized = false;
         private static bool _isAutoSaving = false;
+
         private static double _lastAutoSaveTime = 0d;
 
         private static readonly Dictionary<DialogueGraph, double> _windowChangeTimes = new Dictionary<DialogueGraph, double>();
-
         private static readonly Dictionary<DialogueGraph, string> _windowAutoSavePaths = new Dictionary<DialogueGraph, string>();
+
+        private static DialogueSettingsData _cachedSettings;
 
         private const string MarkerSessionActive = "AutoSave_SessionActive.marker";
         private const string MarkerSessionComplete = "AutoSave_SessionComplete.marker";
@@ -6747,28 +6749,28 @@ namespace DialogueSystem.Editor
             if (_isInitialized) return;
             _isInitialized = true;
 
+            _cachedSettings = LoadSettings();
+
             EditorApplication.update += OnEditorUpdate;
             EditorApplication.quitting += OnUnityQuitting;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
-
             CheckAndOfferRecovery();
         }
 
         private static void OnEditorUpdate()
         {
-            var settings = LoadSettings();
-            if (settings == null) return;
+            _cachedSettings ??= LoadSettings();
+            if (_cachedSettings == null) return;
 
             double now = EditorApplication.timeSinceStartup;
 
-            if (now - _lastAutoSaveTime >= settings.General.AutoSaveIntervalSeconds)
-                PerformAutoSave(isForced: false, settings: settings);
+            if (now - _lastAutoSaveTime >= _cachedSettings.General.AutoSaveIntervalSeconds)
+                PerformAutoSave(isForced: false, settings: _cachedSettings);
 
-            if (settings.General.AutoSaveOnGraphChange)
+            if (_cachedSettings.General.AutoSaveOnGraphChange)
             {
                 List<DialogueGraph> windowsToSave = null;
-
                 foreach (var kvp in _windowChangeTimes.ToList())
                 {
                     var window = kvp.Key;
@@ -6776,12 +6778,13 @@ namespace DialogueSystem.Editor
                     {
                         _windowChangeTimes.Remove(window);
                         _windowAutoSavePaths.Remove(window);
+
                         continue;
                     }
 
-                    if (now - kvp.Value >= settings.General.AutoSaveDebounceSeconds)
+                    if (now - kvp.Value >= _cachedSettings.General.AutoSaveDebounceSeconds)
                     {
-                        if (windowsToSave == null) windowsToSave = new List<DialogueGraph>();
+                        windowsToSave ??= new List<DialogueGraph>();
                         windowsToSave.Add(window);
                     }
                 }
@@ -6790,7 +6793,7 @@ namespace DialogueSystem.Editor
                 {
                     foreach (var window in windowsToSave)
                     {
-                        AutoSaveSingleWindow(window, settings);
+                        AutoSaveSingleWindow(window, _cachedSettings);
                         _windowChangeTimes.Remove(window);
                     }
                 }
@@ -6808,17 +6811,35 @@ namespace DialogueSystem.Editor
         }
         private static void OnBeforeAssemblyReload()
         {
-            var settings = LoadSettings();
-            if (settings != null && settings.General.AutoSaveOnDomainReload)
-                PerformAutoSave(isForced: true, settings: settings);
+            if (_cachedSettings != null && _cachedSettings.General.AutoSaveOnDomainReload)
+                MarkAllOpenGraphsDirty();
         }
         private static void OnUnityQuitting()
         {
-            var settings = LoadSettings();
-            if (settings != null && settings.General.AutoSaveOnUnityClose)
-                PerformAutoSave(isForced: true, settings: settings);
+            if (_cachedSettings != null && _cachedSettings.General.AutoSaveOnUnityClose)
+                MarkAllOpenGraphsDirty();
 
-            CreateSessionCompleteMarker(settings);
+            CreateSessionCompleteMarker(_cachedSettings);
+        }
+
+        private static void MarkAllOpenGraphsDirty()
+        {
+            var windows = FindOpenDialogueGraphs();
+
+            foreach (var window in windows)
+            {
+                if (window == null || window.graphView == null) continue;
+
+                var container = window.GetCurrentLoadedContainer();
+
+                if (container != null)
+                {
+                    var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
+                    saveUtility.SaveGraphToExistingContainer(container);
+
+                    EditorUtility.SetDirty(container);
+                }
+            }
         }
 
         public static void NotifyGraphChanged(DialogueGraph window)
@@ -6851,29 +6872,27 @@ namespace DialogueSystem.Editor
                     if (!hasChanges && !isForced) continue;
 
                     if (AutoSaveSingleWindow(window, settings))
-                    {
                         savedCount++;
-                    }
                 }
 
                 if (savedCount > 0)
                 {
-                    AssetDatabase.SaveAssets();
+                    bool isStableState = !EditorApplication.isCompiling &&
+                                         !EditorApplication.isUpdating &&
+                                         !EditorApplication.isPlaying;
+
+                    if (isStableState)
+                        AssetDatabase.SaveAssets();
+
                     _lastAutoSaveTime = EditorApplication.timeSinceStartup;
                     UpdateSessionActiveMarker(settings);
 
                     if (settings.General.ShowAutoSaveNotification)
-                        CUL.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
+                        Debug.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
                 }
             }
-            catch (Exception e)
-            {
-                CUL.Error($"AutoSave: Critical error during batch save: {e.Message}");
-            }
-            finally
-            {
-                _isAutoSaving = false;
-            }
+            catch (Exception e) { Debug.LogError($"AutoSave: Critical error during batch save: {e.Message}"); }
+            finally { _isAutoSaving = false; }
         }
 
         /// <summary>
@@ -15875,8 +15894,8 @@ public class GraphSaveUtility
         SaveExposedProperties(existingContainer);
 
         EditorUtility.SetDirty(existingContainer);
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
+        //AssetDatabase.SaveAssets();
+        //AssetDatabase.Refresh();
     }
 }
 
@@ -16974,37 +16993,37 @@ namespace DialogueSystem
 
         private void OnDestroy()
         {
-            // Отписка от событий UI
+            StopAllCoroutines();
+            dialogueStack.Clear();
+            currentOptions.Clear();
+            isWaitingForInput = false;
+
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
-            
+
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
 
-            // Сброс настроек и вызов события окончания только если диалог активен
-            if (CurrentContext?.CurrentNode != null)
+            try
             {
-                try
-                {
-                    DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-                    endDialogueEvent?.Invoke();
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
-                }
+                DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
+                endDialogueEvent?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
             }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
         {
-             var settings = DialogueGlobalSettings.Instance;
+            var settings = DialogueGlobalSettings.Instance;
             if (settings != null)
             {
                 _originalRequireButtonPress = settings.RequireButtonPress;
@@ -17019,32 +17038,34 @@ namespace DialogueSystem
                 Debug.LogError("[DialogueManager] StartDialogue: dialogueContainer is null!");
                 return;
             }
-            
+
             if (chatUIController == null)
             {
                 Debug.LogError("[DialogueManager] StartDialogue: chatUIController is null!");
                 return;
             }
-            
+
+            dialogueStack.Clear();
+
             var context = new DialogueContext(dialogueContainer);
+
             foreach (var prop in dialogueContainer.IntExposedProperties)
                 context.IntVariables[prop.PropertyName] = prop.IntValue;
+
             foreach (var prop in dialogueContainer.StringExposedProperties)
                 context.StringVariables[prop.PropertyName] = prop.StringValue;
+
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
             dialogueStack.Push(context);
-            
-            try
-            {
-                _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
-            }
+
+            try { _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress; }
             catch (Exception e)
             {
                 Debug.LogWarning($"[DialogueManager] Failed to get DialogueGlobalSettings: {e.Message}");
                 _originalRequireButtonPress = false;
             }
-            
+
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
             ProcessNextNode();
@@ -18201,7 +18222,6 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null) return;
 
-            // 1. Логика поддиалогов (возврат к родителю)
             if (dialogueStack.Count > 1)
             {
                 Debug.Log($"[SubDialogue] Завершение поддиалога: {context.Container.name} (End: {endNode.DialogueEndName})");
@@ -18232,16 +18252,15 @@ namespace DialogueSystem
             }
             else
             {
+                dialogueStack.Pop();
+
                 if (string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
                     chatUIController.SendIncomeMessage("Диалог завершен", "System");
                     context.CurrentNode = null;
                     endDialogueEvent?.Invoke();
                 }
-                else
-                {
-                    StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
-                }
+                else StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
             }
         }
 
@@ -18328,10 +18347,16 @@ namespace DialogueSystem
 
         public void ResetDialogue()
         {
+            StopAllCoroutines();
+
             RestoreOriginalGlobalSettings();
             dialogueStack.Clear();
             currentOptions.Clear();
             isWaitingForInput = false;
+
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+
             endDialogueEvent?.Invoke();
             if (chatUIController != null)
                 chatUIController.ClearAllMessages();
@@ -29487,9 +29512,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 // ============ Statistics =============
 // Total Files: 201
-// Total Size: 1127,29 KB
-// Total Lines: 29694
+// Total Size: 1127,89 KB
+// Total Lines: 29719
 // Classes: 284
-// Methods: 1968
-// Comments (Blocks): 2192
+// Methods: 1969
+// Comments (Blocks): 2191
 // =====================================

@@ -118,7 +118,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 168}
   m_MaxSize: {x: 24288, y: 24288}
   vertical: 1
-  controlID: 39
+  controlID: 66
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -144,7 +144,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 168}
   m_MaxSize: {x: 24288, y: 24288}
   vertical: 0
-  controlID: 40
+  controlID: 67
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -170,7 +170,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 168}
   m_MaxSize: {x: 16192, y: 24288}
   vertical: 1
-  controlID: 41
+  controlID: 68
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -196,7 +196,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 0
-  controlID: 42
+  controlID: 69
   draggingID: 0
 --- !u!114 &9
 MonoBehaviour:
@@ -327,7 +327,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 162
+  controlID: 142
   draggingID: 0
 --- !u!114 &14
 MonoBehaviour:
@@ -406,7 +406,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 170
+  controlID: 150
   draggingID: 0
 --- !u!114 &17
 MonoBehaviour:
@@ -813,7 +813,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1648
+      - m_Data: -1680
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1369,15 +1369,15 @@ MonoBehaviour:
   m_OverrideSceneCullingMask: 6917529027641081856
   m_SceneIsLit: 1
   m_SceneLighting: 1
-  m_2DMode: 0
+  m_2DMode: 1
   m_isRotationLocked: 0
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0.7062497, y: -3.3816614, z: -12.741251}
+    m_Target: {x: -0.60595113, y: 0.018806567, z: -12.768545}
     speed: 2
-    m_Value: {x: 1.1313314, y: -2.7276568, z: -13.182067}
+    m_Value: {x: -0.60595113, y: 0.018806567, z: -12.768545}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1405,17 +1405,17 @@ MonoBehaviour:
       m_Size: {x: 0, y: 0}
     yGrid:
       m_Fade:
-        m_Target: 1
+        m_Target: 0
         speed: 2
-        m_Value: 1
+        m_Value: 0
       m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.4}
       m_OffsetAlongAxis: {x: 0, y: 0, z: 0}
       m_Size: {x: 1, y: 1}
     zGrid:
       m_Fade:
-        m_Target: 0
+        m_Target: 1
         speed: 2
-        m_Value: 0
+        m_Value: 1
       m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.4}
       m_OffsetAlongAxis: {x: 0, y: 0, z: 0}
       m_Size: {x: 1, y: 1}
@@ -1424,15 +1424,15 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: 0.06632959, y: 0.9198421, z: -0.34340876, w: 0.17766756}
+    m_Target: {x: 0, y: 0, z: 0, w: 1}
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 4.3638797
+    m_Target: 7.093115
     speed: 2
-    m_Value: 3.6087465
+    m_Value: 7.093115
   m_Ortho:
-    m_Target: 0
+    m_Target: 1
     speed: 2
     m_Value: 1
   m_CameraSettings:
@@ -1618,7 +1618,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Tools/RDS/RDS/Scripts/Editor/DialogueGraph/Nodes/DialogueContent
+    - Assets
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1628,38 +1628,27 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Tools/RDS/RDS/Scripts/Editor/DialogueGraph/Nodes/DialogueContent
+  - Assets
   m_LastFoldersGridSize: 16
-  m_LastProjectPath: F:\Project Repositories\CyberSinProject\CyberSinProject
+  m_LastProjectPath: F:\Main Repositories Progject\CyberSinProject\CyberSinProject
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 348}
+    scrollPos: {x: 0, y: 76}
     m_SelectedIDs:
-    - m_Data: 64990
+    - m_Data: 64638
     m_LastClickedID:
-      m_Data: 64990
+      m_Data: 64638
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64684
-    - m_Data: 64686
-    - m_Data: 64688
-    - m_Data: 64690
-    - m_Data: 64692
-    - m_Data: 64694
-    - m_Data: 64696
-    - m_Data: 64698
-    - m_Data: 64700
-    - m_Data: 64702
-    - m_Data: 64704
-    - m_Data: 64706
-    - m_Data: 64708
-    - m_Data: 64710
-    - m_Data: 64712
-    - m_Data: 64714
-    - m_Data: 64716
-    - m_Data: 64718
+    - m_Data: 64626
+    - m_Data: 64628
+    - m_Data: 64630
+    - m_Data: 64632
+    - m_Data: 64634
+    - m_Data: 64636
+    - m_Data: 64638
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1693,24 +1682,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 64684
-    - m_Data: 64686
-    - m_Data: 64688
-    - m_Data: 64690
-    - m_Data: 64692
-    - m_Data: 64694
-    - m_Data: 64696
-    - m_Data: 64698
-    - m_Data: 64700
-    - m_Data: 64702
-    - m_Data: 64704
-    - m_Data: 64706
-    - m_Data: 64708
-    - m_Data: 64710
-    - m_Data: 64712
-    - m_Data: 64714
-    - m_Data: 64716
-    - m_Data: 64718
+    - m_Data: 64626
+    - m_Data: 64628
+    - m_Data: 64630
+    - m_Data: 64632
+    - m_Data: 64634
+    - m_Data: 64636
+    - m_Data: 64638
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1738,10 +1716,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs:
-    - m_Data: 64492
+    m_SelectedInstanceIDs: []
     m_LastClickedEntityId:
-      m_Data: 64492
+      m_Data: 0
     m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 0

@@ -1621,7 +1621,7 @@ public class GraphSaveUtility
         SaveExposedProperties(existingContainer);
 
         EditorUtility.SetDirty(existingContainer);
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
+        //AssetDatabase.SaveAssets();
+        //AssetDatabase.Refresh();
     }
 }

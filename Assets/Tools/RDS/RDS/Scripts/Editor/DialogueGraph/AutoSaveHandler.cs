@@ -20,11 +20,13 @@ namespace DialogueSystem.Editor
     {
         private static bool _isInitialized = false;
         private static bool _isAutoSaving = false;
+
         private static double _lastAutoSaveTime = 0d;
 
         private static readonly Dictionary<DialogueGraph, double> _windowChangeTimes = new Dictionary<DialogueGraph, double>();
-
         private static readonly Dictionary<DialogueGraph, string> _windowAutoSavePaths = new Dictionary<DialogueGraph, string>();
+
+        private static DialogueSettingsData _cachedSettings;
 
         private const string MarkerSessionActive = "AutoSave_SessionActive.marker";
         private const string MarkerSessionComplete = "AutoSave_SessionComplete.marker";
@@ -37,28 +39,28 @@ namespace DialogueSystem.Editor
             if (_isInitialized) return;
             _isInitialized = true;
 
+            _cachedSettings = LoadSettings();
+
             EditorApplication.update += OnEditorUpdate;
             EditorApplication.quitting += OnUnityQuitting;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
-
             CheckAndOfferRecovery();
         }
 
         private static void OnEditorUpdate()
         {
-            var settings = LoadSettings();
-            if (settings == null) return;
+            _cachedSettings ??= LoadSettings();
+            if (_cachedSettings == null) return;
 
             double now = EditorApplication.timeSinceStartup;
 
-            if (now - _lastAutoSaveTime >= settings.General.AutoSaveIntervalSeconds)
-                PerformAutoSave(isForced: false, settings: settings);
+            if (now - _lastAutoSaveTime >= _cachedSettings.General.AutoSaveIntervalSeconds)
+                PerformAutoSave(isForced: false, settings: _cachedSettings);
 
-            if (settings.General.AutoSaveOnGraphChange)
+            if (_cachedSettings.General.AutoSaveOnGraphChange)
             {
                 List<DialogueGraph> windowsToSave = null;
-
                 foreach (var kvp in _windowChangeTimes.ToList())
                 {
                     var window = kvp.Key;
@@ -66,12 +68,13 @@ namespace DialogueSystem.Editor
                     {
                         _windowChangeTimes.Remove(window);
                         _windowAutoSavePaths.Remove(window);
+
                         continue;
                     }
 
-                    if (now - kvp.Value >= settings.General.AutoSaveDebounceSeconds)
+                    if (now - kvp.Value >= _cachedSettings.General.AutoSaveDebounceSeconds)
                     {
-                        if (windowsToSave == null) windowsToSave = new List<DialogueGraph>();
+                        windowsToSave ??= new List<DialogueGraph>();
                         windowsToSave.Add(window);
                     }
                 }
@@ -80,7 +83,7 @@ namespace DialogueSystem.Editor
                 {
                     foreach (var window in windowsToSave)
                     {
-                        AutoSaveSingleWindow(window, settings);
+                        AutoSaveSingleWindow(window, _cachedSettings);
                         _windowChangeTimes.Remove(window);
                     }
                 }
@@ -98,17 +101,35 @@ namespace DialogueSystem.Editor
         }
         private static void OnBeforeAssemblyReload()
         {
-            var settings = LoadSettings();
-            if (settings != null && settings.General.AutoSaveOnDomainReload)
-                PerformAutoSave(isForced: true, settings: settings);
+            if (_cachedSettings != null && _cachedSettings.General.AutoSaveOnDomainReload)
+                MarkAllOpenGraphsDirty();
         }
         private static void OnUnityQuitting()
         {
-            var settings = LoadSettings();
-            if (settings != null && settings.General.AutoSaveOnUnityClose)
-                PerformAutoSave(isForced: true, settings: settings);
+            if (_cachedSettings != null && _cachedSettings.General.AutoSaveOnUnityClose)
+                MarkAllOpenGraphsDirty();
 
-            CreateSessionCompleteMarker(settings);
+            CreateSessionCompleteMarker(_cachedSettings);
+        }
+
+        private static void MarkAllOpenGraphsDirty()
+        {
+            var windows = FindOpenDialogueGraphs();
+
+            foreach (var window in windows)
+            {
+                if (window == null || window.graphView == null) continue;
+
+                var container = window.GetCurrentLoadedContainer();
+
+                if (container != null)
+                {
+                    var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
+                    saveUtility.SaveGraphToExistingContainer(container);
+
+                    EditorUtility.SetDirty(container);
+                }
+            }
         }
 
         public static void NotifyGraphChanged(DialogueGraph window)
@@ -141,29 +162,27 @@ namespace DialogueSystem.Editor
                     if (!hasChanges && !isForced) continue;
 
                     if (AutoSaveSingleWindow(window, settings))
-                    {
                         savedCount++;
-                    }
                 }
 
                 if (savedCount > 0)
                 {
-                    AssetDatabase.SaveAssets();
+                    bool isStableState = !EditorApplication.isCompiling &&
+                                         !EditorApplication.isUpdating &&
+                                         !EditorApplication.isPlaying;
+
+                    if (isStableState)
+                        AssetDatabase.SaveAssets();
+
                     _lastAutoSaveTime = EditorApplication.timeSinceStartup;
                     UpdateSessionActiveMarker(settings);
 
                     if (settings.General.ShowAutoSaveNotification)
-                        CUL.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
+                        Debug.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
                 }
             }
-            catch (Exception e)
-            {
-                CUL.Error($"AutoSave: Critical error during batch save: {e.Message}");
-            }
-            finally
-            {
-                _isAutoSaving = false;
-            }
+            catch (Exception e) { Debug.LogError($"AutoSave: Critical error during batch save: {e.Message}"); }
+            finally { _isAutoSaving = false; }
         }
 
         /// <summary>
