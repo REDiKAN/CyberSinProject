@@ -301,15 +301,16 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 
-  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
-    Position: {x: 2821, y: -59}
+  - Guid: 1131c797-0252-4271-bedf-f44c549f146e
+    Position: {x: 2334, y: -90}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 
-  - Guid: 1131c797-0252-4271-bedf-f44c549f146e
-    Position: {x: 2334, y: -90}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
+  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
+    Position: {x: 1334, y: -146}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430uhcvsxiouphxcvzhjuilkxcvzkbhjlxvczbjlkxcvzbljhkxcvzjklbhxzcvlbkjzxcvljkbzvxcklhjbDZSFfsdaUIGHOsadflikuohsdafiulop
+      hfasxd lioujhasxd lioJUHKasd lkjbh"
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 

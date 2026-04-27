@@ -45,7 +45,7 @@ namespace DialogueSystem.Editor
             EditorApplication.quitting += OnUnityQuitting;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
-            CheckAndOfferRecovery();
+            EditorApplication.delayCall += CheckAndOfferRecovery;
         }
 
         private static void OnEditorUpdate()
@@ -386,21 +386,31 @@ namespace DialogueSystem.Editor
                         var container = AssetDatabase.LoadAssetAtPath<DialogueContainer>(recoveredPath);
                         if (container != null)
                         {
-                            var win = EditorWindow.GetWindow<DialogueGraph>();
-                            var field = win.rootVisualElement.Q<ObjectField>("Dialogue File");
-                            if (field != null) field.value = container;
+                            var win = Resources.FindObjectsOfTypeAll<DialogueGraph>().FirstOrDefault(w => w != null && w.rootVisualElement != null);
 
-                            win.GetType().GetMethod("LoadDialogueFromFile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                               ?.Invoke(win, new object[] { container });
+                            if (win != null)
+                            {
+                                var field = win.rootVisualElement.Q<ObjectField>("Dialogue File");
+                                if (field != null) field.value = container;
+
+                                var loadMethod = win.GetType().GetMethod(
+                                    "LoadDialogueFromFile",
+                                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance
+                                );
+                                loadMethod?.Invoke(win, new object[] { container });
+
+                                Debug.Log("Auto-save recovery: dialogue restored successfully in open editor window.");
+                            }
+                            else Debug.LogWarning("Auto-save recovery: DialogueGraph window is closed. Recovery deferred until window open.");
                         }
 
-                        CUL.Warn("Auto-save recovery: restored dialogue from crash session.");
+                        Debug.LogWarning("Auto-save recovery: restored dialogue from crash session.");
                     }
                 }
                 else if (option == 1)
                 {
                     foreach (var f in autoSaveFiles) File.Delete(f);
-                    CUL.Log("Auto-save: user declined recovery, files deleted.");
+                    Debug.Log("Auto-save: user declined recovery, files deleted.");
                 }
 
                 if (File.Exists(activeMarker)) File.Delete(activeMarker);
