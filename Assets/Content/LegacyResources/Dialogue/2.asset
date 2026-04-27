@@ -19,9 +19,11 @@ MonoBehaviour:
   - BaseNodeGuid: 092bff91-3172-43c1-a4fc-4309e992a9eb
     PortName: Next
     TargetNodeGuid: 958f1cf1-76cd-4f26-aab1-c400686ff700
+    TargetPortName: Input
   - BaseNodeGuid: 958f1cf1-76cd-4f26-aab1-c400686ff700
     PortName: Next
     TargetNodeGuid: 13cbad47-612a-4a82-b68f-79758763bcba
+    TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 958f1cf1-76cd-4f26-aab1-c400686ff700
     Position: {x: 244, y: 200}
@@ -64,7 +66,19 @@ MonoBehaviour:
   PauseNodeDatas: []
   WireNodeDatas: []
   CharacterButtonPressNodeDatas: []
-  ChatSwitchNodeDatas: []
+  SwitchUIModeNodeDatas: []
   ChangeChatIconNodeDatas: []
   ChangeChatNameNodeDatas: []
   SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas: []
+  SpeechNovellNodeDatas: []
+  PreviewDialogueNodeDatas: []

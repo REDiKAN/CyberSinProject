@@ -220,12 +220,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 
-  - Guid: c3550240-d26a-435a-a480-3281886ee774
-    Position: {x: 6462, y: 212}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
   - Guid: bc914c11-da91-4efe-afd6-ba1e63c8f3ea
     Position: {x: 7157, y: 260}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
@@ -246,12 +240,6 @@ MonoBehaviour:
     SpeakerName: 
   - Guid: fe81f112-6b11-4e96-bc16-284ada4a6520
     Position: {x: 4879, y: 212}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
-  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
-    Position: {x: 5825, y: 212}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: 
@@ -277,6 +265,18 @@ MonoBehaviour:
   - Guid: 30b16ffa-174f-48da-98d6-cd3c85667736
     Position: {x: 2329, y: 197}
     DialogueText: 3
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
+    Position: {x: 5825, y: 212}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+  - Guid: c3550240-d26a-435a-a480-3281886ee774
+    Position: {x: 6474, y: 212}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 

@@ -227,37 +227,37 @@ namespace DialogueSystem
 
         private void OnDestroy()
         {
-            // Отписка от событий UI
+            StopAllCoroutines();
+            dialogueStack.Clear();
+            currentOptions.Clear();
+            isWaitingForInput = false;
+
             if (chatUIController != null)
             {
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
-            
+
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
                 novellUIController.OnOptionSelected -= HandleOptionSelection;
             }
 
-            // Сброс настроек и вызов события окончания только если диалог активен
-            if (CurrentContext?.CurrentNode != null)
+            try
             {
-                try
-                {
-                    DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
-                    endDialogueEvent?.Invoke();
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
-                }
+                DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
+                endDialogueEvent?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
             }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
         {
-             var settings = DialogueGlobalSettings.Instance;
+            var settings = DialogueGlobalSettings.Instance;
             if (settings != null)
             {
                 _originalRequireButtonPress = settings.RequireButtonPress;
@@ -272,32 +272,34 @@ namespace DialogueSystem
                 Debug.LogError("[DialogueManager] StartDialogue: dialogueContainer is null!");
                 return;
             }
-            
+
             if (chatUIController == null)
             {
                 Debug.LogError("[DialogueManager] StartDialogue: chatUIController is null!");
                 return;
             }
-            
+
+            dialogueStack.Clear();
+
             var context = new DialogueContext(dialogueContainer);
+
             foreach (var prop in dialogueContainer.IntExposedProperties)
                 context.IntVariables[prop.PropertyName] = prop.IntValue;
+
             foreach (var prop in dialogueContainer.StringExposedProperties)
                 context.StringVariables[prop.PropertyName] = prop.StringValue;
+
             context.BuildNodeCache();
             context.CurrentNode = dialogueContainer.EntryNodeData;
             dialogueStack.Push(context);
-            
-            try
-            {
-                _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress;
-            }
+
+            try { _originalRequireButtonPress = DialogueGlobalSettings.Instance.RequireButtonPress; }
             catch (Exception e)
             {
                 Debug.LogWarning($"[DialogueManager] Failed to get DialogueGlobalSettings: {e.Message}");
                 _originalRequireButtonPress = false;
             }
-            
+
             startDialogueEvent?.Invoke();
             chatUIController.ClearAllMessages();
             ProcessNextNode();
@@ -1454,7 +1456,6 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null) return;
 
-            // 1. Логика поддиалогов (возврат к родителю)
             if (dialogueStack.Count > 1)
             {
                 Debug.Log($"[SubDialogue] Завершение поддиалога: {context.Container.name} (End: {endNode.DialogueEndName})");
@@ -1485,16 +1486,15 @@ namespace DialogueSystem
             }
             else
             {
+                dialogueStack.Pop();
+
                 if (string.IsNullOrEmpty(endNode.NextDialogueName))
                 {
                     chatUIController.SendIncomeMessage("Диалог завершен", "System");
                     context.CurrentNode = null;
                     endDialogueEvent?.Invoke();
                 }
-                else
-                {
-                    StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
-                }
+                else StartCoroutine(LoadAndStartNextDialogueAsync(endNode));
             }
         }
 
@@ -1581,10 +1581,16 @@ namespace DialogueSystem
 
         public void ResetDialogue()
         {
+            StopAllCoroutines();
+
             RestoreOriginalGlobalSettings();
             dialogueStack.Clear();
             currentOptions.Clear();
             isWaitingForInput = false;
+
+            _advanceInputReceived = false;
+            _skipMessageWait = false;
+
             endDialogueEvent?.Invoke();
             if (chatUIController != null)
                 chatUIController.ClearAllMessages();
