@@ -56,45 +56,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     TargetPortName: Input
-  - BaseNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
+  - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     PortName: Next
-    TargetNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    TargetNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
     TargetPortName: Input
   - BaseNodeGuid: d27c2475-4d66-416e-a544-d1db7fdc32d1
     PortName: Next
     TargetNodeGuid: b842696d-44d3-48ab-83c6-5a914fc1040b
     TargetPortName: Input
-  - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
+  - BaseNodeGuid: 9fbb7baf-3786-4a0f-95db-6e8c3ca99511
     PortName: Next
-    TargetNodeGuid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
-    TargetPortName: Input
-  - BaseNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
-    PortName: Next
-    TargetNodeGuid: 78ebbbbb-d848-4f1b-af56-1c148c261198
-    TargetPortName: Input
-  - BaseNodeGuid: 78ebbbbb-d848-4f1b-af56-1c148c261198
-    PortName: Next
-    TargetNodeGuid: d27c2475-4d66-416e-a544-d1db7fdc32d1
-    TargetPortName: Input
-  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
-    PortName: Next
-    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
-    TargetPortName: Input
-  - BaseNodeGuid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
-    PortName: Next
-    TargetNodeGuid: 8b653e62-d1bc-4b32-ad0c-e910a06403bc
-    TargetPortName: Input
-  - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
-    PortName: Next
-    TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
-    TargetPortName: Input
-  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
-    PortName: Next
-    TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
-    TargetPortName: Input
-  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
-    PortName: Next
-    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    TargetNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
     TargetPortName: Input
   - BaseNodeGuid: 70069994-e89c-43d1-a52f-0ff82520696e
     PortName: Next
@@ -159,10 +131,6 @@ MonoBehaviour:
   - BaseNodeGuid: 2b08fa5d-de7c-49b6-817a-ba2df3853c25
     PortName: Next
     TargetNodeGuid: 06f8c4d2-83c5-4d48-b741-db9beab80c97
-    TargetPortName: Input
-  - BaseNodeGuid: b842696d-44d3-48ab-83c6-5a914fc1040b
-    PortName: Next
-    TargetNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
     TargetPortName: Input
   - BaseNodeGuid: aa70793c-3e0c-4116-a08c-46bad3bcddfc
     PortName: Next
@@ -272,10 +240,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     TargetPortName: Input
-  - BaseNodeGuid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
-    PortName: Next
-    TargetNodeGuid: ae580e15-8773-40df-8fae-3b6b869cc64b
-    TargetPortName: Input
   - BaseNodeGuid: 589b8f10-e9c1-4ff1-b91a-392cdefb0f2d
     PortName: Next
     TargetNodeGuid: d49f47d1-d469-4eb9-a58f-2c664264bfe0
@@ -356,10 +320,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
     TargetPortName: Input
-  - BaseNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
-    PortName: Next
-    TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
-    TargetPortName: Input
   - BaseNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     PortName: Next
     TargetNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
@@ -367,6 +327,54 @@ MonoBehaviour:
   - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
     PortName: Next
     TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    TargetPortName: Input
+  - BaseNodeGuid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
+    PortName: Next
+    TargetNodeGuid: ae580e15-8773-40df-8fae-3b6b869cc64b
+    TargetPortName: Input
+  - BaseNodeGuid: b842696d-44d3-48ab-83c6-5a914fc1040b
+    PortName: Next
+    TargetNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    TargetPortName: Input
+  - BaseNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
+    PortName: Next
+    TargetNodeGuid: 78ebbbbb-d848-4f1b-af56-1c148c261198
+    TargetPortName: Input
+  - BaseNodeGuid: 78ebbbbb-d848-4f1b-af56-1c148c261198
+    PortName: Next
+    TargetNodeGuid: d27c2475-4d66-416e-a544-d1db7fdc32d1
+    TargetPortName: Input
+  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    PortName: Next
+    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    TargetPortName: Input
+  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    PortName: Next
+    TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
+    TargetPortName: Input
+  - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
+    PortName: Next
+    TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
+    TargetPortName: Input
+  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    PortName: Next
+    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    TargetPortName: Input
+  - BaseNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
+    PortName: Next
+    TargetNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    TargetPortName: Input
+  - BaseNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    PortName: Next
+    TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
+    TargetPortName: Input
+  - BaseNodeGuid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
+    PortName: Next
+    TargetNodeGuid: 874bc77c-c699-4f57-b6e7-456977d795d0
+    TargetPortName: Input
+  - BaseNodeGuid: 874bc77c-c699-4f57-b6e7-456977d795d0
+    PortName: Next
+    TargetNodeGuid: 8b653e62-d1bc-4b32-ad0c-e910a06403bc
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -441,13 +449,6 @@ MonoBehaviour:
     Hue: 21
     Saturation: 0.1
     Brightness: 0
-  - Guid: feef6491-f406-49c9-88f2-ba55879b1dc3
-    Position: {x: 21096, y: 100}
-    SpriteGuid: 657080a34b4e5e347bfd5596d3bc70a7
-    SlotIndex: 1
-    Hue: 9
-    Saturation: -0.106
-    Brightness: 0
   - Guid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
     Position: {x: 3176, y: 100}
     SpriteGuid: e517e4b0bb8f5d44382bb551c10630d5
@@ -462,6 +463,27 @@ MonoBehaviour:
     Hue: 0
     Saturation: -0.002
     Brightness: -0.084
+  - Guid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    Position: {x: 5239, y: 322}
+    SpriteGuid: 9c29a020dcdd78f4bb98beaf8fcabb8f
+    SlotIndex: 1
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
+  - Guid: 874bc77c-c699-4f57-b6e7-456977d795d0
+    Position: {x: 6519, y: 307}
+    SpriteGuid: e517e4b0bb8f5d44382bb551c10630d5
+    SlotIndex: 1
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
+  - Guid: feef6491-f406-49c9-88f2-ba55879b1dc3
+    Position: {x: 21096, y: 100}
+    SpriteGuid: 90c472dfa98ec1f4e824705061b7f7fc
+    SlotIndex: 1
+    Hue: 9
+    Saturation: -0.106
+    Brightness: 0
   SetBackgroundNodeDatas:
   - Guid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     Position: {x: 8053, y: 341}
@@ -1191,20 +1213,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
-  - Guid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
-    Position: {x: 5404, y: 107}
-    DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u0430 \u0432
-      \u043F\u0440\u0438\u0445\u043E\u0436\u0443\u044E, \u0441\u043A\u0438\u043D\u0443\u043B\u0430
-      \u0442\u0443\u0444\u043B\u0438 \u0438 \u0441\u0440\u0430\u0437\u0443 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C
-      \u043A \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435, \u043F\u043E\u043A\u0430\u0447\u0438\u0432\u0430\u044F
-      \u0431\u0451\u0434\u0440\u0430\u043C\u0438. \u042E\u0431\u043A\u0430 \u043F\u043B\u043E\u0442\u043D\u043E
-      \u043E\u0431\u0442\u044F\u0433\u0438\u0432\u0430\u043B\u0430 \u0435\u0451 \u0444\u0438\u0433\u0443\u0440\u0443,
-      \u0447\u0451\u0440\u043D\u044B\u0435 \u043A\u043E\u043B\u0433\u043E\u0442\u043A\u0438
-      \u0441\u043B\u0435\u0433\u043A\u0430 \u0431\u043B\u0435\u0441\u0442\u0435\u043B\u0438
-      \u0432 \u0442\u0443\u0441\u043A\u043B\u043E\u043C \u0441\u0432\u0435\u0442\u0435."
-    AudioClipGuid: 
-    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
-    SpeakerName: StoryTeller
   - Guid: 3ccf3211-19a7-42e1-adb8-991e674cabf3
     Position: {x: 5740, y: 107}
     DialogueText: "\u0410\u043B\u0438\u0441\u0430\u2026 \u043F\u043E\u0434\u043E\u0436\u0434\u0438."
@@ -1346,6 +1354,20 @@ MonoBehaviour:
       \u0433\u043B\u0430\u0437\u0430 \u043E\u0442 \u043D\u0430\u0441\u0442\u043E\u0439\u0447\u0438\u0432\u043E\u0439
       \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u0438 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430
       \u043D\u0430 \u0442\u0443\u043C\u0431\u043E\u0447\u043A\u0435."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+  - Guid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
+    Position: {x: 5418, y: 107}
+    DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u0430 \u0432
+      \u043F\u0440\u0438\u0445\u043E\u0436\u0443\u044E, \u0441\u043A\u0438\u043D\u0443\u043B\u0430
+      \u0442\u0443\u0444\u043B\u0438 \u0438 \u0441\u0440\u0430\u0437\u0443 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C
+      \u043A \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435, \u043F\u043E\u043A\u0430\u0447\u0438\u0432\u0430\u044F
+      \u0431\u0451\u0434\u0440\u0430\u043C\u0438. \u042E\u0431\u043A\u0430 \u043F\u043B\u043E\u0442\u043D\u043E
+      \u043E\u0431\u0442\u044F\u0433\u0438\u0432\u0430\u043B\u0430 \u0435\u0451 \u0444\u0438\u0433\u0443\u0440\u0443,
+      \u0447\u0451\u0440\u043D\u044B\u0435 \u043A\u043E\u043B\u0433\u043E\u0442\u043A\u0438
+      \u0441\u043B\u0435\u0433\u043A\u0430 \u0431\u043B\u0435\u0441\u0442\u0435\u043B\u0438
+      \u0432 \u0442\u0443\u0441\u043A\u043B\u043E\u043C \u0441\u0432\u0435\u0442\u0435."
     AudioClipGuid: 
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller

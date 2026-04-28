@@ -78,6 +78,7 @@ namespace UI.NovellScreen
         private VisualElement _optionContainer;
         private VisualElement _optionBar;
         private VisualElement _bottomBar;
+        private VisualElement _bgOverlay;
         private Button _hideBottomBarButton;
         private VisualElement _backgroundOverlay;
 
@@ -262,6 +263,10 @@ namespace UI.NovellScreen
             _bottomBar = _root.Q<VisualElement>("BottomBar");
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
             _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
+            
+            _bgOverlay = _root.Q<VisualElement>("BGOverlay");
+            if (_bgOverlay == null)
+                Debug.LogWarning("[NovellUiController] Элемент BGOverlay не найден в UXML.");
 
             if (_backgroundOverlay != null)
             {
@@ -319,6 +324,58 @@ namespace UI.NovellScreen
         #endregion
 
         #region Public API: Background
+        
+        /// <summary>
+        /// Заменяет фоновое изображение элемента BGOverlay.
+        /// Работает синхронно, с поддержкой очереди команд до инициализации UI.
+        /// </summary>
+        public void SetBgOverlaySprite(Sprite sprite)
+        {
+            if (!_isUIInitialized)
+            {
+                // Ставим в очередь, если UI ещё не готов
+                _pendingCommands.Enqueue(() => SetBgOverlaySprite(sprite));
+                return;
+            }
+
+            if (_bgOverlay == null)
+            {
+                Debug.LogError("[NovellUiController] Ссылка на BGOverlay отсутствует.");
+                return;
+            }
+
+            if (sprite == null)
+            {
+                // Очищаем фон, если передан null
+                _bgOverlay.style.backgroundImage = StyleKeyword.Null;
+            }
+            else
+            {
+                // Устанавливаем спрайт по аналогии с SetCharacterSprite
+                _bgOverlay.style.backgroundImage = Background.FromSprite(sprite);
+            }
+        }
+        
+        /// <summary>
+        /// Очищает фоновое изображение элемента BGOverlay.
+        /// Поддерживает очередь команд до инициализации UI.
+        /// </summary>
+        public void ClearBgOverlay()
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => ClearBgOverlay());
+                return;
+            }
+
+            if (_bgOverlay == null)
+            {
+                Debug.LogWarning("[NovellUiController] Ссылка на BGOverlay отсутствует.");
+                return;
+            }
+
+            _bgOverlay.style.backgroundImage = StyleKeyword.Null;
+        }
 
         /// <summary>
         /// Плавно меняет фон через затемнение.

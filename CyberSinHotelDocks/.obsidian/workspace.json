@@ -11,21 +11,14 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "markdown",
               "state": {
-                "file": "01_Management/To-Do List Gameplay.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
+                "file": "03_Content/01_Characters/Characters.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-trello",
-              "title": "To-Do List Gameplay"
+              "icon": "lucide-file",
+              "title": "Characters"
             }
           },
           {
@@ -220,8 +213,10 @@
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
+    "03_Content/Префиксы для промптов.md",
     "03_Content/01_Characters/Characters.md",
     "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
+    "01_Management/To-Do List Gameplay.md",
     "03_Content/ГДЗ.md",
     "03_Content/Новелла ЯДРО.md",
     "03_Content/Гача + новелла ЯДРО.md",
@@ -230,7 +225,6 @@
     "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "Без названия.canvas",
     "01_Management/Roadmap.md",
-    "01_Management/To-Do List Gameplay.md",
     "01_Management/To-Do List.md",
     "Без названия 1.md",
     "CustomLoger.md",
@@ -251,7 +245,6 @@
     "02_GameDesign/Система перков.md",
     "02_GameDesign/Персонаж.md",
     "02_GameDesign/Здания.md",
-    "02_GameDesign/Project Overview.md",
     "02_GameDesign/Визуализация игрового цикла.canvas",
     "downloader.sh",
     "Текстовый документ.txt",

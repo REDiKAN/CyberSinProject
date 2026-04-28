@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90c472dfa98ec1f4e824705061b7f7fc
+    m_Address: Assets/Content/Characters/Alise/Sprites/14.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a4ddb109053cee843ac22b7c81a306d3
     m_Address: Assets/Content/Intro
     m_ReadOnly: 0

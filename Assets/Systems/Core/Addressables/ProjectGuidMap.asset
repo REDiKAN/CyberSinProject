@@ -385,6 +385,38 @@ MonoBehaviour:
     Address: Content/Characters/Alise/Sprites/9
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: 70cea689b53b051448eeaa45ca232ed9
+    Address: Content/Characters/Elly/Sprites/01
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: b1db52deaaa329545bed7bc91891329a
+    Address: Content/Characters/Elly/Sprites/02
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 0e153479f3212eb47bd3e432155a37ec
+    Address: Content/Characters/Elly/Sprites/04
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 3628182f6b1d6554b9c1840b03070391
+    Address: Content/Characters/Elly/Sprites/05
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 943c50298f19d124aa9a090e49fc5f0f
+    Address: Content/Characters/Elly/Sprites/06
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 6f8c32e34ca9aed409d8a48e83f5c063
+    Address: Content/Characters/Elly/Sprites/07
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 2babb3f598fa0ea46baea1128154bed2
+    Address: Content/Characters/Elly/Sprites/3
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 06e1c329d3ff8a74d8e9efee1de88307
+    Address: Content/Characters/Elly/Sprites/redo
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
   - Guid: 4b675dce49b830b42bf288af0399f2b8
     Address: Content/Intro/IC1
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,

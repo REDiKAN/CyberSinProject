@@ -17,7 +17,7 @@
 }
 
 .HideBottomBarButton {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/BGPatternAsset/BottomRight.svg?fileID=7388822144124034973&guid=cb6b1a31f87a45e419d6a31c8dd69814&type=3#BottomRight");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/BGPatternAsset/BottomRight.svg?fileID=7388822144124034973&guid=cb6b1a31f87a45e419d6a31c8dd69814&type=3#BottomRight");
     background-color: rgba(255, 255, 255, 0);
     width: 20px;
     height: 20px;
@@ -187,7 +187,6 @@
     visibility: hidden;
 }
 
-/* Анимации растворения спрайтов персонажей */
 .CharFadeIn {
     opacity: 0;
     transition-property: opacity;
@@ -210,7 +209,6 @@
     opacity: 0;
 }
 
-/* Для мгновенного отображения без анимации */
 .CharInstant {
     transition-property: none;
 }
@@ -222,17 +220,26 @@
     right: 0;
     bottom: 0;
     background-color: black;
-    /* Начальное состояние прозрачности управляется классами ниже */
 }
 
-/* Плавное появление черного экрана */
 .BackscreenBackgroundOn {
     transition: opacity 0.5s ease-out;
     opacity: 1;
 }
 
-/* Плавное исчезновение черного экрана */
 .BackscreenBackgroundOff {
     transition: opacity 0.5s ease-in;
     opacity: 0;
+}
+
+.BG {
+    flex-grow: 1;
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
 }
