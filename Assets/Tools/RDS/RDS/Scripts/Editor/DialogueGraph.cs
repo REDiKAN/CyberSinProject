@@ -753,21 +753,25 @@ namespace DialogueSystem.Editor
         private void SaveCurrentDialogueSync()
         {
             var container = GetCurrentLoadedContainer();
-            if (container == null)
-                return;
 
-            var saveUtility = GraphSaveUtility.GetInstance(graphView);
-            saveUtility.SaveGraphToExistingContainer(container);
+            if (container == null) return;
 
-            EditorUtility.SetDirty(container);
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
+            AssetDatabase.StartAssetEditing();
+
+            try
+            {
+                var saveUtility = GraphSaveUtility.GetInstance(graphView);
+                saveUtility.SaveGraphToExistingContainer(container);
+                EditorUtility.SetDirty(container);
+            }
+            finally { AssetDatabase.StopAssetEditing(); }
 
             if (graphView != null)
             {
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
+
             Debug.Log("Диалог сохранён перед закрытием");
         }
         /// <summary>

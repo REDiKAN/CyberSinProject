@@ -171,7 +171,8 @@ namespace DialogueSystem.Editor
                 {
                     bool isStableState = !EditorApplication.isCompiling &&
                                          !EditorApplication.isUpdating &&
-                                         !EditorApplication.isPlaying;
+                                         !EditorApplication.isPlaying &&
+                                         !EditorApplication.isPaused;
 
                     if (isStableState)
                         AssetDatabase.SaveAssets();

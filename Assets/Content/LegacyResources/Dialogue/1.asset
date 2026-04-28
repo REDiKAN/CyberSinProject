@@ -72,6 +72,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
     TargetPortName: Input
+  - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+    PortName: Next
+    TargetNodeGuid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
+    TargetPortName: Input
   - BaseNodeGuid: acc0fdf9-fe82-4181-983d-0de0dcdbadec
     PortName: Next
     TargetNodeGuid: c3550240-d26a-435a-a480-3281886ee774
@@ -100,21 +104,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 396c8be0-099f-4991-a6b4-da3de1bfd264
     TargetPortName: Input
-  - BaseNodeGuid: eb8ed961-8f53-437b-bea3-b3041491ae04
-    PortName: Next
-    TargetNodeGuid: acc0fdf9-fe82-4181-983d-0de0dcdbadec
-    TargetPortName: Input
   - BaseNodeGuid: 1131c797-0252-4271-bedf-f44c549f146e
     PortName: Next
     TargetNodeGuid: eb8ed961-8f53-437b-bea3-b3041491ae04
     TargetPortName: Input
-  - BaseNodeGuid: fe811ca8-5de7-4c77-a3b9-f9d9677c31e7
+  - BaseNodeGuid: eb8ed961-8f53-437b-bea3-b3041491ae04
     PortName: Next
-    TargetNodeGuid: b12a376b-9b1d-4cfe-b896-5a186cdaf5d9
+    TargetNodeGuid: acc0fdf9-fe82-4181-983d-0de0dcdbadec
     TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 3010a7a9-946b-4b68-9834-3ab861461a9e
-    Position: {x: 3700, y: 100}
+    Position: {x: 3665, y: 482}
     DialogueText: New Dialogue
     AudioClipGuid: 
     SpeakerGuid: 
@@ -189,7 +189,7 @@ MonoBehaviour:
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas:
   - Guid: caec89ef-715f-46ef-91d8-84ce5d020291
-    Position: {x: 4150, y: 100}
+    Position: {x: 4102, y: 100}
     SpriteGuid: 
     SlotIndex: 0
     Hue: -38
@@ -211,18 +211,6 @@ MonoBehaviour:
     SpeakerGuid: 
     SpeakerName: 
   SpeechNovellNodeDatas:
-  - Guid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
-    Position: {x: 3250, y: 100}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
-  - Guid: 30a83472-9160-415d-947f-2547b52cfb9e
-    Position: {x: 4600, y: 100}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430asdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddadssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
   - Guid: e968dab9-49dc-48a4-95f8-e7c4b00cb5cb
     Position: {x: 5500, y: 100}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
@@ -311,6 +299,18 @@ MonoBehaviour:
     Position: {x: 1334, y: -146}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430uhcvsxiouphxcvzhjuilkxcvzkbhjlxvczbjlkxcvzbljhkxcvzjklbhxzcvlbkjzxcvljkbzvxcklhjbDZSFfsdaUIGHOsadflikuohsdafiulop
       hfasxd lioujhasxd lioJUHKasd lkjbh"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+  - Guid: 30a83472-9160-415d-947f-2547b52cfb9e
+    Position: {x: 4146, y: 604}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430asdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddadssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+    AudioClipGuid: 
+    SpeakerGuid: 
+    SpeakerName: 
+  - Guid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
+    Position: {x: 3250, y: 369}
+    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 

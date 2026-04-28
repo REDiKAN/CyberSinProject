@@ -2,6 +2,7 @@
 using DialogueSystem.Editor;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
@@ -26,53 +27,37 @@ public class GraphSaveUtility
         { return new GraphSaveUtility { targetGraphView = targetGraphView }; }
 
     #region Saving
+
     /// <summary>
-    /// Сохранение графа в файл
+    /// Сохранение графа в новый файл (Batched)
     /// </summary>
     public void SaveGraph(string fileName)
     {
         DialogueSettingsData settings = LoadDialogueSettings();
-        string savePath = null;
 
-        // Сначала проверяем, включено ли автосохранение
-        bool useAutoSave = false;
-        if (settings != null && settings.General.enableAutoSaveLocation)
+        bool useAutoSave = settings != null && settings.General.enableAutoSaveLocation &&
+                           !string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
+                           settings.IsValidSavePath(settings.General.autoSaveFolderPath);
+
+        string savePath = useAutoSave
+            ? Path.Combine(settings.GetFullPath(), $"{fileName}.asset").Replace("\\", "/")
+            : EditorUtility.SaveFilePanelInProject("Save Dialogue", fileName, "asset", "Save dialogue asset");
+
+        if (string.IsNullOrEmpty(savePath)) return;
+
+        AssetDatabase.StartAssetEditing();
+        try
         {
-            // Только если автосохранение включено, проверяем валидность пути
-            if (!string.IsNullOrEmpty(settings.General.autoSaveFolderPath) &&
-                settings.IsValidSavePath(settings.General.autoSaveFolderPath))
-            {
-                useAutoSave = true;
-            }
+            var dialogueContainer = ScriptableObject.CreateInstance<DialogueContainer>();
+
+            SaveNodes(dialogueContainer);
+            SaveExposedProperties(dialogueContainer);
+
+            AssetDatabase.CreateAsset(dialogueContainer, savePath);
+            AssetDatabase.SaveAssetIfDirty(dialogueContainer);
         }
+        finally { AssetDatabase.StopAssetEditing(); }
 
-        if (useAutoSave)
-        {
-            string folderPath = settings.GetFullPath();
-            savePath = System.IO.Path.Combine(folderPath, $"{fileName}.asset");
-            savePath = savePath.Replace("\\", "/");
-        }
-        else
-        {
-            savePath = EditorUtility.SaveFilePanelInProject(
-                "Save Dialogue",
-                fileName,
-                "asset",
-                "Save dialogue asset"
-            );
-        }
-
-        if (string.IsNullOrEmpty(savePath))
-            return;
-
-        var dialogueContainer = ScriptableObject.CreateInstance<DialogueContainer>();
-
-        SaveNodes(dialogueContainer);
-
-        SaveExposedProperties(dialogueContainer);
-
-        AssetDatabase.CreateAsset(dialogueContainer, savePath);
-        AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Success", $"Graph saved as {fileName}", "OK");
     }
 
@@ -1564,7 +1549,7 @@ public class GraphSaveUtility
     }
 
     /// <summary>
-    /// Сохраняет граф в существующий DialogueContainer
+    /// Сохраняет граф в существующий DialogueContainer (Batched)
     /// </summary>
     public void SaveGraphToExistingContainer(DialogueContainer existingContainer)
     {
@@ -1574,54 +1559,57 @@ public class GraphSaveUtility
             return;
         }
 
-        existingContainer.NodeLinks.Clear();
-        existingContainer.SpeechNodeDatas.Clear();
-        existingContainer.SpeechNodeImageDatas.Clear();
-        existingContainer.OptionNodeDatas.Clear();
-        existingContainer.OptionNodeImageDatas.Clear();
-        existingContainer.IntConditionNodeDatas.Clear();
-        existingContainer.StringConditionNodeDatas.Clear();
-        existingContainer.ModifyIntNodeDatas.Clear();
-        existingContainer.EndNodeDatas.Clear();
-        existingContainer.EventNodeDatas.Clear();
-        existingContainer.DebugLogNodeDatas.Clear();
-        existingContainer.DebugWarningNodeDatas.Clear();
-        existingContainer.DebugErrorNodeDatas.Clear();
-        existingContainer.CharacterIntConditionNodeDatas.Clear();
-        existingContainer.CharacterModifyIntNodeDatas.Clear();
-        existingContainer.CharacterButtonPressNodeDatas.Clear();
-        existingContainer.SpeechRandNodeDatas.Clear();
-        existingContainer.RandomBranchNodeDatas.Clear();
-        existingContainer.NoteNodeDatas.Clear();
-        existingContainer.TimerNodeDatas.Clear();
-        existingContainer.PauseNodeDatas.Clear();
-        existingContainer.WireNodeDatas.Clear();
-        existingContainer.SwitchUIModeNodeDatas.Clear();
-        existingContainer.ChangeChatIconNodeDatas.Clear();
-        existingContainer.ChangeChatNameNodeDatas.Clear();
-        existingContainer.SubDialogueNodeDatas.Clear();
-        existingContainer.ShowSpriteInSlotNodeDatas.Clear();
-        existingContainer.IntExposedProperties.Clear();
-        existingContainer.StringExposedProperties.Clear();
-        existingContainer.SetBackgroundNodeDatas.Clear();
-        existingContainer.ClearBackgroundNodeDatas.Clear();
-        existingContainer.CharacterStringConditionNodeDatas.Clear();
-        existingContainer.CharacterModifyStringNodeDatas.Clear();
-        existingContainer.CharacterFloatConditionNodeDatas.Clear();
-        existingContainer.CharacterModifyFloatNodeDatas.Clear();
-        existingContainer.CharacterBoolConditionNodeDatas.Clear();
-        existingContainer.CharacterModifyBoolNodeDatas.Clear();
-        existingContainer.SpeechMessageNodeDatas.Clear();
-        existingContainer.SpeechNovellNodeDatas.Clear();
-        existingContainer.PreviewDialogueNodeDatas.Clear();
+        AssetDatabase.StartAssetEditing();
+        try
+        {
+            existingContainer.NodeLinks.Clear();
+            existingContainer.SpeechNodeDatas.Clear();
+            existingContainer.SpeechNodeImageDatas.Clear();
+            existingContainer.OptionNodeDatas.Clear();
+            existingContainer.OptionNodeImageDatas.Clear();
+            existingContainer.IntConditionNodeDatas.Clear();
+            existingContainer.StringConditionNodeDatas.Clear();
+            existingContainer.ModifyIntNodeDatas.Clear();
+            existingContainer.EndNodeDatas.Clear();
+            existingContainer.EventNodeDatas.Clear();
+            existingContainer.DebugLogNodeDatas.Clear();
+            existingContainer.DebugWarningNodeDatas.Clear();
+            existingContainer.DebugErrorNodeDatas.Clear();
+            existingContainer.CharacterIntConditionNodeDatas.Clear();
+            existingContainer.CharacterModifyIntNodeDatas.Clear();
+            existingContainer.CharacterButtonPressNodeDatas.Clear();
+            existingContainer.SpeechRandNodeDatas.Clear();
+            existingContainer.RandomBranchNodeDatas.Clear();
+            existingContainer.NoteNodeDatas.Clear();
+            existingContainer.TimerNodeDatas.Clear();
+            existingContainer.PauseNodeDatas.Clear();
+            existingContainer.WireNodeDatas.Clear();
+            existingContainer.SwitchUIModeNodeDatas.Clear();
+            existingContainer.ChangeChatIconNodeDatas.Clear();
+            existingContainer.ChangeChatNameNodeDatas.Clear();
+            existingContainer.SubDialogueNodeDatas.Clear();
+            existingContainer.ShowSpriteInSlotNodeDatas.Clear();
+            existingContainer.IntExposedProperties.Clear();
+            existingContainer.StringExposedProperties.Clear();
+            existingContainer.SetBackgroundNodeDatas.Clear();
+            existingContainer.ClearBackgroundNodeDatas.Clear();
+            existingContainer.CharacterStringConditionNodeDatas.Clear();
+            existingContainer.CharacterModifyStringNodeDatas.Clear();
+            existingContainer.CharacterFloatConditionNodeDatas.Clear();
+            existingContainer.CharacterModifyFloatNodeDatas.Clear();
+            existingContainer.CharacterBoolConditionNodeDatas.Clear();
+            existingContainer.CharacterModifyBoolNodeDatas.Clear();
+            existingContainer.SpeechMessageNodeDatas.Clear();
+            existingContainer.SpeechNovellNodeDatas.Clear();
+            existingContainer.PreviewDialogueNodeDatas.Clear();
 
-        targetGraphView.ClearUndoRedoStacks();
+            targetGraphView.ClearUndoRedoStacks();
+            SaveNodes(existingContainer);
+            SaveExposedProperties(existingContainer);
 
-        SaveNodes(existingContainer);
-        SaveExposedProperties(existingContainer);
-
-        EditorUtility.SetDirty(existingContainer);
-        //AssetDatabase.SaveAssets();
-        //AssetDatabase.Refresh();
+            EditorUtility.SetDirty(existingContainer);
+            AssetDatabase.SaveAssetIfDirty(existingContainer);
+        }
+        finally { AssetDatabase.StopAssetEditing(); }
     }
 }

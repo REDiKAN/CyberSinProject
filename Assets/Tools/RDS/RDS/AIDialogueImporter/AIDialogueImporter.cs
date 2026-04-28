@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -478,20 +479,19 @@ namespace DialogueSystem.Editor
 
             try
             {
-                // Проверка синтаксиса JSON
                 if (!IsValidJson(dialogueJson))
                 {
                     ShowStatus("Invalid JSON format. Please check syntax and escaping.", MessageType.Error);
                     return;
                 }
 
-                // Создание нового диалогового ассета
                 DialogueContainer newDialogue = ScriptableObject.CreateInstance<DialogueContainer>();
 
-                // Десериализация JSON в ассет
                 JsonUtility.FromJsonOverwrite(dialogueJson, newDialogue);
 
-                // Проверка на наличие запрещенных узлов (EventNode)
+                AutoArrangeNodes(newDialogue);
+
+
                 if (newDialogue.EventNodeDatas != null && newDialogue.EventNodeDatas.Count > 0)
                 {
                     ShowStatus("Dialogue contains EventNode which is not allowed. Regenerate without EventNode.", MessageType.Error);
@@ -500,33 +500,28 @@ namespace DialogueSystem.Editor
 
                 AutoArrangeNodes(newDialogue);
 
-                // Автоматическое формирование имени файла
                 string defaultName = "AI_Generated_Dialogue";
-
                 int counter = 1;
                 string finalName = defaultName;
 
                 while (AssetDatabase.LoadAssetAtPath<DialogueContainer>($"Assets/DialogueSystem/Dialogues/{finalName}.asset") != null)
-                {
                     finalName = $"{defaultName}_{counter++}";
-                }
 
                 string savePath = $"Assets/DialogueSystem/Dialogues/{finalName}.asset";
                 string directory = Path.GetDirectoryName(savePath);
 
-                if (!Directory.Exists(directory))
-                {
-                    Directory.CreateDirectory(directory);
-                }
+                if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
 
-                // Сохранение ассета
-                AssetDatabase.CreateAsset(newDialogue, savePath);
-                AssetDatabase.SaveAssets();
-                AssetDatabase.Refresh();
+                AssetDatabase.StartAssetEditing();
+                try
+                {
+                    AssetDatabase.CreateAsset(newDialogue, savePath);
+                    AssetDatabase.SaveAssetIfDirty(newDialogue);
+                }
+                finally { AssetDatabase.StopAssetEditing(); }
 
                 ShowStatus($"Dialogue imported successfully!\nSaved to: {savePath}", MessageType.Info);
 
-                // Предложение открыть проводник
                 if (EditorUtility.DisplayDialog("Import Complete",
                     "Dialogue has been successfully imported. Would you like to reveal it in the Project window?",
                     "Yes", "No"))
@@ -541,25 +536,18 @@ namespace DialogueSystem.Editor
             }
         }
 
-        // Добавьте этот метод в класс AIDialogueImporter
         private void AutoArrangeNodes(DialogueContainer dialogue)
         {
-            // Сначала собираем все узлы в словарь для быстрого доступа по GUID
             Dictionary<string, BaseNodeData> allNodes = new Dictionary<string, BaseNodeData>();
 
-            // Добавляем EntryNode с проверкой
             if (dialogue.EntryNodeData != null && !string.IsNullOrEmpty(dialogue.EntryNodeData.Guid))
-            {
                 allNodes[dialogue.EntryNodeData.Guid] = dialogue.EntryNodeData;
-            }
 
-            // Добавляем все типы узлов
             AddNodesToDictionary(dialogue.SpeechNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.SpeechNodeImageDatas, allNodes);
             AddNodesToDictionary(dialogue.SpeechRandNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.OptionNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.OptionNodeImageDatas, allNodes);
-            //AddNodesToDictionary(dialogue.IntConditionNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.StringConditionNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.ModifyIntNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.EndNodeDatas, allNodes);
@@ -580,13 +568,11 @@ namespace DialogueSystem.Editor
             AddNodesToDictionary(dialogue.RandomBranchNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.ChangeChatNameNodeDatas, allNodes);
 
-            // Определяем начальную позицию и шаг
             float startX = 100;
             float startY = 200;
-            float horizontalStep = 250; // Расстояние между узлами по горизонтали
-            float verticalStep = 150;  // Расстояние между ответвлениями по вертикали
+            float horizontalStep = 250;
+            float verticalStep = 150;
 
-            // Создаем очередь для обхода узлов в порядке следования
             Queue<string> nodeQueue = new Queue<string>();
             HashSet<string> visitedNodes = new HashSet<string>();
 
