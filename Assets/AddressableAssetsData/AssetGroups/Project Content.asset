@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Project Content
   m_GUID: 63eddcc802558434ab7bbb36040e5885
   m_SerializeEntries:
+  - m_GUID: 02435e6d46542114c804789d2785229a
+    m_Address: Content/Backgrounds/Club
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 03dbe19f2b3c4854bbd7bd762c495cf9
     m_Address: USS/OptionNodeImage
     m_ReadOnly: 0
@@ -57,6 +63,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e107cd71aff0c5428a2467f8369d3a3
+    m_Address: Content/Characters/Alise/Sprites/11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0ea35734ee539a446909b08344eaf38f
     m_Address: Sprites/Locations/BG
     m_ReadOnly: 0
@@ -65,6 +77,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0eb1f9a4910379b4c9f689946fe2148c
     m_Address: RDS/SpeechNodeAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12707aa7690d5b44ca26e87f8e124b4b
+    m_Address: Content/Characters/Alise/Sprites/3
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -147,8 +165,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e4aea198dcebdf4a95d01bb2e8ef226
+    m_Address: Content/Characters/Alise/Sprites/8
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2fd09db9d6c685149ae3b46c4cb5dd13
+    m_Address: Content/Intro/IC1/Toilet3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30e278f02f6f23d498796862700615a9
+    m_Address: Content/Backgrounds/enterence_n_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 32009190a365d7f42a2725c0ded68222
     m_Address: Characters/Backgrounds/roof_d
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 329d6d010fa53984d9e8d6ead8d21ccc
+    m_Address: Content/Backgrounds/coridor
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -213,6 +255,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c098ba0078eaf440b573b3e31fcb0c2
+    m_Address: Content/Characters/Alise/Sprites/4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4ef59adaa1262194bbbc0b3bf97f462f
     m_Address: Sprites/image(4)
     m_ReadOnly: 0
@@ -243,6 +291,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a3463ceb5a36ee4cbb28c0ee0de056b
+    m_Address: Content/Intro/IC1/Toilet1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5abbbede4367a6048a4f481faa26c8fa
     m_Address: Characters/Alise/Sprites/2
     m_ReadOnly: 0
@@ -257,6 +311,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6133aa23cb0a31b4dadfea1b537d9cea
     m_Address: USS/OptionNodeAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 65295067724f35a4589beea107f53505
+    m_Address: Content/Backgrounds/MainHall
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -279,6 +339,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68defe5ea83659d4e9a329a5a11b6549
+    m_Address: Content/Backgrounds/roof_d
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 69c2cb1c5d952f84eaa9bf10ff8ce206
     m_Address: RDS/DebugErrorNode
     m_ReadOnly: 0
@@ -297,14 +363,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 701e2cc276ff8ff4185d68690084d3e1
+    m_Address: Content/Characters/Alise/Sprites/9
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 72763fa8c0165f347a8da6c2121e0ee2
     m_Address: Characters/Alise/Sprites/4
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75a0195d6b3b2c7439a16034769bba03
+    m_Address: Content/Characters/Alise/Sprites/6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7974780f9e5d7bc4e9247273117c5582
     m_Address: RDS/OptionNodeText
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79780ebd37b4b054f983a975ee88a983
+    m_Address: Content/Characters/Alise/Sprites/12
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -323,6 +407,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 87d4b9b4b1c6d5e4d90d9567f1e3a3a6
     m_Address: USS/OptionNodeText
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b5abf644cd4e5a4d879ee7f40e2b5e4
+    m_Address: Content/Backgrounds/Room1
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -381,6 +471,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9220104b1b1f335498e19fd71e53ebbd
+    m_Address: Content/Backgrounds/RandomEnterence
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 949ce21ab2c0dc345815cef8610be0ad
+    m_Address: Content/Backgrounds/roof_n
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9afee87077b400542bf0191da21c4c6b
     m_Address: Characters/Alise/Sprites/5
     m_ReadOnly: 0
@@ -401,6 +503,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cd1c6f042a27bc42955148bec693bba
     m_Address: USS/DefNode
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9de8a901ba8f07d4ba70c4dfb596d225
+    m_Address: Content/Backgrounds/enterence_d_0
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -435,8 +543,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: afcbe4b08040525428d75763bd15084e
+    m_Address: Content/Intro/IC1/Toilet2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b18d5d013dd69b646952462011139d2b
     m_Address: RDS/DebugWarningNode
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b23197bb2c001ec4dbea613487bb451f
+    m_Address: Content/Backgrounds/shop
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -453,8 +573,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7f857b80a01b5449aef4028503b2b1b
+    m_Address: Content/Characters/Alise/Sprites/5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b848cccd90c4e404db2eaac0adfa8db4
     m_Address: Dialogue/1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba9f9140a7bde3742a1cfcdf0541d039
+    m_Address: Content/Characters/Alise/Sprites/2
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -479,6 +611,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8b7b23c754dff644b78362fc82d0095
     m_Address: Characters/Player
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c929c70a714f00d4f8222158e44b080e
+    m_Address: Content/Backgrounds/park
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9547796b1eeb8d4d91ca611ed4a7c25
+    m_Address: Content/Backgrounds/Toilet
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -519,6 +663,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e287944c9514f1f45821912ba05132d0
+    m_Address: Content/Characters/Alise/Avatars/01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e2ab4cac032f3934c9e33b057b6f6454
     m_Address: RDS/RandomBranchNode
     m_ReadOnly: 0
@@ -555,6 +705,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb8cdfa93c3fd954bb97ff35a307a024
+    m_Address: Content/Characters/Alise/Sprites/1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ecfc9ff9e3057f44288db1b8b0921e0a
     m_Address: UI/IncomeMessageImage_UXML
     m_ReadOnly: 0
@@ -567,6 +723,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: edf39d3fe9e88e14b863f1b5d1b2443e
+    m_Address: Content/Characters/Alise/Alise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f5cf4f5b00c5aa54c9f9edae2407a0c7
     m_Address: Characters/System
     m_ReadOnly: 0
@@ -575,6 +737,24 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f82e2cf50ed4b194a9e9b7fcee6b9ed4
     m_Address: Characters/Alise/Sprites/7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8809fdb9afa54240aabe97fc7c2284f
+    m_Address: Content/Characters/Alise/Sprites/13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fce279c951ebf4947b5336736839f010
+    m_Address: Content/Characters/Alise/Sprites/7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe1eb71257cda6146999946ecbbc992b
+    m_Address: Content/Characters/Alise/Sprites/10
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload

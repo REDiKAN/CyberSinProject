@@ -16,6 +16,10 @@ MonoBehaviour:
     Guid: entry-test-001
     Position: {x: -55, y: 150}
   NodeLinks:
+  - BaseNodeGuid: entry-test-001
+    PortName: Next
+    TargetNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
+    TargetPortName: Input
   - BaseNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
     PortName: Next
     TargetNodeGuid: b54a8d1c-f113-423a-acd5-b9f1f128147a
@@ -183,10 +187,6 @@ MonoBehaviour:
   - BaseNodeGuid: 5d16c9e4-9c69-46f1-bc2c-11ba150b1eb2
     PortName: Next
     TargetNodeGuid: 71eff562-8ee6-4f2e-ac53-dec2ee8f6937
-    TargetPortName: Input
-  - BaseNodeGuid: entry-test-001
-    PortName: Next
-    TargetNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas: []
