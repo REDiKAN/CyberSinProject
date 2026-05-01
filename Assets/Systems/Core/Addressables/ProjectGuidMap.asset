@@ -333,6 +333,10 @@ MonoBehaviour:
     Address: Content/Characters/Alise/Avatars/01
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: f93f2fe8cc3ea7147a5fdbb06a0f530f
+    Address: Content/Characters/Alise/Overlays/Shower1
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
   - Guid: eb8cdfa93c3fd954bb97ff35a307a024
     Address: Content/Characters/Alise/Sprites/1
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
@@ -351,6 +355,10 @@ MonoBehaviour:
       PublicKeyToken=null
   - Guid: f8809fdb9afa54240aabe97fc7c2284f
     Address: Content/Characters/Alise/Sprites/13
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 90c472dfa98ec1f4e824705061b7f7fc
+    Address: Content/Characters/Alise/Sprites/14
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: ba9f9140a7bde3742a1cfcdf0541d039
@@ -409,12 +417,16 @@ MonoBehaviour:
     Address: Content/Characters/Elly/Sprites/07
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: 2babb3f598fa0ea46baea1128154bed2
-    Address: Content/Characters/Elly/Sprites/3
+  - Guid: 1ad44a3fdcd0e3e44af2096c6c8ccd9c
+    Address: Content/Characters/Elly/Sprites/08
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: 06e1c329d3ff8a74d8e9efee1de88307
-    Address: Content/Characters/Elly/Sprites/redo
+  - Guid: e04deff3b75ee70439c5bedc2e500637
+    Address: Content/Characters/Elly/Sprites/09
+    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 2babb3f598fa0ea46baea1128154bed2
+    Address: Content/Characters/Elly/Sprites/3
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
   - Guid: 4b675dce49b830b42bf288af0399f2b8

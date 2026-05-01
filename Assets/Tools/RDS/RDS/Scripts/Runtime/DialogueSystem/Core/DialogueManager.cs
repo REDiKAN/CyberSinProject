@@ -25,7 +25,8 @@ namespace DialogueSystem
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
-        [SerializeField] private DialogueContainer currentDialogue;
+        [SerializeField] private string _startDialogueAddress = string.Empty; // Адрес или путь в Addressables
+        private DialogueContainer _loadedStartDialogue;
         [SerializeField] private UIManager uiManager;
         [Header("ChatUIController")]
         [SerializeField] private ChatUIController chatUIController;
@@ -132,20 +133,16 @@ namespace DialogueSystem
 
         private async void Start()
         {
-            // 1. Ждем когда все глобальные системы (Кэш и Персонажи) будут готовы
             if (ProjectAssetCache.Instance != null)
                 await ProjectAssetCache.Instance.InitializeAsync();
-                
             if (CharacterManager.Instance != null)
                 await CharacterManager.Instance.InitializeAsync();
 
-            // 2. Создаем провайдер ресурсов
             var assetCache = ProjectAssetCache.Instance;
             var resourceLoader = new ProjectResourceLoader(assetCache);
             _resourceProvider = new DialogueResourceProvider(resourceLoader);
             await _resourceProvider.WaitUntilInitializedAsync();
 
-            // 3. Подписки на UI
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
@@ -157,9 +154,38 @@ namespace DialogueSystem
                 chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
             }
 
-            // 4. Запуск диалога
-            if (currentDialogue != null)
-                StartCoroutine(StartDialogueAfterUIReady(currentDialogue));
+            LoadStartDialogueAsync();
+        }
+
+        private async void LoadStartDialogueAsync()
+        {
+            if (string.IsNullOrEmpty(_startDialogueAddress))
+            {
+                Debug.LogWarning("[DialogueManager] Start Dialogue Address is empty. No dialogue started.");
+                return;
+            }
+
+            try
+            {
+                Debug.Log($"[DialogueManager] Loading start dialogue via Addressables: {_startDialogueAddress}");
+
+                DialogueContainer loadedDialogue = await _resourceProvider.LoadDialogueByPathAsync(_startDialogueAddress);
+
+                if (loadedDialogue != null)
+                {
+                    Debug.Log($"[DialogueManager] Dialogue loaded successfully: {loadedDialogue.name}");
+
+                    StartCoroutine(StartDialogueAfterUIReady(loadedDialogue));
+                }
+                else
+                {
+                    Debug.LogError($"[DialogueManager] Failed to load dialogue at address: {_startDialogueAddress}");
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[DialogueManager] Error loading start dialogue: {e.Message}");
+            }
         }
 
         /// <summary>

@@ -105,6 +105,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ad44a3fdcd0e3e44af2096c6c8ccd9c
+    m_Address: Content/Characters/Elly/Sprites/08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c3310bcb03b6524c9e63738a6f8e694
     m_Address: Characters/Alise/Sprites/12
     m_ReadOnly: 0
@@ -483,6 +489,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90c472dfa98ec1f4e824705061b7f7fc
+    m_Address: Content/Characters/Alise/Sprites/14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 913889e4c16fb4a499ae0917a7ba5765
     m_Address: USS/SpeechNodeAudio
     m_ReadOnly: 0
@@ -705,6 +717,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e04deff3b75ee70439c5bedc2e500637
+    m_Address: Content/Characters/Elly/Sprites/09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e287944c9514f1f45821912ba05132d0
     m_Address: Content/Characters/Alise/Avatars/01
     m_ReadOnly: 0
@@ -785,6 +803,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f8809fdb9afa54240aabe97fc7c2284f
     m_Address: Content/Characters/Alise/Sprites/13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f93f2fe8cc3ea7147a5fdbb06a0f530f
+    m_Address: Content/Characters/Alise/Overlays/Shower1
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
