@@ -132,7 +132,7 @@
 
                 // Flow Control
                 typeof(SubDialogueNode), typeof(EndNode), typeof(EventNode),
-                typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode),
+                typeof(TimerNode), typeof(PauseNode), typeof(RandomBranchNode), typeof(WireNode), typeof(RequestNode),
 
                 // Variables & Characters
                 typeof(ModifyIntNode), typeof(CharacterModifyIntNode),

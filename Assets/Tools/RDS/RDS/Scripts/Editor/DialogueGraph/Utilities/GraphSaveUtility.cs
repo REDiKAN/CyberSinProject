@@ -527,6 +527,15 @@ public class GraphSaveUtility
                     Position = node.GetPosition().position
                 });
             }
+            else if (node is RequestNode requestNode)
+            {
+                dialogueContainer.RequestNodeDatas.Add(new RequestNodeData
+                {
+                    Guid = requestNode.GUID,
+                    Position = node.GetPosition().position,
+                    AdvanceMode = requestNode.AdvanceMode
+                });
+            }
         }
     }
 
@@ -1311,6 +1320,18 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.RequestNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateRequestNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is RequestNode rNode)
+            {
+                rNode.AdvanceMode = nodeData.AdvanceMode;
+                rNode.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1377,13 +1398,9 @@ public class GraphSaveUtility
                         }
                     }
                     else if (nodeList[i] is OptionNode optionNode)
-                    {
                         outputPort = optionNode.outputContainer[0].Q<Port>();
-                    }
                     else if (nodeList[i] is EntryNode entryNode)
-                    {
                         outputPort = entryNode.outputContainer[0].Q<Port>();
-                    }
                     else if (nodeList[i] is IntConditionNode || nodeList[i] is StringConditionNode)
                     {
                         foreach (var port in nodeList[i].outputContainer.Children())
@@ -1395,9 +1412,7 @@ public class GraphSaveUtility
                             }
                         }
                         if (outputPort == null)
-                        {
                             Debug.LogWarning($"Port '{connection.PortName}' not found on condition node {nodeList[i].GUID}");
-                        }
                     }
                     else if (nodeList[i] is SwitchUIModeNode chatSwitchNode)
                     {
@@ -1410,11 +1425,10 @@ public class GraphSaveUtility
                             .FirstOrDefault(p => p.portName == connection.PortName);
 
                         if (outputPort == null && nodeList[i].outputContainer.childCount > 0)
-                        {
                             outputPort = nodeList[i].outputContainer[0] as Port;
-                        }
                     }
                     Port inputPort = null;
+
                     if (!string.IsNullOrEmpty(connection.TargetPortName))
                     {
                         foreach (var port in targetNode.inputContainer.Children())
@@ -1437,10 +1451,7 @@ public class GraphSaveUtility
                 }
             }
         }
-        catch (Exception e)
-        {
-            Debug.LogError($"Error connecting nodes: {e.Message}\n{e.StackTrace}");
-        }
+        catch (Exception e) { Debug.LogError($"Error connecting nodes: {e.Message}\n{e.StackTrace}"); }
     }
 
     /// <summary>
@@ -1449,8 +1460,10 @@ public class GraphSaveUtility
     private void LinkNodes(Port output, Port input)
     {
         var tempEdge = new Edge { output = output, input = input };
+
         tempEdge.input.Connect(tempEdge);
         tempEdge.output.Connect(tempEdge);
+
         targetGraphView.Add(tempEdge);
     }
 
@@ -1461,7 +1474,6 @@ public class GraphSaveUtility
     {
         targetGraphView.ClearBlackBoardAndExposedProperties();
 
-        // Загружаем Int свойства
         foreach (var prop in containerCache.IntExposedProperties)
         {
             var newProp = new IntExposedProperty
@@ -1471,12 +1483,10 @@ public class GraphSaveUtility
                 MinValue = prop.MinValue,
                 MaxValue = prop.MaxValue
             };
-            // Заменяем на существующий метод для добавления Int свойства
             targetGraphView.IntExposedProperties.Add(newProp);
             targetGraphView.AddIntPropertyToBlackBoard(newProp);
         }
 
-        // Загружаем String свойства
         foreach (var prop in containerCache.StringExposedProperties)
         {
             var newProp = new StringExposedProperty
@@ -1484,12 +1494,10 @@ public class GraphSaveUtility
                 PropertyName = prop.PropertyName,
                 StringValue = prop.StringValue
             };
-            // Заменяем на существующий метод для добавления String свойства
             targetGraphView.StringExposedProperties.Add(newProp);
             targetGraphView.AddStringPropertyToBlackBoard(newProp);
         }
 
-        // Принудительно обновляем все выпадающие списки после загрузки свойств
         var propertyNodes = targetGraphView.nodes.ToList().OfType<IPropertyNode>();
         foreach (var node in propertyNodes)
             node.RefreshPropertyDropdown();
@@ -1500,15 +1508,13 @@ public class GraphSaveUtility
     /// </summary>
     private void ClearGraph()
     {
-        // Удаляем все узлы кроме стартового
         foreach (var node in GetNodes().Where(node => !node.EntryPoint).ToList())
         {
-            // Удаляем связанные связи
             var edgesToRemove = GetEdges().Where(x => x.input.node == node || x.output.node == node).ToList();
+
             foreach (var edge in edgesToRemove)
-            {
                 targetGraphView.RemoveElement(edge);
-            }
+
             targetGraphView.RemoveElement(node);
         }
     }
@@ -1602,6 +1608,7 @@ public class GraphSaveUtility
             existingContainer.SpeechMessageNodeDatas.Clear();
             existingContainer.SpeechNovellNodeDatas.Clear();
             existingContainer.PreviewDialogueNodeDatas.Clear();
+            existingContainer.RequestNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);

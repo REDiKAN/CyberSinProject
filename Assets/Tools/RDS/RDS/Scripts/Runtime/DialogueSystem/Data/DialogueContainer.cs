@@ -121,4 +121,7 @@ public class DialogueContainer : ScriptableObject
     [Header("Preview Nodes")]
     public List<PreviewDialogueNodeData> PreviewDialogueNodeDatas = new List<PreviewDialogueNodeData>();
 
+    [Header("Request / Advance Nodes")]
+    public List<RequestNodeData> RequestNodeDatas = new();
+
 }

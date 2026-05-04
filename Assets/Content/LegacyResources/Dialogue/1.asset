@@ -18,7 +18,7 @@ MonoBehaviour:
   NodeLinks:
   - BaseNodeGuid: 4604be4c-bd18-488d-8444-1485779d5874
     PortName: Next
-    TargetNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
+    TargetNodeGuid: b7091bc4-ab6e-4586-9f3e-575dcb8be133
     TargetPortName: Input
   - BaseNodeGuid: 396c8be0-099f-4991-a6b4-da3de1bfd264
     PortName: Next
@@ -47,14 +47,6 @@ MonoBehaviour:
   - BaseNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     PortName: Output
     TargetNodeGuid: 707eeed6-b32d-4f65-a2fa-15668c2e8e8b
-    TargetPortName: Input
-  - BaseNodeGuid: fff7aa0b-71d9-418c-97a8-06ac481dfde2
-    PortName: Next
-    TargetNodeGuid: 1131c797-0252-4271-bedf-f44c549f146e
-    TargetPortName: Input
-  - BaseNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
-    PortName: Next
-    TargetNodeGuid: e968dab9-49dc-48a4-95f8-e7c4b00cb5cb
     TargetPortName: Input
   - BaseNodeGuid: e968dab9-49dc-48a4-95f8-e7c4b00cb5cb
     PortName: Next
@@ -104,13 +96,13 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 396c8be0-099f-4991-a6b4-da3de1bfd264
     TargetPortName: Input
-  - BaseNodeGuid: 1131c797-0252-4271-bedf-f44c549f146e
+  - BaseNodeGuid: 30a83472-9160-415d-947f-2547b52cfb9e
     PortName: Next
-    TargetNodeGuid: eb8ed961-8f53-437b-bea3-b3041491ae04
+    TargetNodeGuid: e968dab9-49dc-48a4-95f8-e7c4b00cb5cb
     TargetPortName: Input
-  - BaseNodeGuid: eb8ed961-8f53-437b-bea3-b3041491ae04
+  - BaseNodeGuid: b7091bc4-ab6e-4586-9f3e-575dcb8be133
     PortName: Next
-    TargetNodeGuid: acc0fdf9-fe82-4181-983d-0de0dcdbadec
+    TargetNodeGuid: ce3111e6-db57-4c74-9dee-e4a435b90cb0
     TargetPortName: Input
   SpeechNodeDatas:
   - Guid: 3010a7a9-946b-4b68-9834-3ab861461a9e
@@ -289,19 +281,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 
     SpeakerName: 
-  - Guid: 1131c797-0252-4271-bedf-f44c549f146e
-    Position: {x: 2334, y: -90}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
-  - Guid: eb8ed961-8f53-437b-bea3-b3041491ae04
-    Position: {x: 1334, y: -146}
-    DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430uhcvsxiouphxcvzhjuilkxcvzkbhjlxvczbjlkxcvzbljhkxcvzjklbhxzcvlbkjzxcvljkbzvxcklhjbDZSFfsdaUIGHOsadflikuohsdafiulop
-      hfasxd lioujhasxd lioJUHKasd lkjbh"
-    AudioClipGuid: 
-    SpeakerGuid: 
-    SpeakerName: 
   - Guid: 30a83472-9160-415d-947f-2547b52cfb9e
     Position: {x: 4146, y: 604}
     DialogueText: "New Dialogue1\u044B\u0432\u0430\u044B\u0432\u0430asdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddadssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
@@ -315,3 +294,10 @@ MonoBehaviour:
     SpeakerGuid: 
     SpeakerName: 
   PreviewDialogueNodeDatas: []
+  RequestNodeDatas:
+  - Guid: b7091bc4-ab6e-4586-9f3e-575dcb8be133
+    Position: {x: 277, y: 100}
+    AdvanceMode: 2
+  - Guid: b7b1d19b-2f9c-4627-932f-78d8b3b7a76d
+    Position: {x: 1614, y: 363}
+    AdvanceMode: 2

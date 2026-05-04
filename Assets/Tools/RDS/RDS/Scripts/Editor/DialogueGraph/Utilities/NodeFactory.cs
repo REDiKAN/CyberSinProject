@@ -92,6 +92,8 @@ public static class NodeFactory
             return CreateSpeechNovellNode(position);
         else if (nodeType == typeof(PreviewDialogueNode))
             return CreatePreviewDialogueNode(position);
+        else if (nodeType == typeof(RequestNode))
+            return CreateRequestNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
@@ -99,6 +101,8 @@ public static class NodeFactory
         }
     }
 
+    public static RequestNode CreateRequestNode(Vector2 position)
+    { var node = new RequestNode(); node.Initialize(position); return node; }
     public static PreviewDialogueNode CreatePreviewDialogueNode(Vector2 position)
     { var node = new PreviewDialogueNode(); node.Initialize(position); return node; }
     public static SpeechMessageNode CreateSpeechMessageNode(Vector2 position)
@@ -117,27 +121,14 @@ public static class NodeFactory
     { var node = new CharacterBoolConditionNode(); node.Initialize(position); return node; }
     public static CharacterModifyBoolNode CreateCharacterModifyBoolNode(Vector2 position) 
     { var node = new CharacterModifyBoolNode(); node.Initialize(position); return node; }
-
     public static SetBackgroundNode CreateSetBackgroundNode(Vector2 position)
-    {
-        var node = new SetBackgroundNode();
-        node.Initialize(position);
-        return node;
-    }
+    { var node = new SetBackgroundNode(); node.Initialize(position); return node; }
 
     public static ClearBackgroundNode CreateClearBackgroundNode(Vector2 position)
-    {
-        var node = new ClearBackgroundNode();
-        node.Initialize(position);
-        return node;
-    }
+    { var node = new ClearBackgroundNode(); node.Initialize(position); return node; }
 
     public static ShowSpriteInSlot CreateShowSpriteInSlot(Vector2 position)
-    {
-        var node = new ShowSpriteInSlot();
-        node.Initialize(position);
-        return node;
-    }
+    { var node = new ShowSpriteInSlot(); node.Initialize(position); return node; }
 
     public static SubDialogueNode CreateSubDialogueNode(Vector2 position)
     {

@@ -39,12 +39,12 @@ namespace DialogueSystem.Editor
             {"ClearBackgroundNode", "Clear Background"},
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
-            {"NoteNode", "Note Node"}
+            {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
         {
-            ("Flow Control", new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode" }),
+            ("Flow Control", new[] { "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode", "SubDialogueNode", "RequestNode" }),
             ("Dialogue Content", new[] { "SpeechNodeText", "SpeechNodeImage", "SpeechNodeAudio", "SpeechNodeRandText" }),
             ("Player Choice", new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }),
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),

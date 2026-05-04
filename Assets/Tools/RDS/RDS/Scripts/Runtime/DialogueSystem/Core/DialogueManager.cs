@@ -445,12 +445,43 @@ namespace DialogueSystem
                 case SpeechNovellNodeData novNode:
                     ProcessSpeechNovellNode(novNode);
                     break;
+                case RequestNodeData requestNode:
+                    ProcessRequestNode(requestNode);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        /// <summary>
+        /// Динамически меняет режим продвижения диалога (Авто/Ручной/Переключение).
+        /// </summary>
+        private void ProcessRequestNode(RequestNodeData nodeData)
+        {
+            var settings = DialogueGlobalSettings.Instance;
+            if (settings != null)
+            {
+                bool currentState = settings.RequireButtonPress;
+
+                switch (nodeData.AdvanceMode)
+                {
+                    case DialogueAdvanceMode.Auto:
+                        settings.RequireButtonPress = false;
+                        break;
+                    case DialogueAdvanceMode.Manual:
+                        settings.RequireButtonPress = true;
+                        break;
+                    case DialogueAdvanceMode.Toggle:
+                        settings.RequireButtonPress = !currentState;
+                        break;
+                }
+            }
+            else Debug.LogWarning("[RequestNode] DialogueGlobalSettings не найден.");
+
+            GoToNextNode(nodeData.Guid);
         }
 
         private IEnumerator DelayedUISwitch(SwitchUIModeNodeData nodeData)
