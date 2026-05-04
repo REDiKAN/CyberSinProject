@@ -3,6 +3,9 @@
     <Style src="project://database/Assets/Systems/UI/Novel/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
     <ui:Image name="BG" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="BG">
         <ui:VisualElement name="SlotsContainer" class="SlotsContainer">
+            <ui:VisualElement name="SoloSlot" class="SpryteSlot" style="position: absolute; left: 40%;">
+                <ui:VisualElement name="Image1" class="image" style="background-image: none;"/>
+            </ui:VisualElement>
             <ui:VisualElement name="Slot1" class="SpryteSlot">
                 <ui:VisualElement name="Image1" class="image" style="background-image: none;"/>
             </ui:VisualElement>

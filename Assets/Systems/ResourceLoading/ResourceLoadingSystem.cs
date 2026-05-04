@@ -1,3 +1,4 @@
+using CustomLogger;
 using UnityEngine;
 using Systems.ResourceLoading.Core;
 using Systems.ResourceLoading.Providers;
@@ -64,18 +65,18 @@ namespace Systems.ResourceLoading
         {
             if (IsInitialized)
             {
-                Debug.LogWarning("[ResourceLoadingSystem] Уже инициализирована");
+                CUL.LogWarning("Уже инициализирована");
                 return;
             }
 
-            Debug.Log("[ResourceLoadingSystem] Начало инициализации...");
+            CUL.Log("Начало инициализации...");
 
             // 1. Получаем ProjectAssetCache асинхронно с ожиданием готовности
             var assetCache = await ProjectAssetCache.GetInstanceAsync();
             
             if (assetCache == null)
             {
-                Debug.LogError("[ResourceLoadingSystem] Не удалось получить ProjectAssetCache!");
+                CUL.LogError("Не удалось получить ProjectAssetCache!");
                 return;
             }
             
@@ -98,7 +99,7 @@ namespace Systems.ResourceLoading
 
             IsInitialized = true;
 
-            Debug.Log("[ResourceLoadingSystem] Инициализация завершена");
+            CUL.Log("Инициализация завершена");
         }
 
         /// <summary>

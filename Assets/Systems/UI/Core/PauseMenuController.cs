@@ -15,7 +15,7 @@ public class PauseMenuController : MonoBehaviour
         _uiManager = FindAnyObjectByType<UIManager>();
         if (_uiManager == null)
         {
-            CUL.Error("PauseMenuController: UIManager не найден!");
+            CUL.LogError("PauseMenuController: UIManager не найден!");
         }
     }
 

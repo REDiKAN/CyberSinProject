@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using CustomLogger;
 using MobilePhoneMessager.Components;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -42,7 +43,7 @@ public partial class MessageCustomElement : VisualElement
     {
         if (uxmlFile == null)
         {
-            Debug.LogWarning($"[MessageCustomElement] UXML template not found at path: {MESSAGE_TEMPLATE_PATH}");
+            CUL.LogWarning($"UXML template not found at path: {MESSAGE_TEMPLATE_PATH}");
             return;
         }
         
@@ -69,7 +70,7 @@ public partial class MessageCustomElement : VisualElement
             var avatarImage = this.Q<Image>("Avatar");
             if (avatarImage != null)
             {
-                Debug.Log("[MessageCustomElement] Using Image element 'Avatar' directly (AvatarCustomElement not found)");
+                CUL.Log("Using Image element 'Avatar' directly (AvatarCustomElement not found)");
             }
         }
         
@@ -91,7 +92,7 @@ public partial class MessageCustomElement : VisualElement
             
             if (cache == null)
             {
-                Debug.LogWarning($"[MessageCustomElement] Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
+                CUL.LogWarning($"Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
                 return;
             }
             
@@ -110,12 +111,12 @@ public partial class MessageCustomElement : VisualElement
             }
             else
             {
-                Debug.LogWarning($"[MessageCustomElement] Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+                CUL.LogWarning($"Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
             }
         }
         catch (System.Exception e)
         {
-            Debug.LogError($"[MessageCustomElement] Error loading template: {e.Message}");
+            CUL.LogError($"Error loading template: {e.Message}");
         }
     }
 

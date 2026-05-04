@@ -98,7 +98,7 @@ namespace MobilePhoneMessager.Components
         {
             if (uxmlFile == null)
             {
-                CUL.Warn("[AvatarCustomElement] UXML file is null");
+                CUL.LogWarning("[AvatarCustomElement] UXML file is null");
                 return;
             }
             
@@ -116,7 +116,7 @@ namespace MobilePhoneMessager.Components
             
             if (_avatarImage == null)
             {
-                CUL.Warn("[AvatarCustomElement] Image element with name 'Avatar' not found in template");
+                CUL.LogWarning("[AvatarCustomElement] Image element with name 'Avatar' not found in template");
             }
             
             _isTemplateLoaded = true;

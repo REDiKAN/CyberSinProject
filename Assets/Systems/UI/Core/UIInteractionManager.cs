@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CustomLogger;
 using DialogueSystem.Editor.UI;
 using UnityEngine;
 using UnityEngine.Events;
@@ -45,7 +46,7 @@ public class UIInteractionManager : MonoBehaviour
         }
         if (uiManager == null)
         {
-            Debug.LogError("UIInteractionManager: UIManager не найден!");
+            CUL.LogError("UIInteractionManager: UIManager не найден!");
             return;
         }
         // Подписываемся на событие смены экрана и открытия оверлея
@@ -103,7 +104,7 @@ public class UIInteractionManager : MonoBehaviour
                         ? string.Join(", ", binding.targetScreens)
                         : "все экраны (глобальная)";
 
-                    Debug.LogWarning(
+                    CUL.LogWarning(
                         $"[UIInteractionManager] Кнопка '{binding.buttonName}' не найдена на экране '{screenType}' " +
                         $"(целевые экраны: {screenInfo}).\n" +
                         $"Пожалуйста, проверьте: \n" +

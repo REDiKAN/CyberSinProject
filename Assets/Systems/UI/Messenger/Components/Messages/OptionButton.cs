@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -68,7 +69,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         {
             if (uxmlFile == null)
             {
-                Debug.LogWarning($"[OptionButton] UXML template is null.");
+                CUL.LogWarning($"UXML template is null.");
                 return;
             }
 
@@ -119,7 +120,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
             // ПРОВЕРКА: Если кэш еще не создан, ждем его асинхронно
             if (ProjectAssetCache.Instance == null)
             {
-                Debug.LogWarning("[OptionButton] ProjectAssetCache.Instance is null. Waiting for initialization...");
+                CUL.LogWarning("ProjectAssetCache.Instance is null. Waiting for initialization...");
                 
                 // Запускаем асинхронное ожидание и загрузку
                 await LoadTemplateAsync();
@@ -148,7 +149,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
                 
                 if (cache == null)
                 {
-                    Debug.LogError("[OptionButton] Failed to get ProjectAssetCache instance.");
+                    CUL.LogError("Failed to get ProjectAssetCache instance.");
                     return;
                 }
                 
@@ -167,12 +168,12 @@ namespace UI.MobilePhoneMessager.Components.Buttons
                 }
                 else
                 {
-                    Debug.LogWarning($"[OptionButton] Template '{BUTTON_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+                    CUL.LogWarning($"Template '{BUTTON_TEMPLATE_PATH}' not found in ProjectAssetCache.");
                 }
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"[OptionButton] Error loading template: {e.Message}");
+                CUL.LogError($"Error loading template: {e.Message}");
             }
         }
 
@@ -181,7 +182,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
             // ПРОВЕРКА: Еще раз убеждаемся, что Instance не null
             if (ProjectAssetCache.Instance == null)
             {
-                Debug.LogError("[OptionButton] ProjectAssetCache.Instance is null in RegisterDeferredTemplateLoad. This should not happen if TryLoadDefaultTemplate checked it.");
+                CUL.LogError("ProjectAssetCache.Instance is null in RegisterDeferredTemplateLoad. This should not happen if TryLoadDefaultTemplate checked it.");
                 return;
             }
 
@@ -191,7 +192,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
                 // Проверка на случай, если кэш уничтожился во время ожидания
                 if (ProjectAssetCache.Instance == null)
                 {
-                    Debug.LogWarning("[OptionButton] ProjectAssetCache.Instance became null while waiting for initialization.");
+                    CUL.LogWarning("ProjectAssetCache.Instance became null while waiting for initialization.");
                     return;
                 }
 
@@ -199,7 +200,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
                 
                 if (deferredTemplate == null)
                 {
-                    Debug.LogWarning($"[OptionButton] Template '{BUTTON_TEMPLATE_PATH}' not found in ProjectAssetCache after initialization.");
+                    CUL.LogWarning($"Template '{BUTTON_TEMPLATE_PATH}' not found in ProjectAssetCache after initialization.");
                     // Отписываемся, чтобы не висеть в памяти
                     ProjectAssetCache.Instance.Initialized -= LoadWhenReady;
                     return;

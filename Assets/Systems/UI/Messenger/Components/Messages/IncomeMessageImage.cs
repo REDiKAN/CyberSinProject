@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -27,7 +28,7 @@ namespace UI.MobilePhoneMessager.Components.Messages
                 
                 if (cache == null)
                 {
-                    Debug.LogWarning($"[IncomeMessageImage] Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
+                    CUL.LogWarning($"Failed to get ProjectAssetCache instance for template: {MESSAGE_TEMPLATE_PATH}");
                     return;
                 }
                 
@@ -43,12 +44,12 @@ namespace UI.MobilePhoneMessager.Components.Messages
                 }
                 else
                 {
-                    Debug.LogWarning($"[IncomeMessageImage] Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
+                    CUL.LogWarning($"Template '{MESSAGE_TEMPLATE_PATH}' not found in ProjectAssetCache.");
                 }
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"[IncomeMessageImage] Error loading template: {e.Message}");
+                CUL.LogError($"Error loading template: {e.Message}");
             }
         }
         
@@ -62,7 +63,7 @@ namespace UI.MobilePhoneMessager.Components.Messages
             
             if (_imageElement == null)
             {
-                Debug.LogWarning("[IncomeMessageImage] Image element with name 'Image' not found in template");
+                CUL.LogWarning("Image element with name 'Image' not found in template");
             }
             
             // Применяем текущее изображение

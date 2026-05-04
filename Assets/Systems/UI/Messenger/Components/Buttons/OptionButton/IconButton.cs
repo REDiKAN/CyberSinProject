@@ -108,7 +108,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         {
             if (uxmlFile == null)
             {
-                CUL.Warn("[IconButton] UXML file is null");
+                CUL.LogWarning("[IconButton] UXML file is null");
                 return;
             }
             
@@ -170,7 +170,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         {
             if (string.IsNullOrEmpty(_eventPayload))
             {
-                Debug.LogWarning("[IconButton] Clicked but no EventPayload is set");
+                CUL.LogWarning("Clicked but no EventPayload is set");
                 return;
             }
             

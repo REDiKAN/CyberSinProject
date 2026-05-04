@@ -56,8 +56,7 @@ public class SceneStateManager : MonoBehaviour
     {
         if (index < 0 || index >= _backgrounds.Count)
         {
-            // Используем CUL.Warn с контекстом объекта для быстрой навигации
-            CUL.Warn($"Попытка установить некорректный индекс фона: {index}. Всего фонов: {_backgrounds.Count}", this);
+            CUL.LogWarning($"Попытка установить некорректный индекс фона: {index}. Всего фонов: {_backgrounds.Count}", this);
             return;
         }
 
@@ -82,7 +81,7 @@ public class SceneStateManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(id))
         {
-            CUL.Error("Попытка установить позицию персонажа с пустым ID!", this);
+            CUL.LogError("Попытка установить позицию персонажа с пустым ID!", this);
             return;
         }
 

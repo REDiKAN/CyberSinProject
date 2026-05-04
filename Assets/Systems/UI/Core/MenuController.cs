@@ -1,4 +1,5 @@
-﻿using DialogueSystem.Editor.UI;
+﻿using CustomLogger;
+using DialogueSystem.Editor.UI;
 using UnityEngine;
 
 /// <summary>
@@ -15,7 +16,7 @@ public class MenuController : MonoBehaviour
         _uiManager = FindAnyObjectByType<UIManager>();
         if (_uiManager == null)
         {
-            Debug.LogError("MenuController: UIManager не найден!");
+            CUL.LogError("UIManager не найден!");
         }
     }
 
@@ -24,7 +25,7 @@ public class MenuController : MonoBehaviour
     /// </summary>
     public void StartGame()
     {
-        Debug.Log("MenuController: Starting game...");
+        CUL.Log("Starting game...");
         if (_uiManager != null)
         {
             _uiManager.SwitchScreen(GameScreen.Chat);
@@ -36,7 +37,7 @@ public class MenuController : MonoBehaviour
     /// </summary>
     public void OpenSettings()
     {
-        Debug.Log("MenuController: Opening settings...");
+        CUL.Log("Opening settings...");
         if (_uiManager != null)
         {
             _uiManager.SwitchScreen(GameScreen.Settings);
@@ -48,7 +49,7 @@ public class MenuController : MonoBehaviour
     /// </summary>
     public void ExitGame()
     {
-        Debug.Log("MenuController: Exiting game...");
+        CUL.Log("Exiting game...");
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

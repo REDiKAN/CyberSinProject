@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -77,7 +78,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
         if (_initTaskSource != null) { await _initTaskSource.Task; return; }
 
         _initTaskSource = new TaskCompletionSource<bool>();
-        Debug.Log("[ProjectAssetCache] >>> Начинаю быструю инициализацию...");
+        CUL.Log(">>> Начинаю быструю инициализацию...");
 
         try
         {
@@ -92,11 +93,11 @@ public sealed class ProjectAssetCache : MonoBehaviour
             IsInitialized = true;
             _initTaskSource.SetResult(true);
             Initialized?.Invoke();
-            Debug.Log("[ProjectAssetCache] <<< Инициализация завершена.");
+            CUL.Log("<<< Инициализация завершена.");
         }
         catch (Exception e)
         {
-            Debug.LogError($"[ProjectAssetCache] Ошибка: {e.Message}");
+            CUL.LogError($"Ошибка: {e.Message}");
             _initTaskSource.SetException(e);
         }
     }
@@ -135,7 +136,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError($"[ProjectAssetCache] Ошибка загрузки {address}: {e.Message}");
+            CUL.LogError($"Ошибка загрузки {address}: {e.Message}");
             tcs.SetResult(null);
         }
         finally
@@ -153,7 +154,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
         var entries = _guidMap.GetEntriesForType<T>();
         if (entries == null || !entries.Any()) return;
 
-        Debug.Log($"[ProjectAssetCache] Параллельная загрузка типа {typeof(T).Name} ({entries.Count()} шт.)");
+        CUL.Log($"Параллельная загрузка типа {typeof(T).Name} ({entries.Count()} шт.)");
 
         // Создаем список задач для ПАРАЛЛЕЛЬНОГО запуска
         var tasks = entries
@@ -172,7 +173,7 @@ public sealed class ProjectAssetCache : MonoBehaviour
         
         if (locationsHandle.Status == AsyncOperationStatus.Succeeded && locations.Count > 0)
         {
-            Debug.Log($"[ProjectAssetCache] Предзагрузка метки '{label}' ({locations.Count} ассетов) параллельно...");
+            CUL.Log($"Предзагрузка метки '{label}' ({locations.Count} ассетов) параллельно...");
             
             // Запускаем все загрузки одновременно
             var tasks = locations.Select(loc => GetAssetAsync<UnityEngine.Object>(loc.PrimaryKey));

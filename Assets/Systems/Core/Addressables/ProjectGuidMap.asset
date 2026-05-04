@@ -433,18 +433,6 @@ MonoBehaviour:
     Address: Content/Intro/IC1
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: 5a3463ceb5a36ee4cbb28c0ee0de056b
-    Address: Content/Intro/IC1/Toilet1
-    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-  - Guid: afcbe4b08040525428d75763bd15084e
-    Address: Content/Intro/IC1/Toilet2
-    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-  - Guid: 2fd09db9d6c685149ae3b46c4cb5dd13
-    Address: Content/Intro/IC1/Toilet3
-    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
   - Guid: 1ce417c83ee82184e9df92e4c4f85b03
     Address: Content/Intro/IC2
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
