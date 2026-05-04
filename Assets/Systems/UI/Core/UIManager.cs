@@ -149,7 +149,7 @@ public class UIManager : MonoBehaviour
 
         if (_isTransitioning && _transitionCoroutine != null)
         {
-            CUL.Warn($"Прерываем переход для переключения на {screen}");
+            CUL.LogWarning($"Прерываем переход для переключения на {screen}");
             StopCoroutine(_transitionCoroutine);
             _isTransitioning = false;
             _transitionCoroutine = null;
@@ -203,7 +203,7 @@ public class UIManager : MonoBehaviour
     {
         if (_screens == null) return null;
         if (_screens.TryGetValue(screen, out VisualElement element)) return element;
-        CUL.Warn($"UIManager: Экран {screen} не найден в словаре.");
+        CUL.LogWarning($"UIManager: Экран {screen} не найден в словаре.");
         return null;
     }
 
@@ -235,7 +235,7 @@ public class UIManager : MonoBehaviour
     {
         if (_mainDocument == null)
         {
-            CUL.Error("mainDocument не назначен! Назначьте UIDocument в Inspector.");
+            CUL.LogError("mainDocument не назначен! Назначьте UIDocument в Inspector.");
             return;
         }
 
@@ -264,10 +264,9 @@ public class UIManager : MonoBehaviour
 
         _currentScreen = (GameScreen)(-1);
         SwitchScreen(_startScreen);
-
-        Debug.Log("UIManager: Система UI успешно инициализирована.");
-        CustomLogger.CUL.Log("UIManager: Система UI успешно инициализирована.");
-        CustomLogger.CUL.Error("UIManager: Система UI успешно инициализирована.");
+        
+        CUL.Log("UIManager: Система UI успешно инициализирована.");
+        CUL.LogError("UIManager: Система UI успешно инициализирована.");
         
     }
 
@@ -275,7 +274,7 @@ public class UIManager : MonoBehaviour
     {
         if (_blackScreenUxml == null)
         {
-            CUL.Error("UIManager: blackScreenUxml не назначен!");
+            CUL.LogError("UIManager: blackScreenUxml не назначен!");
             return;
         }
 
@@ -323,7 +322,7 @@ public class UIManager : MonoBehaviour
         {
             if (mapping.Uxml == null)
             {
-                CUL.Warn($"Пропущен экран {mapping.Type}, так как UXML не назначен.");
+                CUL.LogWarning($"Пропущен экран {mapping.Type}, так как UXML не назначен.");
                 continue;
             }
 
@@ -398,7 +397,7 @@ public class UIManager : MonoBehaviour
         screenElement.style.display = DisplayStyle.Flex;
         SetGamePause(true);
 
-        Debug.Log($"UIManager: Открыт оверлей {screen}. Стек: {_overlayStack.Count}");
+        CUL.Log($"Открыт оверлей {screen}. Стек: {_overlayStack.Count}");
         OnOverlayOpened?.Invoke(screen, screenElement);
     }
 

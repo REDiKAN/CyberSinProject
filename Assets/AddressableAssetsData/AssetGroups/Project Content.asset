@@ -189,12 +189,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2fd09db9d6c685149ae3b46c4cb5dd13
-    m_Address: Content/Intro/IC1/Toilet3
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 30e278f02f6f23d498796862700615a9
     m_Address: Content/Backgrounds/enterence_n_0
     m_ReadOnly: 0
@@ -311,12 +305,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 57f16aaba5e7b774593bb64bf969cd3a
     m_Address: RDS/DialogueGraph
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5a3463ceb5a36ee4cbb28c0ee0de056b
-    m_Address: Content/Intro/IC1/Toilet1
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
@@ -587,12 +575,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8da05d50a1acb9429f7f1ed4866bf75
     m_Address: USS/DebugLogNode
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: afcbe4b08040525428d75763bd15084e
-    m_Address: Content/Intro/IC1/Toilet2
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload

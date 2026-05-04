@@ -189,9 +189,9 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Пытается сохранить окно при закрытии.
-        /// Возвращает true, если сохранение прошло успешно или изменений не было.
-        /// Возвращает false, если произошла ошибка (чтобы вызвать диалог сохранения).
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ true, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ false, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ).
         /// </summary>
         public static bool TrySaveOnWindowClose(DialogueGraph window)
         {
@@ -219,7 +219,7 @@ namespace DialogueSystem.Editor
             }
             catch (Exception e)
             {
-                CUL.Error($"AutoSave: Failed to save on window close: {e.Message}");
+                CUL.LogError($"AutoSave: Failed to save on window close: {e.Message}");
             }
 
             return false;
@@ -268,7 +268,7 @@ namespace DialogueSystem.Editor
                             File.Copy(targetPath, backupPath, overwrite: true);
                     }
                     catch (Exception ex)
-                        { CUL.Warn($"AutoSave: Failed to create backup for {targetPath}: {ex.Message}"); }
+                        { CUL.LogWarning($"AutoSave: Failed to create backup for {targetPath}: {ex.Message}"); }
                 }
 
 
@@ -290,7 +290,7 @@ namespace DialogueSystem.Editor
             }
             catch (Exception e)
             {
-                CUL.Error($"AutoSave: Failed to save window '{window.titleContent.text}'. Error: {e.Message}");
+                CUL.LogError($"AutoSave: Failed to save window '{window.titleContent.text}'. Error: {e.Message}");
                 return false;
             }
         }
@@ -362,11 +362,11 @@ namespace DialogueSystem.Editor
             if (wasCrash && hasAutoSaves)
             {
                 int option = EditorUtility.DisplayDialogComplex(
-                    "Восстановление автосохранения",
-                    "Обнаружены несохранённые диалоги от предыдущей сессии (возможный краш).\nВосстановить последнюю версию?",
-                    "Восстановить",
-                    "Удалить все",
-                    "Отмена"
+                    "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ",
+                    "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ).\nпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ?",
+                    "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ",
+                    "пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ",
+                    "пїЅпїЅпїЅпїЅпїЅпїЅ"
                 );
 
                 string[] autoSaveFiles = Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset");

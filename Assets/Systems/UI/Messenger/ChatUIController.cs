@@ -141,7 +141,7 @@ namespace UI.MobilePhoneMessager
             }
             else
             {
-                CUL.Warn("UIManager не найден! Запуск в fallback режиме (UI может не инициализироваться корректно).", this);
+                CUL.LogWarning("UIManager не найден! Запуск в fallback режиме (UI может не инициализироваться корректно).", this);
                 InitializeUI();
             }
 
@@ -160,7 +160,7 @@ namespace UI.MobilePhoneMessager
                 
                 if (cache == null)
                 {
-                    CUL.Error("Не удалось получить ProjectAssetCache.Instance. Загрузка ресурсов будет недоступна.", this);
+                    CUL.LogError("Не удалось получить ProjectAssetCache.Instance. Загрузка ресурсов будет недоступна.", this);
                     return;
                 }
                 
@@ -171,7 +171,7 @@ namespace UI.MobilePhoneMessager
             }
             catch (Exception e)
             {
-                CUL.Error($"Ошибка при создании ProjectResourceLoader: {e.Message}", this);
+                CUL.LogError($"Ошибка при создании ProjectResourceLoader: {e.Message}", this);
             }
         }
 
@@ -185,7 +185,7 @@ namespace UI.MobilePhoneMessager
             var currentScreenRoot = _uiManager.GetCurrentScreenElement();
             if (currentScreenRoot == null)
             {
-                CUL.Warn("UIManager сообщает об активном экране чата, но Root элемент отсутствует.", this);
+                CUL.LogWarning("UIManager сообщает об активном экране чата, но Root элемент отсутствует.", this);
                 return;
             }
 
@@ -289,7 +289,7 @@ namespace UI.MobilePhoneMessager
             _contentContainer = root.Q<VisualElement>("ContentContainer");
 
             if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
-                CUL.Warn("При инициализации UI найдены не все элементы (проверьте имена в UXML)", this);
+                CUL.LogWarning("При инициализации UI найдены не все элементы (проверьте имена в UXML)", this);
 
             if (_rootVisualElement != null)
             {
@@ -325,7 +325,7 @@ namespace UI.MobilePhoneMessager
             
             if (_resourceLoader == null || !_resourceLoader.IsInitialized)
             {
-                CUL.Warn($"ResourceLoader не готов. Загрузка '{path}' выполняется через запасной кэш.", this);
+                CUL.LogWarning($"ResourceLoader не готов. Загрузка '{path}' выполняется через запасной кэш.", this);
                 return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
             }
             
@@ -447,7 +447,7 @@ namespace UI.MobilePhoneMessager
         {
             if (_messageHandler == null)
             {
-                CUL.Warn("MessageHandler отсутствует, попытка переинициализации...", this);
+                CUL.LogWarning("MessageHandler отсутствует, попытка переинициализации...", this);
                 InitializeUI();
                 if (_messageHandler == null) return null;
             }

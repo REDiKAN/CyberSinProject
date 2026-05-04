@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using CustomLogger;
 using Systems.ResourceLoading.Core;
 using Systems.ResourceLoading.Models;
 using UnityEngine;
@@ -37,18 +38,18 @@ namespace Systems.ResourceLoading.Providers
         {
             if (string.IsNullOrEmpty(characterName))
             {
-                Debug.LogWarning("[ChatAssetProvider] Пустое имя персонажа");
+                CUL.LogWarning("Пустое имя персонажа");
                 return null;
             }
 
             string path = $"Characters/{characterName}/Avatars/{avatarId}";
-            Debug.Log($"[ChatAssetProvider] Загрузка аватара: {path}");
+            CUL.Log($"Загрузка аватара: {path}");
 
             Sprite avatar = await _resourceLoader.LoadAsync<Sprite>(path);
 
             if (avatar == null)
             {
-                Debug.LogWarning($"[ChatAssetProvider] Аватар '{path}' не найден");
+                CUL.LogWarning($" Аватар '{path}' не найден");
             }
 
             return avatar;

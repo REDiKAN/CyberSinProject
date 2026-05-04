@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using CustomLogger;
 using Systems.ResourceLoading.Core;
 using Systems.ResourceLoading.Models;
 using UnityEngine;
@@ -33,20 +34,20 @@ namespace Systems.ResourceLoading.Providers
         {
             if (string.IsNullOrEmpty(backgroundId))
             {
-                Debug.LogWarning("[NovelAssetProvider] Пустой backgroundId");
+                CUL.LogWarning("Пустой backgroundId");
                 return null;
             }
 
             // Формируем путь к фону
             string path = $"Characters/Backgrounds/{backgroundId}";
             
-            Debug.Log($"[NovelAssetProvider] Загрузка фона: {path}");
+            CUL.Log($"Загрузка фона: {path}");
             
             Sprite sprite = await _resourceLoader.LoadAsync<Sprite>(path);
             
             if (sprite == null)
             {
-                Debug.LogWarning($"[NovelAssetProvider] Фон '{path}' не найден");
+                CUL.LogWarning($"Фон '{path}' не найден");
                 return null;
             }
 
@@ -57,20 +58,20 @@ namespace Systems.ResourceLoading.Providers
         {
             if (string.IsNullOrEmpty(characterName))
             {
-                Debug.LogWarning("[NovelAssetProvider] Пустое имя персонажа");
+                CUL.LogWarning("Пустое имя персонажа");
                 return null;
             }
 
             // Формируем путь к спрайту персонажа
             string path = $"Characters/{characterName}/{pose}";
             
-            Debug.Log($"[NovelAssetProvider] Загрузка персонажа: {path}");
+            CUL.Log($"Загрузка персонажа: {path}");
             
             Sprite sprite = await _resourceLoader.LoadAsync<Sprite>(path);
             
             if (sprite == null)
             {
-                Debug.LogWarning($"[NovelAssetProvider] Персонаж '{path}' не найден");
+                CUL.LogWarning($"Персонаж '{path}' не найден");
                 return null;
             }
 

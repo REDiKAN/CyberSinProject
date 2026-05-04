@@ -14,7 +14,7 @@ public class SettingsController : MonoBehaviour
         _uiManager = FindAnyObjectByType<UIManager>();
         if (_uiManager == null)
         {
-            CUL.Error("UIManager не найден!");
+            CUL.LogError("UIManager не найден!");
         }
     }
 

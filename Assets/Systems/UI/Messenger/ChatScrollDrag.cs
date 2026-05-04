@@ -1,3 +1,4 @@
+using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -69,7 +70,7 @@ public class ChatScrollDrag : MonoBehaviour
 
         if (_scrollView == null)
         {
-            Debug.LogWarning($"[ChatScrollDrag] Не найден ScrollView '{ScrollViewName}'");
+            CUL.LogWarning($"Не найден ScrollView '{ScrollViewName}'");
             return;
         }
 
@@ -91,8 +92,8 @@ public class ChatScrollDrag : MonoBehaviour
 
         RecalculateMaxScroll();
 
-        Debug.Log($"[ChatScrollDrag] Drag-прокрутка активирована для {ScrollViewName}");
-        Debug.Log($"[ChatScrollDrag] Threshold settings - Time: {shortClickTimeThreshold}s, Movement: {clickMovementThreshold}px");
+        CUL.Success($"Drag-прокрутка активирована для {ScrollViewName}");
+        CUL.Log($"[ChatScrollDrag] Threshold settings - Time: {shortClickTimeThreshold}s, Movement: {clickMovementThreshold}px");
     }
 
     private bool IsImageElement(VisualElement element)

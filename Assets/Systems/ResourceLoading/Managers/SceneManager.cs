@@ -55,7 +55,7 @@ namespace Systems.ResourceLoading.Managers
         {
             if (_resourceLoader == null || !_resourceLoader.IsInitialized)
             {
-                CUL.Error("ResourceLoader не инициализирован");
+                CUL.LogError("ResourceLoader не инициализирован");
                 return;
             }
 
@@ -77,7 +77,7 @@ namespace Systems.ResourceLoading.Managers
                 // Проверяем лимит памяти перед загрузкой
                 if (!CanLoadMoreAssets())
                 {
-                    CUL.Warn($"Достигнут лимит памяти. Пропускаем загрузку '{address}'");
+                    CUL.LogWarning($"Достигнут лимит памяти. Пропускаем загрузку '{address}'");
                     continue;
                 }
 

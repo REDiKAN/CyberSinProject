@@ -57,12 +57,12 @@ public class GameBootstrapper : MonoBehaviour
             }
             else
             {
-                CUL.Error("[Bootstrapper] Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
+                CUL.LogError("[Bootstrapper] Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
             }
         }
         catch (Exception e)
         {
-            CUL.Error($"[Bootstrapper] КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
+            CUL.LogError($"[Bootstrapper] КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
             // Здесь игра остановится, и ты сразу увидишь в консоли, где именно произошел сбой
         }
     }

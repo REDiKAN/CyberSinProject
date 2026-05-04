@@ -1,4 +1,5 @@
 using System;
+using System;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -17,13 +18,13 @@ namespace CustomLogger
         }
 
         [Conditional("UNITY_EDITOR")] [Conditional("DEVELOPMENT_BUILD")]
-        public static void Warn(string message, UnityEngine.Object context = null)
+        public static void LogWarning(string message, UnityEngine.Object context = null)
         {
             LogCore.LogDirect(GetSmartMessage(message, context, 1), CaptureFullStackTrace(2), LogType.Warning, context);
         }
 
         [Conditional("UNITY_EDITOR")] [Conditional("DEVELOPMENT_BUILD")]
-        public static void Error(string message, UnityEngine.Object context = null)
+        public static void LogError(string message, UnityEngine.Object context = null)
         {
             LogCore.LogDirect(GetSmartMessage(message, context, 1), CaptureFullStackTrace(2), LogType.Error, context);
         }

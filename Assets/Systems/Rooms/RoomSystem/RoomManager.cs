@@ -67,7 +67,7 @@ public class RoomManager : MonoBehaviour
         if (_uiManager == null)
         {
             _uiManager = FindAnyObjectByType<UIManager>();
-            if (_uiManager == null) CUL.Warn("UIManager не найден на сцене", this);
+            if (_uiManager == null) CUL.LogWarning("UIManager не найден на сцене", this);
         }
 
         if (_dialogueManager == null)
@@ -94,13 +94,13 @@ public class RoomManager : MonoBehaviour
     {
         if (_isTransitioning)
         {
-            CUL.Warn("Попытка входа в комнату отклонена: переход уже выполняется", this);
+            CUL.LogWarning("Попытка входа в комнату отклонена: переход уже выполняется", this);
             return;
         }
 
         if (!_roomCache.TryGetValue(roomId, out RoomData roomData))
         {
-            CUL.Error($"Комната с ID '{roomId}' не найдена в кэше ресурсов!", this);
+            CUL.LogError($"Комната с ID '{roomId}' не найдена в кэше ресурсов!", this);
             return;
         }
 
@@ -215,7 +215,7 @@ public class RoomManager : MonoBehaviour
                 }
                 else if (background == null)
                 {
-                    CUL.Warn("Элемент 'RoomBackground' не найден в текущем UI экране", this);
+                    CUL.LogWarning("Элемент 'RoomBackground' не найден в текущем UI экране", this);
                 }
             }
         }
@@ -277,7 +277,7 @@ public class RoomManager : MonoBehaviour
             }
             else
             {
-                CUL.Warn($"Кнопка с именем '{transition.ButtonName}' не найдена в разметке экрана для перехода", this);
+                CUL.LogWarning($"Кнопка с именем '{transition.ButtonName}' не найдена в разметке экрана для перехода", this);
             }
         }
     }

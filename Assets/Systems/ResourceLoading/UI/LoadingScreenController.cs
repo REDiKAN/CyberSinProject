@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Threading.Tasks;
+using CustomLogger;
 using Systems.ResourceLoading;
 using Systems.ResourceLoading.Managers;
 using UnityEngine;
@@ -31,7 +32,7 @@ namespace Systems.ResourceLoading.UI
         {
             if (loadingScreenDocument == null)
             {
-                Debug.LogError("[LoadingScreenController] UIDocument не назначен!");
+                CUL.LogError("UIDocument не назначен!");
                 enabled = false;
                 return;
             }
@@ -52,7 +53,7 @@ namespace Systems.ResourceLoading.UI
         /// </summary>
         public async void StartLoadingScene(string[] assetAddresses)
         {
-            Debug.Log("[LoadingScreenController] Начало загрузки сцены...");
+            CUL.Log("Начало загрузки сцены...");
             
             // Показываем экран загрузки
             Show();
@@ -85,7 +86,7 @@ namespace Systems.ResourceLoading.UI
             // Скрываем экран
             Hide();
             
-            Debug.Log("[LoadingScreenController] Загрузка завершена");
+            CUL.Log("Загрузка завершена");
         }
 
         /// <summary>

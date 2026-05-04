@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CustomLogger;
 using Systems.ResourceLoading.Core;
 using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
@@ -81,6 +82,9 @@ namespace UI.NovellScreen
         private VisualElement _bgOverlay;
         private Button _hideBottomBarButton;
         private VisualElement _backgroundOverlay;
+        private VisualElement _soloSlot;
+        private bool _soloSlotActive;
+        private Sprite _soloSlotSprite;
 
         // Система персонажей
         private VisualElement[] _characterSlots;
@@ -133,7 +137,7 @@ namespace UI.NovellScreen
         {
             if (_resourceLoader == null)
             {
-                Debug.Log("[NovellUiController] Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
+                CUL.Log("Start: IResourceLoader не внедрён, используем ProjectResourceLoader по умолчанию...");
                 
                 // Начинаем процесс асинхронного ожидания и инициализации
                 await WaitForAssetCacheAndCreateLoaderAsync();
@@ -142,7 +146,7 @@ namespace UI.NovellScreen
             // Убеждаемся, что загрузчик инициализирован
             if (_resourceLoader != null && !_resourceLoader.IsInitialized)
             {
-                Debug.Log("[NovellUiController] Start: Запуск инициализации ResourceLoader...");
+                CUL.Log(" Start: Запуск инициализации ResourceLoader...");
             }
 
             if (_uiManager == null)
@@ -157,7 +161,7 @@ namespace UI.NovellScreen
             }
             else
             {
-                Debug.LogError("[NovellUiController] UIManager не найден на сцене!");
+                CUL.LogError(" UIManager не найден на сцене!");
             }
 
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
@@ -171,14 +175,14 @@ namespace UI.NovellScreen
         {
             try
             {
-                Debug.Log("[NovellUiController] Ожидание инициализации ProjectAssetCache...");
+                CUL.Log(" Ожидание инициализации ProjectAssetCache...");
                 
                 // Используем современный асинхронный метод получения инстанса
                 var cache = await ProjectAssetCache.GetInstanceAsync();
                 
                 if (cache == null)
                 {
-                    Debug.LogError("[NovellUiController] Не удалось получить ProjectAssetCache.Instance.");
+                    CUL.LogError(" Не удалось получить ProjectAssetCache.Instance.");
                     return;
                 }
                 
@@ -190,11 +194,11 @@ namespace UI.NovellScreen
 
                 // Теперь безопасно создаём загрузчик
                 _resourceLoader = new Systems.ResourceLoading.Core.ProjectResourceLoader(cache);
-                Debug.Log("[NovellUiController] ProjectResourceLoader успешно создан.");
+                CUL.Log(" ProjectResourceLoader успешно создан.");
             }
             catch (Exception e)
             {
-                Debug.LogError($"[NovellUiController] Ошибка создания ProjectResourceLoader: {e.Message}");
+                CUL.LogError($" Ошибка создания ProjectResourceLoader: {e.Message}");
             }
         }
 
@@ -208,7 +212,7 @@ namespace UI.NovellScreen
             var currentScreenRoot = _uiManager.GetCurrentScreenElement();
             if (currentScreenRoot == null)
             {
-                Debug.LogWarning("[NovellUiController] UIManager reports Novell screen as active, but the screen root is missing.");
+                CUL.LogWarning(" UIManager reports Novell screen as active, but the screen root is missing.");
                 return;
             }
 
@@ -263,10 +267,15 @@ namespace UI.NovellScreen
             _bottomBar = _root.Q<VisualElement>("BottomBar");
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
             _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
-            
+            _soloSlot = _root.Q<VisualElement>("SoloSlot");
             _bgOverlay = _root.Q<VisualElement>("BGOverlay");
+            
+            
             if (_bgOverlay == null)
-                Debug.LogWarning("[NovellUiController] Элемент BGOverlay не найден в UXML.");
+                CUL.LogWarning(" Элемент BGOverlay не найден в UXML.");
+            
+            if (_soloSlot == null)
+                CUL.LogWarning(" SoloSlot не найден в UXML.");
 
             if (_backgroundOverlay != null)
             {
@@ -275,17 +284,17 @@ namespace UI.NovellScreen
             }
 
             if (_optionContainer == null)
-                Debug.LogWarning("[NovellUiController] OptionContainer не найден в UXML.");
+                CUL.LogWarning(" OptionContainer не найден в UXML.");
 
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 _characterSlots[i] = _root.Q<VisualElement>($"Image{i + 1}");
                 if (_characterSlots[i] == null)
-                    Debug.LogWarning($"[NovellUiController] Слот персонажа Image{i + 1} не найден в UXML.");
+                    CUL.LogWarning($" Слот персонажа Image{i + 1} не найден в UXML.");
             }
 
             if (_nameLabel == null || _textLabel == null || _backgroundImage == null)
-                Debug.LogWarning("[NovellUiController] Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
+                CUL.LogWarning(" Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
 
             if (_root != null)
             {
@@ -294,7 +303,7 @@ namespace UI.NovellScreen
             }
 
             _isUIInitialized = true;
-            Debug.Log($"[NovellUiController] UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
+            CUL.Log($" UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
 
             while (_pendingCommands.Count > 0)
             {
@@ -340,7 +349,7 @@ namespace UI.NovellScreen
 
             if (_bgOverlay == null)
             {
-                Debug.LogError("[NovellUiController] Ссылка на BGOverlay отсутствует.");
+                CUL.LogError(" Ссылка на BGOverlay отсутствует.");
                 return;
             }
 
@@ -370,7 +379,7 @@ namespace UI.NovellScreen
 
             if (_bgOverlay == null)
             {
-                Debug.LogWarning("[NovellUiController] Ссылка на BGOverlay отсутствует.");
+                CUL.LogWarning(" Ссылка на BGOverlay отсутствует.");
                 return;
             }
 
@@ -460,7 +469,7 @@ namespace UI.NovellScreen
         {
             if (!_isUIInitialized || _textLabel == null)
             {
-                Debug.LogWarning($"[NovellUiController] Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
+                CUL.LogWarning($" Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
                 // Сохраняем цвет в замыкание для отложенного вызова
                 Color cachedColor = nameColor ?? Color.white;
                 _pendingCommands.Enqueue(() => SayInternal(text, speakerName, cachedColor, characterSprite));
@@ -523,19 +532,71 @@ namespace UI.NovellScreen
         #endregion
 
         #region Public API: Characters
+        
+        public void SetSoloSprite(Sprite sprite, bool flipped = false)
+        {
+            if (_soloSlot == null)
+            {
+                CUL.LogWarning(" SoloSlot не инициализирован.");
+                return;
+            }
+
+            // Скрываем обычные слоты, если соло активен
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                if (_characterSlots[i] != null)
+                    _characterSlots[i].style.display = DisplayStyle.None;
+            }
+
+            _soloSlot.style.display = DisplayStyle.Flex;
+            _soloSlot.style.backgroundImage = Background.FromSprite(sprite);
+            _soloSlotSprite = sprite;
+
+            ApplyFlip(_soloSlot, flipped);
+
+            _soloSlot.RemoveFromClassList("CharInactive");
+            _soloSlot.AddToClassList("CharActive");
+            _soloSlotActive = true;
+
+            OnCharacterSpriteChanged?.Invoke(-1, sprite); // -1 = соло слот
+        }
+
+        public void ClearSoloSlot()
+        {
+            if (_soloSlot == null) return;
+
+            _soloSlot.style.backgroundImage = StyleKeyword.Null;
+            _soloSlotSprite = null;
+            _soloSlotActive = false;
+
+            _soloSlot.RemoveFromClassList("CharActive");
+            _soloSlot.AddToClassList("CharInactive");
+
+            // Возвращаем видимость обычных слотов
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                if (_characterSlots[i] != null && _characterSprites[i] != null)
+                    _characterSlots[i].style.display = DisplayStyle.Flex;
+            }
+
+            OnCharacterHidden?.Invoke(-1);
+        }
+
+        public bool IsSoloSlotActive => _soloSlotActive;
+        public Sprite GetSoloSlotSprite => _soloSlotSprite;
 
         public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false)
         {
             if (!IsValidSlot(slotIndex))
             {
-                Debug.LogWarning($"[NovellUiController] Неверный индекс слота: {slotIndex}. Допустимо: 0-{_characterSlotsCount - 1}");
+                CUL.LogWarning($" Неверный индекс слота: {slotIndex}. Допустимо: 0-{_characterSlotsCount - 1}");
                 return;
             }
 
             var slot = _characterSlots[slotIndex];
             if (slot == null)
             {
-                Debug.LogWarning($"[NovellUiController] Слот {slotIndex} не инициализирован.");
+                CUL.LogWarning($" Слот {slotIndex} не инициализирован.");
                 return;
             }
 
@@ -588,33 +649,46 @@ namespace UI.NovellScreen
 
         public void FocusOnCharacter(int activeSlotIndex)
         {
+            // -1 = соло слот, он всегда один и всегда активен
+            if (activeSlotIndex == -1)
+            {
+                // Соло слот уже активен по определению, ничего не делаем
+                return;
+            }
+
             if (!IsValidSlot(activeSlotIndex))
             {
-                Debug.LogWarning($"[NovellUiController] Неверный индекс слота для фокуса: {activeSlotIndex}");
+                CUL.LogWarning($" Неверный индекс слота для фокуса: {activeSlotIndex}");
+                return;
+            }
+
+            // Если соло режим активен — фокус на обычные слоты не работает
+            if (_soloSlotActive)
+            {
+                CUL.LogWarning(" FocusOnCharacter проигнорирован: активен соло-слот.");
                 return;
             }
 
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 if (i == activeSlotIndex)
-                {
                     ActivateSlot(i);
-                }
-                else if (_characterSprites[i] != null)
-                {
+                else if (_characterSprites[i])
                     DeactivateSlot(i);
-                }
             }
         }
 
         public void ActivateAllCharacters()
         {
+            if (_soloSlotActive)
+            {
+                return;
+            }
+
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 if (_characterSprites[i] != null)
-                {
                     ActivateSlot(i);
-                }
             }
         }
 
@@ -729,13 +803,13 @@ namespace UI.NovellScreen
             // Ждём инициализации ResourceLoader перед загрузкой ассетов
             if (!_resourceLoader.IsInitialized)
             {
-                Debug.Log("[NovellUiController] DemoRoutine: Ожидание инициализации ResourceLoader...");
+                CUL.Log(" DemoRoutine: Ожидание инициализации ResourceLoader...");
                 yield return new WaitUntil(() => _resourceLoader.IsInitialized);
-                Debug.Log("[NovellUiController] DemoRoutine: ResourceLoader инициализирован.");
+                CUL.Log(" DemoRoutine: ResourceLoader инициализирован.");
             }
 
             // Загрузка тестовых спрайтов через новый интерфейс IResourceLoader
-            Debug.Log("[NovellUiController] DemoRoutine: Начинаем загрузку ассетов через IResourceLoader...");
+            CUL.Log(" DemoRoutine: Начинаем загрузку ассетов через IResourceLoader...");
             
             // Загружаем Texture2D (так как в GuidMap указан этот тип), затем конвертируем в Sprite
             var backgroundTexTask = _resourceLoader.LoadAsync<Texture2D>("Characters/Backgrounds/Room1");
@@ -749,14 +823,14 @@ namespace UI.NovellScreen
             var sprite1Tex = sprite1TexTask.Result;
             var sprite2Tex = sprite2TexTask.Result;
 
-            Debug.Log($"[NovellUiController] DemoRoutine: backgroundTex={(backgroundTex != null ? "OK" : "NULL")}, sprite1Tex={(sprite1Tex != null ? "OK" : "NULL")}, sprite2Tex={(sprite2Tex != null ? "OK" : "NULL")}");
+            CUL.Log($" DemoRoutine: backgroundTex={(backgroundTex != null ? "OK" : "NULL")}, sprite1Tex={(sprite1Tex != null ? "OK" : "NULL")}, sprite2Tex={(sprite2Tex != null ? "OK" : "NULL")}");
 
             // Конвертируем Texture2D в Sprite если нужно
             Sprite background = backgroundTex != null ? Sprite.Create(backgroundTex, new Rect(0, 0, backgroundTex.width, backgroundTex.height), new Vector2(0.5f, 0.5f)) : null;
             Sprite sprite1 = sprite1Tex != null ? Sprite.Create(sprite1Tex, new Rect(0, 0, sprite1Tex.width, sprite1Tex.height), new Vector2(0.5f, 0.5f)) : null;
             Sprite sprite2 = sprite2Tex != null ? Sprite.Create(sprite2Tex, new Rect(0, 0, sprite2Tex.width, sprite2Tex.height), new Vector2(0.5f, 0.5f)) : null;
 
-            Debug.Log($"[NovellUiController] DemoRoutine: После конвертации: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
+            CUL.Log($" DemoRoutine: После конвертации: background={(background != null ? "OK" : "NULL")}, sprite1={(sprite1 != null ? "OK" : "NULL")}, sprite2={(sprite2 != null ? "OK" : "NULL")}");
 
             if (background != null)
             {
@@ -764,18 +838,18 @@ namespace UI.NovellScreen
             }
             else
             {
-                Debug.LogWarning("[NovellUiController] Demo background 'Characters/Backgrounds/Room1' was not found.");
+                CUL.LogWarning(" Demo background 'Characters/Backgrounds/Room1' was not found.");
             }
 
             // Проверка инициализации UI перед работой с персонажами
             if (!_isUIInitialized)
             {
-                Debug.LogWarning("[NovellUiController] DemoRoutine: UI ещё не инициализирован! Ожидание...");
+                CUL.LogWarning(" DemoRoutine: UI ещё не инициализирован! Ожидание...");
                 while (!_isUIInitialized)
                 {
                     yield return null;
                 }
-                Debug.Log("[NovellUiController] DemoRoutine: UI инициализирован, продолжаем.");
+                CUL.Log(" DemoRoutine: UI инициализирован, продолжаем.");
             }
 
             // 1. Показываем первого персонажа
@@ -783,12 +857,12 @@ namespace UI.NovellScreen
             
             if (sprite1 != null)
             {
-                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite1 в слот 0. Слот Image1={(_characterSlots[0] != null ? "OK" : "NULL")}");
+                CUL.Log($" DemoRoutine: Устанавливаем sprite1 в слот 0. Слот Image1={(_characterSlots[0] != null ? "OK" : "NULL")}");
                 SetCharacterSprite(0, sprite1, horizontalOffset: -10, flipped: false);
             }
             else
             {
-                Debug.LogError("[NovellUiController] DemoRoutine: sprite1 равен NULL! Пропускаем установку первого персонажа.");
+                CUL.LogError(" DemoRoutine: sprite1 равен NULL! Пропускаем установку первого персонажа.");
             }
             
             Say("Привет! Я первый персонаж.", "Персонаж 1");
@@ -799,12 +873,12 @@ namespace UI.NovellScreen
             
             if (sprite2 != null)
             {
-                Debug.Log($"[NovellUiController] DemoRoutine: Устанавливаем sprite2 в слот 1. Слот Image2={(_characterSlots[1] != null ? "OK" : "NULL")}");
+                CUL.Log($" DemoRoutine: Устанавливаем sprite2 в слот 1. Слот Image2={(_characterSlots[1] != null ? "OK" : "NULL")}");
                 SetCharacterSprite(1, sprite2, horizontalOffset: 10, flipped: true);
             }
             else
             {
-                Debug.LogError("[NovellUiController] DemoRoutine: sprite2 равен NULL! Пропускаем установку второго персонажа.");
+                CUL.LogError(" DemoRoutine: sprite2 равен NULL! Пропускаем установку второго персонажа.");
             }
             
             Say("А я второй! Нас теперь двое.", "Персонаж 2", Color.red);
@@ -1044,7 +1118,7 @@ namespace UI.NovellScreen
 
             if (_textLabel == null)
             {
-                Debug.LogError("[NovellUiController] _textLabel is null! Check UXML for Label with name 'Text'");
+                CUL.LogError(" _textLabel is null! Check UXML for Label with name 'Text'");
                 _typingCoroutine = null;
                 OnTextFinished?.Invoke();
                 yield break;
