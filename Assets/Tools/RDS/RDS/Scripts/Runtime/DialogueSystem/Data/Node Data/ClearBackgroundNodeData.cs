@@ -2,5 +2,5 @@ using System;
 [Serializable]
 public class ClearBackgroundNodeData : BaseNodeData
 {
-    // Класс не требует дополнительных полей
+    // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 }

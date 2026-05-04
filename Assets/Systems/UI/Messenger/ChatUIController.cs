@@ -1,17 +1,21 @@
 // Assets/UI/MobilePhoneMessager/ChatUIController.cs
-using DialogueSystem.Editor.UI;
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CustomLogger;
+using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
-using UI.MobilePhoneMessager.Components.Buttons;
-using UI.MobilePhoneMessager.Components.Messages;
+using UI.MobilePhoneMessager;
 using UnityEngine;
 using UnityEngine.UIElements;
-using CustomLogger; // Добавлено
+using IncomeMessage = Systems.UI.Messenger.Components.Messages.IncomeMessage;
+using IncomeMessageImage = Systems.UI.Messenger.Components.Messages.IncomeMessageImage;
+using OptionButton = Systems.UI.Messenger.Components.Messages.OptionButton;
+using UserMessage = Systems.UI.Messenger.Components.Messages.UserMessage; // Добавлено
 
-namespace UI.MobilePhoneMessager
+namespace Systems.UI.Messenger
 {
     /// <summary>
     /// Публичный контроллер чат-интерфейса.
@@ -482,7 +486,7 @@ namespace UI.MobilePhoneMessager
             return message;
         }
 
-        private void ApplyPayload(MessageCustomElement m, MessagePayload p, string d)
+        private void ApplyPayload(Systems.UI.Messenger.Components.Messages.MessageCustomElement m, MessagePayload p, string d)
         {
             m.MessageText = p.Text ?? "";
             m.Name = !string.IsNullOrEmpty(p.SenderName) ? p.SenderName : d;

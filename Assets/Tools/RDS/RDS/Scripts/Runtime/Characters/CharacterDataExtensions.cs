@@ -3,7 +3,7 @@ using UnityEngine;
 
 public static class CharacterDataExtensions
 {
-    // Int (существующие)
+    // Int (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
     public static int GetVariableValue(this CharacterData data, string name, int defaultValue = 0) 
     { if (data.TryGetVariable(name, out var v) && v.Type == VariableType.Int) return v.IntValue; return defaultValue; }
     public static void SetVariableValue(this CharacterData data, string name, int value) 

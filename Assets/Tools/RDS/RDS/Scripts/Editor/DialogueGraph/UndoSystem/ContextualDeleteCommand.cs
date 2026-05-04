@@ -8,7 +8,7 @@ public class ContextualDeleteCommand : GraphCommand
 {
     private List<ISelectable> _nodesToDelete;
     private List<Edge> _edgesToDelete;
-    // Для Undo
+    // пїЅпїЅпїЅ Undo
     private Dictionary<string, Vector2> _nodePositions = new Dictionary<string, Vector2>();
     private List<NodeLinkData> _edgeConnections = new List<NodeLinkData>();
     private Dictionary<string, WireNodeConnectionData> _wireNodeConnections = new Dictionary<string, WireNodeConnectionData>();
@@ -35,22 +35,22 @@ public class ContextualDeleteCommand : GraphCommand
 
     public override void Execute()
     {
-        // Сохраняем информацию для отмены
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         SaveStateForUndo();
 
-        // Удаляем ребра сначала
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         foreach (var edge in _edgesToDelete.Distinct().ToList())
         {
             DeleteEdge(edge);
             _deletedEdgeGuids.Add(edge.GetHashCode().ToString());
         }
 
-        // Удаляем узлы
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         foreach (var element in _nodesToDelete)
         {
             if (element is BaseNode node)
             {
-                // Обработка WireNode
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ WireNode
                 if (node is WireNode wireNode)
                 {
                     RemoveWireNode(wireNode);
@@ -58,7 +58,7 @@ public class ContextualDeleteCommand : GraphCommand
                     continue;
                 }
 
-                // Автоматически удаляем все соединения, связанные с удаляемым узлом
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
                 var edgesToRemove = graphView.edges
                     .Where(e => e.output?.node == node || e.input?.node == node)
                     .ToList();
@@ -72,7 +72,7 @@ public class ContextualDeleteCommand : GraphCommand
                     }
                 }
 
-                // Удаляем сам узел
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
                 if (node.parent != null && !node.EntryPoint)
                 {
                     graphView.RemoveElement(node);
@@ -86,11 +86,11 @@ public class ContextualDeleteCommand : GraphCommand
 
     private void RemoveWireNode(WireNode wireNode)
     {
-        // Находим все входящие и исходящие соединения
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         var inputEdges = wireNode.inputContainer[0].Query<Edge>().ToList();
         var outputEdges = wireNode.outputContainer[0].Query<Edge>().ToList();
 
-        // Собираем соединения для восстановления при отмене
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         var connectedInputs = inputEdges.Select(e => e.output.node).OfType<BaseNode>().Select(n => n.GUID).ToList();
         var connectedOutputs = outputEdges.Select(e => e.input.node).OfType<BaseNode>().Select(n => n.GUID).ToList();
 
@@ -101,14 +101,14 @@ public class ContextualDeleteCommand : GraphCommand
             ConnectedOutputGuids = connectedOutputs
         };
 
-        // Удаляем все ребра, связанные с этим WireNode
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ WireNode
         foreach (var edge in inputEdges.Concat(outputEdges).Distinct().ToList())
         {
             DeleteEdge(edge);
             _deletedEdgeGuids.Add(edge.GetHashCode().ToString());
         }
 
-        // Удаляем сам WireNode
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ WireNode
         if (wireNode.parent != null)
         {
             graphView.RemoveElement(wireNode);
@@ -117,7 +117,7 @@ public class ContextualDeleteCommand : GraphCommand
 
     private void SaveStateForUndo()
     {
-        // Сохраняем позиции узлов
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         foreach (var element in _nodesToDelete)
         {
             if (element is BaseNode node && !(node is WireNode))
@@ -127,7 +127,7 @@ public class ContextualDeleteCommand : GraphCommand
             }
         }
 
-        // Сохраняем соединения для ребер
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         foreach (var edge in _edgesToDelete)
         {
             if (edge.output?.node is BaseNode outputNode && edge.input?.node is BaseNode inputNode)
@@ -147,7 +147,7 @@ public class ContextualDeleteCommand : GraphCommand
             {
                 _nodePositions[node.GUID] = node.GetPosition().position;
                 _elementGuids[element] = node.GUID;
-                // Сохраняем данные узла
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
                 _serializedNodeData[node.GUID] = node.SerializeNodeData();
             }
         }
@@ -165,13 +165,13 @@ public class ContextualDeleteCommand : GraphCommand
 
     public override void Undo()
     {
-        // Восстанавливаем узлы
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         foreach (var kvp in _nodePositions)
         {
             var guid = kvp.Key;
             var position = kvp.Value;
 
-            // Пытаемся найти сохраненный узел в кэше
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
             var node = graphView.nodes.ToList().FirstOrDefault(n => n is BaseNode bn && bn.GUID == guid) as BaseNode;
 
             if (node == null)
@@ -180,17 +180,17 @@ public class ContextualDeleteCommand : GraphCommand
                 continue;
             }
 
-            // Восстанавливаем позицию узла
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
             node.SetPosition(new Rect(position, graphView.DefaultNodeSize));
 
-            // Если узел был удален из графа - добавляем его обратно
+            // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (node.parent == null)
             {
                 graphView.AddElement(node);
             }
         }
 
-        // Восстанавливаем WireNodes
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ WireNodes
         foreach (var connectionData in _wireNodeConnections)
         {
             var wireNode = new WireNode();
@@ -199,7 +199,7 @@ public class ContextualDeleteCommand : GraphCommand
             graphView.AddElement(wireNode);
         }
 
-        // Восстанавливаем ребра
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         foreach (var connection in _edgeConnections)
         {
             var outputNode = graphView.nodes.ToList().FirstOrDefault(n => n is BaseNode bn && bn.GUID == connection.BaseNodeGuid) as BaseNode;
@@ -211,7 +211,7 @@ public class ContextualDeleteCommand : GraphCommand
             Port outputPort = null;
             Port inputPort = null;
 
-            // Ищем output порт
+            // пїЅпїЅпїЅпїЅ output пїЅпїЅпїЅпїЅ
             foreach (Port port in outputNode.outputContainer.Children())
             {
                 if (port.portName == connection.PortName)
@@ -221,13 +221,13 @@ public class ContextualDeleteCommand : GraphCommand
                 }
             }
 
-            // Находим input порт
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ input пїЅпїЅпїЅпїЅ
             if (inputNode.inputContainer.childCount > 0)
             {
                 inputPort = inputNode.inputContainer[0] as Port;
             }
 
-            // Создаем и добавляем ребро
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
             if (outputPort != null && inputPort != null)
             {
                 var edge = new Edge { output = outputPort, input = inputPort };
@@ -237,13 +237,13 @@ public class ContextualDeleteCommand : GraphCommand
             }
         }
 
-        // Восстанавливаем соединения для WireNodes
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ WireNodes
         foreach (var connectionData in _wireNodeConnections)
         {
             var wireNode = graphView.nodes.ToList().FirstOrDefault(n => n is WireNode wn && wn.GUID == connectionData.Key) as WireNode;
             if (wireNode == null) continue;
 
-            // Восстанавливаем входящие соединения
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             foreach (var inputGuid in connectionData.Value.ConnectedInputGuids)
             {
                 var outputNode = graphView.nodes.ToList().FirstOrDefault(n => n is BaseNode bn && bn.GUID == inputGuid) as BaseNode;
@@ -262,7 +262,7 @@ public class ContextualDeleteCommand : GraphCommand
                 }
             }
 
-            // Восстанавливаем исходящие соединения
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             foreach (var outputGuid in connectionData.Value.ConnectedOutputGuids)
             {
                 var inputNode = graphView.nodes.ToList().FirstOrDefault(n => n is BaseNode bn && bn.GUID == outputGuid) as BaseNode;
@@ -291,7 +291,7 @@ public class ContextualDeleteCommand : GraphCommand
 
             if (node == null)
             {
-                // Если узел не найден, создаем новый того же типа
+                // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ
                 var originalNode = _nodesToDelete.FirstOrDefault(n => n is BaseNode bn && bn.GUID == guid) as BaseNode;
                 if (originalNode != null)
                 {
@@ -304,7 +304,7 @@ public class ContextualDeleteCommand : GraphCommand
             {
                 node.SetPosition(new Rect(position, graphView.DefaultNodeSize));
 
-                // Восстанавливаем данные узла
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
                 if (_serializedNodeData.TryGetValue(guid, out var data) && !string.IsNullOrEmpty(data))
                 {
                     node.DeserializeNodeData(data);
@@ -317,7 +317,7 @@ public class ContextualDeleteCommand : GraphCommand
             }
         }
 
-        // Восстанавливаем выделение
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         graphView.ClearSelection();
         foreach (var guid in _deletedNodeGuids)
         {

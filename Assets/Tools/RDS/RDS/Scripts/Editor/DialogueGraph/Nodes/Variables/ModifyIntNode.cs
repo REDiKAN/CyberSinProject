@@ -57,7 +57,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 
         UpdateValueFieldVisibility();
 
-        // Откладываем обновление списка свойств до момента, когда узел будет добавлен в граф
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
         this.RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);
 
         RefreshExpandedState();
@@ -66,7 +66,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 
     private void OnAttachToPanel(AttachToPanelEvent evt)
     {
-        // Теперь узел добавлен в граф и может получить доступ к DialogueGraphView
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ DialogueGraphView
         RefreshPropertyDropdown();
         this.UnregisterCallback<AttachToPanelEvent>(OnAttachToPanel);
     }
@@ -79,8 +79,8 @@ public class ModifyIntNode : BaseNode, IPropertyNode
     }
 
     /// <summary>
-    /// Обновляет UI-элементы на основе текущих значений полей.
-    /// Вызывается при загрузке узла из DialogueContainer.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ DialogueContainer.
     /// </summary>
     public void UpdateUIFromData()
     {
@@ -95,7 +95,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 
     public void RefreshPropertyDropdown()
     {
-        // Получаем свойства из графа
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         var graphView = GetFirstAncestorOfType<DialogueGraphView>();
         if (graphView != null && propertyDropdown != null)
         {
@@ -104,7 +104,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
                 .Select(p => p.PropertyName)
                 .ToList();
 
-            // Если есть свойства, выбираем первое по умолчанию
+            // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (propertyDropdown.choices.Count > 0 && string.IsNullOrEmpty(SelectedProperty))
             {
                 propertyDropdown.value = propertyDropdown.choices[0];
@@ -117,7 +117,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
             }
             else if (!string.IsNullOrEmpty(SelectedProperty))
             {
-                // Если свойство было удалено, сбрасываем выбор
+                // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
                 propertyDropdown.value = "";
                 SelectedProperty = "";
             }
@@ -150,7 +150,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
         Operator = (OperatorType)Enum.Parse(typeof(OperatorType), data.Operator);
         Value = data.Value;
 
-        // Восстановление UI
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI
         RefreshPropertyDropdown();
         UpdateUIFromData();
     }

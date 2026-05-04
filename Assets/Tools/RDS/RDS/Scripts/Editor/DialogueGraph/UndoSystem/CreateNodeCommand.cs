@@ -37,58 +37,58 @@ public class CreateNodeCommand : GraphCommand
     }
 
     /// <summary>
-    /// Применяет Base Character к узлу, если это узел с Character/Speaker и поле пусто
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Base Character пїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ Character/Speaker пїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     private void TryApplyBaseCharacterToNode(BaseNode node)
     {
-        // Debug: проверяем GUID
+        // Debug: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ GUID
         if (string.IsNullOrEmpty(graphView.BaseCharacterGuid))
         {
-            Debug.LogWarning($"[CreateNodeCommand] BaseCharacterGuid пустой для узла {node.GetType().Name}");
+            Debug.LogWarning($"[CreateNodeCommand] BaseCharacterGuid пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ {node.GetType().Name}");
             return;
         }
 
-        // Загружаем персонажа по GUID
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ GUID
         var character = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid);
         if (character == null)
         {
-            Debug.LogWarning($"[CreateNodeCommand] Не удалось загрузить персонажа по GUID: {graphView.BaseCharacterGuid}");
+            Debug.LogWarning($"[CreateNodeCommand] пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ GUID: {graphView.BaseCharacterGuid}");
             return;
         }
 
         bool wasApplied = false;
 
-        // === ВАЖНО: Сначала ПРОВЕРЯЕМ КОНКРЕТНЫЕ ТИПЫ, потом базовые! ===
+        // === пїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ! ===
 
-        // --- SpeechNodeText (наследуется от SpeechNode) ---
+        // --- SpeechNodeText (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ SpeechNode) ---
         if (node is SpeechNodeText speechTextNode && speechTextNode.Speaker == null)
         {
             speechTextNode.SetSpeaker(character);
             wasApplied = true;
             Debug.Log($"[BaseCharacter] Applied to SpeechNodeText: {character.name}");
         }
-        // --- SpeechNodeImage (наследуется от SpeechNode) ---
+        // --- SpeechNodeImage (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ SpeechNode) ---
         else if (node is SpeechNodeImage speechImageNode && speechImageNode.Speaker == null)
         {
             speechImageNode.SetSpeaker(character);
             wasApplied = true;
             Debug.Log($"[BaseCharacter] Applied to SpeechNodeImage: {character.name}");
         }
-        // --- SpeechNodeRandText (наследуется от BaseNode) ---
+        // --- SpeechNodeRandText (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ BaseNode) ---
         else if (node is SpeechNodeRandText speechRandNode && speechRandNode.Speaker == null)
         {
             speechRandNode.SetSpeaker(character);
             wasApplied = true;
             Debug.Log($"[BaseCharacter] Applied to SpeechNodeRandText: {character.name}");
         }
-        // --- SpeechNodeAudio (наследуется от SpeechNode) ---
+        // --- SpeechNodeAudio (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ SpeechNode) ---
         else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
         {
             speechAudioNode.SetSpeaker(character);
             wasApplied = true;
             Debug.Log($"[BaseCharacter] Applied to SpeechNodeAudio: {character.name}");
         }
-        // --- SpeechNode (базовый тип - проверяем ПОСЛЕДНИМ!) ---
+        // --- SpeechNode (пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!) ---
         else if (node is SpeechNode speechNode && speechNode.Speaker == null)
         {
             speechNode.SetSpeaker(character);
@@ -96,7 +96,7 @@ public class CreateNodeCommand : GraphCommand
             Debug.Log($"[BaseCharacter] Applied to SpeechNode: {character.name}");
         }
 
-        // --- Character узлы с полем CharacterAsset ---
+        // --- Character пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ CharacterAsset ---
         else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
         {
             charIntCond.CharacterAsset = character;

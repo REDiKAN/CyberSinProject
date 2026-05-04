@@ -4,5 +4,5 @@ using UnityEngine;
 [System.Serializable]
 public class ChangeChatIconNodeData : BaseNodeData
 {
-    public string IconSpritePath; // Путь к спрайту в папке Resources
+    public string IconSpritePath; // пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ Resources
 }

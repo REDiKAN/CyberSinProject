@@ -2,7 +2,7 @@ using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace MobilePhoneMessager.Components
+namespace Systems.UI.Messenger.Components.Avatar
 {
     /// <summary>
     /// Кастомный элемент для отображения аватарки.

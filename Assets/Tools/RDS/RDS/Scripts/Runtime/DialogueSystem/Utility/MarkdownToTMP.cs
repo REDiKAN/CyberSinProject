@@ -11,10 +11,10 @@ public static class MarkdownToTMP
 
         string result = markdown;
 
-        // --- Горизонтальная линия
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         result = Regex.Replace(result, @"^\s*---\s*$", "<sprite name=\"Divider\">", RegexOptions.Multiline);
 
-        // --- Заголовки
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         result = Regex.Replace(result, @"^######\s+(.*)$", "<size=90%><b>$1</b></size>", RegexOptions.Multiline);
         result = Regex.Replace(result, @"^#####\s+(.*)$", "<size=100%><b>$1</b></size>", RegexOptions.Multiline);
         result = Regex.Replace(result, @"^####\s+(.*)$", "<size=105%><b>$1</b></size>", RegexOptions.Multiline);
@@ -22,30 +22,30 @@ public static class MarkdownToTMP
         result = Regex.Replace(result, @"^##\s+(.*)$", "<size=115%><b>$1</b></size>", RegexOptions.Multiline);
         result = Regex.Replace(result, @"^#\s+(.*)$", "<size=120%><b>$1</b></size>", RegexOptions.Multiline);
 
-        // --- Списки
-        result = Regex.Replace(result, @"^\s*-\s+(.+)$", "• $1\n", RegexOptions.Multiline);
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅ
+        result = Regex.Replace(result, @"^\s*-\s+(.+)$", "пїЅ $1\n", RegexOptions.Multiline);
         result = Regex.Replace(result, @"^\s*\d+\.\s+(.+)$", "$0\n", RegexOptions.Multiline);
 
-        // --- Цитаты
-        result = Regex.Replace(result, @"^\s*>\s+(.+)$", "<i><color=#888888>«$1»</color></i>", RegexOptions.Multiline);
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅ
+        result = Regex.Replace(result, @"^\s*>\s+(.+)$", "<i><color=#888888>пїЅ$1пїЅ</color></i>", RegexOptions.Multiline);
 
-        // --- Блок кода
+        // --- пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         result = Regex.Replace(result, @"```([\s\S]*?)```", match =>
         {
             string code = match.Groups[1].Value;
             return $"<color=#ddd>{EscapeTMP(code)}</color>";
         }, RegexOptions.Multiline);
 
-        // --- Инлайн-код
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅ
         result = Regex.Replace(result, @"`([^`]+)`", "<color=#aaa>$1</color>");
 
-        // --- Ссылки
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅ
         result = Regex.Replace(result, @"\[([^\]]+)\]\(([^)]+)\)", "<link=\"$2\"><u>$1</u></link>");
 
-        // --- Изображения
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         result = Regex.Replace(result, @"!\[([^\]]*)\]\(([^)]+)\)", "<sprite name=\"$1\">");
 
-        // --- Стили с вложенностью (3 прохода)
+        // --- пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (3 пїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
         for (int i = 0; i < 3; i++)
         {
             result = Regex.Replace(result, @"\*\*([^*]+)\*\*", "<b>$1</b>");

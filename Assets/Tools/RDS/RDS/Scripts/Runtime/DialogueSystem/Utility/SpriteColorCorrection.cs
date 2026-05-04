@@ -3,13 +3,13 @@ using UnityEngine;
 namespace DialogueSystem
 {
     /// <summary>
-    /// Вспомогательный класс для применения цветокоррекции к спрайтам.
-    /// Использует CPU-based обработку пикселей для совместимости с UI Toolkit.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ CPU-based пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ UI Toolkit.
     /// </summary>
     public static class SpriteColorCorrection
     {
         /// <summary>
-        /// Применяет цветокоррекцию к спрайту и возвращает новый спрайт.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
         /// </summary>
         public static Sprite ApplyColorCorrection(Sprite originalSprite, float hue, float saturation, float brightness)
         {
@@ -18,17 +18,17 @@ namespace DialogueSystem
 
             Texture2D originalTexture = originalSprite.texture;
 
-            // Критическая проверка прав доступа к текстуре
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (originalTexture == null || !originalTexture.isReadable)
             {
                 Debug.LogWarning($"[SpriteColorCorrection] Texture '{originalTexture?.name}' is not readable. Enable Read/Write in import settings.");
                 return originalSprite;
             }
 
-            // Создаем копию текстуры
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             Texture2D newTexture = new Texture2D(originalTexture.width, originalTexture.height, TextureFormat.RGBA32, false)
             {
-                hideFlags = HideFlags.HideAndDontSave // Чтобы не сохранять во временные файлы
+                hideFlags = HideFlags.HideAndDontSave // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
             };
 
             Color[] pixels = originalTexture.GetPixels();
@@ -38,7 +38,7 @@ namespace DialogueSystem
             for (int i = 0; i < pixels.Length; i++)
             {
                 Color pixel = pixels[i];
-                // Пропускаем полностью прозрачные пиксели для оптимизации
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 if (pixel.a < 0.01f)
                 {
                     newPixels[i] = pixel;
@@ -65,7 +65,7 @@ namespace DialogueSystem
         }
 
         /// <summary>
-        /// Проверяет, требуется ли коррекция (оптимизация)
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
         /// </summary>
         public static bool NeedsColorCorrection(float hue, float saturation, float brightness)
         {

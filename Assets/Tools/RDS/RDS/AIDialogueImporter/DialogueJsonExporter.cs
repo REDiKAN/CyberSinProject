@@ -7,17 +7,17 @@ using UnityEngine;
 namespace DialogueSystem.Editor
 {
     /// <summary>
-    /// Экспортер DialogueContainer в JSON, совместимый с AI-шаблоном.
-    /// Является частью API AIDialogueImporter. Изолирует сериализацию от UI-логики.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ DialogueContainer пїЅ JSON, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ AI-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ API AIDialogueImporter. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ UI-пїЅпїЅпїЅпїЅпїЅпїЅ.
     /// </summary>
     public static class DialogueJsonExporter
     {
         /// <summary>
-        /// Сериализует контейнер диалога в отформатированную JSON-строку.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ JSON-пїЅпїЅпїЅпїЅпїЅпїЅ.
         /// </summary>
-        /// <param name="container">Исходный ScriptableObject</param>
-        /// <param name="validateBeforeExport">Если true, проверяет целостность графа перед экспортом</param>
-        /// <returns>JSON-строка или null при ошибке валидации</returns>
+        /// <param name="container">пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ ScriptableObject</param>
+        /// <param name="validateBeforeExport">пїЅпїЅпїЅпїЅ true, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+        /// <returns>JSON-пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ null пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ</returns>
         public static string ExportToJson(DialogueContainer container, bool validateBeforeExport = true)
         {
             if (container == null) throw new ArgumentNullException(nameof(container));
@@ -46,9 +46,9 @@ namespace DialogueSystem.Editor
         #region Validation
 
         /// <summary>
-        /// Проверяет целостность графа перед экспортом.
-        /// Исправлено: использует селектор GUID вместо требования наследования от BaseNodeData,
-        /// так как IntConditionNodeData в текущей архитектуре не наследует BaseNodeData.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ GUID пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ BaseNodeData,
+        /// пїЅпїЅпїЅ пїЅпїЅпїЅ IntConditionNodeData пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ BaseNodeData.
         /// </summary>
         public static bool ValidateGraphIntegrity(DialogueContainer container, out string errorMessage)
         {
@@ -60,11 +60,11 @@ namespace DialogueSystem.Editor
                 return false;
             }
 
-            // Предвыделение памяти для стабильной производительности O(1)
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ O(1)
             var allGuids = new HashSet<string>(capacity: 512);
             AddGuid(container.EntryNodeData, allGuids, n => n.Guid);
 
-            // Сбор GUID из всех списков узлов
+            // пїЅпїЅпїЅпїЅ GUID пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
             AddGuids(container.SpeechNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.SpeechNodeImageDatas, allGuids, n => n.Guid);
             AddGuids(container.SpeechRandNodeDatas, allGuids, n => n.Guid);
@@ -116,8 +116,8 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Безопасно добавляет GUID одного узла в набор, используя делегат-селектор.
-        /// Избегает ограничений наследования и обеспечивает строгую типизацию.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ GUID пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
         /// </summary>
         private static void AddGuid<T>(T node, HashSet<string> set, Func<T, string> guidSelector)
         {
@@ -128,7 +128,7 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Итерирует коллекцию узлов и собирает их GUID.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ GUID.
         /// </summary>
         private static void AddGuids<T>(IEnumerable<T> list, HashSet<string> set, Func<T, string> guidSelector)
         {
@@ -196,7 +196,7 @@ namespace DialogueSystem.Editor
             };
 
         /// <summary>
-        /// Форматирует Vector2 в строку "(x,y)" с защитой от региональных настроек ОС.
+        /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Vector2 пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ "(x,y)" пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ.
         /// </summary>
         private static string FormatPosition(Vector2 pos) =>
             $"({pos.x.ToString("F1", CultureInfo.InvariantCulture)},{pos.y.ToString("F1", CultureInfo.InvariantCulture)})";

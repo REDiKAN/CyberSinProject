@@ -3,5 +3,5 @@ using System;
 [Serializable]
 public class WireNodeData : BaseNodeData
 {
-    // Только унаследованные поля: Guid, Position
+    // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: Guid, Position
 }

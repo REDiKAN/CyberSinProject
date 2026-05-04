@@ -21,15 +21,15 @@ namespace DialogueSystem.Editor
         private Slider hueSlider, satSlider, brightSlider;
         private FloatField hueField, satField, brightField;
 
-        // Хранение временной текстуры для корректной очистки
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         private Sprite _tempCorrectedSprite;
 
         private static readonly string[] SlotDisplayNames = new string[]
         {
-            "[0] SlotLeftFar - Левый дальний (12%)",
-            "[1] SlotLeftNear - Левый ближний (32%)",
-            "[2] SlotRightNear - Правый ближний (68%)",
-            "[3] SlotRightFar - Правый дальний (88%)"
+            "[0] SlotLeftFar - пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (12%)",
+            "[1] SlotLeftNear - пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (32%)",
+            "[2] SlotRightNear - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (68%)",
+            "[3] SlotRightFar - пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (88%)"
         };
 
         public override void Initialize(Vector2 position)
@@ -42,7 +42,7 @@ namespace DialogueSystem.Editor
             var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
             outputPort.portName = "Next"; outputContainer.Add(outputPort);
 
-            // === 1. Поле спрайта ===
+            // === 1. пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ ===
             spriteField = new ObjectField("Sprite")
             {
                 objectType = typeof(Sprite),
@@ -56,7 +56,7 @@ namespace DialogueSystem.Editor
             });
             mainContainer.Add(spriteField);
 
-            // === 2. Выбор слота ===
+            // === 2. пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ ===
             slotDropdown = new DropdownField("Slot", new List<string>(SlotDisplayNames), SlotDisplayNames[0]);
             slotDropdown.RegisterValueChangedCallback(evt =>
             {
@@ -66,10 +66,10 @@ namespace DialogueSystem.Editor
             });
             mainContainer.Add(slotDropdown);
 
-            // === 3. Цветокоррекция ===
+            // === 3. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ ===
             AddColorCorrectionUI();
 
-            // === 4. Превью ===
+            // === 4. пїЅпїЅпїЅпїЅпїЅпїЅ ===
             previewImage = new Image
             {
                 style = { width = 100, height = 100, marginTop = 10, marginBottom = 5, alignSelf = Align.Center,
@@ -143,7 +143,7 @@ namespace DialogueSystem.Editor
 
             if (NeedsColorCorrection(Hue, Saturation, Brightness))
             {
-                // Очищаем предыдущую временную текстуру
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 CleanupTempSprite();
 
                 _tempCorrectedSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
@@ -153,7 +153,7 @@ namespace DialogueSystem.Editor
                     texToRender = _tempCorrectedSprite.texture;
             }
 
-            // === FIX: Прямое присваивание .image вместо SetValueWithoutNotify ===
+            // === FIX: пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ .image пїЅпїЅпїЅпїЅпїЅпїЅ SetValueWithoutNotify ===
             previewImage.image = texToRender;
         }
 

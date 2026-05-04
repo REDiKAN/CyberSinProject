@@ -126,7 +126,7 @@ public class CharacterModifyIntNode : BaseNode
     public override void DeserializeNodeData(string jsonData)
     {
         var data = JsonUtility.FromJson<CharacterModifyIntNodeSerializedData>(jsonData);
-        // Загрузка персонажа из GUID
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ GUID
         if (!string.IsNullOrEmpty(data.CharacterAssetGuid))
         {
             CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.CharacterAssetGuid);
@@ -134,7 +134,7 @@ public class CharacterModifyIntNode : BaseNode
         SelectedVariable = data.SelectedVariable;
         Operator = (OperatorType)Enum.Parse(typeof(OperatorType), data.Operator);
         Value = data.Value;
-        // Обновление UI
-        UpdateUIFromData(); // Убедитесь, что этот метод вызывается
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI
+        UpdateUIFromData(); // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     }
 }

@@ -6,10 +6,10 @@ namespace DialogueSystem
     [Serializable]
     public class SubDialogueNodeData : BaseNodeData
     {
-        [Tooltip("GUID контейнера диалога для запуска")]
+        [Tooltip("GUID пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
         public string SubDialogueGuid = "";
 
-        [Tooltip("Путь к контейнеру (для резервной загрузки)")]
+        [Tooltip("пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)")]
         public string SubDialoguePath = "";
     }
 }

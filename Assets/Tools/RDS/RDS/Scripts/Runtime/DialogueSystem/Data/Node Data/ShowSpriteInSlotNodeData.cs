@@ -7,10 +7,10 @@ namespace DialogueSystem
     public class ShowSpriteInSlotNodeData : BaseNodeData
     {
         [Header("Sprite Settings")]
-        [Tooltip("GUID спрайта для точной загрузки через AssetDatabase")]
+        [Tooltip("GUID пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ AssetDatabase")]
         public string SpriteGuid = "";
 
-        [Tooltip("Индекс слота (0-3): 0=SlotLeftFar, 1=SlotLeftNear, 2=SlotRightNear, 3=SlotRightFar")]
+        [Tooltip("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (0-3): 0=SlotLeftFar, 1=SlotLeftNear, 2=SlotRightNear, 3=SlotRightFar")]
         [Range(0, 3)]
         public int SlotIndex = 0;
 
@@ -25,7 +25,7 @@ namespace DialogueSystem
         public float Brightness = 0f;
 
         /// <summary>
-        /// Флаг оптимизации: проверяет, нужны ли вычисления коррекции
+        /// пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         /// </summary>
         public bool HasColorCorrection =>
             Mathf.Abs(Hue) > 0.01f ||

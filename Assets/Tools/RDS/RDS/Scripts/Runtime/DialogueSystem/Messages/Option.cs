@@ -1,11 +1,11 @@
 using System;
 
 /// <summary>
-/// Данные варианта ответа
+/// пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 /// </summary>
 [Serializable]
 public class Option
 {
-    public string Text; // Текст варианта
-    public string NextNodeGuid; // GUID следующего узла
+    public string Text; // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+    public string NextNodeGuid; // GUID пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 }

@@ -43,13 +43,13 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
         valueField.RegisterValueChangedCallback(evt => CompareValue = evt.newValue);
         mainContainer.Add(valueField);
 
-        // Загрузка свойств при добавлении в панель
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         this.RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);
     }
 
     private void OnAttachToPanel(AttachToPanelEvent evt)
     {
-        // Теперь узел добавлен в граф и может получить доступ к DialogueGraphView
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ DialogueGraphView
         RefreshPropertyDropdown();
         this.UnregisterCallback<AttachToPanelEvent>(OnAttachToPanel);
     }
@@ -61,7 +61,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
     }
     public void RefreshPropertyDropdown()
     {
-        // Получаем свойства из графа
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         var graphView = GetFirstAncestorOfType<DialogueGraphView>();
         if (graphView != null && propertyDropdown != null)
         {
@@ -70,7 +70,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
                 .Select(p => p.PropertyName)
                 .ToList();
 
-            // Если есть свойства, выбираем первое по умолчанию
+            // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (propertyDropdown.choices.Count > 0 && string.IsNullOrEmpty(SelectedProperty))
             {
                 propertyDropdown.value = propertyDropdown.choices[0];
@@ -84,8 +84,8 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
     }
 
     /// <summary>
-    /// Обновляет UI-элементы на основе текущих значений полей.
-    /// Вызывать после загрузки данных и добавления узла в граф.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ.
     /// </summary>
     public void UpdateUIFromData()
     {
@@ -122,7 +122,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
         Comparison = (ComparisonType)Enum.Parse(typeof(ComparisonType), data.Comparison);
         CompareValue = data.CompareValue;
 
-        // Восстановление UI
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ UI
         RefreshPropertyDropdown();
         UpdateUIFromData();
     }

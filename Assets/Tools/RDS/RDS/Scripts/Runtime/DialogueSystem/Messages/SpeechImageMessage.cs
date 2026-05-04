@@ -4,8 +4,8 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// Компонент для отображения сообщения в виде изображения от персонажа
-/// Реализует интерфейс IMessageObject для интеграции с ChatPanel
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ IMessageObject пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ ChatPanel
 /// </summary>
 public class SpeechImageMessage : MonoBehaviour, IMessageObject
 {
@@ -16,23 +16,23 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
     [Header("Message Data")]
     [SerializeField] private Image messageImage;
 
-    [SerializeField] private GameObject noImagePlaceholder; // Объект-заполнитель для случая отсутствия изображения
+    [SerializeField] private GameObject noImagePlaceholder; // пїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
 
     private void Awake()
     {
-        // Инициализация объекта-заполнителя, если он не назначен
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (noImagePlaceholder == null)
         {
             noImagePlaceholder = new GameObject("NoImagePlaceholder");
             noImagePlaceholder.transform.SetParent(transform);
             noImagePlaceholder.SetActive(false);
 
-            // Создаем текстовый компонент для отображения ошибки
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
             var textObj = new GameObject("ErrorText");
             textObj.transform.SetParent(noImagePlaceholder.transform);
             var text = textObj.AddComponent<TMP_Text>();
-            text.text = "Изображение отсутствует";
+            text.text = "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ";
             text.color = Color.red;
             text.fontSize = 14;
         }
@@ -44,14 +44,14 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
         {
             Debug.LogError("messageImage is not assigned!");
 
-            // Показываем заполнитель
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (noImagePlaceholder != null)
                 noImagePlaceholder.SetActive(true);
 
             return;
         }
 
-        // Скрываем заполнитель
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (noImagePlaceholder != null)
             noImagePlaceholder.SetActive(false);
 
@@ -63,9 +63,9 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
         else
         {
             messageImage.enabled = false;
-            Debug.LogWarning("Попытка отобразить сообщение без изображения");
+            Debug.LogWarning("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
 
-            // Показываем заполнитель
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             if (noImagePlaceholder != null)
                 noImagePlaceholder.SetActive(true);
         }
