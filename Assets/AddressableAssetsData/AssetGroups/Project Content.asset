@@ -531,12 +531,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9c350932098057440a0ccc790af5da30
-    m_Address: Characters/Alise/Alise
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cd1c6f042a27bc42955148bec693bba
     m_Address: USS/DefNode
     m_ReadOnly: 0
