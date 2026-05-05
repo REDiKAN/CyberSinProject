@@ -763,14 +763,15 @@ namespace DialogueSystem
             StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
         }
 
+
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
             if (novellUIController == null) { GoToNextNode(nodeData.Guid); yield break; }
 
             var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
             while (!loadTask.IsCompleted) yield return null;
-            Sprite sprite = loadTask.Result;
 
+            Sprite sprite = loadTask.Result;
             if (sprite == null)
             {
                 Debug.LogError($"[ShowSpriteInSlot] Failed to load sprite from Addressables: {nodeData.SpriteAddress}");
@@ -801,17 +802,13 @@ namespace DialogueSystem
                 novellUIController.SetCharacterInSlot(slot, charId);
             }
 
-            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot " +
-                $"{(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
+            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
             GoToNextNode(nodeData.Guid);
         }
 
 
         private void ProcessSubDialogueNode(SubDialogueNodeData nodeData)
-        {
-            // Запускаем корутину для асинхронной загрузки поддиалога
-            StartCoroutine(LoadAndProcessSubDialogueAsync(nodeData));
-        }
+            => StartCoroutine(LoadAndProcessSubDialogueAsync(nodeData));
 
         private IEnumerator LoadAndProcessSubDialogueAsync(SubDialogueNodeData nodeData)
         {
