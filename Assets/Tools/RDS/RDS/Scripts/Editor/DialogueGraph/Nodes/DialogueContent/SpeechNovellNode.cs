@@ -34,6 +34,17 @@ namespace DialogueSystem.Editor
             if (dialogueTextField != null) { mainContainer.Remove(dialogueTextField); dialogueTextField = null; }
             if (audioField != null) { mainContainer.Remove(audioField); audioField = null; AudioClip = null; }
 
+            if (speakerField != null)
+            {
+                speakerField.RegisterValueChangedCallback(evt =>
+                {
+                    var character = evt.newValue as CharacterData;
+
+                    FocusOnSpeaker = character != null ? character.FocusOnSpeakerByDefault : false;
+                    UpdateFocusToggleState();
+                });
+            }
+
             // Загрузка настроек ширины превью
             DialogueSettingsData settings = LoadDialogueSettings();
             bool limitWidth = settings?.UI.LimitSpeechNodeWidth ?? true;

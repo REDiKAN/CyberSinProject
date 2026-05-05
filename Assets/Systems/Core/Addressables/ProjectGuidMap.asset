@@ -13,14 +13,6 @@ MonoBehaviour:
   m_Name: ProjectGuidMap
   m_EditorClassIdentifier: Assembly-CSharp::ProjectGuidMap
   _entries:
-  - Guid: 9c350932098057440a0ccc790af5da30
-    Address: Characters/Alise/Alise
-    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-  - Guid: 9c350932098057440a0ccc790af5da30
-    Address: Characters/Alise/Alise
-    AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
   - Guid: ca0800ec67aeb86409cdc49876288b18
     Address: Characters/Alise/Avatars/01
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,

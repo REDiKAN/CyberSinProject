@@ -248,6 +248,7 @@ public class CharacterEditorWindow : EditorWindow
 
     private void DrawCharacterDetails()
     {
+
         EditorGUILayout.BeginVertical(GUILayout.ExpandWidth(true));
         if (selectedCharacter == null)
         {
@@ -282,6 +283,14 @@ public class CharacterEditorWindow : EditorWindow
 #endif
         }
         // ==================
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Novel UI Behavior", EditorStyles.boldLabel);
+        selectedCharacter.FocusOnSpeakerByDefault = EditorGUILayout.Toggle(
+            new GUIContent("Focus on Speaker (Default)",
+                "Если true, узлы Speech Novell будут автоматически включать 'Focus on speaker' при выборе этого персонажа."),
+            selectedCharacter.FocusOnSpeakerByDefault
+        );
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Message Prefabs", EditorStyles.boldLabel);
