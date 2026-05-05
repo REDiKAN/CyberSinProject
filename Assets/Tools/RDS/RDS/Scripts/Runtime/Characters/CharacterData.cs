@@ -17,6 +17,10 @@ public class CharacterData : ScriptableObject
     [Tooltip("Корневой путь в Addressables, где хранятся спрайты персонажа (например: 'Characters/Alise/Sprites').")]
     public string SpritesAddressPath = string.Empty;
 
+    [Header("UI Behavior")]
+    [Tooltip("Если true, узлы Speech Novell будут автоматически активировать фокус на этом персонаже при выборе.")]
+    public bool FocusOnSpeakerByDefault = true;
+
     [Header("Variables")]
     public List<CharacterVariable> Variables = new List<CharacterVariable>();
 

@@ -1033,6 +1033,18 @@ namespace Systems.UI.Novel
             }
         }
 
+        public int GetSlotIndexByCharacterId(string characterId)
+        {
+            if (string.IsNullOrEmpty(characterId)) return -1;
+
+            foreach (var kvp in _slotCharacterMap)
+            {
+                if (string.Equals(kvp.Value, characterId, StringComparison.OrdinalIgnoreCase))
+                    return kvp.Key;
+            }
+            return -1;
+        }
+
         #endregion
 
         #region Private Methods: Visual Helpers

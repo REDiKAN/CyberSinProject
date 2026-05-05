@@ -10,5 +10,6 @@ namespace DialogueSystem
         public string AudioClipGuid;
         public string SpeakerGuid;
         public string SpeakerName;
+        public bool FocusOnSpeaker;
     }
 }

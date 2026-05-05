@@ -539,20 +539,26 @@ namespace DialogueSystem
             if (currentChatIndex != 1) { GoToNextNode(node.Guid); return; }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-            
-            // Если персонаж не найден, используем имя из ноды вместо того чтобы вылетать
             string displayName = speaker != null ? speaker.FirstName : node.SpeakerName;
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputBlocking = GetRequireButtonPress();
             _advanceInputReceived = false;
             _skipMessageWait = false;
-            
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
 
-            // Даже если speaker null, мы всё равно показываем текст!
             novellUIController?.Say(messageText, displayName);
+
+            if (node.FocusOnSpeaker && speaker != null && novellUIController != null)
+            {
+                int slotIndex = novellUIController.GetSlotIndexByCharacterId(speaker.name);
+
+                if (slotIndex != -1)
+                    novellUIController.FocusOnCharacter(slotIndex);
+                else
+                    Debug.LogWarning($"[DialogueManager] FocusOnSpeaker активен, но персонаж '{speaker.name}' не найден в активных слотах Novell.");
+            }
 
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
         }

@@ -510,7 +510,8 @@ public class GraphSaveUtility
                     Position = node.GetPosition().position,
                     AudioClipGuid = novNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(novNode.AudioClip)) : "",
                     SpeakerGuid = novNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(novNode.Speaker) : "",
-                    SpeakerName = novNode.Speaker ? novNode.Speaker.name : ""
+                    SpeakerName = novNode.Speaker ? novNode.Speaker.name : "",
+                    FocusOnSpeaker = novNode.FocusOnSpeaker
                 });
             }
             else if (node is PreviewDialogueNode previewNode)
@@ -1298,6 +1299,8 @@ public class GraphSaveUtility
                     var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
                     novNode.SetSpeaker(speaker);
                 }
+                novNode.FocusOnSpeaker = nodeData.FocusOnSpeaker;
+                novNode.UpdateFocusToggleState();
             }
             targetGraphView.AddElement(tempNode);
         }
