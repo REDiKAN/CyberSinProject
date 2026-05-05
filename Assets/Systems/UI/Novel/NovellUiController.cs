@@ -21,6 +21,9 @@ namespace UI.NovellScreen
     {
         public static NovellUiController Instance { get; private set; }
 
+        private readonly Dictionary<int, string> _slotCharacterMap = new Dictionary<int, string>();
+
+
         #region Inspector Settings
 
         [Header("Links")]
@@ -465,6 +468,20 @@ namespace UI.NovellScreen
 
         #region Public API: Text and Speaker
 
+        public void SetCharacterInSlot(int slotIndex, string characterId)
+        {
+            if (slotIndex == -1)
+            {
+                _slotCharacterMap[-1] = characterId;
+                for (int i = 0; i < 4; i++) _slotCharacterMap.Remove(i);
+            }
+            else
+            {
+                _slotCharacterMap[slotIndex] = characterId;
+                _slotCharacterMap.Remove(-1);
+            }
+        }
+
         public void Say(string text, string speakerName = null, Color? nameColor = null, Sprite characterSprite = null)
         {
             if (!_isUIInitialized || _textLabel == null)
@@ -532,7 +549,7 @@ namespace UI.NovellScreen
         #endregion
 
         #region Public API: Characters
-        
+
         public void SetSoloSprite(Sprite sprite, bool flipped = false)
         {
             if (_soloSlot == null)
@@ -541,7 +558,6 @@ namespace UI.NovellScreen
                 return;
             }
 
-            // Скрываем обычные слоты, если соло активен
             for (int i = 0; i < _characterSlotsCount; i++)
             {
                 if (_characterSlots[i] != null)
@@ -549,17 +565,20 @@ namespace UI.NovellScreen
             }
 
             _soloSlot.style.display = DisplayStyle.Flex;
+
             _soloSlot.style.backgroundImage = Background.FromSprite(sprite);
+            _soloSlot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            _soloSlot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+            _soloSlot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+
             _soloSlotSprite = sprite;
-
             ApplyFlip(_soloSlot, flipped);
-
             _soloSlot.RemoveFromClassList("CharInactive");
             _soloSlot.AddToClassList("CharActive");
             _soloSlotActive = true;
-
-            OnCharacterSpriteChanged?.Invoke(-1, sprite); // -1 = соло слот
+            OnCharacterSpriteChanged?.Invoke(-1, sprite);
         }
+
 
         public void ClearSoloSlot()
         {
@@ -601,15 +620,16 @@ namespace UI.NovellScreen
             }
 
             slot.style.backgroundImage = Background.FromSprite(sprite);
-            _characterSprites[slotIndex] = sprite;
+            slot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            slot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+            slot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
+            _characterSprites[slotIndex] = sprite;
             ApplyHorizontalOffset(slot, horizontalOffset);
             ApplyFlip(slot, flipped);
-
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
             _characterActive[slotIndex] = true;
-
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
 
@@ -694,10 +714,9 @@ namespace UI.NovellScreen
 
         public void ClearAllCharacters()
         {
-            for (int i = 0; i < _characterSlotsCount; i++)
-            {
-                ClearCharacterSlot(i);
-            }
+            ClearSoloSlot();
+            for (int i = 0; i < _characterSlotsCount; i++) ClearCharacterSlot(i);
+            _slotCharacterMap.Clear();
         }
 
         public bool HasCharacter(int slotIndex)
@@ -1058,18 +1077,19 @@ namespace UI.NovellScreen
             if (slot == null) return;
 
             Sprite finalSprite = sprite;
-
             if (SpriteColorCorrection.NeedsColorCorrection(hue, saturation, brightness))
                 finalSprite = SpriteColorCorrection.ApplyColorCorrection(sprite, hue, saturation, brightness);
 
-            slot.style.backgroundImage = StyleKeyword.Null;
+            slot.style.backgroundImage = StyleKeyword.Null; // Сброс перед установкой
             slot.style.backgroundImage = new StyleBackground(finalSprite);
-            slot.MarkDirtyRepaint();
+            slot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            slot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+            slot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
+            slot.MarkDirtyRepaint();
             _characterSprites[slotIndex] = sprite;
             ApplyHorizontalOffset(slot, horizontalOffset);
             ApplyFlip(slot, flipped);
-
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
             _characterActive[slotIndex] = true;

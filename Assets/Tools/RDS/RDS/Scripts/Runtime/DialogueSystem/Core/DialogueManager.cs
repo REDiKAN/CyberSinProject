@@ -756,54 +756,52 @@ namespace DialogueSystem
         /// </summary>
         private void ProcessShowSpriteInSlot(ShowSpriteInSlotNodeData nodeData)
         {
-            if (novellUIController == null)
-            {
-                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен в DialogueManager!");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
-            if (string.IsNullOrEmpty(nodeData.SpriteGuid))
-            {
-                Debug.LogError("[ShowSpriteInSlot] Спрайт не выбран! (SpriteGuid пустой)");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
+            if (novellUIController == null) { GoToNextNode(nodeData.Guid); return; }
+            if (string.IsNullOrEmpty(nodeData.SpriteAddress)) { GoToNextNode(nodeData.Guid); return; }
 
-            // Запускаем асинхронную загрузку вместо синхронной
             StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
         }
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
-            // Проверяем, что novellUIController существует
-            if (novellUIController == null)
-            {
-                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен!");
-                GoToNextNode(nodeData.Guid);
-                yield break;
-            }
+            if (novellUIController == null) { GoToNextNode(nodeData.Guid); yield break; }
 
-            var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
+            var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
             while (!loadTask.IsCompleted) yield return null;
-            
             Sprite sprite = loadTask.Result;
 
             if (sprite == null)
             {
-                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
+                Debug.LogError($"[ShowSpriteInSlot] Failed to load sprite from Addressables: {nodeData.SpriteAddress}");
                 GoToNextNode(nodeData.Guid);
                 yield break;
             }
 
-            // Валидация индекса слота
-            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+            Sprite finalSprite = sprite;
+            if (nodeData.HasColorCorrection)
+            {
+                finalSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
+                    sprite, nodeData.Hue, nodeData.Saturation, nodeData.Brightness);
+            }
 
-            // Вызываем API новеллы
-            novellUIController.SetCharacterSprite(slotIndex, sprite);
+            string charId = nodeData.CharacterGuid;
 
-            Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' отображён в слоте {slotIndex}");
+            if (nodeData.DisplayMode == SpriteDisplayMode.Solo)
+            {
+                novellUIController.ClearAllCharacters();
+                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped);
+                novellUIController.SetCharacterInSlot(-1, charId);
+            }
+            else
+            {
+                novellUIController.ClearSoloSlot();
+                int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped);
+                novellUIController.SetCharacterInSlot(slot, charId);
+            }
 
-            // Переходим к следующей ноде
+            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot " +
+                $"{(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
             GoToNextNode(nodeData.Guid);
         }
 

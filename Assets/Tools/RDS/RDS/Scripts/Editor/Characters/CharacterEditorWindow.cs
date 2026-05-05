@@ -255,139 +255,73 @@ public class CharacterEditorWindow : EditorWindow
             EditorGUILayout.EndVertical();
             return;
         }
+
         EditorGUI.BeginChangeCheck();
 
-        // Basic Info
         EditorGUILayout.LabelField("Basic Information", EditorStyles.boldLabel);
-        string firstNameControlId = "FirstName_" + selectedCharacter.GetInstanceID();
-        string lastNameControlId = "LastName_" + selectedCharacter.GetInstanceID();
-        string descriptionControlId = "Description_" + selectedCharacter.GetInstanceID();
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.FirstName = EditorGUILayout.TextField("First Name", selectedCharacter.FirstName);
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.LastName = EditorGUILayout.TextField("Last Name", selectedCharacter.LastName);
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
         selectedCharacter.Icon = (Sprite)EditorGUILayout.ObjectField("Icon", selectedCharacter.Icon, typeof(Sprite), false);
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.Description = EditorGUILayout.TextArea(selectedCharacter.Description, GUILayout.Height(60));
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
         selectedCharacter.NameColor = EditorGUILayout.ColorField("Name Color", selectedCharacter.NameColor);
 
-        EditorGUILayout.Space();
-        EditorGUILayout.Space();
+        // === НОВОЕ ПОЛЕ ===
+        selectedCharacter.SpritesAddressPath = EditorGUILayout.TextField(
+            new GUIContent("Sprites Address Path", "Корневой путь в Addressables для спрайтов"),
+            selectedCharacter.SpritesAddressPath);
+        if (GUILayout.Button("Test Scan (Log to Console)", EditorStyles.miniButton))
+        {
+#if UNITY_EDITOR
+            var settings = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings;
+            if (settings != null)
+            {
+                int count = settings.groups.SelectMany(g => g.entries)
+                    .Count(e => e.address.StartsWith(selectedCharacter.SpritesAddressPath.TrimEnd('/')));
+                UnityEngine.Debug.Log($"[Addressables] Found {count} entries starting with '{selectedCharacter.SpritesAddressPath}'");
+            }
+#endif
+        }
+        // ==================
 
-        // Message Prefabs
+        EditorGUILayout.Space();
         EditorGUILayout.LabelField("Message Prefabs", EditorStyles.boldLabel);
         DrawPrefabFieldWithValidation("Speech Text Message", ref selectedCharacter.SpeechTextMessagePrefab, typeof(SpeechTextMessage));
         DrawPrefabFieldWithValidation("Speech Image Message", ref selectedCharacter.SpeechImageMessagePrefab, typeof(SpeechImageMessage));
         DrawPrefabFieldWithValidation("Speech Audio Message", ref selectedCharacter.SpeechAudioMessagePrefab, typeof(SpeechAudioMessage));
-        EditorGUILayout.Space();
 
-        // === ОБНОВЛЕННАЯ СЕКЦИЯ VARIABLES ===
+        EditorGUILayout.Space();
         EditorGUILayout.LabelField("Variables", EditorStyles.boldLabel);
         variablesScrollPosition = EditorGUILayout.BeginScrollView(variablesScrollPosition, GUILayout.Height(250));
-
         for (int i = 0; i < selectedCharacter.Variables.Count; i++)
         {
             EditorGUILayout.BeginHorizontal();
+            selectedCharacter.Variables[i].VariableName = EditorGUILayout.TextField(GUIContent.none, selectedCharacter.Variables[i].VariableName, GUILayout.Width(120));
+            selectedCharacter.Variables[i].Type = (VariableType)EditorGUILayout.EnumPopup(selectedCharacter.Variables[i].Type, GUILayout.Width(60));
 
-            // Имя переменной
-            selectedCharacter.Variables[i].VariableName = EditorGUILayout.TextField(
-                GUIContent.none,
-                selectedCharacter.Variables[i].VariableName,
-                GUILayout.Width(120)
-            );
-
-            // Тип переменной (Dropdown)
-            selectedCharacter.Variables[i].Type = (VariableType)EditorGUILayout.EnumPopup(
-                selectedCharacter.Variables[i].Type,
-                GUILayout.Width(60)
-            );
-
-            // Значение в зависимости от типа
             switch (selectedCharacter.Variables[i].Type)
             {
-                case VariableType.Int:
-                    selectedCharacter.Variables[i].IntValue = EditorGUILayout.IntField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].IntValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.String:
-                    selectedCharacter.Variables[i].StringValue = EditorGUILayout.TextField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].StringValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.Float:
-                    selectedCharacter.Variables[i].FloatValue = EditorGUILayout.FloatField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].FloatValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.Bool:
-                    selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].BoolValue,
-                        GUILayout.Width(60)
-                    );
-                    break;
+                case VariableType.Int: selectedCharacter.Variables[i].IntValue = EditorGUILayout.IntField(GUIContent.none, selectedCharacter.Variables[i].IntValue, GUILayout.Width(80)); break;
+                case VariableType.String: selectedCharacter.Variables[i].StringValue = EditorGUILayout.TextField(GUIContent.none, selectedCharacter.Variables[i].StringValue, GUILayout.Width(80)); break;
+                case VariableType.Float: selectedCharacter.Variables[i].FloatValue = EditorGUILayout.FloatField(GUIContent.none, selectedCharacter.Variables[i].FloatValue, GUILayout.Width(80)); break;
+                case VariableType.Bool: selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(GUIContent.none, selectedCharacter.Variables[i].BoolValue, GUILayout.Width(60)); break;
             }
-
-            // Кнопка удаления
-            if (GUILayout.Button("X", GUILayout.Width(20)))
-            {
-                variableToRemove = i;
-                MarkDirty();
-            }
-
+            if (GUILayout.Button("X", GUILayout.Width(20))) { variableToRemove = i; MarkDirty(); }
             EditorGUILayout.EndHorizontal();
-
             if (GUI.changed) MarkDirty();
         }
-
         EditorGUILayout.EndScrollView();
-
-        // Кнопка добавления с выбором типа
         if (GUILayout.Button("Add Variable"))
         {
-            // Показываем меню с выбором типа
             var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("Int"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", 0);
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("String"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", "");
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("Float"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", 0f);
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("Bool"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", false);
-                MarkDirty();
-            });
+            menu.AddItem(new GUIContent("Int"), false, () => { selectedCharacter.AddVariable("NewVariable", 0); MarkDirty(); });
+            menu.AddItem(new GUIContent("String"), false, () => { selectedCharacter.AddVariable("NewVariable", ""); MarkDirty(); });
+            menu.AddItem(new GUIContent("Float"), false, () => { selectedCharacter.AddVariable("NewVariable", 0f); MarkDirty(); });
+            menu.AddItem(new GUIContent("Bool"), false, () => { selectedCharacter.AddVariable("NewVariable", false); MarkDirty(); });
             menu.ShowAsContext();
         }
-
         if (EditorGUI.EndChangeCheck()) MarkDirty();
         EditorGUILayout.EndVertical();
     }
-
     private void DrawPrefabFieldWithValidation(string label, ref GameObject prefab, System.Type expectedComponentType)
     {
         prefab = (GameObject)EditorGUILayout.ObjectField(label, prefab, typeof(GameObject), false);

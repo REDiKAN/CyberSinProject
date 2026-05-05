@@ -9,8 +9,13 @@ public class CharacterData : ScriptableObject
     public string FirstName = "New";
     public string LastName = "Character";
     public Sprite Icon;
+
     [TextArea(3, 10)] public string Description = "";
     public Color NameColor = Color.white;
+
+    [Header("Addressables Configuration")]
+    [Tooltip("Корневой путь в Addressables, где хранятся спрайты персонажа (например: 'Characters/Alise/Sprites').")]
+    public string SpritesAddressPath = string.Empty;
 
     [Header("Variables")]
     public List<CharacterVariable> Variables = new List<CharacterVariable>();
@@ -24,9 +29,7 @@ public class CharacterData : ScriptableObject
     public void AddVariable(string variableName, string initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, float initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, bool initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
-
     public void RemoveVariable(int index) { if (index >= 0 && index < Variables.Count) Variables.RemoveAt(index); }
-
     public bool TryGetVariable(string variableName, out CharacterVariable variable)
     {
         variable = Variables.Find(v => v.VariableName == variableName);
@@ -39,39 +42,13 @@ public class CharacterVariable
 {
     public string VariableName = "NewVariable";
     public VariableType Type = VariableType.Int;
-
     public int IntValue = 0;
     public string StringValue = "";
     public float FloatValue = 0f;
     public bool BoolValue = false;
-
     public int Value { get => IntValue; set => IntValue = value; }
-
-    public CharacterVariable(string name, int value)
-    {
-        VariableName = name;
-        Type = VariableType.Int;
-        IntValue = value;
-    }
-
-    public CharacterVariable(string name, string value)
-    {
-        VariableName = name;
-        Type = VariableType.String;
-        StringValue = value;
-    }
-
-    public CharacterVariable(string name, float value)
-    {
-        VariableName = name;
-        Type = VariableType.Float;
-        FloatValue = value;
-    }
-
-    public CharacterVariable(string name, bool value)
-    {
-        VariableName = name;
-        Type = VariableType.Bool;
-        BoolValue = value;
-    }
+    public CharacterVariable(string name, int value) { VariableName = name; Type = VariableType.Int; IntValue = value; }
+    public CharacterVariable(string name, string value) { VariableName = name; Type = VariableType.String; StringValue = value; }
+    public CharacterVariable(string name, float value) { VariableName = name; Type = VariableType.Float; FloatValue = value; }
+    public CharacterVariable(string name, bool value) { VariableName = name; Type = VariableType.Bool; BoolValue = value; }
 }

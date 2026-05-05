@@ -374,21 +374,15 @@ public class GraphSaveUtility
             }
             else if (node is ShowSpriteInSlot showSpriteInSlot)
             {
-                string spriteGuid = "";
-                if (showSpriteInSlot.CharacterSprite != null)
-                {
-                    string assetPath = AssetDatabase.GetAssetPath(showSpriteInSlot.CharacterSprite);
-                    if (!string.IsNullOrEmpty(assetPath))
-                    {
-                        spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
-                    }
-                }
                 dialogueContainer.ShowSpriteInSlotNodeDatas.Add(new ShowSpriteInSlotNodeData
                 {
                     Guid = showSpriteInSlot.GUID,
                     Position = node.GetPosition().position,
-                    SpriteGuid = spriteGuid,
-                    SlotIndex = showSpriteInSlot.SelectedSlotIndex,
+                    DisplayMode = showSpriteInSlot.DisplayMode,
+                    CharacterGuid = showSpriteInSlot.CharacterGuid,
+                    SlotIndex = showSpriteInSlot.SlotIndex,
+                    SpriteAddress = showSpriteInSlot.SpriteAddress,
+                    Flipped = showSpriteInSlot.Flipped,
                     Hue = showSpriteInSlot.Hue,
                     Saturation = showSpriteInSlot.Saturation,
                     Brightness = showSpriteInSlot.Brightness
@@ -1150,20 +1144,14 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is ShowSpriteInSlot showSpriteNode)
             {
-                if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
-                {
-                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
-                    if (!string.IsNullOrEmpty(assetPath))
-                        showSpriteNode.CharacterSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-                }
-
-                showSpriteNode.SelectedSlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-
-                // === ЗАГРУЗКА НОВЫХ ПОЛЕЙ ===
+                showSpriteNode.DisplayMode = nodeData.DisplayMode;
+                showSpriteNode.CharacterGuid = nodeData.CharacterGuid;
+                showSpriteNode.SlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                showSpriteNode.SpriteAddress = nodeData.SpriteAddress;
+                showSpriteNode.Flipped = nodeData.Flipped;
                 showSpriteNode.Hue = nodeData.Hue;
                 showSpriteNode.Saturation = nodeData.Saturation;
                 showSpriteNode.Brightness = nodeData.Brightness;
-
                 showSpriteNode.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);

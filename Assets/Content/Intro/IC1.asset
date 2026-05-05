@@ -44,14 +44,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
     TargetPortName: Input
-  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
-    PortName: Next
-    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
-    TargetPortName: Input
-  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
-    PortName: Next
-    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
-    TargetPortName: Input
   - BaseNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
     PortName: Next
     TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
@@ -63,6 +55,14 @@ MonoBehaviour:
   - BaseNodeGuid: feef6491-f406-49c9-88f2-ba55879b1dc3
     PortName: Next
     TargetNodeGuid: faefc3c1-43a7-456e-9fb7-681b6894bb98
+    TargetPortName: Input
+  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    PortName: Next
+    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
+    TargetPortName: Input
+  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    PortName: Next
+    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     TargetPortName: Input
   - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     PortName: Next
@@ -336,10 +336,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
     TargetPortName: Input
-  - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
-    PortName: Next
-    TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
-    TargetPortName: Input
   - BaseNodeGuid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     PortName: Next
     TargetNodeGuid: ae580e15-8773-40df-8fae-3b6b869cc64b
@@ -375,6 +371,10 @@ MonoBehaviour:
   - BaseNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
     PortName: Next
     TargetNodeGuid: 3ccf3211-19a7-42e1-adb8-991e674cabf3
+    TargetPortName: Input
+  - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
+    PortName: Next
+    TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -430,60 +430,84 @@ MonoBehaviour:
   ShowSpriteInSlotNodeDatas:
   - Guid: d5045eb6-f8d4-4814-8505-c908a0abc514
     Position: {x: 9349, y: 367}
-    SpriteGuid: 21f9d931eda229540b7a75e1ad8e1d04
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 9
     Saturation: -0.096
     Brightness: 0
   - Guid: 53a46b4a-d198-4b3e-879e-a8aa88fe8937
     Position: {x: 10091, y: 367}
-    SpriteGuid: 72763fa8c0165f347a8da6c2121e0ee2
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 9
     Saturation: -0.106
     Brightness: 0
   - Guid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
     Position: {x: 8307, y: 341}
-    SpriteGuid: ea6558e6b583f4f4283747427aadf3ef
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 21
     Saturation: 0.1
     Brightness: 0
-  - Guid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
-    Position: {x: 3176, y: 100}
-    SpriteGuid: e517e4b0bb8f5d44382bb551c10630d5
-    SlotIndex: 1
-    Hue: -0
-    Saturation: 0.113
-    Brightness: -0.046
-  - Guid: a3195b85-4d50-4b47-9b19-da12ce17472b
-    Position: {x: 4468, y: 260}
-    SpriteGuid: ea6558e6b583f4f4283747427aadf3ef
-    SlotIndex: 1
-    Hue: 0
-    Saturation: -0.002
-    Brightness: -0.084
   - Guid: c19f5158-c68e-4637-ba29-ebe731b830f2
     Position: {x: 5239, y: 322}
-    SpriteGuid: 9c29a020dcdd78f4bb98beaf8fcabb8f
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 0
     Saturation: 0
     Brightness: 0
   - Guid: 874bc77c-c699-4f57-b6e7-456977d795d0
     Position: {x: 6519, y: 307}
-    SpriteGuid: e517e4b0bb8f5d44382bb551c10630d5
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 0
     Saturation: 0
     Brightness: 0
   - Guid: feef6491-f406-49c9-88f2-ba55879b1dc3
     Position: {x: 21096, y: 100}
-    SpriteGuid: 90c472dfa98ec1f4e824705061b7f7fc
+    DisplayMode: 0
+    CharacterGuid: 
     SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
     Hue: 9
     Saturation: -0.106
     Brightness: 0
+  - Guid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    Position: {x: 3189, y: 100}
+    DisplayMode: 0
+    CharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SlotIndex: 0
+    SpriteAddress: Content/Characters/Alise/Sprites/2
+    Flipped: 0
+    Hue: 0
+    Saturation: 0.113
+    Brightness: -0.046
+  - Guid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    Position: {x: 4513, y: 100}
+    DisplayMode: 0
+    CharacterGuid: 
+    SlotIndex: 1
+    SpriteAddress: 
+    Flipped: 0
+    Hue: 0
+    Saturation: -0.002
+    Brightness: -0.084
   SetBackgroundNodeDatas:
   - Guid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     Position: {x: 8053, y: 341}
@@ -1251,18 +1275,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
-  - Guid: 39eb0409-5878-4d3d-af24-3cac536790a3
-    Position: {x: 4177, y: 100}
-    DialogueText: "\u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E. \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0448\u044C
-      \u0442\u0430\u043A, \u0431\u0443\u0434\u0442\u043E \u0442\u0435\u0431\u044F
-      \u0437\u0430\u043D\u043E\u0432\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0436\u0430\u043B\u0438.
-      \u041F\u0440\u043E\u0445\u043E\u0434\u0438 \u0432\u043D\u0443\u0442\u0440\u044C,
-      \u043F\u043E\u043A\u0430 \u0432\u0435\u0441\u044C \u043A\u0432\u0430\u0440\u0442\u0430\u043B
-      \u043D\u0435 \u0443\u0432\u0438\u0434\u0435\u043B, \u043A\u0430\u043A \u044F
-      \u0441\u0442\u043E\u044E \u0443 \u0442\u0432\u043E\u0435\u0439 \u0440\u0430\u0437\u0432\u0430\u043B\u044E\u0445\u0438."
-    AudioClipGuid: 
-    SpeakerGuid: 9c350932098057440a0ccc790af5da30
-    SpeakerName: Alise
   - Guid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     Position: {x: 25454, y: 300}
     DialogueText: "\u041F\u043E\u0448\u043B\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0442\u044C."
@@ -1371,4 +1383,17 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
+  - Guid: 39eb0409-5878-4d3d-af24-3cac536790a3
+    Position: {x: 4177, y: 100}
+    DialogueText: "\u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E. \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0448\u044C
+      \u0442\u0430\u043A, \u0431\u0443\u0434\u0442\u043E \u0442\u0435\u0431\u044F
+      \u0437\u0430\u043D\u043E\u0432\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0436\u0430\u043B\u0438.
+      \u041F\u0440\u043E\u0445\u043E\u0434\u0438 \u0432\u043D\u0443\u0442\u0440\u044C,
+      \u043F\u043E\u043A\u0430 \u0432\u0435\u0441\u044C \u043A\u0432\u0430\u0440\u0442\u0430\u043B
+      \u043D\u0435 \u0443\u0432\u0438\u0434\u0435\u043B, \u043A\u0430\u043A \u044F
+      \u0441\u0442\u043E\u044E \u0443 \u0442\u0432\u043E\u0435\u0439 \u0440\u0430\u0437\u0432\u0430\u043B\u044E\u0445\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: 9c350932098057440a0ccc790af5da30
+    SpeakerName: Alise
   PreviewDialogueNodeDatas: []
+  RequestNodeDatas: []

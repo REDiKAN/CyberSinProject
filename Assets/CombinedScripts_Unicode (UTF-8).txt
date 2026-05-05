@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 04.05.2026 19:49:15
+// Generation Time: 05.05.2026 18:48:57
 // Encoding: Unicode (UTF-8)
 // Total Files: 203
 // =================================
@@ -6296,139 +6296,73 @@ public class CharacterEditorWindow : EditorWindow
             EditorGUILayout.EndVertical();
             return;
         }
+
         EditorGUI.BeginChangeCheck();
 
-        // Basic Info
         EditorGUILayout.LabelField("Basic Information", EditorStyles.boldLabel);
-        string firstNameControlId = "FirstName_" + selectedCharacter.GetInstanceID();
-        string lastNameControlId = "LastName_" + selectedCharacter.GetInstanceID();
-        string descriptionControlId = "Description_" + selectedCharacter.GetInstanceID();
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.FirstName = EditorGUILayout.TextField("First Name", selectedCharacter.FirstName);
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.LastName = EditorGUILayout.TextField("Last Name", selectedCharacter.LastName);
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
         selectedCharacter.Icon = (Sprite)EditorGUILayout.ObjectField("Icon", selectedCharacter.Icon, typeof(Sprite), false);
-
-        EditorGUI.BeginChangeCheck();
         selectedCharacter.Description = EditorGUILayout.TextArea(selectedCharacter.Description, GUILayout.Height(60));
-        if (EditorGUI.EndChangeCheck()) MarkDirty();
-
         selectedCharacter.NameColor = EditorGUILayout.ColorField("Name Color", selectedCharacter.NameColor);
 
-        EditorGUILayout.Space();
-        EditorGUILayout.Space();
+        // === НОВОЕ ПОЛЕ ===
+        selectedCharacter.SpritesAddressPath = EditorGUILayout.TextField(
+            new GUIContent("Sprites Address Path", "Корневой путь в Addressables для спрайтов"),
+            selectedCharacter.SpritesAddressPath);
+        if (GUILayout.Button("Test Scan (Log to Console)", EditorStyles.miniButton))
+        {
+#if UNITY_EDITOR
+            var settings = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings;
+            if (settings != null)
+            {
+                int count = settings.groups.SelectMany(g => g.entries)
+                    .Count(e => e.address.StartsWith(selectedCharacter.SpritesAddressPath.TrimEnd('/')));
+                UnityEngine.Debug.Log($"[Addressables] Found {count} entries starting with '{selectedCharacter.SpritesAddressPath}'");
+            }
+#endif
+        }
+        // ==================
 
-        // Message Prefabs
+        EditorGUILayout.Space();
         EditorGUILayout.LabelField("Message Prefabs", EditorStyles.boldLabel);
         DrawPrefabFieldWithValidation("Speech Text Message", ref selectedCharacter.SpeechTextMessagePrefab, typeof(SpeechTextMessage));
         DrawPrefabFieldWithValidation("Speech Image Message", ref selectedCharacter.SpeechImageMessagePrefab, typeof(SpeechImageMessage));
         DrawPrefabFieldWithValidation("Speech Audio Message", ref selectedCharacter.SpeechAudioMessagePrefab, typeof(SpeechAudioMessage));
-        EditorGUILayout.Space();
 
-        // === ОБНОВЛЕННАЯ СЕКЦИЯ VARIABLES ===
+        EditorGUILayout.Space();
         EditorGUILayout.LabelField("Variables", EditorStyles.boldLabel);
         variablesScrollPosition = EditorGUILayout.BeginScrollView(variablesScrollPosition, GUILayout.Height(250));
-
         for (int i = 0; i < selectedCharacter.Variables.Count; i++)
         {
             EditorGUILayout.BeginHorizontal();
+            selectedCharacter.Variables[i].VariableName = EditorGUILayout.TextField(GUIContent.none, selectedCharacter.Variables[i].VariableName, GUILayout.Width(120));
+            selectedCharacter.Variables[i].Type = (VariableType)EditorGUILayout.EnumPopup(selectedCharacter.Variables[i].Type, GUILayout.Width(60));
 
-            // Имя переменной
-            selectedCharacter.Variables[i].VariableName = EditorGUILayout.TextField(
-                GUIContent.none,
-                selectedCharacter.Variables[i].VariableName,
-                GUILayout.Width(120)
-            );
-
-            // Тип переменной (Dropdown)
-            selectedCharacter.Variables[i].Type = (VariableType)EditorGUILayout.EnumPopup(
-                selectedCharacter.Variables[i].Type,
-                GUILayout.Width(60)
-            );
-
-            // Значение в зависимости от типа
             switch (selectedCharacter.Variables[i].Type)
             {
-                case VariableType.Int:
-                    selectedCharacter.Variables[i].IntValue = EditorGUILayout.IntField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].IntValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.String:
-                    selectedCharacter.Variables[i].StringValue = EditorGUILayout.TextField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].StringValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.Float:
-                    selectedCharacter.Variables[i].FloatValue = EditorGUILayout.FloatField(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].FloatValue,
-                        GUILayout.Width(80)
-                    );
-                    break;
-
-                case VariableType.Bool:
-                    selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(
-                        GUIContent.none,
-                        selectedCharacter.Variables[i].BoolValue,
-                        GUILayout.Width(60)
-                    );
-                    break;
+                case VariableType.Int: selectedCharacter.Variables[i].IntValue = EditorGUILayout.IntField(GUIContent.none, selectedCharacter.Variables[i].IntValue, GUILayout.Width(80)); break;
+                case VariableType.String: selectedCharacter.Variables[i].StringValue = EditorGUILayout.TextField(GUIContent.none, selectedCharacter.Variables[i].StringValue, GUILayout.Width(80)); break;
+                case VariableType.Float: selectedCharacter.Variables[i].FloatValue = EditorGUILayout.FloatField(GUIContent.none, selectedCharacter.Variables[i].FloatValue, GUILayout.Width(80)); break;
+                case VariableType.Bool: selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(GUIContent.none, selectedCharacter.Variables[i].BoolValue, GUILayout.Width(60)); break;
             }
-
-            // Кнопка удаления
-            if (GUILayout.Button("X", GUILayout.Width(20)))
-            {
-                variableToRemove = i;
-                MarkDirty();
-            }
-
+            if (GUILayout.Button("X", GUILayout.Width(20))) { variableToRemove = i; MarkDirty(); }
             EditorGUILayout.EndHorizontal();
-
             if (GUI.changed) MarkDirty();
         }
-
         EditorGUILayout.EndScrollView();
-
-        // Кнопка добавления с выбором типа
         if (GUILayout.Button("Add Variable"))
         {
-            // Показываем меню с выбором типа
             var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("Int"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", 0);
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("String"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", "");
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("Float"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", 0f);
-                MarkDirty();
-            });
-            menu.AddItem(new GUIContent("Bool"), false, () => {
-                selectedCharacter.AddVariable("NewVariable", false);
-                MarkDirty();
-            });
+            menu.AddItem(new GUIContent("Int"), false, () => { selectedCharacter.AddVariable("NewVariable", 0); MarkDirty(); });
+            menu.AddItem(new GUIContent("String"), false, () => { selectedCharacter.AddVariable("NewVariable", ""); MarkDirty(); });
+            menu.AddItem(new GUIContent("Float"), false, () => { selectedCharacter.AddVariable("NewVariable", 0f); MarkDirty(); });
+            menu.AddItem(new GUIContent("Bool"), false, () => { selectedCharacter.AddVariable("NewVariable", false); MarkDirty(); });
             menu.ShowAsContext();
         }
-
         if (EditorGUI.EndChangeCheck()) MarkDirty();
         EditorGUILayout.EndVertical();
     }
-
     private void DrawPrefabFieldWithValidation(string label, ref GameObject prefab, System.Type expectedComponentType)
     {
         prefab = (GameObject)EditorGUILayout.ObjectField(label, prefab, typeof(GameObject), false);
@@ -11987,8 +11921,13 @@ public class CharacterData : ScriptableObject
     public string FirstName = "New";
     public string LastName = "Character";
     public Sprite Icon;
+
     [TextArea(3, 10)] public string Description = "";
     public Color NameColor = Color.white;
+
+    [Header("Addressables Configuration")]
+    [Tooltip("�������� ���� � Addressables, ��� �������� ������� ��������� (��������: 'Characters/Alise/Sprites').")]
+    public string SpritesAddressPath = string.Empty;
 
     [Header("Variables")]
     public List<CharacterVariable> Variables = new List<CharacterVariable>();
@@ -12002,9 +11941,7 @@ public class CharacterData : ScriptableObject
     public void AddVariable(string variableName, string initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, float initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, bool initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
-
     public void RemoveVariable(int index) { if (index >= 0 && index < Variables.Count) Variables.RemoveAt(index); }
-
     public bool TryGetVariable(string variableName, out CharacterVariable variable)
     {
         variable = Variables.Find(v => v.VariableName == variableName);
@@ -12017,41 +11954,15 @@ public class CharacterVariable
 {
     public string VariableName = "NewVariable";
     public VariableType Type = VariableType.Int;
-
     public int IntValue = 0;
     public string StringValue = "";
     public float FloatValue = 0f;
     public bool BoolValue = false;
-
     public int Value { get => IntValue; set => IntValue = value; }
-
-    public CharacterVariable(string name, int value)
-    {
-        VariableName = name;
-        Type = VariableType.Int;
-        IntValue = value;
-    }
-
-    public CharacterVariable(string name, string value)
-    {
-        VariableName = name;
-        Type = VariableType.String;
-        StringValue = value;
-    }
-
-    public CharacterVariable(string name, float value)
-    {
-        VariableName = name;
-        Type = VariableType.Float;
-        FloatValue = value;
-    }
-
-    public CharacterVariable(string name, bool value)
-    {
-        VariableName = name;
-        Type = VariableType.Bool;
-        BoolValue = value;
-    }
+    public CharacterVariable(string name, int value) { VariableName = name; Type = VariableType.Int; IntValue = value; }
+    public CharacterVariable(string name, string value) { VariableName = name; Type = VariableType.String; StringValue = value; }
+    public CharacterVariable(string name, float value) { VariableName = name; Type = VariableType.Float; FloatValue = value; }
+    public CharacterVariable(string name, bool value) { VariableName = name; Type = VariableType.Bool; BoolValue = value; }
 }
 
 
@@ -14649,21 +14560,15 @@ public class GraphSaveUtility
             }
             else if (node is ShowSpriteInSlot showSpriteInSlot)
             {
-                string spriteGuid = "";
-                if (showSpriteInSlot.CharacterSprite != null)
-                {
-                    string assetPath = AssetDatabase.GetAssetPath(showSpriteInSlot.CharacterSprite);
-                    if (!string.IsNullOrEmpty(assetPath))
-                    {
-                        spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
-                    }
-                }
                 dialogueContainer.ShowSpriteInSlotNodeDatas.Add(new ShowSpriteInSlotNodeData
                 {
                     Guid = showSpriteInSlot.GUID,
                     Position = node.GetPosition().position,
-                    SpriteGuid = spriteGuid,
-                    SlotIndex = showSpriteInSlot.SelectedSlotIndex,
+                    DisplayMode = showSpriteInSlot.DisplayMode,
+                    CharacterGuid = showSpriteInSlot.CharacterGuid,
+                    SlotIndex = showSpriteInSlot.SlotIndex,
+                    SpriteAddress = showSpriteInSlot.SpriteAddress,
+                    Flipped = showSpriteInSlot.Flipped,
                     Hue = showSpriteInSlot.Hue,
                     Saturation = showSpriteInSlot.Saturation,
                     Brightness = showSpriteInSlot.Brightness
@@ -15425,20 +15330,14 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is ShowSpriteInSlot showSpriteNode)
             {
-                if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
-                {
-                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
-                    if (!string.IsNullOrEmpty(assetPath))
-                        showSpriteNode.CharacterSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-                }
-
-                showSpriteNode.SelectedSlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-
-                // === ЗАГРУЗКА НОВЫХ ПОЛЕЙ ===
+                showSpriteNode.DisplayMode = nodeData.DisplayMode;
+                showSpriteNode.CharacterGuid = nodeData.CharacterGuid;
+                showSpriteNode.SlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                showSpriteNode.SpriteAddress = nodeData.SpriteAddress;
+                showSpriteNode.Flipped = nodeData.Flipped;
                 showSpriteNode.Hue = nodeData.Hue;
                 showSpriteNode.Saturation = nodeData.Saturation;
                 showSpriteNode.Brightness = nodeData.Brightness;
-
                 showSpriteNode.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
@@ -17512,54 +17411,52 @@ namespace DialogueSystem
         /// </summary>
         private void ProcessShowSpriteInSlot(ShowSpriteInSlotNodeData nodeData)
         {
-            if (novellUIController == null)
-            {
-                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен в DialogueManager!");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
-            if (string.IsNullOrEmpty(nodeData.SpriteGuid))
-            {
-                Debug.LogError("[ShowSpriteInSlot] Спрайт не выбран! (SpriteGuid пустой)");
-                GoToNextNode(nodeData.Guid);
-                return;
-            }
+            if (novellUIController == null) { GoToNextNode(nodeData.Guid); return; }
+            if (string.IsNullOrEmpty(nodeData.SpriteAddress)) { GoToNextNode(nodeData.Guid); return; }
 
-            // Запускаем асинхронную загрузку вместо синхронной
             StartCoroutine(LoadAndShowSpriteInSlotAsync(nodeData));
         }
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
-            // Проверяем, что novellUIController существует
-            if (novellUIController == null)
-            {
-                Debug.LogError("[ShowSpriteInSlot] NovellUiController не назначен!");
-                GoToNextNode(nodeData.Guid);
-                yield break;
-            }
+            if (novellUIController == null) { GoToNextNode(nodeData.Guid); yield break; }
 
-            var loadTask = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
+            var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
             while (!loadTask.IsCompleted) yield return null;
-            
             Sprite sprite = loadTask.Result;
 
             if (sprite == null)
             {
-                Debug.LogError($"[ShowSpriteInSlot] Не удалось загрузить спрайт по GUID: {nodeData.SpriteGuid}");
+                Debug.LogError($"[ShowSpriteInSlot] Failed to load sprite from Addressables: {nodeData.SpriteAddress}");
                 GoToNextNode(nodeData.Guid);
                 yield break;
             }
 
-            // Валидация индекса слота
-            int slotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+            Sprite finalSprite = sprite;
+            if (nodeData.HasColorCorrection)
+            {
+                finalSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
+                    sprite, nodeData.Hue, nodeData.Saturation, nodeData.Brightness);
+            }
 
-            // Вызываем API новеллы
-            novellUIController.SetCharacterSprite(slotIndex, sprite);
+            string charId = nodeData.CharacterGuid;
 
-            Debug.Log($"[ShowSpriteInSlot] Спрайт '{sprite.name}' отображён в слоте {slotIndex}");
+            if (nodeData.DisplayMode == SpriteDisplayMode.Solo)
+            {
+                novellUIController.ClearAllCharacters();
+                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped);
+                novellUIController.SetCharacterInSlot(-1, charId);
+            }
+            else
+            {
+                novellUIController.ClearSoloSlot();
+                int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped);
+                novellUIController.SetCharacterInSlot(slot, charId);
+            }
 
-            // Переходим к следующей ноде
+            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot " +
+                $"{(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
             GoToNextNode(nodeData.Guid);
         }
 
@@ -21124,7 +21021,6 @@ using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
-
 namespace DialogueSystem.Editor
 {
     public class PreviewDialogueNode : BaseNode
@@ -21137,35 +21033,30 @@ namespace DialogueSystem.Editor
         private Label _charStatusLabel;
         private Button _refreshButton;
         private ResizeHandle _resizeHandle;
-
         private Texture2D _cachedBgTexture;
         private Sprite _tempCorrectedSprite;
-
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);
             title = "Preview Dialogue";
             capabilities = Capabilities.Selectable | Capabilities.Collapsible | Capabilities.Movable | Capabilities.Deletable;
-
             // === 1. Настройка входных портов ===
             var bgPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Single, typeof(float));
             bgPort.portName = "Background";
             inputContainer.Add(bgPort);
-
             var spritePort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Single, typeof(float));
             spritePort.portName = "Sprite";
             inputContainer.Add(spritePort);
-
             // === 2. Базовая настройка контейнера ===
             mainContainer.style.flexDirection = FlexDirection.Column;
             mainContainer.style.paddingTop = 4f;
             mainContainer.style.paddingBottom = 6f;
             mainContainer.style.flexGrow = 1;
-
             // === 3. Область предпросмотра ===
             _previewArea = new VisualElement
             {
-                style = {
+                style = 
+                {
                     flexGrow = 1,
                     minHeight = 200f,
                     marginTop = 22f,
@@ -21177,29 +21068,23 @@ namespace DialogueSystem.Editor
                     borderTopWidth = 1f, borderTopColor = new StyleColor(new Color(0.25f, 0.25f, 0.25f, 1f))
                 }
             };
-
             _bgLayer = CreateLayer(ScaleMode.ScaleAndCrop);
             _charLayer = CreateLayer(ScaleMode.ScaleToFit);
             _charLayer.style.alignSelf = Align.Center;
-
             _previewArea.Add(_bgLayer);
             _previewArea.Add(_charLayer);
             mainContainer.Add(_previewArea);
-
             // === 4. Статус-бар ===
             _statusBar = new VisualElement
             {
                 style = { flexDirection = FlexDirection.Row, marginTop = 6f, marginBottom = 4f,
-                          justifyContent = Justify.SpaceBetween, paddingLeft = 8f, paddingRight = 8f }
+justifyContent = Justify.SpaceBetween, paddingLeft = 8f, paddingRight = 8f }
             };
-
             _bgStatusLabel = CreateStatusLabel("BG: Отключён");
             _charStatusLabel = CreateStatusLabel("Sprite: Отключён");
-
             _statusBar.Add(_bgStatusLabel);
             _statusBar.Add(_charStatusLabel);
             mainContainer.Add(_statusBar);
-
             // === 5. Кнопка обновления ===
             _refreshButton = new Button(OnUpdatePreview)
             {
@@ -21208,51 +21093,43 @@ namespace DialogueSystem.Editor
                 style = { width = 90f, height = 22f, fontSize = 10f, alignSelf = Align.Center, marginBottom = 4f }
             };
             mainContainer.Add(_refreshButton);
-
             // === 6. ResizeHandle ===
             _resizeHandle = new ResizeHandle(this);
             this.Add(_resizeHandle);
-
             // === 7. Инициализация ===
             SetPosition(new Rect(position, new Vector2(420f, 480f)));
             RegisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
             RefreshExpandedState();
             RefreshPorts();
         }
-
         private VisualElement CreateLayer(ScaleMode mode)
         {
             BackgroundSizeType sizeType = (mode == ScaleMode.ScaleAndCrop)
-                ? BackgroundSizeType.Cover
-                : BackgroundSizeType.Contain;
-
+            ? BackgroundSizeType.Cover
+            : BackgroundSizeType.Contain;
             var layer = new VisualElement
             {
                 style = {
-                    position = Position.Absolute, left = 0, right = 0, top = 0, bottom = 0,
-                    backgroundSize = new BackgroundSize(sizeType),
-                    backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center),
-                    backgroundRepeat = new StyleBackgroundRepeat((StyleKeyword)Repeat.NoRepeat)
-                }
+position = Position.Absolute, left = 0, right = 0, top = 0, bottom = 0,
+backgroundSize = new BackgroundSize(sizeType),
+backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center),
+// === ИСПРАВЛЕНО: Используем StyleKeyword.Null, чтобы избежать ошибок конвертации в разных версиях UI Toolkit ===
+backgroundRepeat = StyleKeyword.Null
+}
             };
             layer.pickingMode = PickingMode.Ignore;
             layer.style.backgroundImage = StyleKeyword.Null;
             return layer;
         }
-
         private Label CreateStatusLabel(string text) => new Label(text) { style = { fontSize = 9f, color = Color.gray } };
-
         private void OnUpdatePreview()
         {
             CleanupTempAssets();
-
             var bgPort = inputContainer.Children().OfType<Port>().FirstOrDefault(p => p.portName == "Background");
             var spritePort = inputContainer.Children().OfType<Port>().FirstOrDefault(p => p.portName == "Sprite");
-
             UpdateBackgroundLayer(bgPort);
             UpdateSpriteLayer(spritePort);
         }
-
         private void UpdateBackgroundLayer(Port port)
         {
             var bgNode = port?.connections.FirstOrDefault()?.output?.node as SetBackgroundNode;
@@ -21271,34 +21148,45 @@ namespace DialogueSystem.Editor
             _bgStatusLabel.text = "BG: Отключён";
             _bgStatusLabel.style.color = Color.gray;
         }
-
+        // === ИСПРАВЛЕННЫЙ МЕТОД ===
         [System.Obsolete]
         private void UpdateSpriteLayer(Port port)
         {
             var spriteNode = port?.connections.FirstOrDefault()?.output?.node as ShowSpriteInSlot;
-            if (spriteNode?.CharacterSprite != null)
+            if (spriteNode == null)
             {
-                Texture tex = spriteNode.CharacterSprite.texture;
+                _charLayer.style.backgroundImage = StyleKeyword.Null;
+                _charStatusLabel.text = "Sprite: Отключён";
+                _charStatusLabel.style.color = Color.gray;
+                return;
+            }
+            Sprite previewSprite = null;
+            // Загружаем спрайт для превью через систему Addressables/Legacy (работает синхронно в Editor)
+            if (!string.IsNullOrEmpty(spriteNode.SpriteAddress))
+            {
+                previewSprite = RdsEditorAssetLoader.LoadSprite(spriteNode.SpriteAddress);
+            }
+            if (previewSprite != null && previewSprite.texture != null)
+            {
+                Texture tex = previewSprite.texture;
                 if (DialogueSystem.SpriteColorCorrection.NeedsColorCorrection(spriteNode.Hue, spriteNode.Saturation, spriteNode.Brightness))
                 {
+                    CleanupTempAssets();
                     _tempCorrectedSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
-                        spriteNode.CharacterSprite, spriteNode.Hue, spriteNode.Saturation, spriteNode.Brightness);
+                    previewSprite, spriteNode.Hue, spriteNode.Saturation, spriteNode.Brightness);
                     if (_tempCorrectedSprite != null) tex = _tempCorrectedSprite.texture;
                 }
-
-                if (tex != null)
-                {
-                    _charLayer.style.backgroundImage = new StyleBackground(new Background(tex as Texture2D));
-                    _charStatusLabel.text = $"Sprite: {spriteNode.CharacterSprite.name}";
-                    _charStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
-                    return;
-                }
+                _charLayer.style.backgroundImage = new StyleBackground(new Background(tex as Texture2D));
+                _charStatusLabel.text = $"Sprite: {previewSprite.name}";
+                _charStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
             }
-            _charLayer.style.backgroundImage = StyleKeyword.Null;
-            _charStatusLabel.text = "Sprite: Отключён";
-            _charStatusLabel.style.color = Color.gray;
+            else
+            {
+                _charLayer.style.backgroundImage = StyleKeyword.Null;
+                _charStatusLabel.text = "Sprite: Отключён";
+                _charStatusLabel.style.color = Color.gray;
+            }
         }
-
         private void CleanupTempAssets()
         {
             _cachedBgTexture = null;
@@ -21309,14 +21197,12 @@ namespace DialogueSystem.Editor
                 _tempCorrectedSprite = null;
             }
         }
-
         private void OnDetachFromPanel(DetachFromPanelEvent evt)
         {
             if (_resizeHandle != null) { _resizeHandle.Cleanup(); _resizeHandle = null; }
             CleanupTempAssets();
             UnregisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
         }
-
         public override string SerializeNodeData() => "{}";
         public override void DeserializeNodeData(string jsonData) { }
     }
@@ -21438,220 +21324,308 @@ namespace DialogueSystem.Editor
 //==== File 117 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs ====
 namespace DialogueSystem.Editor
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
     using UnityEditor;
     using UnityEditor.Experimental.GraphView;
+    using UnityEditor.AddressableAssets;
+    using UnityEditor.AddressableAssets.Settings;
     using UnityEditor.UIElements;
     using UnityEngine;
     using UnityEngine.UIElements;
-    using System.Collections.Generic;
 
     public class ShowSpriteInSlot : BaseNode
     {
-        public Sprite CharacterSprite { get; set; }
-        public int SelectedSlotIndex { get; set; } = 0;
-        public float Hue { get; set; } = 0f;
-        public float Saturation { get; set; } = 0f;
-        public float Brightness { get; set; } = 0f;
+        public SpriteDisplayMode DisplayMode = SpriteDisplayMode.Standard;
+        public string CharacterGuid = string.Empty;
+        public string SpriteAddress = string.Empty;
+        public int SlotIndex = 0;
+        public bool Flipped = false;
+        public float Hue = 0f, Saturation = 0f, Brightness = 0f;
 
-        private ObjectField spriteField;
-        private DropdownField slotDropdown;
-        private Image previewImage;
-        private Slider hueSlider, satSlider, brightSlider;
-        private FloatField hueField, satField, brightField;
+        private EnumField _modeDropdown;
+        private DropdownField _characterDropdown;
+        private DropdownField _slotDropdown;
+        private DropdownField _spriteDropdown;
+        private Toggle _flippedToggle;
+        private VisualElement _previewContainer;
+        private Slider _hueSlider, _satSlider, _brightSlider;
+        private FloatField _hueField, _satField, _brightField;
 
-        // �������� ��������� �������� ��� ���������� �������
+        private Sprite _previewSprite;
         private Sprite _tempCorrectedSprite;
-
-        private static readonly string[] SlotDisplayNames = new string[]
-        {
-            "[0] SlotLeftFar - ����� ������� (12%)",
-            "[1] SlotLeftNear - ����� ������� (32%)",
-            "[2] SlotRightNear - ������ ������� (68%)",
-            "[3] SlotRightFar - ������ ������� (88%)"
-        };
+        private static Dictionary<string, List<string>> _spriteAddressCache = new Dictionary<string, List<string>>();
+        private static readonly string[] SlotDisplayNames = { "[0] SlotLeftFar", "[1] SlotLeftNear", "[2] SlotRightNear", "[3] SlotRightFar" };
 
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);
             title = "Show Sprite In Slot";
+            capabilities |= Capabilities.Deletable;
 
             var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
             inputPort.portName = "Input"; inputContainer.Add(inputPort);
             var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
             outputPort.portName = "Next"; outputContainer.Add(outputPort);
 
-            // === 1. ���� ������� ===
-            spriteField = new ObjectField("Sprite")
+            BuildUI();
+            SetPosition(new Rect(position, new Vector2(320, 480)));
+            RefreshExpandedState();
+            RefreshPorts();
+            RegisterCallback<DetachFromPanelEvent>(OnDetach);
+        }
+
+        private void BuildUI()
+        {
+            _modeDropdown = new EnumField("Display Mode", SpriteDisplayMode.Standard);
+            _modeDropdown.RegisterValueChangedCallback(evt => { DisplayMode = (SpriteDisplayMode)evt.newValue; UpdateSlotVisibility(); MarkGraphDirty(); });
+            mainContainer.Add(_modeDropdown);
+
+            _characterDropdown = new DropdownField("Character");
+            RefreshCharacterDropdown();
+            _characterDropdown.RegisterValueChangedCallback(evt =>
             {
-                objectType = typeof(Sprite),
-                allowSceneObjects = false
-            };
-            spriteField.RegisterValueChangedCallback(evt =>
+                CharacterGuid = evt.newValue == "-- None --" ? string.Empty : GetGuidByName(evt.newValue);
+                RefreshSpriteDropdown();
+                MarkGraphDirty();
+            });
+            mainContainer.Add(_characterDropdown);
+
+            _slotDropdown = new DropdownField("Slot", SlotDisplayNames.ToList(), SlotDisplayNames[0]);
+            _slotDropdown.RegisterValueChangedCallback(evt => { SlotIndex = Array.IndexOf(SlotDisplayNames, evt.newValue); MarkGraphDirty(); });
+            mainContainer.Add(_slotDropdown);
+
+            _spriteDropdown = new DropdownField("Sprite");
+            _spriteDropdown.RegisterValueChangedCallback(evt =>
             {
-                CharacterSprite = evt.newValue as Sprite;
+                SpriteAddress = evt.newValue == "-- None --" ? string.Empty : evt.newValue;
                 UpdatePreview();
                 MarkGraphDirty();
             });
-            mainContainer.Add(spriteField);
+            mainContainer.Add(_spriteDropdown);
 
-            // === 2. ����� ����� ===
-            slotDropdown = new DropdownField("Slot", new List<string>(SlotDisplayNames), SlotDisplayNames[0]);
-            slotDropdown.RegisterValueChangedCallback(evt =>
+            _flippedToggle = new Toggle("Flipped (Horizontal)");
+            _flippedToggle.value = Flipped;
+            _flippedToggle.RegisterValueChangedCallback(evt => { Flipped = evt.newValue; UpdatePreview(); MarkGraphDirty(); });
+            mainContainer.Add(_flippedToggle);
+
+            // === �����������: ��������� backgroundSize = Contain ��� ����������� ��������������� ===
+            _previewContainer = new VisualElement
             {
-                int newIndex = System.Array.FindIndex(SlotDisplayNames, s => s == evt.newValue);
-                if (newIndex >= 0) SelectedSlotIndex = newIndex;
-                MarkGraphDirty();
-            });
-            mainContainer.Add(slotDropdown);
-
-            // === 3. �������������� ===
-            AddColorCorrectionUI();
-
-            // === 4. ������ ===
-            previewImage = new Image
-            {
-                style = { width = 100, height = 100, marginTop = 10, marginBottom = 5, alignSelf = Align.Center,
-                          backgroundColor = new StyleColor(new Color(0.2f, 0.2f, 0.2f, 1f)),
-                          borderTopLeftRadius = 4, borderTopRightRadius = 4,
-                          borderBottomLeftRadius = 4, borderBottomRightRadius = 4 }
+                style = {
+                    height = 120,
+                    marginTop = 8,
+                    marginBottom = 8,
+                    justifyContent = Justify.Center,
+                    alignItems = Align.Center,
+                    backgroundColor = new Color(0.12f, 0.12f, 0.12f, 0.6f),
+                    backgroundSize = new BackgroundSize(BackgroundSizeType.Contain),
+                    backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center),
+                    backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center)
+                }
             };
-            mainContainer.Add(previewImage);
+            mainContainer.Add(_previewContainer);
 
-            RefreshExpandedState();
-            RefreshPorts();
-            capabilities |= Capabilities.Deletable;
-            SetPosition(new Rect(position, new Vector2(280, 420)));
+            AddColorCorrectionUI();
+            UpdateSlotVisibility();
+            UpdatePreview();
+        }
 
-            RegisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
+        private void UpdateSlotVisibility()
+        {
+            if (_slotDropdown != null)
+                _slotDropdown.style.display = DisplayMode == SpriteDisplayMode.Solo ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private void AddColorCorrectionUI()
         {
-            var header = new Label("Color Correction") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 10, marginBottom = 5 } };
+            var header = new Label("Color Correction") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
             mainContainer.Add(header);
 
-            (hueSlider, hueField) = CreateSlider("Hue", -180f, 180f, Hue, 1, v => { Hue = v; UpdatePreview(); MarkGraphDirty(); });
-            (satSlider, satField) = CreateSlider("Saturation", -1f, 1f, Saturation, 2, v => { Saturation = v; UpdatePreview(); MarkGraphDirty(); });
-            (brightSlider, brightField) = CreateSlider("Brightness", -1f, 1f, Brightness, 2, v => { Brightness = v; UpdatePreview(); MarkGraphDirty(); });
+            (_hueSlider, _hueField) = CreateSlider("Hue", -180f, 180f, Hue, 1, v => { Hue = v; UpdatePreview(); MarkGraphDirty(); });
+            (_satSlider, _satField) = CreateSlider("Saturation", -1f, 1f, Saturation, 2, v => { Saturation = v; UpdatePreview(); MarkGraphDirty(); });
+            (_brightSlider, _brightField) = CreateSlider("Brightness", -1f, 1f, Brightness, 2, v => { Brightness = v; UpdatePreview(); MarkGraphDirty(); });
 
-            var resetBtn = new Button(() => {
+            var resetBtn = new Button(() =>
+            {
                 Hue = 0f; Saturation = 0f; Brightness = 0f;
-                hueSlider.SetValueWithoutNotify(0f); satSlider.SetValueWithoutNotify(0f); brightSlider.SetValueWithoutNotify(0f);
-                hueField.SetValueWithoutNotify(0f); satField.SetValueWithoutNotify(0f); brightField.SetValueWithoutNotify(0f);
-                UpdatePreview();
-                MarkGraphDirty();
+                _hueSlider.SetValueWithoutNotify(0f); _satSlider.SetValueWithoutNotify(0f); _brightSlider.SetValueWithoutNotify(0f);
+                _hueField.SetValueWithoutNotify(0f); _satField.SetValueWithoutNotify(0f); _brightField.SetValueWithoutNotify(0f);
+                UpdatePreview(); MarkGraphDirty();
             })
-            { text = "Reset Color", style = { marginTop = 5 } };
+            { text = "Reset", style = { marginTop = 4 } };
             mainContainer.Add(resetBtn);
         }
 
-        private (Slider slider, FloatField field) CreateSlider(string label, float min, float max, float startValue, int decimals, System.Action<float> onChanged)
+        private (Slider slider, FloatField field) CreateSlider(string label, float min, float max, float start, int decimals, Action<float> onChg)
         {
-            var row = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 4 } };
-            var slider = new Slider(min, max) { value = startValue, style = { flexGrow = 1, marginRight = 5 } };
-            var field = new FloatField { value = startValue, style = { width = 50 }, formatString = $"F{decimals}" };
-
-            slider.RegisterValueChangedCallback(evt => {
-                field.SetValueWithoutNotify(evt.newValue);
-                onChanged(evt.newValue);
-            });
-            field.RegisterValueChangedCallback(evt => {
-                slider.SetValueWithoutNotify(Mathf.Clamp(evt.newValue, min, max));
-                onChanged(evt.newValue);
-            });
-
-            row.Add(new Label(label) { style = { width = 80 } });
-            row.Add(slider);
-            row.Add(field);
-            mainContainer.Add(row);
-            return (slider, field);
+            var row = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 3 } };
+            var slider = new Slider(min, max) { value = start, style = { flexGrow = 1, marginRight = 4 } };
+            var field = new FloatField { value = start, style = { width = 45 }, formatString = $"F{decimals}" };
+            slider.RegisterValueChangedCallback(e => { field.SetValueWithoutNotify(e.newValue); onChg(e.newValue); });
+            field.RegisterValueChangedCallback(e => { slider.SetValueWithoutNotify(Mathf.Clamp(e.newValue, min, max)); onChg(e.newValue); });
+            row.Add(new Label(label) { style = { width = 75 } }); row.Add(slider); row.Add(field);
+            mainContainer.Add(row); return (slider, field);
         }
 
         private void UpdatePreview()
         {
-            if (previewImage == null) return;
+            if (_previewContainer == null) return;
+            CleanupTempSprites();
 
-            if (CharacterSprite == null || CharacterSprite.texture == null)
+            if (string.IsNullOrEmpty(SpriteAddress))
             {
-                previewImage.image = null;
+                _previewContainer.style.backgroundImage = StyleKeyword.Null;
+                _previewContainer.style.scale = new Scale(Vector3.one);
                 return;
             }
 
-            Texture texToRender = CharacterSprite.texture;
-
-            if (NeedsColorCorrection(Hue, Saturation, Brightness))
+            _previewSprite = RdsEditorAssetLoader.LoadSprite(SpriteAddress);
+            if (_previewSprite == null || _previewSprite.texture == null)
             {
-                // ������� ���������� ��������� ��������
-                CleanupTempSprite();
-
-                _tempCorrectedSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
-                    CharacterSprite, Hue, Saturation, Brightness);
-
-                if (_tempCorrectedSprite != null && _tempCorrectedSprite.texture != null)
-                    texToRender = _tempCorrectedSprite.texture;
+                _previewContainer.style.backgroundImage = StyleKeyword.Null;
+                _previewContainer.style.scale = new Scale(Vector3.one);
+                return;
             }
 
-            // === FIX: ������ ������������ .image ������ SetValueWithoutNotify ===
-            previewImage.image = texToRender;
+            Texture tex = _previewSprite.texture;
+            if (HasColorCorrection())
+            {
+                _tempCorrectedSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(_previewSprite, Hue, Saturation, Brightness);
+                if (_tempCorrectedSprite != null && _tempCorrectedSprite.texture != null) tex = _tempCorrectedSprite.texture;
+            }
+
+            _previewContainer.style.backgroundImage = new StyleBackground(_previewSprite);
+            _previewContainer.style.scale = new Scale(new Vector3(Flipped ? -1f : 1f, 1f, 1f));
         }
 
-        private bool NeedsColorCorrection(float h, float s, float b) =>
-            Mathf.Abs(h) > 0.01f || Mathf.Abs(s) > 0.01f || Mathf.Abs(b) > 0.01f;
+        private bool HasColorCorrection() => Mathf.Abs(Hue) > 0.01f || Mathf.Abs(Saturation) > 0.01f || Mathf.Abs(Brightness) > 0.01f;
 
-        private void MarkGraphDirty()
-        {
-            GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
-        }
-
-        private void CleanupTempSprite()
+        private void CleanupTempSprites()
         {
             if (_tempCorrectedSprite != null)
             {
-                if (_tempCorrectedSprite.texture != null)
-                    Object.DestroyImmediate(_tempCorrectedSprite.texture);
-                Object.DestroyImmediate(_tempCorrectedSprite);
+                UnityEngine.Object.DestroyImmediate(_tempCorrectedSprite);
                 _tempCorrectedSprite = null;
             }
         }
 
-        private void OnDetachFromPanel(DetachFromPanelEvent evt)
+        private List<CharacterData> GetAllCharacters()
         {
-            CleanupTempSprite();
-            UnregisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
+            var guids = AssetDatabase.FindAssets("t:CharacterData");
+            return guids.Select(g => AssetDatabase.LoadAssetAtPath<CharacterData>(AssetDatabase.GUIDToAssetPath(g))).Where(c => c != null).ToList();
         }
 
-        [System.Serializable]
-        private class ShowSpriteInSlotSerializedData
+        private string GetGuidByName(string name)
         {
-            public string SpriteGuid; public int SlotIndex;
+            var chars = GetAllCharacters();
+            var match = chars.FirstOrDefault(c => c.name == name);
+            return match != null ? AssetDatabaseHelper.GetAssetGuid(match) : string.Empty;
+        }
+
+        private void RefreshCharacterDropdown()
+        {
+            if (_characterDropdown == null) return;
+            var chars = GetAllCharacters();
+            var options = new List<string> { "-- None --" };
+            options.AddRange(chars.Select(c => c.name));
+            _characterDropdown.choices = options;
+            if (!string.IsNullOrEmpty(CharacterGuid))
+            {
+                var match = chars.FirstOrDefault(c => AssetDatabaseHelper.GetAssetGuid(c) == CharacterGuid);
+                _characterDropdown.value = match != null ? match.name : "-- None --";
+            }
+        }
+
+        private void RefreshSpriteDropdown()
+        {
+            if (_spriteDropdown == null) return;
+            var chars = GetAllCharacters();
+            var current = chars.FirstOrDefault(c => AssetDatabaseHelper.GetAssetGuid(c) == CharacterGuid);
+            if (current == null || string.IsNullOrEmpty(current.SpritesAddressPath))
+            {
+                _spriteDropdown.choices = new List<string> { "-- Set Path in Character --" };
+                return;
+            }
+
+            string prefix = current.SpritesAddressPath.TrimEnd('/');
+            if (_spriteAddressCache.TryGetValue(current.name, out var cached))
+            {
+                ApplySpriteOptions(cached); return;
+            }
+
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            var matches = new List<string> { "-- None --" };
+            if (settings != null)
+            {
+                matches.AddRange(settings.groups.SelectMany(g => g.entries)
+                    .Where(e => e.address.StartsWith(prefix) && !e.address.EndsWith("/"))
+                    .Select(e => e.address)
+                    .Distinct()
+                    .OrderBy(x => x));
+            }
+            _spriteAddressCache[current.name] = matches;
+            ApplySpriteOptions(matches);
+        }
+
+        private void ApplySpriteOptions(List<string> options)
+        {
+            _spriteDropdown.choices = options;
+            _spriteDropdown.value = !string.IsNullOrEmpty(SpriteAddress) && options.Contains(SpriteAddress) ? SpriteAddress : "-- None --";
+        }
+
+        [Serializable]
+        private class SerializedData
+        {
+            public SpriteDisplayMode DisplayMode;
+            public string CharacterGuid;
+            public string SpriteAddress;
+            public int SlotIndex; public bool Flipped;
             public float Hue, Saturation, Brightness;
         }
 
-        public override string SerializeNodeData()
+        public override string SerializeNodeData() => JsonUtility.ToJson(new SerializedData
         {
-            string spriteGuid = CharacterSprite != null ? AssetDatabaseHelper.GetAssetGuid(CharacterSprite) : "";
-            var data = new ShowSpriteInSlotSerializedData { SpriteGuid = spriteGuid, SlotIndex = SelectedSlotIndex, Hue = Hue, Saturation = Saturation, Brightness = Brightness };
-            return JsonUtility.ToJson(data);
-        }
+            DisplayMode = DisplayMode,
+            CharacterGuid = CharacterGuid,
+            SpriteAddress = SpriteAddress,
+            SlotIndex = SlotIndex,
+            Flipped = Flipped,
+            Hue = Hue,
+            Saturation = Saturation,
+            Brightness = Brightness
+        });
 
         public override void DeserializeNodeData(string jsonData)
         {
             if (string.IsNullOrEmpty(jsonData)) return;
-            var data = JsonUtility.FromJson<ShowSpriteInSlotSerializedData>(jsonData);
-            if (!string.IsNullOrEmpty(data.SpriteGuid)) CharacterSprite = AssetDatabaseHelper.LoadAssetFromGuid<Sprite>(data.SpriteGuid);
-            SelectedSlotIndex = Mathf.Clamp(data.SlotIndex, 0, 3);
-            Hue = data.Hue; Saturation = data.Saturation; Brightness = data.Brightness;
-            UpdateUIFromData();
+            var d = JsonUtility.FromJson<SerializedData>(jsonData);
+            DisplayMode = d.DisplayMode; CharacterGuid = d.CharacterGuid; SpriteAddress = d.SpriteAddress;
+            SlotIndex = Mathf.Clamp(d.SlotIndex, 0, 3); Flipped = d.Flipped;
+            Hue = d.Hue; Saturation = d.Saturation; Brightness = d.Brightness;
+            RefreshCharacterDropdown(); RefreshSpriteDropdown();
+            if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
+            if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
+            if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
+            UpdateSlotVisibility();
+            UpdatePreview();
         }
 
         public void UpdateUIFromData()
         {
-            spriteField?.SetValueWithoutNotify(CharacterSprite);
-            slotDropdown?.SetValueWithoutNotify(SlotDisplayNames[SelectedSlotIndex]);
-            hueSlider?.SetValueWithoutNotify(Hue); satSlider?.SetValueWithoutNotify(Saturation); brightSlider?.SetValueWithoutNotify(Brightness);
-            hueField?.SetValueWithoutNotify(Hue); satField?.SetValueWithoutNotify(Saturation); brightField?.SetValueWithoutNotify(Brightness);
+            RefreshCharacterDropdown();
+            RefreshSpriteDropdown();
+            if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
+            if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
+            if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
+            UpdateSlotVisibility();
             UpdatePreview();
+            MarkGraphDirty();
         }
+
+        private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
+        private void OnDetach(DetachFromPanelEvent evt) { CleanupTempSprites(); UnregisterCallback<DetachFromPanelEvent>(OnDetach); }
     }
 }
 
@@ -25689,34 +25663,27 @@ public class SetBackgroundNodeData : BaseNodeData
 //==== File 176 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs ====
 namespace DialogueSystem
 {
+    public enum SpriteDisplayMode { Standard = 0, Solo = 1 }
+
     [Serializable]
     public class ShowSpriteInSlotNodeData : BaseNodeData
     {
-        [Header("Sprite Settings")]
-        [Tooltip("GUID ������� ��� ������ �������� ����� AssetDatabase")]
-        public string SpriteGuid = "";
+        [Header("Display Mode")]
+        public SpriteDisplayMode DisplayMode = SpriteDisplayMode.Standard;
+        public string CharacterGuid = string.Empty;
 
-        [Tooltip("������ ����� (0-3): 0=SlotLeftFar, 1=SlotLeftNear, 2=SlotRightNear, 3=SlotRightFar")]
-        [Range(0, 3)]
-        public int SlotIndex = 0;
+        [Header("Slot & Sprite Settings")]
+        [Range(0, 3)] public int SlotIndex = 0;
+        public string SpriteAddress = string.Empty;
+        public bool Flipped = false;
 
         [Header("Color Correction")]
-        [Range(-180f, 180f)]
-        public float Hue = 0f;
+        [Range(-180f, 180f)] public float Hue = 0f;
+        [Range(-1f, 1f)] public float Saturation = 0f;
+        [Range(-1f, 1f)] public float Brightness = 0f;
 
-        [Range(-1f, 1f)]
-        public float Saturation = 0f;
-
-        [Range(-1f, 1f)]
-        public float Brightness = 0f;
-
-        /// <summary>
-        /// ���� �����������: ���������, ����� �� ���������� ���������
-        /// </summary>
         public bool HasColorCorrection =>
-            Mathf.Abs(Hue) > 0.01f ||
-            Mathf.Abs(Saturation) > 0.01f ||
-            Mathf.Abs(Brightness) > 0.01f;
+            Mathf.Abs(Hue) > 0.01f || Mathf.Abs(Saturation) > 0.01f || Mathf.Abs(Brightness) > 0.01f;
     }
 }
 
@@ -27677,6 +27644,9 @@ namespace UI.NovellScreen
     {
         public static NovellUiController Instance { get; private set; }
 
+        private readonly Dictionary<int, string> _slotCharacterMap = new Dictionary<int, string>();
+
+
         #region Inspector Settings
 
         [Header("Links")]
@@ -28121,6 +28091,20 @@ namespace UI.NovellScreen
 
         #region Public API: Text and Speaker
 
+        public void SetCharacterInSlot(int slotIndex, string characterId)
+        {
+            if (slotIndex == -1)
+            {
+                _slotCharacterMap[-1] = characterId;
+                for (int i = 0; i < 4; i++) _slotCharacterMap.Remove(i);
+            }
+            else
+            {
+                _slotCharacterMap[slotIndex] = characterId;
+                _slotCharacterMap.Remove(-1);
+            }
+        }
+
         public void Say(string text, string speakerName = null, Color? nameColor = null, Sprite characterSprite = null)
         {
             if (!_isUIInitialized || _textLabel == null)
@@ -28214,7 +28198,7 @@ namespace UI.NovellScreen
             _soloSlot.AddToClassList("CharActive");
             _soloSlotActive = true;
 
-            OnCharacterSpriteChanged?.Invoke(-1, sprite); // -1 = соло слот
+            OnCharacterSpriteChanged?.Invoke(-1, sprite);
         }
 
         public void ClearSoloSlot()
@@ -28350,10 +28334,9 @@ namespace UI.NovellScreen
 
         public void ClearAllCharacters()
         {
-            for (int i = 0; i < _characterSlotsCount; i++)
-            {
-                ClearCharacterSlot(i);
-            }
+            ClearSoloSlot();
+            for (int i = 0; i < _characterSlotsCount; i++) ClearCharacterSlot(i);
+            _slotCharacterMap.Clear();
         }
 
         public bool HasCharacter(int slotIndex)
@@ -29780,10 +29763,10 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 
 // ============ Statistics =============
-// Total Files: 0
-// Total Size: 0,00 KB
-// Total Lines: 0
-// Classes: 0
-// Methods: 0
-// Comments (Blocks): 0
+// Total Files: 203
+// Total Size: 1141,87 KB
+// Total Lines: 29976
+// Classes: 287
+// Methods: 1996
+// Comments (Blocks): 2168
 // =====================================
