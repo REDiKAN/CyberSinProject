@@ -129,3 +129,4 @@ DialogueSettings.asset
 #AutosaveIgnore
 **/AutoSave_*
 UserSettings/Layouts/default-6000.dwlt
+*.asset.backup.meta
