@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
 
 /// <summary>
-/// SafeZoomManipulator - оптимизированный Manipulator для GraphView
+/// SafeZoomManipulator - пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Manipulator пїЅпїЅпїЅ GraphView
 /// </summary>
 public class SafeZoomManipulator : Manipulator
 {
@@ -38,7 +38,7 @@ public class SafeZoomManipulator : Manipulator
 
     #region Constructors
     /// <summary>
-    /// Инициализирует манипулятор и загружает лимиты зума.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ.
     /// </summary>
     public SafeZoomManipulator(GraphView graphView)
     {
@@ -49,8 +49,8 @@ public class SafeZoomManipulator : Manipulator
 
     #region Zoom Limits Loading
     /// <summary>
-    /// Загружает настройки зума из DialogueSettingsData с использованием статического кеша.
-    /// Потокобезопасно только для main thread (Editor context).
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ DialogueSettingsData пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ main thread (Editor context).
     /// </summary>
     private void LoadZoomLimits()
     {
@@ -102,7 +102,7 @@ public class SafeZoomManipulator : Manipulator
     }
 
     /// <summary>
-    /// Инвалидирует кеш настроек зума.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ.
     /// </summary>
     public static void ClearZoomCache()
     {
@@ -162,7 +162,7 @@ public class SafeZoomManipulator : Manipulator
     }
 
     /// <summary>
-    /// Применяет отложенные изменения масштаба. Вызывается ровно 1 раз за кадр.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ 1 пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ.
     /// </summary>
     private void ApplyScheduledZoom()
     {
@@ -173,8 +173,8 @@ public class SafeZoomManipulator : Manipulator
 
     #region Diagnostics
     /// <summary>
-    /// Условный метод логирования. Полностью удаляется компилятором, 
-    /// если символ UNITY_ZOOM_DEBUG не определён в Scripting Define Symbols.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, 
+    /// пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ UNITY_ZOOM_DEBUG пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ Scripting Define Symbols.
     /// </summary>
     [Conditional("UNITY_ZOOM_DEBUG")]
     private static void LogZoom(string message) => UnityEngine.Debug.Log(message);

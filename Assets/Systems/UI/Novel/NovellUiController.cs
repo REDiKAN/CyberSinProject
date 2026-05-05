@@ -1,16 +1,16 @@
-using DialogueSystem;
-using DialogueSystem.Editor.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using CustomLogger;
+using DialogueSystem;
+using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
-using UI.MobilePhoneMessager.Components.Buttons;
 using UnityEngine;
 using UnityEngine.UIElements;
+using OptionButton = Systems.UI.Messenger.Components.Messages.OptionButton;
 
-namespace UI.NovellScreen
+namespace Systems.UI.Novel
 {
     /// <summary>
     /// Контроллер интерфейса классической новеллы.

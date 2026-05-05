@@ -3,11 +3,11 @@ using UnityEngine;
 using TMPro;
 
 /// <summary>
-/// Центральный обработчик чата, объединяющий все компоненты интерфейса
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 /// </summary>
 public class ChatHandler : MonoBehaviour
 {
-    [Header("Ссылки на компоненты чата")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ")]
     public ChatPanel chatPanel;
     public OptionPanel optionPanel;
     public TimerDisplayController timerDisplayController;
@@ -19,7 +19,7 @@ public class ChatHandler : MonoBehaviour
     [Tooltip("If disabled, the 'Change Chat Icon' node will be ignored for this handler.")]
     public bool useIconPanel = true;
 
-    [Header("Дополнительные настройки")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     public bool isActiveByDefault = true;
 
     [Range(0, 1)]
@@ -30,7 +30,7 @@ public class ChatHandler : MonoBehaviour
 
     private void Awake()
     {
-        // Автоматическая деактивация при запуске, если не задано иное
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         if (!isActiveByDefault)
         {
             gameObject.SetActive(false);
@@ -38,13 +38,13 @@ public class ChatHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// Активирует/деактивирует все компоненты этого чата
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ/пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     /// </summary>
     public void SetActive(bool isActive)
     {
         gameObject.SetActive(isActive);
 
-        // Дополнительно можно добавить логику плавного появления/скрытия
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ/пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (isActive)
         {
             if (chatPanel != null) chatPanel.gameObject.SetActive(true);
@@ -60,7 +60,7 @@ public class ChatHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// Проверяет корректность настроек обработчика
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public bool ValidateSetup()
     {

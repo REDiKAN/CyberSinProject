@@ -24,7 +24,7 @@ public class CharacterIntConditionNode : BaseConditionNode
         base.Initialize(position);
         title = "Character Condition (Int)";
 
-        // Character field (ObjectField вместо TextField)
+        // Character field (ObjectField пїЅпїЅпїЅпїЅпїЅпїЅ TextField)
         characterField = new ObjectField("Character")
         {
             objectType = typeof(CharacterData)

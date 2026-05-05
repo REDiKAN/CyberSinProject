@@ -89,8 +89,8 @@ public class CreateNodeAndConnectionCommand : GraphCommand
     }
 
     /// <summary>
-    /// Автоматически назначает Base Character новым узлам, если поле Speaker или CharacterAsset пустое.
-    /// Вызывается строго после AddElement(node) в методе Execute().
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Base Character пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ Speaker пїЅпїЅпїЅ CharacterAsset пїЅпїЅпїЅпїЅпїЅпїЅ.
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ AddElement(node) пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ Execute().
     /// </summary>
     private void TryApplyBaseCharacterToNode(BaseNode node)
     {
@@ -189,7 +189,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             wasApplied = true;
         }
 
-        // 5. Фиксация изменений в графе
+        // 5. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
         if (wasApplied)
         {
             graphView.MarkUnsavedChangeWithoutFile();
@@ -199,7 +199,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 
     public override void Undo()
     {
-        // Удаление соединения
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (_createdEdge != null && _createdEdge.parent != null)
         {
             _createdEdge.output?.Disconnect(_createdEdge);
@@ -207,7 +207,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             graphView.RemoveElement(_createdEdge);
         }
 
-        // Удаление узла
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         if (_createdNode != null && _createdNode.parent != null)
         {
             var edgesToRemove = graphView.edges
@@ -220,7 +220,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             graphView.RemoveElement(_createdNode);
         }
 
-        // Восстановление удалённых соединений
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         foreach (var edge in _edgesToRemove)
         {
             if (edge != null && edge.output != null && edge.input != null)
@@ -235,7 +235,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
         graphView.MarkUnsavedChangeWithoutFile();
     }
 
-    // === Вспомогательные методы (без изменений) ===
+    // === пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ) ===
     private static bool IsSpeechNodeType(Type nodeType)
     {
         return nodeType == typeof(SpeechNode) ||

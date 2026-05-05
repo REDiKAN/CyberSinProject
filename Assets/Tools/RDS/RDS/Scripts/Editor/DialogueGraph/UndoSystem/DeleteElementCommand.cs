@@ -59,11 +59,11 @@ public class DeleteElementCommand : GraphCommand
     {
         if (elementType != null && typeof(BaseNode).IsAssignableFrom(elementType))
         {
-            // Создаем узел
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
             var node = NodeFactory.CreateNode(elementType, position);
             node.GUID = guid;
 
-            // Восстанавливаем данные узла
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
             if (!string.IsNullOrEmpty(serializedNodeData))
             {
                 node.DeserializeNodeData(serializedNodeData);
@@ -71,7 +71,7 @@ public class DeleteElementCommand : GraphCommand
 
             graphView.AddElement(node);
 
-            // Восстанавливаем соединения
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             foreach (var linkData in edgeData)
             {
                 var outputNode = graphView.nodes.ToList().FirstOrDefault(n => n is BaseNode bn && bn.GUID == linkData.BaseNodeGuid) as BaseNode;
@@ -96,7 +96,7 @@ public class DeleteElementCommand : GraphCommand
         }
         else if (connections.Count > 0)
         {
-            // Восстанавливаем соединения
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             foreach (var edge in connections)
             {
                 if (edge.output != null && edge.input != null && edge.parent == null)

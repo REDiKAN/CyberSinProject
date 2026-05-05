@@ -13,5 +13,5 @@ public class SpeechRandNodeData : BaseNodeData
 public class SpeechVariant
 {
     public string Text = "";
-    public float WeightPercent = 0f; // 0–100, сумма всех = 100
+    public float WeightPercent = 0f; // 0пїЅ100, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ = 100
 }

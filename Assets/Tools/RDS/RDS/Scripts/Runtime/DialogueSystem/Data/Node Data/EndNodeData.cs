@@ -1,7 +1,7 @@
 using System;
 
 /// <summary>
-/// Данные конечного узла
+/// пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 /// </summary>
 [Serializable]
 public class EndNodeData : BaseNodeData

@@ -14,7 +14,7 @@ public class ChatStandardPanel : ChatPanel
         if (messageContent != null)
             messageContent.text = message.Text;
         else
-            Debug.LogError("messageContent не назначен в инспекторе ChatStandardPanel!", this);
+            Debug.LogError("messageContent пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ ChatStandardPanel!", this);
 
         if (characterName != null && message.Sender != null && !string.IsNullOrEmpty(message.Sender.FirstName))
             characterName.text = message.Sender.FirstName;

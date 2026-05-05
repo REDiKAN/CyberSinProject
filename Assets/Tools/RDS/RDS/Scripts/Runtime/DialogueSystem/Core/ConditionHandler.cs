@@ -2,21 +2,21 @@ using DialogueSystem;
 using System.Collections.Generic;
 using UnityEngine;
 /// <summary>
-/// Обработчик условий для диалоговых узлов
+/// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 /// </summary>
 public static class ConditionHandler
 {
     /// <summary>
-    /// Проверяет числовое условие
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
-    /// <param name="condition">Данные узла условия</param>
-    /// <param name="variables">Словарь числовых переменных</param>
-    /// <returns>Результат проверки условия</returns>
+    /// <param name="condition">пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+    /// <param name="variables">пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+    /// <returns>пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ</returns>
     public static bool EvaluateIntCondition(IntConditionNodeData condition, Dictionary<string, int> variables)
     {
         if (!variables.TryGetValue(condition.SelectedProperty, out int value))
         {
-            Debug.LogError($"Переменная {condition.SelectedProperty} не найдена в словаре");
+            Debug.LogError($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ {condition.SelectedProperty} пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
             return false;
         }
 
@@ -40,16 +40,16 @@ public static class ConditionHandler
     }
 
     /// <summary>
-    /// Проверяет строковое условие
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
-    /// <param name="condition">Данные узла условия</param>
-    /// <param name="variables">Словарь строковых переменных</param>
-    /// <returns>Результат проверки условия</returns>
+    /// <param name="condition">пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+    /// <param name="variables">пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ</param>
+    /// <returns>пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ</returns>
     public static bool EvaluateStringCondition(StringConditionNodeData condition, Dictionary<string, string> variables)
     {
         if (!variables.TryGetValue(condition.SelectedProperty, out string value))
         {
-            Debug.LogError($"Переменная {condition.SelectedProperty} не найдена в словаре");
+            Debug.LogError($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ {condition.SelectedProperty} пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
             return false;
         }
 

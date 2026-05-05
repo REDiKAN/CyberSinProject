@@ -12,7 +12,7 @@ public class OptionPanel : MonoBehaviour
     public event Action<string> onOptionSelected;
 
     /// <summary>
-    /// Показывает панель с вариантами ответов
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public void ShowOptions(List<Option> options)
     {
@@ -22,11 +22,11 @@ public class OptionPanel : MonoBehaviour
             return;
         }
 
-        // Очищаем предыдущие кнопки
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         foreach (Transform child in contentContainer)
             Destroy(child.gameObject);
 
-        // Создаем кнопки для каждого варианта
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         foreach (var option in options)
         {
             var buttonGO = Instantiate(optionButtonPrefab, contentContainer);
@@ -46,7 +46,7 @@ public class OptionPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// Скрывает панель вариантов
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     public void Hide()
     {

@@ -3,7 +3,7 @@ using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace UI.MobilePhoneMessager.Components.Messages
+namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
     public partial class IncomeMessageImage : MessageCustomElement

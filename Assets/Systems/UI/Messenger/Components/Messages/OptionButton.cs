@@ -1,9 +1,8 @@
 ﻿using System.Threading.Tasks;
 using CustomLogger;
-using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace UI.MobilePhoneMessager.Components.Buttons
+namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
     public partial class OptionButton : VisualElement
@@ -12,7 +11,7 @@ namespace UI.MobilePhoneMessager.Components.Buttons
         
         private Label _textLabel;
         private VisualTreeAsset _uxmlFile;
-        private bool _isTemplateLoaded = false;
+        private bool _isTemplateLoaded;
         private string _buttonText;
 
         // Событие клика по кнопке
@@ -65,9 +64,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
             }
         }
 
-        public virtual void LoadTemplate(VisualTreeAsset uxmlFile)
+        public virtual void LoadTemplate(VisualTreeAsset uxmlFileTemplate)
         {
-            if (uxmlFile == null)
+            if (ReferenceEquals(uxmlFile, null))
             {
                 CUL.LogWarning($"UXML template is null.");
                 return;
