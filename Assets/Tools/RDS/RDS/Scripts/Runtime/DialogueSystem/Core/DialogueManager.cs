@@ -550,14 +550,20 @@ namespace DialogueSystem
 
             novellUIController?.Say(messageText, displayName);
 
-            if (node.FocusOnSpeaker && speaker != null && novellUIController != null)
+            if (node.FocusOnSpeaker && !string.IsNullOrEmpty(node.SpeakerGuid) && novellUIController != null)
             {
-                int slotIndex = novellUIController.GetSlotIndexByCharacterId(speaker.name);
+                // Ищем, в каком слоте находится этот персонаж
+                int slotIndex = novellUIController.GetSlotIndexByCharacterGuid(node.SpeakerGuid);
 
                 if (slotIndex != -1)
+                {
                     novellUIController.FocusOnCharacter(slotIndex);
+                }
                 else
-                    Debug.LogWarning($"[DialogueManager] FocusOnSpeaker активен, но персонаж '{speaker.name}' не найден в активных слотах Novell.");
+                {
+                    // Если персонаж не найден в слотах, возможно, ноды ShowSpriteInSlot не было.
+                    // Можно добавить логирование для отладки.
+                }
             }
 
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));

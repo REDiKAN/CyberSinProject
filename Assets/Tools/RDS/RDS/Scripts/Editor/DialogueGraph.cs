@@ -478,10 +478,16 @@ namespace DialogueSystem.Editor
             {
                 bool wasUpdated = false;
 
-                // === Проверка поля Speaker ===
-                if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                if (node is SpeechNovellNode novNode && novNode.Speaker == null)
                 {
-                    speechNode.SetSpeaker(character);
+                    novNode.SetSpeaker(character);
+                    novNode.ApplyCharacterSettings(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechMessageNode msgNode && msgNode.Speaker == null)
+                {
+                    msgNode.SetSpeaker(character);
                     wasUpdated = true;
                     speakerCount++;
                 }
@@ -503,7 +509,18 @@ namespace DialogueSystem.Editor
                     wasUpdated = true;
                     speakerCount++;
                 }
-                // === Проверка поля CharacterAsset ===
+                else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+                {
+                    speechAudioNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                {
+                    speechNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
                 else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
                 {
                     charIntCond.CharacterAsset = character;
@@ -561,14 +578,11 @@ namespace DialogueSystem.Editor
                     characterCount++;
                 }
 
-                if (wasUpdated)
-                    updatedCount++;
+                if (wasUpdated) updatedCount++;
             }
 
             Debug.Log($"[Base Character] Updated {updatedCount} nodes (Speaker: {speakerCount}, Character: {characterCount}) with '{character.name}'");
-
-            if (updatedCount > 0)
-                graphView.MarkUnsavedChangeWithoutFile();
+            if (updatedCount > 0) graphView.MarkUnsavedChangeWithoutFile();
         }
 
         /// <summary>

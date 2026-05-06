@@ -188,6 +188,12 @@ public class CreateNodeAndConnectionCommand : GraphCommand
             charModBool.UpdateUIFromData();
             wasApplied = true;
         }
+        else if (node is SpeechNovellNode novуNode && novуNode.Speaker == null)
+        {
+            novуNode.SetSpeaker(character);
+            novуNode.ApplyCharacterSettings(character);
+            wasApplied = true;
+        }
 
         // 5. �������� ��������� � �����
         if (wasApplied)

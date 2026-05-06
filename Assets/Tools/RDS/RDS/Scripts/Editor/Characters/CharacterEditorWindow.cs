@@ -266,13 +266,12 @@ public class CharacterEditorWindow : EditorWindow
         selectedCharacter.Description = EditorGUILayout.TextArea(selectedCharacter.Description, GUILayout.Height(60));
         selectedCharacter.NameColor = EditorGUILayout.ColorField("Name Color", selectedCharacter.NameColor);
 
-        // === НОВОЕ ПОЛЕ ===
         selectedCharacter.SpritesAddressPath = EditorGUILayout.TextField(
             new GUIContent("Sprites Address Path", "Корневой путь в Addressables для спрайтов"),
             selectedCharacter.SpritesAddressPath);
         if (GUILayout.Button("Test Scan (Log to Console)", EditorStyles.miniButton))
         {
-#if UNITY_EDITOR
+        #if UNITY_EDITOR
             var settings = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings;
             if (settings != null)
             {
@@ -280,9 +279,8 @@ public class CharacterEditorWindow : EditorWindow
                     .Count(e => e.address.StartsWith(selectedCharacter.SpritesAddressPath.TrimEnd('/')));
                 UnityEngine.Debug.Log($"[Addressables] Found {count} entries starting with '{selectedCharacter.SpritesAddressPath}'");
             }
-#endif
+        #endif
         }
-        // ==================
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Novel UI Behavior", EditorStyles.boldLabel);

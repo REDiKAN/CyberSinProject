@@ -1033,14 +1033,16 @@ namespace Systems.UI.Novel
             }
         }
 
-        public int GetSlotIndexByCharacterId(string characterId)
+        public int GetSlotIndexByCharacterGuid(string characterGuid)
         {
-            if (string.IsNullOrEmpty(characterId)) return -1;
+            if (string.IsNullOrEmpty(characterGuid)) return -1;
 
             foreach (var kvp in _slotCharacterMap)
             {
-                if (string.Equals(kvp.Value, characterId, StringComparison.OrdinalIgnoreCase))
+                if (kvp.Value == characterGuid)
+                {
                     return kvp.Key;
+                }
             }
             return -1;
         }
