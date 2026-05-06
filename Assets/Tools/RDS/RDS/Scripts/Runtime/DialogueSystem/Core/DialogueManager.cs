@@ -26,7 +26,7 @@ namespace DialogueSystem
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
-        [SerializeField] private string _startDialogueAddress = string.Empty; // Адрес или путь в Addressables
+        [SerializeField] private string _startDialogueAddress = string.Empty;
         private DialogueContainer _loadedStartDialogue;
         [SerializeField] private UIManager uiManager;
         [Header("ChatUIController")]
@@ -46,17 +46,7 @@ namespace DialogueSystem
         [SerializeField] private bool _fastForwardEnabled = true;
 
         private const float UI_TRANSITION_DELAY = 3f;
-
-        /// <summary>
-        /// Текущее состояние: удерживается ли модификатор быстрого пропуска.
-        /// Только для чтения извне.
-        /// </summary>
         public bool IsFastForwardActive { get; private set; }
-
-        /// <summary>
-        /// Минимальная задержка в миллисекундах при активном режиме быстрого пропуска.
-        /// Значение 30мс достаточно для стабильной работы корутин без визуальных артефактов.
-        /// </summary>
         private const int FAST_FORWARD_DELAY_MS = 30;
 
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
@@ -69,9 +59,12 @@ namespace DialogueSystem
         private OptionNodeImageData _pendingOptionImageNode;
         private bool _originalRequireButtonPress = false;
 
-        private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
-        private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
-        private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
+        private bool _isAdvanceInputBlocking = false;
+        private bool _advanceInputReceived = false;
+        private bool _skipMessageWait = false;
+        
+        private IDialogueResourceProvider _resourceProvider;
+        private Task _initializationTask;
 
         private bool GetRequireButtonPress()
         {
@@ -79,12 +72,8 @@ namespace DialogueSystem
                 if (DialogueGlobalSettings.Instance != null)
                     return DialogueGlobalSettings.Instance.RequireButtonPress;
             } catch { }
-            return false; // По умолчанию false, если настроек нет
+            return false;
         }
-        
-        // Новый провайдер ресурсов
-        private IDialogueResourceProvider _resourceProvider;
-        private Task _initializationTask;
 
         [Serializable]
         private class OptionData
@@ -449,12 +438,49 @@ namespace DialogueSystem
                 case RequestNodeData requestNode:
                     ProcessRequestNode(requestNode);
                     break;
+                case SetBgOverlayNodeData overlayData:
+                    ProcessSetBgOverlayNode(overlayData);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessSetBgOverlayNode(SetBgOverlayNodeData nodeData)
+        {
+            if (novellUIController == null)
+            {
+                Debug.LogError("[SetBgOverlay] NovellUiController не назначен!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            StartCoroutine(LoadAndSetBgOverlayByAddressAsync(nodeData));
+        }
+
+
+        private IEnumerator LoadAndSetBgOverlayByAddressAsync(SetBgOverlayNodeData nodeData)
+        {
+            Sprite sprite = null;
+
+            if (!string.IsNullOrEmpty(nodeData.SpriteAddress))
+            {
+                var task = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
+                while (!task.IsCompleted) yield return null;
+
+                sprite = task.Result;
+
+                if (sprite == null)
+                {
+                    Debug.LogWarning($"[SetBgOverlay] Не удалось загрузить спрайт по адресу: {nodeData.SpriteAddress}");
+                }
+            }
+
+            novellUIController.SetBgOverlaySprite(sprite);
+            GoToNextNode(nodeData.Guid);
         }
 
         /// <summary>

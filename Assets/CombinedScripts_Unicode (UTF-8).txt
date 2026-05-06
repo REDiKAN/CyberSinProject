@@ -1,7 +1,7 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 06.05.2026 18:48:16
+// Generation Time: 06.05.2026 22:24:00
 // Encoding: Unicode (UTF-8)
-// Total Files: 203
+// Total Files: 205
 // =================================
 
 // ===== Consolidated Usings =====
@@ -57,7 +57,7 @@ using UnityEngine.UIElements;
 using UnityEngine;
 // =================================
 
-//==== File 1 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\Editor\FileExtensionGUI.cs ====
+//==== File 1 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\Editor\FileExtensionGUI.cs ====
 [InitializeOnLoad]
 public class FileExtensionGUI
 {
@@ -172,7 +172,7 @@ public class FileExtensionGUI
 }
 
 
-//==== File 2 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\Editor\ProjectAddressablesSetup.cs ====
+//==== File 2 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\Editor\ProjectAddressablesSetup.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -383,7 +383,7 @@ public static class ProjectAddressablesSetup
 #endif
 
 
-//==== File 3 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\EditorBridge.cs ====
+//==== File 3 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\EditorBridge.cs ====
 namespace CustomLogger.Editor
 {
     [InitializeOnLoad]
@@ -442,7 +442,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 4 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\EditorConsoleImporter.cs ====
+//==== File 4 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\EditorConsoleImporter.cs ====
 namespace CustomLogger.Editor
 {
     internal static class EditorConsoleImporter
@@ -536,7 +536,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 5 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogExporter.cs ====
+//==== File 5 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogExporter.cs ====
 namespace CustomLogger.Editor
 {
     public enum ExportFormat { Txt, Json }
@@ -639,7 +639,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 6 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogFilter.cs ====
+//==== File 6 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogFilter.cs ====
 namespace CustomLogger.Editor
 {
     /// <summary>
@@ -686,7 +686,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 7 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogSorter.cs ====
+//==== File 7 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogSorter.cs ====
 namespace CustomLogger.Editor
 {
     /// <summary>
@@ -747,7 +747,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 8 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogWindow.cs ====
+//==== File 8 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\LogWindow.cs ====
 namespace CustomLogger.Editor
 {
     /// <summary>
@@ -1321,7 +1321,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 9 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\TestSetupMenu.cs ====
+//==== File 9 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Editor\TestSetupMenu.cs ====
 namespace CustomLogger.Editor
 {
     public static class TestSetupMenu
@@ -1409,7 +1409,7 @@ namespace CustomLogger.Editor
 }
 
 
-//==== File 10 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Resources\ConsoleTestLogs.cs ====
+//==== File 10 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Resources\ConsoleTestLogs.cs ====
 public class MyMonoBehaviour : MonoBehaviour
 {
     void Start()
@@ -1426,7 +1426,7 @@ public class MyMonoBehaviour : MonoBehaviour
 }
 
 
-//==== File 11 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\ScriptCombiner\Editor\ScriptCombiner.cs ====
+//==== File 11 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\ScriptCombiner\Editor\ScriptCombiner.cs ====
 /// <summary>
 /// Editor window for combining C# scripts with advanced processing options
 /// </summary>
@@ -2338,7 +2338,7 @@ public class ScriptStatistics
 }
 
 
-//==== File 12 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\CUL.cs ====
+//==== File 12 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\CUL.cs ====
 namespace CustomLogger
 {
     public static class CUL
@@ -2485,7 +2485,7 @@ namespace CustomLogger
 }
 
 
-//==== File 13 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\LogConfig.cs ====
+//==== File 13 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\LogConfig.cs ====
 namespace CustomLogger
 {
     [CreateAssetMenu(fileName = "CULLogConfig", menuName = "Custom Logger/Log Config")]
@@ -2582,7 +2582,7 @@ namespace CustomLogger
 }
 
 
-//==== File 14 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\LogCore.cs ====
+//==== File 14 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\LogCore.cs ====
 namespace CustomLogger
 {
     public static class LogCore
@@ -2949,7 +2949,7 @@ namespace CustomLogger
 }
 
 
-//==== File 15 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Runtime\RuntimeBridge.cs ====
+//==== File 15 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Runtime\RuntimeBridge.cs ====
 #if DEVELOPMENT_BUILD
 using UnityEngine;
 
@@ -2994,7 +2994,7 @@ namespace CustomLogger
 #endif
 
 
-//==== File 16 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Runtime\RuntimeConsole.cs ====
+//==== File 16 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Runtime\RuntimeConsole.cs ====
 #if DEVELOPMENT_BUILD
 using UnityEngine;
 
@@ -3080,7 +3080,7 @@ namespace CustomLogger
 #endif
 
 
-//==== File 17 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\AIDialogueImporter\AIDialogueImporter.cs ====
+//==== File 17 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\AIDialogueImporter\AIDialogueImporter.cs ====
 namespace DialogueSystem.Editor
 {
     public class AIDialogueImporter : EditorWindow
@@ -3776,7 +3776,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 18 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\AIDialogueImporter\DialogueJsonExporter.cs ====
+//==== File 18 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\AIDialogueImporter\DialogueJsonExporter.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -4004,7 +4004,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 19 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\AsyncOperationManager.cs ====
+//==== File 19 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\AsyncOperationManager.cs ====
 public class AsyncOperationManager : MonoBehaviour
 {
     private static AsyncOperationManager _instance;
@@ -4055,7 +4055,7 @@ public class AsyncOperationManager : MonoBehaviour
 }
 
 
-//==== File 20 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\ChatPanel.cs ====
+//==== File 20 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\ChatPanel.cs ====
 public class ChatPanel : MonoBehaviour
 {
     private Dictionary<(CharacterData, MessageTypeDialogue), bool> _prefabValidationCache = new();
@@ -4123,7 +4123,7 @@ public class ChatPanel : MonoBehaviour
 }
 
 
-//==== File 21 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\ProgressDialog.cs ====
+//==== File 21 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\ProgressDialog.cs ====
 public class ProgressDialog : EditorWindow
 {
     private VisualElement _root;
@@ -4233,7 +4233,7 @@ public class ProgressDialog : EditorWindow
 }
 
 
-//==== File 22 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\LevelRule.cs ====
+//==== File 22 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\LevelRule.cs ====
 namespace CustomLogger
 {
     [Serializable]
@@ -4280,7 +4280,7 @@ namespace CustomLogger
 }
 
 
-//==== File 23 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\LogEntry.cs ====
+//==== File 23 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\LogEntry.cs ====
 namespace CustomLogger
 {
     public class LogEntry
@@ -4304,7 +4304,7 @@ namespace CustomLogger
 }
 
 
-//==== File 24 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\SourceRule.cs ====
+//==== File 24 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Data\SourceRule.cs ====
 namespace CustomLogger
 {
     [Serializable]
@@ -4368,7 +4368,7 @@ namespace CustomLogger
 }
 
 
-//==== File 25 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Enums\CustomLevel.cs ====
+//==== File 25 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\CustomLogger\Runtime\Core\Enums\CustomLevel.cs ====
 namespace CustomLogger
 {
     /// <summary>
@@ -4386,7 +4386,7 @@ namespace CustomLogger
 }
 
 
-//==== File 26 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph.cs ====
+//==== File 26 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -5257,7 +5257,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 27 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueNodeAligner.cs ====
+//==== File 27 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueNodeAligner.cs ====
 // ===== Исправленный DialogueNodeAligner.cs =====
 /// <summary>
 /// Класс для автоматического выравнивания узлов диалогового графа.
@@ -5581,7 +5581,7 @@ public class AlignSettings
 }
 
 
-//==== File 28 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DuplicateNodesCommand.cs ====
+//==== File 28 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DuplicateNodesCommand.cs ====
 [System.Serializable]
 public class SerializedConnection
 {
@@ -5766,7 +5766,7 @@ public class DuplicateNodesCommand : GraphCommand
 }
 
 
-//==== File 29 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\PasteNodesCommand.cs ====
+//==== File 29 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\PasteNodesCommand.cs ====
 [System.Serializable]
 public class ClipboardData
 {
@@ -5928,7 +5928,7 @@ public class PasteNodesCommand : GraphCommand
 }
 
 
-//==== File 30 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\RdsEditorAssetLoader.cs ====
+//==== File 30 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\RdsEditorAssetLoader.cs ====
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
@@ -5959,7 +5959,7 @@ public static class RdsEditorAssetLoader
 #endif
 
 
-//==== File 31 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\SelectionInfoPanel.cs ====
+//==== File 31 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\SelectionInfoPanel.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -6040,7 +6040,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 32 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\TMPToMarkdown.cs ====
+//==== File 32 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\TMPToMarkdown.cs ====
 // Assets/Scripts/Editor/TMPToMarkdown.cs
 public static class TMPToMarkdown
 {
@@ -6062,7 +6062,7 @@ public static class TMPToMarkdown
 }
 
 
-//==== File 33 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
+//==== File 33 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\Characters\CharacterEditorWindow.cs ====
 public class CharacterEditorWindow : EditorWindow
 {
     private List<CharacterData> characters = new List<CharacterData>();
@@ -6475,7 +6475,7 @@ public class CharacterEditorWindow : EditorWindow
 }
 
 
-//==== File 34 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\AlignSettingsWindow.cs ====
+//==== File 34 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\AlignSettingsWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class AlignSettingsWindow : EditorWindow
@@ -6654,7 +6654,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 35 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
+//==== File 35 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\AutoSaveHandler.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -7112,7 +7112,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 36 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
+//==== File 36 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueGraphView.cs ====
 /// <summary>
 /// Граф для редактирования диалогов с новой логикой соединений
 /// </summary>
@@ -8631,7 +8631,7 @@ public class DialogueGraphView : GraphView
 }
 
 
-//==== File 37 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
+//==== File 37 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueNode.cs ====
 public class DialogueNode : BaseNode
 {
     public string DialogueText { get; set; }
@@ -8670,7 +8670,7 @@ public class DialogueNode : BaseNode
 }
 
 
-//==== File 38 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
+//==== File 38 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\DialogueStatisticsWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class DialogueStatisticsWindow : VisualElement
@@ -9591,7 +9591,7 @@ backgroundColor = new StyleColor(displayColor),
 }
 
 
-//==== File 39 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
+//==== File 39 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\EditorCoroutineUtility.cs ====
 public static class EditorCoroutineUtility
 {
     private class Runner : EditorWindow
@@ -9626,7 +9626,7 @@ public static class EditorCoroutineUtility
 }
 
 
-//==== File 40 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
+//==== File 40 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\FilteredNodeSearchWindow.cs ====
 namespace DialogueSystem.Editor
 {
     using System;
@@ -9984,7 +9984,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 41 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\GraphViewTextLOD.cs ====
+//==== File 41 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\GraphViewTextLOD.cs ====
 #if UNITY_EDITOR
 
 using System.Collections.Generic;
@@ -10162,7 +10162,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 42 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
+//==== File 42 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\NodeSearchWindow.cs ====
 namespace DialogueSystem.Editor
 {
     public class NodeSearchWindow : ScriptableObject, ISearchWindowProvider
@@ -10194,7 +10194,7 @@ namespace DialogueSystem.Editor
             {"CharacterModifyFloatNode", "Character Modify Float"}, {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
-            {"PreviewDialogueNode", "Preview Dialogue" },
+            {"PreviewDialogueNode", "Preview Dialogue" }, {"SetBgOverlayNode", "Set BG Overlay"},
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)
@@ -10269,7 +10269,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 43 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\SafeZoomManipulator.cs ====
+//==== File 43 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\SafeZoomManipulator.cs ====
 /// <summary>
 /// SafeZoomManipulator - ���������������� Manipulator ��� GraphView
 /// </summary>
@@ -10447,7 +10447,7 @@ public class SafeZoomManipulator : Manipulator
 }
 
 
-//==== File 44 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorFloatingWindow.cs ====
+//==== File 44 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorFloatingWindow.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -10643,7 +10643,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 45 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
+//==== File 45 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\TextEditorModalWindow.cs ====
 /// <summary>
 /// Модальное окно для редактирования текста в узлах диалогового графа.
 /// Поддерживает форматирование TMP, undo/redo, панель эмодзи и сохранение UI-состояния.
@@ -11260,7 +11260,7 @@ public class TextEditorModalWindow : VisualElement
 }
 
 
-//==== File 46 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
+//==== File 46 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\Settings\DialogueSettingsWindow.cs ====
 public class DialogueSettingsWindow : EditorWindow
 {
     private DialogueSettingsData _settings;
@@ -11936,7 +11936,7 @@ public class DialogueSettingsWindow : EditorWindow
 }
 
 
-//==== File 47 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterData.cs ====
+//==== File 47 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterData.cs ====
 [CreateAssetMenu(fileName = "NewCharacter", menuName = "Dialogue System/Character Data")]
 public class CharacterData : ScriptableObject
 {
@@ -11993,7 +11993,7 @@ public class CharacterVariable
 }
 
 
-//==== File 48 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs ====
+//==== File 48 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterDataExtensions.cs ====
 public static class CharacterDataExtensions
 {
     // Int (������������)
@@ -12024,7 +12024,7 @@ public static class CharacterDataExtensions
 }
 
 
-//==== File 49 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterManager.cs ====
+//==== File 49 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\Characters\CharacterManager.cs ====
 public class CharacterManager : MonoBehaviour
 {
     private static CharacterManager _instance;
@@ -12094,7 +12094,7 @@ public class CharacterManager : MonoBehaviour
 }
 
 
-//==== File 50 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\DialogueDebugHandler.cs ====
+//==== File 50 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\DialogueDebugHandler.cs ====
 namespace DialogueSystem
 {
     public static class DialogueDebugHandler
@@ -12152,7 +12152,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 51 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\DialogueVariableProcessor.cs ====
+//==== File 51 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\DialogueVariableProcessor.cs ====
 namespace DialogueSystem
 {
     public static class DialogueVariableProcessor
@@ -12343,7 +12343,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 52 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
+//==== File 52 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\NoteNodeData.cs ====
 [System.Serializable]
 public class NoteNodeData : BaseNodeData
 {
@@ -12353,7 +12353,7 @@ public class NoteNodeData : BaseNodeData
 }
 
 
-//==== File 53 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
+//==== File 53 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\RandomBranchNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/RandomBranchNodeData.cs
 [System.Serializable]
 public class RandomBranchNodeData : BaseNodeData
@@ -12369,11 +12369,11 @@ public class RandomBranchVariant
 }
 
 
-//==== File 54 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
+//==== File 54 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\EditorOnly\EventNodeHelperSO.cs ====
 public class EventNodeHelperSO : ScriptableObject { public UnityEvent Event = new UnityEvent(); }
 
 
-//==== File 55 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiData.cs ====
+//==== File 55 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiData.cs ====
 namespace DialogueSystem.Editor.UI
 {
     /// <summary>
@@ -12422,7 +12422,7 @@ namespace DialogueSystem.Editor.UI
 }
 
 
-//==== File 56 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiPickerPanel.cs ====
+//==== File 56 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UI\EmojiPickerPanel.cs ====
 namespace DialogueSystem.Editor.UI
 {
     /// <summary>
@@ -12570,7 +12570,7 @@ namespace DialogueSystem.Editor.UI
 }
 
 
-//==== File 57 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
+//==== File 57 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ContextualDeleteCommand.cs ====
 public class ContextualDeleteCommand : GraphCommand
 {
     private List<ISelectable> _nodesToDelete;
@@ -12900,7 +12900,7 @@ public class ContextualDeleteCommand : GraphCommand
 }
 
 
-//==== File 58 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
+//==== File 58 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateConnectionCommand.cs ====
 public class CreateConnectionCommand : GraphCommand
 {
     private Edge edge;
@@ -12938,7 +12938,7 @@ public class CreateConnectionCommand : GraphCommand
 }
 
 
-//==== File 59 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
+//==== File 59 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeAndConnectionCommand.cs ====
 public class CreateNodeAndConnectionCommand : GraphCommand
 {
     private Type _nodeType;
@@ -13212,7 +13212,7 @@ public class CreateNodeAndConnectionCommand : GraphCommand
 }
 
 
-//==== File 60 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
+//==== File 60 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\CreateNodeCommand.cs ====
 public class CreateNodeCommand : GraphCommand
 {
     private BaseNode node;
@@ -13378,7 +13378,7 @@ public class CreateNodeCommand : GraphCommand
 }
 
 
-//==== File 61 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
+//==== File 61 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteEdgeCommand.cs ====
 public class DeleteEdgeCommand : GraphCommand
 {
     private Edge edge;
@@ -13424,7 +13424,7 @@ public class DeleteEdgeCommand : GraphCommand
 }
 
 
-//==== File 62 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
+//==== File 62 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\DeleteElementCommand.cs ====
 public class DeleteElementCommand : GraphCommand
 {
     private ISelectable element;
@@ -13535,7 +13535,7 @@ public class DeleteElementCommand : GraphCommand
 }
 
 
-//==== File 63 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
+//==== File 63 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\GraphCommand.cs ====
 public abstract class GraphCommand : ICommand
 {
     protected DialogueGraphView graphView;
@@ -13551,7 +13551,7 @@ public abstract class GraphCommand : ICommand
 }
 
 
-//==== File 64 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
+//==== File 64 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\ICommand.cs ====
 public interface ICommand
 {
     void Execute();
@@ -13559,7 +13559,7 @@ public interface ICommand
 }
 
 
-//==== File 65 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\InsertNodeInBetweenCommand.cs ====
+//==== File 65 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\InsertNodeInBetweenCommand.cs ====
 public class InsertNodeInBetweenCommand : GraphCommand
 {
     private Edge _originalEdge;
@@ -13700,7 +13700,7 @@ public class InsertNodeInBetweenCommand : GraphCommand
 }
 
 
-//==== File 66 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\SwapNodesCommand.cs ====
+//==== File 66 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\SwapNodesCommand.cs ====
 public class SwapNodesCommand : GraphCommand
 {
     private BaseNode _nodeA;
@@ -13897,7 +13897,7 @@ public class SwapNodesCommand : GraphCommand
 }
 
 
-//==== File 67 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
+//==== File 67 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\UndoSystem\UndoManager.cs ====
 /// <summary>
 /// ��������� ����������� ������ ������/������� � ����� �������
 /// </summary>
@@ -14014,7 +14014,7 @@ public class UndoManager
 }
 
 
-//==== File 68 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
+//==== File 68 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\AssetDatabaseHelper.cs ====
 public static class AssetDatabaseHelper
 {
     public static string GetAssetGuid(Object asset)
@@ -14039,7 +14039,7 @@ public static class AssetDatabaseHelper
 }
 
 
-//==== File 69 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueNodeTreeBuilder.cs ====
+//==== File 69 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueNodeTreeBuilder.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -14081,7 +14081,7 @@ namespace DialogueSystem.Editor
             {"ClearBackgroundNode", "Clear Background"},
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
-            {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}
+            {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}, {"SetBgOverlayNode", "Set BG Overlay"},
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
@@ -14092,7 +14092,7 @@ namespace DialogueSystem.Editor
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),
             ("Variables", new[] { "ModifyIntNode" }),
             ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
-            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }),
+            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })
         };
@@ -14148,7 +14148,6 @@ namespace DialogueSystem.Editor
 
         private static bool AddPinnedNodes(List<SearchTreeEntry> tree, HashSet<Type> allowedTypes, Texture2D icon)
         {
-            // Жестко заданный список узлов, которые всегда сверху
             var pinned = new[] { "SpeechMessageNode", "SpeechNovellNode" };
             int addedCount = 0;
 
@@ -14157,7 +14156,6 @@ namespace DialogueSystem.Editor
                 if (!IsTypeValid(className, allowedTypes)) continue;
 
                 DisplayNames.TryGetValue(className, out var displayName);
-                // Level 1, так как они на одном уровне с категориями, но без заголовка группы
                 tree.Add(new SearchTreeEntry(new GUIContent(displayName ?? className, icon)) { level = 1, userData = ResolveType(className) });
                 addedCount++;
             }
@@ -14187,7 +14185,6 @@ namespace DialogueSystem.Editor
             }
         }
 
-        // Вспомогательный метод проверки типа
         private static bool IsTypeValid(string className, HashSet<Type> allowedTypes)
         {
             var type = ResolveType(className);
@@ -14210,7 +14207,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 70 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
+//==== File 70 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\DialogueValidator.cs ====
 public static class DialogueValidator
 {
     public static void ValidateSpeechNodes(DialogueContainer container)
@@ -14227,7 +14224,7 @@ public static class DialogueValidator
 }
 
 
-//==== File 71 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
+//==== File 71 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\GraphSaveUtility.cs ====
 /// <summary>
 /// Утилита для сохранения и загрузки диалоговых графов
 /// </summary>
@@ -14748,6 +14745,16 @@ public class GraphSaveUtility
                     Guid = requestNode.GUID,
                     Position = node.GetPosition().position,
                     AdvanceMode = requestNode.AdvanceMode
+                });
+            }
+            else if (node is SetBgOverlayNode bgOverlayNode)
+            {
+                dialogueContainer.SetBgOverlayNodeDatas.Add(new SetBgOverlayNodeData
+                {
+                    Guid = bgOverlayNode.GUID,
+                    Position = node.GetPosition().position,
+                    SpriteGuid = bgOverlayNode.OverlaySprite ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(bgOverlayNode.OverlaySprite)) : "",
+                    SpritePath = bgOverlayNode.OverlaySprite ? GetResourcePath(bgOverlayNode.OverlaySprite) : ""
                 });
             }
         }
@@ -15542,6 +15549,23 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.SetBgOverlayNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSetBgOverlayNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is SetBgOverlayNode overlayNode)
+            {
+                if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
+                {
+                    string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.SpriteGuid);
+                    if (!string.IsNullOrEmpty(assetPath))
+                        overlayNode.OverlaySprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                }
+                overlayNode.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -15819,6 +15843,7 @@ public class GraphSaveUtility
             existingContainer.SpeechNovellNodeDatas.Clear();
             existingContainer.PreviewDialogueNodeDatas.Clear();
             existingContainer.RequestNodeDatas.Clear();
+            existingContainer.SetBgOverlayNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);
@@ -15832,7 +15857,7 @@ public class GraphSaveUtility
 }
 
 
-//==== File 72 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
+//==== File 72 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\NodeFactory.cs ====
 public static class NodeFactory
 {
     public static BaseNode CreateNode(Type nodeType, Vector2 position)
@@ -15923,6 +15948,8 @@ public static class NodeFactory
             return CreatePreviewDialogueNode(position);
         else if (nodeType == typeof(RequestNode))
             return CreateRequestNode(position);
+        else if (nodeType == typeof(SetBgOverlayNode))
+            return CreateSetBgOverlayNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
@@ -15930,6 +15957,8 @@ public static class NodeFactory
         }
     }
 
+    public static SetBgOverlayNode CreateSetBgOverlayNode(Vector2 position)
+    { var node = new SetBgOverlayNode(); node.Initialize(position); return node;}
     public static RequestNode CreateRequestNode(Vector2 position)
     { var node = new RequestNode(); node.Initialize(position); return node; }
     public static PreviewDialogueNode CreatePreviewDialogueNode(Vector2 position)
@@ -16172,7 +16201,7 @@ public static class NodeFactory
 }
 
 
-//==== File 73 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\ResizeHandle.cs ====
+//==== File 73 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Utilities\ResizeHandle.cs ====
 // Assets/RDS/Scripts/Editor/DialogueGraph/Utilities/ResizeHandle.cs
 namespace DialogueSystem.Editor
 {
@@ -16352,7 +16381,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 74 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
+//==== File 74 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatHandler.cs ====
 /// <summary>
 /// ����������� ���������� ����, ������������ ��� ���������� ����������
 /// </summary>
@@ -16439,7 +16468,7 @@ public class ChatHandler : MonoBehaviour
 
 
 
-//==== File 75 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
+//==== File 75 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatMessengerPanel.cs ====
 public class ChatMessengerPanel : ChatPanel
 {
     [SerializeField] private ScrollRect scrollRect;
@@ -16506,7 +16535,7 @@ public class ChatMessengerPanel : ChatPanel
 }
 
 
-//==== File 76 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
+//==== File 76 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ChatStandardPanel.cs ====
 public class ChatStandardPanel : ChatPanel
 {
     [Header("Chat Components")]
@@ -16532,7 +16561,7 @@ public class ChatStandardPanel : ChatPanel
 }
 
 
-//==== File 77 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
+//==== File 77 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\ConditionHandler.cs ====
 /// <summary>
 /// ���������� ������� ��� ���������� �����
 /// </summary>
@@ -16600,7 +16629,7 @@ public static class ConditionHandler
 }
 
 
-//==== File 78 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs ====
+//==== File 78 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueContext.cs ====
 namespace DialogueSystem
 {
     public class DialogueContext
@@ -16704,7 +16733,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 79 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
+//==== File 79 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\DialogueManager.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -16716,7 +16745,7 @@ namespace DialogueSystem
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
-        [SerializeField] private string _startDialogueAddress = string.Empty; // Адрес или путь в Addressables
+        [SerializeField] private string _startDialogueAddress = string.Empty;
         private DialogueContainer _loadedStartDialogue;
         [SerializeField] private UIManager uiManager;
         [Header("ChatUIController")]
@@ -16736,17 +16765,7 @@ namespace DialogueSystem
         [SerializeField] private bool _fastForwardEnabled = true;
 
         private const float UI_TRANSITION_DELAY = 3f;
-
-        /// <summary>
-        /// Текущее состояние: удерживается ли модификатор быстрого пропуска.
-        /// Только для чтения извне.
-        /// </summary>
         public bool IsFastForwardActive { get; private set; }
-
-        /// <summary>
-        /// Минимальная задержка в миллисекундах при активном режиме быстрого пропуска.
-        /// Значение 30мс достаточно для стабильной работы корутин без визуальных артефактов.
-        /// </summary>
         private const int FAST_FORWARD_DELAY_MS = 30;
 
         private Stack<DialogueContext> dialogueStack = new Stack<DialogueContext>();
@@ -16759,9 +16778,12 @@ namespace DialogueSystem
         private OptionNodeImageData _pendingOptionImageNode;
         private bool _originalRequireButtonPress = false;
 
-        private bool _isAdvanceInputBlocking = false;     // true = ждать ввода обязательно, false = ввод работает как Skip
-        private bool _advanceInputReceived = false;       // Флаг получения ввода для корутины
-        private bool _skipMessageWait = false;            // Флаг пропуска ожидания (для режима Auto)
+        private bool _isAdvanceInputBlocking = false;
+        private bool _advanceInputReceived = false;
+        private bool _skipMessageWait = false;
+        
+        private IDialogueResourceProvider _resourceProvider;
+        private Task _initializationTask;
 
         private bool GetRequireButtonPress()
         {
@@ -16769,12 +16791,8 @@ namespace DialogueSystem
                 if (DialogueGlobalSettings.Instance != null)
                     return DialogueGlobalSettings.Instance.RequireButtonPress;
             } catch { }
-            return false; // По умолчанию false, если настроек нет
+            return false;
         }
-        
-        // Новый провайдер ресурсов
-        private IDialogueResourceProvider _resourceProvider;
-        private Task _initializationTask;
 
         [Serializable]
         private class OptionData
@@ -17139,12 +17157,47 @@ namespace DialogueSystem
                 case RequestNodeData requestNode:
                     ProcessRequestNode(requestNode);
                     break;
+                case SetBgOverlayNodeData overlayData:
+                    ProcessSetBgOverlayNode(overlayData);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessSetBgOverlayNode(SetBgOverlayNodeData nodeData)
+        {
+            if (novellUIController == null)
+            {
+                Debug.LogError("[SetBgOverlay] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+            StartCoroutine(LoadAndSetBgOverlayAsync(nodeData));
+        }
+
+        private IEnumerator LoadAndSetBgOverlayAsync(SetBgOverlayNodeData nodeData)
+        {
+            Sprite sprite = null;
+
+            if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
+            {
+                var task = _resourceProvider.LoadSpriteByGuidAsync(nodeData.SpriteGuid);
+                while (!task.IsCompleted) yield return null;
+                sprite = task.Result;
+            }
+            else if (!string.IsNullOrEmpty(nodeData.SpritePath))
+            {
+                var task = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpritePath);
+                while (!task.IsCompleted) yield return null;
+                sprite = task.Result;
+            }
+
+            novellUIController.SetBgOverlaySprite(sprite);
+            GoToNextNode(nodeData.Guid);
         }
 
         /// <summary>
@@ -18561,7 +18614,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 80 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
+//==== File 80 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\OptionPanel.cs ====
 public class OptionPanel : MonoBehaviour
 {
     [SerializeField] private GameObject optionButtonPrefab;
@@ -18614,7 +18667,7 @@ public class OptionPanel : MonoBehaviour
 }
 
 
-//==== File 81 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
+//==== File 81 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Core\TimerDisplayController.cs ====
 public class TimerDisplayController : MonoBehaviour
 {
     //[SerializeField] private TMP_Text _timerText;
@@ -18662,7 +18715,7 @@ public class TimerDisplayController : MonoBehaviour
 }
 
 
-//==== File 82 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
+//==== File 82 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\DialogueContainer.cs ====
 /// <summary>
 /// ��������� ��� �������� ������ ����������� ����
 /// </summary>
@@ -18784,10 +18837,13 @@ public class DialogueContainer : ScriptableObject
     [Header("Request / Advance Nodes")]
     public List<RequestNodeData> RequestNodeDatas = new();
 
+    [Header("BG Overlay Nodes")]
+    public List<SetBgOverlayNodeData> SetBgOverlayNodeDatas = new List<SetBgOverlayNodeData>();
+
 }
 
 
-//==== File 83 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
+//==== File 83 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\ExposedProperty.cs ====
 /// <summary>
 /// �������� ��� ������ ����� - ����������, ������� ����� ������������ � ��������
 /// </summary>
@@ -18799,7 +18855,7 @@ public class ExposedProperty
 }
 
 
-//==== File 84 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
+//==== File 84 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\IntExposedProperty.cs ====
 [System.Serializable]
 public class IntExposedProperty
 {
@@ -18810,7 +18866,7 @@ public class IntExposedProperty
 }
 
 
-//==== File 85 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
+//==== File 85 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\NodeLinkData.cs ====
 [Serializable]
 public class NodeLinkData
 {
@@ -18821,7 +18877,7 @@ public class NodeLinkData
 }
 
 
-//==== File 86 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
+//==== File 86 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\StringExposedProperty.cs ====
 [System.Serializable]
 public class StringExposedProperty
 {
@@ -18830,7 +18886,7 @@ public class StringExposedProperty
 }
 
 
-//==== File 87 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
+//==== File 87 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Enums\ComparisonEnums.cs ====
 namespace DialogueSystem
 {
     public enum ComparisonType { Equal, NotEqual, Greater, Less, GreaterOrEqual, LessOrEqual }
@@ -18850,7 +18906,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 88 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
+//==== File 88 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Message.cs ====
 /// <summary>
 /// ������ ������ ��� ��������� � ����
 /// </summary>
@@ -18903,7 +18959,7 @@ public enum MessageTypeDialogue
 
 
 
-//==== File 89 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
+//==== File 89 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\MessageObject.cs ====
 public interface IMessageObject
 {
     void InitializationContent(Message contentMessage);
@@ -18912,7 +18968,7 @@ public interface IMessageObject
 }
 
 
-//==== File 90 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
+//==== File 90 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\Option.cs ====
 /// <summary>
 /// ������ �������� ������
 /// </summary>
@@ -18924,7 +18980,7 @@ public class Option
 }
 
 
-//==== File 91 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
+//==== File 91 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\OptionTextMessage.cs ====
 public class OptionTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Message Data")]
@@ -18951,7 +19007,7 @@ public class OptionTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 92 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
+//==== File 92 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechAudioMessage.cs ====
 // Assets/Scripts/SpeechAudioMessage.cs
 /// <summary>
 /// ������ ��������� � ����� �� ��������� (��� ������/�����������)
@@ -18996,7 +19052,7 @@ public class SpeechAudioMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 93 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
+//==== File 93 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechImageMessage.cs ====
 // Assets/Scripts/SpeechImageMessage.cs
 /// <summary>
 /// ��������� ��� ����������� ��������� � ���� ����������� �� ���������
@@ -19086,7 +19142,7 @@ public class SpeechImageMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 94 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
+//==== File 94 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Messages\SpeechTextMessage.cs ====
 public class SpeechTextMessage : MonoBehaviour, IMessageObject
 {
     [Header("Character Data")]
@@ -19159,7 +19215,7 @@ public class SpeechTextMessage : MonoBehaviour, IMessageObject
 }
 
 
-//==== File 95 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\DialogueResourceProvider.cs ====
+//==== File 95 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\DialogueResourceProvider.cs ====
 namespace DialogueSystem.ResourceLoading
 {
     /// <summary>
@@ -19254,7 +19310,7 @@ namespace DialogueSystem.ResourceLoading
 }
 
 
-//==== File 96 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\IDialogueResourceProvider.cs ====
+//==== File 96 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\ResourceLoading\IDialogueResourceProvider.cs ====
 namespace DialogueSystem.ResourceLoading
 {
     /// <summary>
@@ -19274,7 +19330,7 @@ namespace DialogueSystem.ResourceLoading
 }
 
 
-//==== File 97 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Settings\DialogueGlobalSettings.cs ====
+//==== File 97 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Settings\DialogueGlobalSettings.cs ====
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -19400,7 +19456,7 @@ public class DialogueGlobalSettings : MonoBehaviour
 }
 
 
-//==== File 98 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Settings\DialogueSettingsData.cs ====
+//==== File 98 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Settings\DialogueSettingsData.cs ====
 #if UNITY_EDITOR
     using UnityEditor;
 #endif
@@ -19585,7 +19641,7 @@ public class DialogueSettingsData : ScriptableObject
 }
 
 
-//==== File 99 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\DialogueInputUtility.cs ====
+//==== File 99 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\DialogueInputUtility.cs ====
 /// <summary>
 /// ������� ��� ���������������� ������������ ����� ����������� �������.
 /// ������������: ���� (���), ������, ����������, ���, �������.
@@ -19705,7 +19761,7 @@ public static class DialogueInputUtility
 }
 
 
-//==== File 100 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
+//==== File 100 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\MarkdownToTMP.cs ====
 // Assets/Scripts/Editor/MarkdownToTMP.cs
 public static class MarkdownToTMP
 {
@@ -19770,7 +19826,7 @@ public static class MarkdownToTMP
 }
 
 
-//==== File 101 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\SpriteColorCorrection.cs ====
+//==== File 101 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Utility\SpriteColorCorrection.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -19846,7 +19902,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 102 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
+//==== File 102 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseConditionNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -19874,7 +19930,7 @@ public abstract class BaseConditionNode : BaseNode
 }
 
 
-//==== File 103 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
+//==== File 103 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\BaseNode.cs ====
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 #endif
@@ -19916,14 +19972,14 @@ UnityEngine.Object
 }
 
 
-//==== File 104 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
+//==== File 104 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\BaseNodes\IPropertyNode.cs ====
 public interface IPropertyNode
 {
     void RefreshPropertyDropdown();
 }
 
 
-//==== File 105 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterBoolConditionNode.cs ====
+//==== File 105 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterBoolConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20033,7 +20089,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 106 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
+//==== File 106 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterButtonPressNode.cs ====
 public class CharacterButtonPressNode : BaseNode
 {
     public bool RequireButtonPress = false;
@@ -20098,7 +20154,7 @@ public class CharacterButtonPressNode : BaseNode
 }
 
 
-//==== File 107 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterFloatConditionNode.cs ====
+//==== File 107 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterFloatConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20214,7 +20270,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 108 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
+//==== File 108 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterIntConditionNode.cs ====
 public class CharacterIntConditionNode : BaseConditionNode
 {
     public CharacterData CharacterAsset;
@@ -20330,7 +20386,7 @@ public class CharacterIntConditionNode : BaseConditionNode
 }
 
 
-//==== File 109 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyBoolNode.cs ====
+//==== File 109 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyBoolNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20444,7 +20500,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 110 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyFloatNode.cs ====
+//==== File 110 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyFloatNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20577,7 +20633,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 111 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
+//==== File 111 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyIntNode.cs ====
 public class CharacterModifyIntNode : BaseNode
 {
     public CharacterData CharacterAsset;
@@ -20710,7 +20766,7 @@ public class CharacterModifyIntNode : BaseNode
 }
 
 
-//==== File 112 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyStringNode.cs ====
+//==== File 112 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterModifyStringNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20843,7 +20899,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 113 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterStringConditionNode.cs ====
+//==== File 113 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\CharacterStringConditionNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -20959,7 +21015,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 114 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ClearBackgroundNode.cs ====
+//==== File 114 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ClearBackgroundNode.cs ====
 // File: Assets/RDS/Scripts/Editor/DialogueGraph/Nodes/Characters/ClearBackgroundNode.cs
 // ���� ��� ������� �������� ����������� � �������
 namespace DialogueSystem.Editor
@@ -21059,7 +21115,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 115 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\PreviewDialogueNode.cs ====
+//==== File 115 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\PreviewDialogueNode.cs ====
 #if UNITY_EDITOR
 using System.Linq;
 using UnityEditor;
@@ -21255,7 +21311,7 @@ backgroundRepeat = StyleKeyword.Null
 #endif
 
 
-//==== File 116 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\SetBackgroundNode.cs ====
+//==== File 116 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\SetBackgroundNode.cs ====
 namespace DialogueSystem.Editor
 {
     public class SetBackgroundNode : BaseNode
@@ -21366,16 +21422,16 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 117 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs ====
+//==== File 117 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Characters\ShowSpriteInSlot.cs ====
 namespace DialogueSystem.Editor
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using UnityEditor;
-    using UnityEditor.Experimental.GraphView;
     using UnityEditor.AddressableAssets;
     using UnityEditor.AddressableAssets.Settings;
+    using UnityEditor.Experimental.GraphView;
     using UnityEditor.UIElements;
     using UnityEngine;
     using UnityEngine.UIElements;
@@ -21403,6 +21459,14 @@ namespace DialogueSystem.Editor
 
         private static Dictionary<string, List<string>> _spriteAddressCache = new Dictionary<string, List<string>>();
         private static readonly string[] SlotDisplayNames = { "[0] SlotLeftFar", "[1] SlotLeftNear", "[2] SlotRightNear", "[3] SlotRightFar" };
+
+        [Serializable]
+        private class ColorCorrectionClipboardDto
+        {
+            public float H;
+            public float S;
+            public float B;
+        }
 
         public override void Initialize(Vector2 position)
         {
@@ -21482,22 +21546,92 @@ namespace DialogueSystem.Editor
 
         private void AddColorCorrectionUI()
         {
-            var header = new Label("Color Correction") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
+            var header = new Label("Color Correction")
+            { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
             mainContainer.Add(header);
 
             (_hueSlider, _hueField) = CreateSlider("Hue", -180f, 180f, Hue, 1, v => { Hue = v; UpdatePreview(); MarkGraphDirty(); });
             (_satSlider, _satField) = CreateSlider("Saturation", -1f, 1f, Saturation, 2, v => { Saturation = v; UpdatePreview(); MarkGraphDirty(); });
             (_brightSlider, _brightField) = CreateSlider("Brightness", -1f, 1f, Brightness, 2, v => { Brightness = v; UpdatePreview(); MarkGraphDirty(); });
 
+            var controlRow = new VisualElement
+            { style = { flexDirection = FlexDirection.Row, marginTop = 4, width = Length.Percent(100) } };
+
+            var copyBtn = new Button(OnCopyColorCorrection)
+            {
+                text = "Copy",
+                style = { flexGrow = 1, marginRight = 4 }
+            };
+
+            var pasteBtn = new Button(OnPasteColorCorrection)
+            {
+                text = "Paste",
+                style = { flexGrow = 1, marginRight = 4 }
+            };
+
             var resetBtn = new Button(() =>
             {
                 Hue = 0f; Saturation = 0f; Brightness = 0f;
                 _hueSlider.SetValueWithoutNotify(0f); _satSlider.SetValueWithoutNotify(0f); _brightSlider.SetValueWithoutNotify(0f);
                 _hueField.SetValueWithoutNotify(0f); _satField.SetValueWithoutNotify(0f); _brightField.SetValueWithoutNotify(0f);
-                UpdatePreview(); MarkGraphDirty();
+                UpdatePreview();
+                MarkGraphDirty();
             })
-            { text = "Reset", style = { marginTop = 4 } };
-            mainContainer.Add(resetBtn);
+            {
+                text = "Reset",
+                style = { flexGrow = 1 }
+            };
+
+            controlRow.Add(copyBtn);
+            controlRow.Add(pasteBtn);
+            controlRow.Add(resetBtn);
+            mainContainer.Add(controlRow);
+        }
+
+        /// <summary>
+        /// ����������� ������� ��������� �������������� � JSON � ���������� � ��������� ����� ������.
+        /// </summary>
+        private void OnCopyColorCorrection()
+        {
+            var dto = new ColorCorrectionClipboardDto
+            {
+                H = Hue,
+                S = Saturation,
+                B = Brightness
+            };
+
+            GUIUtility.systemCopyBuffer = JsonUtility.ToJson(dto);
+        }
+
+        /// <summary>
+        /// ������ ������ �� ������, ���������� JSON � ��������� ��������� � ����.
+        /// ��� ������ �������� ��� ������ ������ ����� ���������� ��������.
+        /// </summary>
+        private void OnPasteColorCorrection()
+        {
+            string json = GUIUtility.systemCopyBuffer;
+            if (string.IsNullOrEmpty(json)) return;
+
+            try
+            {
+                var dto = JsonUtility.FromJson<ColorCorrectionClipboardDto>(json);
+                Hue = dto.H;
+                Saturation = dto.S;
+                Brightness = dto.B;
+
+                _hueSlider.SetValueWithoutNotify(Hue);
+                _satSlider.SetValueWithoutNotify(Saturation);
+                _brightSlider.SetValueWithoutNotify(Brightness);
+                _hueField.SetValueWithoutNotify(Hue);
+                _satField.SetValueWithoutNotify(Saturation);
+                _brightField.SetValueWithoutNotify(Brightness);
+
+                UpdatePreview();
+                MarkGraphDirty();
+            }
+            catch
+            { // Silent fail: ���������� ���������� JSON ��� ������ ��������������
+            }
         }
 
         private (Slider slider, FloatField field) CreateSlider(string label, float min, float max, float start, int decimals, Action<float> onChg)
@@ -21670,10 +21804,12 @@ namespace DialogueSystem.Editor
         private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
         private void OnDetach(DetachFromPanelEvent evt) { CleanupTempSprites(); UnregisterCallback<DetachFromPanelEvent>(OnDetach); }
     }
+
 }
 
 
-//==== File 118 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
+
+//==== File 118 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\IntConditionNode.cs ====
 public class IntConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -21798,7 +21934,7 @@ public class IntConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 119 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
+//==== File 119 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\ConditionsLogic\StringConditionNode.cs ====
 public class StringConditionNode : BaseConditionNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -21944,7 +22080,7 @@ public class StringConditionNode : BaseConditionNode, IPropertyNode
 }
 
 
-//==== File 120 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechMessageNode.cs ====
+//==== File 120 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechMessageNode.cs ====
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22149,7 +22285,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 121 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
+//==== File 121 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNode.cs ====
 /// <summary>
 /// Базовый узел речи NPC — позволяет выбирать спикера из выпадающего списка персонажей из Resources/Characters
 /// </summary>
@@ -22235,7 +22371,7 @@ public class SpeechNode : BaseNode
 }
 
 
-//==== File 122 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
+//==== File 122 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeAudio.cs ====
 public class SpeechNodeAudio : SpeechNode
 {
     public override void Initialize(Vector2 position)
@@ -22257,7 +22393,7 @@ public class SpeechNodeAudio : SpeechNode
 }
 
 
-//==== File 123 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
+//==== File 123 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeImage.cs ====
 public class SpeechNodeImage : SpeechNode
 {
     public Sprite ImageSprite { get; set; }
@@ -22292,7 +22428,7 @@ public class SpeechNodeImage : SpeechNode
 }
 
 
-//==== File 124 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
+//==== File 124 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeRandText.cs ====
 public class SpeechNodeRandText : BaseNode
 {
     public CharacterData Speaker;
@@ -22642,7 +22778,7 @@ public class SpeechNodeRandText : BaseNode
 }
 
 
-//==== File 125 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
+//==== File 125 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNodeText.cs ====
 public class SpeechNodeText : SpeechNode
 {
     private Label _previewLabel;
@@ -22791,7 +22927,7 @@ public class SpeechNodeText : SpeechNode
 }
 
 
-//==== File 126 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNovellNode.cs ====
+//==== File 126 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\DialogueContent\SpeechNovellNode.cs ====
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -23028,7 +23164,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 127 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
+//==== File 127 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EndNode.cs ====
 /// <summary>
 /// Узел завершения диалога.
 /// Позволяет указать следующий диалог для последовательного запуска.
@@ -23197,7 +23333,7 @@ public class EndNode : BaseNode
 }
 
 
-//==== File 128 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
+//==== File 128 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\EntryNode.cs ====
 /// <summary>
 /// ��������� ���� - ����� ����� � ���������� ����
 /// �� ����� ���� ������ ��� ���������
@@ -23260,7 +23396,7 @@ public class EntryNode : BaseNode
 }
 
 
-//==== File 129 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
+//==== File 129 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RandomBranchNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/RandomBranchNode.cs
 public class RandomBranchNode : BaseNode
 {
@@ -23591,7 +23727,7 @@ public class RandomBranchNode : BaseNode
 }
 
 
-//==== File 130 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RequestNode.cs ====
+//==== File 130 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\RequestNode.cs ====
 #if UNITY_EDITOR
 using DialogueSystem;
 using System;
@@ -23664,7 +23800,7 @@ public class RequestNode : BaseNode
 #endif
 
 
-//==== File 131 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs ====
+//==== File 131 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\SubDialogueNode.cs ====
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -23866,7 +24002,7 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 132 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
+//==== File 132 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\FlowControl\WireNode.cs ====
 public class WireNode : BaseNode
 {
     public override void Initialize(Vector2 position)
@@ -23906,7 +24042,7 @@ public class WireNode : BaseNode
 }
 
 
-//==== File 133 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
+//==== File 133 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNode.cs ====
 /// <summary>
 /// ���� �������� ������ ������ - �������� ����� ������ � �������
 /// ����� ���� ��������� ������ � SpeechNode
@@ -23985,7 +24121,7 @@ public class OptionNode : BaseNode
 }
 
 
-//==== File 134 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
+//==== File 134 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeAudio.cs ====
 public class OptionNodeAudio : OptionNode
 {
     public override void Initialize(Vector2 position)
@@ -24007,7 +24143,7 @@ public class OptionNodeAudio : OptionNode
 }
 
 
-//==== File 135 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
+//==== File 135 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeImage.cs ====
 public class OptionNodeImage : OptionNode
 {
     public Sprite ImageSprite { get; set; }
@@ -24097,7 +24233,7 @@ public class OptionNodeImage : OptionNode
 }
 
 
-//==== File 136 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
+//==== File 136 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\PlayerChoice\OptionNodeText.cs ====
 public class OptionNodeText : OptionNode
 {
     private Label _previewLabel;
@@ -24243,7 +24379,7 @@ public class OptionNodeText : OptionNode
 }
 
 
-//==== File 137 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
+//==== File 137 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\NoteNode.cs ====
 namespace DialogueSystem.Editor
 {
     /// <summary>
@@ -24464,7 +24600,7 @@ namespace DialogueSystem.Editor
 }
 
 
-//==== File 138 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
+//==== File 138 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\PauseNode.cs ====
 public class PauseNode : BaseNode
 {
     public float DurationSeconds = 1.0f;
@@ -24543,7 +24679,7 @@ public class PauseNode : BaseNode
 }
 
 
-//==== File 139 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
+//==== File 139 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Special\TimerNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/TimerNode.cs
 public class TimerNode : BaseNode
 {
@@ -24628,7 +24764,7 @@ public class TimerNode : BaseNode
 }
 
 
-//==== File 140 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
+//==== File 140 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugErrorNode.cs ====
 public class DebugErrorNode : BaseNode
 {
     public Label _previewLabel;
@@ -24723,7 +24859,7 @@ public class DebugErrorNode : BaseNode
 }
 
 
-//==== File 141 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
+//==== File 141 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugLogNode.cs ====
 public class DebugLogNode : BaseNode
 {
     public Label _previewLabel;
@@ -24889,7 +25025,7 @@ public class DebugLogNode : BaseNode
 }
 
 
-//==== File 142 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
+//==== File 142 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\DebugWarningNode.cs ====
 public class DebugWarningNode : BaseNode
 {
     public Label _previewLabel;
@@ -24984,7 +25120,7 @@ public class DebugWarningNode : BaseNode
 }
 
 
-//==== File 143 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
+//==== File 143 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\SystemEvents\EventNode.cs ====
 public class EventNode : BaseNode
 {
     public UnityEvent RuntimeEvent = new UnityEvent();
@@ -25041,7 +25177,7 @@ public class EventNode : BaseNode
 }
 
 
-//==== File 144 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
+//==== File 144 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatIconNode.cs ====
 public class ChangeChatIconNode : BaseNode
 {
     public Sprite ChatIconSprite;
@@ -25161,7 +25297,7 @@ public class ChangeChatIconNode : BaseNode
 }
 
 
-//==== File 145 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
+//==== File 145 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChangeChatNameNode.cs ====
 // Assets/Scripts/Editor/DialogueGraph/Nodes/ChangeChatNameNode.cs
 public class ChangeChatNameNode : BaseNode
 {
@@ -25230,7 +25366,7 @@ public class ChangeChatNameNode : BaseNode
 }
 
 
-//==== File 146 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
+//==== File 146 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\ChatSwitchNode.cs ====
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
@@ -25288,7 +25424,105 @@ namespace DialogueSystem.Editor
 #endif
 
 
-//==== File 147 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
+//==== File 147 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\SetBgOverlayNode.cs ====
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.Experimental.GraphView;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace DialogueSystem.Editor
+{
+    /// <summary>
+    /// ���� ��� ��������� �������� ������� � ������ Novel.
+    /// �������� Sprite � NovellUiController.SetBgOverlaySprite().
+    /// </summary>
+    public class SetBgOverlayNode : BaseNode
+    {
+        public Sprite OverlaySprite { get; set; }
+        private ObjectField _spriteField;
+
+        public override void Initialize(Vector2 position)
+        {
+            base.Initialize(position);
+            title = "Set BG Overlay";
+
+            var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
+            inputPort.portName = "Input";
+            inputContainer.Add(inputPort);
+
+            var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
+            outputPort.portName = "Next";
+            outputContainer.Add(outputPort);
+
+            _spriteField = new ObjectField("Overlay Sprite")
+            {
+                objectType = typeof(Sprite),
+                allowSceneObjects = false,
+                tooltip = "�����������, ������� ����� �������� ������ ����"
+            };
+
+            _spriteField.RegisterValueChangedCallback(evt =>
+            {
+                OverlaySprite = evt.newValue as Sprite;
+                GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
+            });
+
+            mainContainer.Add(_spriteField);
+
+            RefreshExpandedState();
+            RefreshPorts();
+            capabilities |= Capabilities.Deletable;
+            SetPosition(new Rect(position, new Vector2(260f, 120f)));
+        }
+
+        [System.Serializable]
+        private class SerializedData
+        {
+            public string SpriteGuid;
+            public string SpritePath;
+        }
+
+        public override string SerializeNodeData()
+        {
+            string guid = string.Empty;
+            string path = string.Empty;
+
+            if (OverlaySprite != null)
+            {
+                string assetPath = AssetDatabase.GetAssetPath(OverlaySprite);
+
+                if (!string.IsNullOrEmpty(assetPath))
+                    guid = AssetDatabase.AssetPathToGUID(assetPath);
+
+                if (assetPath.StartsWith("Assets/Resources/"))
+                    path = assetPath.Substring("Assets/Resources/".Length).Replace(".asset", string.Empty);
+            }
+            return JsonUtility.ToJson(new SerializedData { SpriteGuid = guid, SpritePath = path });
+        }
+
+        public override void DeserializeNodeData(string jsonData)
+        {
+            var data = JsonUtility.FromJson<SerializedData>(jsonData);
+            if (!string.IsNullOrEmpty(data.SpriteGuid))
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(data.SpriteGuid);
+
+                if (!string.IsNullOrEmpty(assetPath))
+                    OverlaySprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            }
+            UpdateUIFromData();
+        }
+
+        public void UpdateUIFromData()
+            => _spriteField?.SetValueWithoutNotify(OverlaySprite);
+    }
+}
+#endif
+
+
+//==== File 148 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\Variables\ModifyIntNode.cs ====
 public class ModifyIntNode : BaseNode, IPropertyNode
 {
     public string SelectedProperty;
@@ -25440,7 +25674,7 @@ public class ModifyIntNode : BaseNode, IPropertyNode
 }
 
 
-//==== File 148 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
+//==== File 149 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\BaseNodeData.cs ====
 [System.Serializable]
 public abstract class BaseNodeData
 {
@@ -25449,7 +25683,7 @@ public abstract class BaseNodeData
 }
 
 
-//==== File 149 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
+//==== File 150 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatIconNodeData.cs ====
 [System.Serializable]
 public class ChangeChatIconNodeData : BaseNodeData
 {
@@ -25457,7 +25691,7 @@ public class ChangeChatIconNodeData : BaseNodeData
 }
 
 
-//==== File 150 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
+//==== File 151 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChangeChatNameNodeData.cs ====
 // Assets/Scripts/Runtime/DialogueSystem/Data/Node Data/ChangeChatNameNodeData.cs
 [System.Serializable]
 public class ChangeChatNameNodeData : BaseNodeData
@@ -25466,7 +25700,7 @@ public class ChangeChatNameNodeData : BaseNodeData
 }
 
 
-//==== File 151 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterBoolConditionNodeData.cs ====
+//==== File 152 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterBoolConditionNodeData.cs ====
 [Serializable]
 public class CharacterBoolConditionNodeData : BaseNodeData
 {
@@ -25477,7 +25711,7 @@ public class CharacterBoolConditionNodeData : BaseNodeData
 }
 
 
-//==== File 152 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
+//==== File 153 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterButtonPressNodeData.cs ====
 [Serializable]
 public class CharacterButtonPressNodeData : BaseNodeData
 {
@@ -25485,7 +25719,7 @@ public class CharacterButtonPressNodeData : BaseNodeData
 }
 
 
-//==== File 153 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterFloatConditionNodeData.cs ====
+//==== File 154 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterFloatConditionNodeData.cs ====
 [Serializable]
 public class CharacterFloatConditionNodeData : BaseNodeData
 {
@@ -25496,7 +25730,7 @@ public class CharacterFloatConditionNodeData : BaseNodeData
 }
 
 
-//==== File 154 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
+//==== File 155 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterIntConditionNodeData.cs ====
 [Serializable]
 public class CharacterIntConditionNodeData : BaseNodeData
 {
@@ -25507,7 +25741,7 @@ public class CharacterIntConditionNodeData : BaseNodeData
 }
 
 
-//==== File 155 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyBoolNodeData.cs ====
+//==== File 156 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyBoolNodeData.cs ====
 [Serializable]
 public class CharacterModifyBoolNodeData : BaseNodeData
 {
@@ -25517,7 +25751,7 @@ public class CharacterModifyBoolNodeData : BaseNodeData
 }
 
 
-//==== File 156 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyFloatNodeData.cs ====
+//==== File 157 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyFloatNodeData.cs ====
 [Serializable]
 public class CharacterModifyFloatNodeData : BaseNodeData
 {
@@ -25528,7 +25762,7 @@ public class CharacterModifyFloatNodeData : BaseNodeData
 }
 
 
-//==== File 157 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
+//==== File 158 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyIntNodeData.cs ====
 [Serializable]
 public class CharacterModifyIntNodeData : BaseNodeData
 {
@@ -25539,7 +25773,7 @@ public class CharacterModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 158 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyStringNodeData.cs ====
+//==== File 159 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterModifyStringNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -25553,7 +25787,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 159 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterStringConditionNodeData.cs ====
+//==== File 160 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\CharacterStringConditionNodeData.cs ====
 [Serializable]
 public class CharacterStringConditionNodeData : BaseNodeData
 {
@@ -25564,7 +25798,7 @@ public class CharacterStringConditionNodeData : BaseNodeData
 }
 
 
-//==== File 160 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
+//==== File 161 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ChatSwitchNodeData.cs ====
 namespace DialogueSystem
 {
     [System.Serializable]
@@ -25577,7 +25811,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 161 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ClearBackgroundNodeData.cs ====
+//==== File 162 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ClearBackgroundNodeData.cs ====
 [Serializable]
 public class ClearBackgroundNodeData : BaseNodeData
 {
@@ -25585,7 +25819,7 @@ public class ClearBackgroundNodeData : BaseNodeData
 }
 
 
-//==== File 162 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
+//==== File 163 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugErrorNodeData.cs ====
 [Serializable]
 public class DebugErrorNodeData : BaseNodeData
 {
@@ -25593,7 +25827,7 @@ public class DebugErrorNodeData : BaseNodeData
 }
 
 
-//==== File 163 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
+//==== File 164 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugLogNodeData.cs ====
 [Serializable]
 public class DebugLogNodeData : BaseNodeData
 {
@@ -25601,7 +25835,7 @@ public class DebugLogNodeData : BaseNodeData
 }
 
 
-//==== File 164 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
+//==== File 165 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\DebugWarningNodeData.cs ====
 [Serializable]
 public class DebugWarningNodeData : BaseNodeData
 {
@@ -25609,7 +25843,7 @@ public class DebugWarningNodeData : BaseNodeData
 }
 
 
-//==== File 165 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
+//==== File 166 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EndNodeData.cs ====
 /// <summary>
 /// ������ ��������� ����
 /// </summary>
@@ -25622,7 +25856,7 @@ public class EndNodeData : BaseNodeData
 }
 
 
-//==== File 166 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
+//==== File 167 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EntryNodeData.cs ====
 /// <summary>
 /// ������ ���������� ���� ��� ������������
 /// </summary>
@@ -25633,7 +25867,7 @@ public class EntryNodeData : BaseNodeData
 }
 
 
-//==== File 167 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
+//==== File 168 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\EventNodeData.cs ====
 [Serializable]
 public class EventNodeData : BaseNodeData
 {
@@ -25641,7 +25875,7 @@ public class EventNodeData : BaseNodeData
 }
 
 
-//==== File 168 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
+//==== File 169 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\IntConditionNodeData.cs ====
 [Serializable]
 public class IntConditionNodeData
 {
@@ -25653,7 +25887,7 @@ public class IntConditionNodeData
 }
 
 
-//==== File 169 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
+//==== File 170 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ModifyIntNodeData.cs ====
 [Serializable]
 public class ModifyIntNodeData : BaseNodeData
 {
@@ -25663,7 +25897,7 @@ public class ModifyIntNodeData : BaseNodeData
 }
 
 
-//==== File 170 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
+//==== File 171 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeData.cs ====
 /// <summary>
 /// ������ ���� �������� ������ ������ ��� ������������
 /// </summary>
@@ -25680,7 +25914,7 @@ public class OptionNodeData : BaseNodeData
 }
 
 
-//==== File 171 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
+//==== File 172 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\OptionNodeImageData.cs ====
 [Serializable]
 public class OptionNodeImageData : BaseNodeData
 {
@@ -25690,7 +25924,7 @@ public class OptionNodeImageData : BaseNodeData
 }
 
 
-//==== File 172 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
+//==== File 173 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PauseNodeData.cs ====
 [Serializable]
 public class PauseNodeData : BaseNodeData
 {
@@ -25698,7 +25932,7 @@ public class PauseNodeData : BaseNodeData
 }
 
 
-//==== File 173 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PreviewDialogueNodeData.cs ====
+//==== File 174 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\PreviewDialogueNodeData.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -25713,7 +25947,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 174 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\RequestNodeData.cs ====
+//==== File 175 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\RequestNodeData.cs ====
 namespace DialogueSystem
 {
     /// <summary>
@@ -25730,7 +25964,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 175 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs ====
+//==== File 176 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBackgroundNodeData.cs ====
 [Serializable]
 public class SetBackgroundNodeData : BaseNodeData
 {
@@ -25739,7 +25973,19 @@ public class SetBackgroundNodeData : BaseNodeData
 }
 
 
-//==== File 176 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs ====
+//==== File 177 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SetBgOverlayNodeData.cs ====
+namespace DialogueSystem
+{
+    [Serializable]
+    public class SetBgOverlayNodeData : BaseNodeData
+    {
+        public string SpriteGuid = string.Empty;
+        public string SpritePath = string.Empty;
+    }
+}
+
+
+//==== File 178 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\ShowSpriteInSlotNodeData.cs ====
 namespace DialogueSystem
 {
     public enum SpriteDisplayMode { Standard = 0, Solo = 1 }
@@ -25767,7 +26013,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 177 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechMessageNodeData.cs ====
+//==== File 179 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechMessageNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -25781,7 +26027,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 178 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
+//==== File 180 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeData.cs ====
 /// <summary>
 /// ������ ���� ���� NPC ��� ������������
 /// </summary>
@@ -25802,7 +26048,7 @@ public class SpeechNodeData : BaseNodeData
 }
 
 
-//==== File 179 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
+//==== File 181 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNodeImageData.cs ====
 [Serializable]
 public class SpeechNodeImageData : BaseNodeData
 {
@@ -25815,7 +26061,7 @@ public class SpeechNodeImageData : BaseNodeData
 }
 
 
-//==== File 180 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNovellNodeData.cs ====
+//==== File 182 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechNovellNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -25830,7 +26076,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 181 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
+//==== File 183 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechRandNodeData.cs ====
 [System.Serializable]
 public class SpeechRandNodeData : BaseNodeData
 {
@@ -25847,7 +26093,7 @@ public class SpeechVariant
 }
 
 
-//==== File 182 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
+//==== File 184 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\StringConditionNodeData.cs ====
 [Serializable]
 public class StringConditionNodeData : BaseNodeData
 {
@@ -25857,7 +26103,7 @@ public class StringConditionNodeData : BaseNodeData
 }
 
 
-//==== File 183 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs ====
+//==== File 185 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SubDialogueNodeData.cs ====
 namespace DialogueSystem
 {
     [Serializable]
@@ -25872,7 +26118,7 @@ namespace DialogueSystem
 }
 
 
-//==== File 184 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
+//==== File 186 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\TimerNodeData.cs ====
 [Serializable]
 public class TimerNodeData : BaseNodeData
 {
@@ -25880,7 +26126,7 @@ public class TimerNodeData : BaseNodeData
 }
 
 
-//==== File 185 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
+//==== File 187 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\WireNodeData.cs ====
 [Serializable]
 public class WireNodeData : BaseNodeData
 {
@@ -25888,7 +26134,7 @@ public class WireNodeData : BaseNodeData
 }
 
 
-//==== File 186 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\GameScreen.cs ====
+//==== File 188 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\GameScreen.cs ====
 namespace DialogueSystem.Editor.UI
 {
     public enum GameScreen
@@ -25912,7 +26158,7 @@ namespace DialogueSystem.Editor.UI
 }
 
 
-//==== File 187 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\MenuController.cs ====
+//==== File 189 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\MenuController.cs ====
 /// <summary>
 /// Простой контроллер для управления главным меню.
 /// Содержит публичные методы для вызова через UIInteractionManager.
@@ -25970,7 +26216,7 @@ public class MenuController : MonoBehaviour
 }
 
 
-//==== File 188 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\PauseMenuController.cs ====
+//==== File 190 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\PauseMenuController.cs ====
 /// <summary>
 /// Контроллер меню паузы.
 /// Содержит публичные методы для вызова через UIInteractionManager.
@@ -26026,7 +26272,7 @@ public class PauseMenuController : MonoBehaviour
 }
 
 
-//==== File 189 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\SettingsController.cs ====
+//==== File 191 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\SettingsController.cs ====
 /// <summary>
 /// Контроллер экрана настроек.
 /// Содержит публичные методы для вызова через UIInteractionManager.
@@ -26068,7 +26314,7 @@ public class SettingsController : MonoBehaviour
 }
 
 
-//==== File 190 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\UIInteractionManager.cs ====
+//==== File 192 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\UIInteractionManager.cs ====
 /// <summary>
 /// Универсальный контроллер для автоматической привязки кнопок к функциям через инспектор.
 /// Позволяет настроить UI логику без написания кода.
@@ -26234,7 +26480,7 @@ public class UIInteractionManager : MonoBehaviour
 }
 
 
-//==== File 191 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\UIManager.cs ====
+//==== File 193 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Core\UIManager.cs ====
 /// <summary>
 /// Класс для связки типа экрана (Enum) с его UXML ассетом и поведением.
 /// Позволяет гибко настраивать экраны в инспекторе Unity.
@@ -26747,7 +26993,7 @@ public class UIManager : MonoBehaviour
 }
 
 
-//==== File 192 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\ChatScrollDrag.cs ====
+//==== File 194 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\ChatScrollDrag.cs ====
 [RequireComponent(typeof(UIDocument))]
 public class ChatScrollDrag : MonoBehaviour
 {
@@ -27135,7 +27381,7 @@ public class ChatScrollDrag : MonoBehaviour
 }
 
 
-//==== File 193 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\ChatUIController.cs ====
+//==== File 195 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\ChatUIController.cs ====
 // Assets/UI/MobilePhoneMessager/ChatUIController.cs
 namespace Systems.UI.Messenger
 {
@@ -27646,7 +27892,7 @@ namespace Systems.UI.Messenger
 }
 
 
-//==== File 194 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\MessagePayload.cs ====
+//==== File 196 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\MessagePayload.cs ====
 namespace UI.MobilePhoneMessager
 {
     /// <summary>
@@ -27712,7 +27958,7 @@ namespace UI.MobilePhoneMessager
 }
 
 
-//==== File 195 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Novel\NovellUiController.cs ====
+//==== File 197 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Novel\NovellUiController.cs ====
 namespace Systems.UI.Novel
 {
     /// <summary>
@@ -28938,7 +29184,7 @@ namespace Systems.UI.Novel
 }
 
 
-//==== File 196 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Avatar\AvatarCustomElement.cs ====
+//==== File 198 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Avatar\AvatarCustomElement.cs ====
 namespace Systems.UI.Messenger.Components.Avatar
 {
     /// <summary>
@@ -29098,7 +29344,7 @@ namespace Systems.UI.Messenger.Components.Avatar
 }
 
 
-//==== File 197 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\IncomeMessage.cs ====
+//==== File 199 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\IncomeMessage.cs ====
 namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
@@ -29115,7 +29361,7 @@ namespace Systems.UI.Messenger.Components.Messages
 }
 
 
-//==== File 198 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\IncomeMessageImage.cs ====
+//==== File 200 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\IncomeMessageImage.cs ====
 namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
@@ -29214,7 +29460,7 @@ namespace Systems.UI.Messenger.Components.Messages
 }
 
 
-//==== File 199 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\MessageCustomElement.cs ====
+//==== File 201 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\MessageCustomElement.cs ====
 namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
@@ -29403,7 +29649,7 @@ namespace Systems.UI.Messenger.Components.Messages
 }
 
 
-//==== File 200 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\OptionButton.cs ====
+//==== File 202 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\OptionButton.cs ====
 namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
@@ -29631,7 +29877,7 @@ namespace Systems.UI.Messenger.Components.Messages
 }
 
 
-//==== File 201 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\UserMessage.cs ====
+//==== File 203 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Messages\UserMessage.cs ====
 namespace Systems.UI.Messenger.Components.Messages
 {
     [UxmlElement]
@@ -29647,7 +29893,7 @@ namespace Systems.UI.Messenger.Components.Messages
 }
 
 
-//==== File 202 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Notify\Notyfy.cs ====
+//==== File 204 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Notify\Notyfy.cs ====
 public class Notyfy : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29664,7 +29910,7 @@ public class Notyfy : MonoBehaviour
 }
 
 
-//==== File 203 of 203: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Buttons\OptionButton\IconButton.cs ====
+//==== File 205 of 205: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Systems/UI\Messenger\Components\Buttons\OptionButton\IconButton.cs ====
 namespace UI.MobilePhoneMessager.Components.Buttons
 {
     /// <summary>
@@ -29864,10 +30110,10 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 
 // ============ Statistics =============
-// Total Files: 203
-// Total Size: 1161,63 KB
-// Total Lines: 30079
-// Classes: 287
-// Methods: 2005
-// Comments (Blocks): 2168
+// Total Files: 205
+// Total Size: 1169,57 KB
+// Total Lines: 30324
+// Classes: 291
+// Methods: 2026
+// Comments (Blocks): 2167
 // =====================================

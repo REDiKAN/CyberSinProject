@@ -94,6 +94,8 @@ public static class NodeFactory
             return CreatePreviewDialogueNode(position);
         else if (nodeType == typeof(RequestNode))
             return CreateRequestNode(position);
+        else if (nodeType == typeof(SetBgOverlayNode))
+            return CreateSetBgOverlayNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
@@ -101,6 +103,8 @@ public static class NodeFactory
         }
     }
 
+    public static SetBgOverlayNode CreateSetBgOverlayNode(Vector2 position)
+    { var node = new SetBgOverlayNode(); node.Initialize(position); return node;}
     public static RequestNode CreateRequestNode(Vector2 position)
     { var node = new RequestNode(); node.Initialize(position); return node; }
     public static PreviewDialogueNode CreatePreviewDialogueNode(Vector2 position)

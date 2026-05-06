@@ -37,7 +37,7 @@ namespace DialogueSystem.Editor
             {"CharacterModifyFloatNode", "Character Modify Float"}, {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
-            {"PreviewDialogueNode", "Preview Dialogue" },
+            {"PreviewDialogueNode", "Preview Dialogue" }, {"SetBgOverlayNode", "Set BG Overlay"},
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)

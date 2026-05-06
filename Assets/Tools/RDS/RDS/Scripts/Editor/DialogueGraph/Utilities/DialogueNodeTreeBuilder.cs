@@ -39,7 +39,7 @@ namespace DialogueSystem.Editor
             {"ClearBackgroundNode", "Clear Background"},
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
-            {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}
+            {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}, {"SetBgOverlayNode", "Set BG Overlay"},
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
@@ -50,7 +50,7 @@ namespace DialogueSystem.Editor
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),
             ("Variables", new[] { "ModifyIntNode" }),
             ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
-            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode" }),
+            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })
         };
@@ -106,7 +106,6 @@ namespace DialogueSystem.Editor
 
         private static bool AddPinnedNodes(List<SearchTreeEntry> tree, HashSet<Type> allowedTypes, Texture2D icon)
         {
-            // Жестко заданный список узлов, которые всегда сверху
             var pinned = new[] { "SpeechMessageNode", "SpeechNovellNode" };
             int addedCount = 0;
 
@@ -115,7 +114,6 @@ namespace DialogueSystem.Editor
                 if (!IsTypeValid(className, allowedTypes)) continue;
 
                 DisplayNames.TryGetValue(className, out var displayName);
-                // Level 1, так как они на одном уровне с категориями, но без заголовка группы
                 tree.Add(new SearchTreeEntry(new GUIContent(displayName ?? className, icon)) { level = 1, userData = ResolveType(className) });
                 addedCount++;
             }
@@ -145,7 +143,6 @@ namespace DialogueSystem.Editor
             }
         }
 
-        // Вспомогательный метод проверки типа
         private static bool IsTypeValid(string className, HashSet<Type> allowedTypes)
         {
             var type = ResolveType(className);

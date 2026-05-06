@@ -1,0 +1,361 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d240acc2926d439e212816b276939, type: 3}
+  m_Name: AI_Generated_Dialogue_1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
+  EntryNodeData:
+    Guid: entry-001
+    Position: {x: 100, y: 100}
+  NodeLinks:
+  - BaseNodeGuid: entry-001
+    PortName: Next
+    TargetNodeGuid: debug-001
+    TargetPortName: Input
+  - BaseNodeGuid: speech-001
+    PortName: Next
+    TargetNodeGuid: speech-002
+    TargetPortName: Input
+  - BaseNodeGuid: speech-002
+    PortName: Next
+    TargetNodeGuid: speech-003
+    TargetPortName: Input
+  - BaseNodeGuid: speech-003
+    PortName: Next
+    TargetNodeGuid: speech-004
+    TargetPortName: Input
+  - BaseNodeGuid: speech-004
+    PortName: Next
+    TargetNodeGuid: speech-005
+    TargetPortName: Input
+  - BaseNodeGuid: speech-005
+    PortName: Next
+    TargetNodeGuid: speech-006
+    TargetPortName: Input
+  - BaseNodeGuid: speech-006
+    PortName: Next
+    TargetNodeGuid: debug-002
+    TargetPortName: Input
+  - BaseNodeGuid: speech-007
+    PortName: Next
+    TargetNodeGuid: speech-008
+    TargetPortName: Input
+  - BaseNodeGuid: speech-008
+    PortName: Next
+    TargetNodeGuid: speech-009
+    TargetPortName: Input
+  - BaseNodeGuid: speech-009
+    PortName: Next
+    TargetNodeGuid: speech-010
+    TargetPortName: Input
+  - BaseNodeGuid: speech-010
+    PortName: Next
+    TargetNodeGuid: debug-003
+    TargetPortName: Input
+  - BaseNodeGuid: speech-011
+    PortName: Next
+    TargetNodeGuid: speech-012
+    TargetPortName: Input
+  - BaseNodeGuid: speech-012
+    PortName: Next
+    TargetNodeGuid: speech-013
+    TargetPortName: Input
+  - BaseNodeGuid: speech-013
+    PortName: Next
+    TargetNodeGuid: speech-014
+    TargetPortName: Input
+  - BaseNodeGuid: speech-014
+    PortName: Next
+    TargetNodeGuid: speech-015
+    TargetPortName: Input
+  - BaseNodeGuid: speech-015
+    PortName: Next
+    TargetNodeGuid: speech-016
+    TargetPortName: Input
+  - BaseNodeGuid: debug-001
+    PortName: Next
+    TargetNodeGuid: speech-001
+    TargetPortName: Input
+  - BaseNodeGuid: debug-002
+    PortName: Next
+    TargetNodeGuid: speech-007
+    TargetPortName: Input
+  - BaseNodeGuid: debug-003
+    PortName: Next
+    TargetNodeGuid: speech-011
+    TargetPortName: Input
+  - BaseNodeGuid: speech-016
+    PortName: Next
+    TargetNodeGuid: 8ed3c2cf-9058-4e50-bda8-1b55fcf0b66e
+    TargetPortName: Input
+  - BaseNodeGuid: 8ed3c2cf-9058-4e50-bda8-1b55fcf0b66e
+    PortName: Next
+    TargetNodeGuid: d84d0671-dc7f-4616-9520-7c4d58673685
+    TargetPortName: Input
+  - BaseNodeGuid: 8ed3c2cf-9058-4e50-bda8-1b55fcf0b66e
+    PortName: Next
+    TargetNodeGuid: 0e4e4599-4540-41be-bba7-3b2c6961630c
+    TargetPortName: Input
+  - BaseNodeGuid: d84d0671-dc7f-4616-9520-7c4d58673685
+    PortName: Next
+    TargetNodeGuid: end-001
+    TargetPortName: Input
+  - BaseNodeGuid: 0e4e4599-4540-41be-bba7-3b2c6961630c
+    PortName: Next
+    TargetNodeGuid: end-001
+    TargetPortName: Input
+  SpeechNodeDatas:
+  - Guid: speech-002
+    Position: {x: 1450, y: 100}
+    DialogueText: "\u042F \u0443\u0436\u0435 \u0432 \u043F\u0443\u0442\u0438. \u0422\u041D\u0412\u0414
+      \u0441\u0435\u0433\u043E\u0434\u043D\u044F \u043D\u0435 \u043F\u043E\u0434\u0432\u0451\u043B,
+      \u043B\u043E\u043B"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-004
+    Position: {x: 2350, y: 100}
+    DialogueText: "\u041D\u0438\u0445\u0442. \u0411\u0443\u0434\u0443 \u0433\u0440\u0435\u0442\u044C\u0441\u044F
+      \u0443 \u043A\u043E\u0441\u0442\u0440\u0430. \u0418\u043B\u0438 \u0443 \u0442\u0435\u0431\u044F."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-005
+    Position: {x: 2800, y: 100}
+    DialogueText: "\U0001F644"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-006
+    Position: {x: 3250, y: 100}
+    DialogueText: "\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u044E \u043C\u043E\u0434\u0443\u043B\u044C
+      \u043E\u0442\u0434\u044B\u0445\u0430. \u0415\u0441\u043B\u0438 \u043A\u0442\u043E
+      \u0441\u043F\u0440\u043E\u0441\u0438\u0442 \u2014 \u044F \u0434\u0435\u0431\u0430\u0436\u0443
+      \u043A\u043E\u0434 \u043D\u0430 \u0448\u0435\u0437\u043B\u043E\u043D\u0433\u0435."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-007
+    Position: {x: 4150, y: 100}
+    DialogueText: "\u041F\u0430\u0446\u0430\u043D\u044B, \u044F \u0442\u0443\u0442
+      \u043F\u043E \u0434\u043E\u0440\u043E\u0433\u0435 \u0437\u0430\u0435\u0445\u0430\u043B
+      \u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439 \u0443\u0447\u0435\u0431\u043D\u044B\u0439
+      \u043F\u043E\u043B\u0438\u0433\u043E\u043D. \u0412\u0441\u043F\u043E\u043C\u043D\u0438\u043B,
+      \u043A\u0430\u043A \u043C\u044B \u0442\u0430\u043C \u0431\u0443\u043D\u043A\u0435\u0440
+      \u0438\u0441\u043A\u0430\u043B\u0438. \u041D\u0430\u0448\u0451\u043B \u0447\u0451\u0442\u043A\u0443\u044E
+      \u0444\u0438\u0433\u043D\u044E, \u0441\u0435\u0439\u0447\u0430\u0441 \u0441\u043A\u0438\u043D\u0443."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-008
+    Position: {x: 4600, y: 100}
+    DialogueText: "\u0416\u0435\u0441\u0442\u044C. \u0422\u044B \u0437\u0430\u0447\u0435\u043C
+      \u0442\u0443\u0434\u0430 \u0441\u0432\u0435\u0440\u043D\u0443\u043B? \u0415\u0433\u043E\u0440,
+      \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0439\u0441\u044F \u043A \u0433\u0440\u0443\u043F\u043F\u0435,
+      \u0448\u0430\u0448\u043B\u044B\u043A \u0441\u0442\u044B\u043D\u0435\u0442."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-009
+    Position: {x: 5050, y: 100}
+    DialogueText: "\u0414\u0430 \u0449\u0430, \u0442\u043E\u043B\u044C\u043A\u043E
+      \u0433\u043B\u044F\u043D\u0443 \u0447\u0442\u043E \u043F\u043E\u0434 \u043B\u044E\u043A\u043E\u043C.
+      \u0422\u0443\u0442 \u043A\u0430\u043A-\u0442\u043E... \u0442\u0438\u0445\u043E
+      \u0441\u043B\u0438\u0448\u043A\u043E\u043C."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-010
+    Position: {x: 5500, y: 100}
+    DialogueText: "\u041E, \u043D\u0430\u0448 \u0438\u043D\u0434\u0438\u0430\u043D\u0430
+      \u0434\u0436\u043E\u043D\u0441 \u043D\u0430\u0448\u0451\u043B \u0441\u0443\u043D\u0434\u0443\u043A.
+      \u0415\u0441\u043B\u0438 \u0442\u0430\u043C \u0441\u043A\u0435\u043B\u0435\u0442
+      \u2014 \u043D\u0435 \u0442\u0440\u043E\u0433\u0430\u0439, \u044F \u0438 \u0442\u0430\u043A
+      \u043D\u0430 \u044D\u043A\u0437\u0430\u043C\u0435\u043D\u0435 \u043F\u043E
+      \u0442\u043E\u043A\u0441\u0438\u043A\u043E\u043B\u043E\u0433\u0438\u0438 \u043D\u0435
+      \u0432\u044B\u0441\u043F\u0430\u043B\u0430\u0441\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-011
+    Position: {x: 6400, y: 100}
+    DialogueText: "\u0426\u0432\u0435\u0442\u043E\u0447\u0435\u043A?"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-012
+    Position: {x: 6850, y: 100}
+    DialogueText: "\u0415\u0433\u043E\u0440, \u0442\u044B \u0442\u0430\u043C \u0447\u0442\u043E,
+      \u0443\u0441\u043D\u0443\u043B? \u041D\u0438\u0445\u0442, \u0448\u0443\u0442\u043A\u0438
+      \u043E\u0442\u0441\u0442\u0430\u0432\u0438\u0442\u044C."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-013
+    Position: {x: 7300, y: 100}
+    DialogueText: "\u041E\u043D \u043D\u0435 \u0432 \u0441\u0435\u0442\u0438 \u0443\u0436\u0435
+      5 \u043C\u0438\u043D\u0443\u0442. \u0412\u0430\u043D\u044F, \u043C\u043E\u0436\u0435\u0442
+      \u043F\u043E\u0437\u0432\u043E\u043D\u0438\u0448\u044C?"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-014
+    Position: {x: 7750, y: 100}
+    DialogueText: "\u0413\u0443\u0434\u043A\u0438 \u0438\u0434\u0443\u0442, \u043D\u043E
+      \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u0431\u0435\u0440\u0451\u0442.
+      \u0401\u0431\u0430\u043D\u044B\u0439 \u0432 \u0440\u043E\u0442. \u0413\u0434\u0435
+      \u043E\u043D \u043C\u043E\u0433 \u0437\u0430\u0441\u0442\u0440\u044F\u0442\u044C?"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-015
+    Position: {x: 8200, y: 100}
+    DialogueText: "\u041F\u043E \u043B\u043E\u0433\u0438\u043A\u0435, \u0435\u0441\u043B\u0438
+      \u0441\u0432\u044F\u0437\u044C \u043F\u0440\u043E\u043F\u0430\u043B\u0430,
+      \u043B\u0438\u0431\u043E \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0441\u0435\u043B,
+      \u043B\u0438\u0431\u043E \u043E\u043D \u0432 \u0437\u043E\u043D\u0435 \u043F\u043E\u043C\u0435\u0445.
+      \u041B\u0435\u0441 + \u0441\u0442\u0430\u0440\u044B\u0439 \u043F\u043E\u043B\u0438\u0433\u043E\u043D
+      = \u043A\u043B\u0430\u0441\u0441\u0438\u043A\u0430."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-001
+    Position: {x: 1010, y: 93}
+    DialogueText: "\u041A\u043E\u0440\u043E\u0447\u0435, \u0434\u0430\u0447\u0430
+      \u043E\u0442\u043A\u0440\u044B\u0442\u0430. \u0413\u0440\u0438\u043B\u044C
+      \u043A\u0443\u043F\u0438\u043B. \u041A\u0442\u043E \u0432\u043E \u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0431\u0443\u0434\u0435\u0442?"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-003
+    Position: {x: 1919, y: 100}
+    DialogueText: "\u0412\u0430\u043D\u044F, \u0442\u044B \u043A\u0443\u0440\u0442\u043A\u0443
+      \u0432\u0437\u044F\u043B?! \u0422\u0430\u043C +8 \u043A \u043D\u043E\u0447\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  - Guid: speech-016
+    Position: {x: 8650, y: 100}
+    DialogueText: "\u0418\u043B\u0438 \u043E\u043D \u043D\u0430\u0448\u0451\u043B
+      \u0442\u043E\u0442 \u0441\u0430\u043C\u044B\u0439 \u0431\u0443\u043D\u043A\u0435\u0440
+      \u0438 \u0440\u0435\u0448\u0438\u043B \u043F\u043E\u0448\u0443\u0442\u0438\u0442\u044C.
+      \u0411\u0423\u041A\u0412\u042B \u0427\u0422\u041E\u041B\u0418 \u041F\u041B\u0410\u0422\u041D\u042B\u0415?!
+      \u0412 \u0441\u043C\u044B\u0441\u043B\u0435 \u2014 \u0441\u043B\u043E\u0432\u0430
+      \u0427\u0422\u041E\u041B\u0418 \u041F\u041B\u0410\u0422\u041D\u042B\u0415?!"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    NodeType: SpeechNodeText
+  OptionNodeDatas:
+  - Guid: d84d0671-dc7f-4616-9520-7c4d58673685
+    Position: {x: 9441, y: 89}
+    ResponseText: "\u041A\u043E\u0440\u043E\u0447\u0435, \u0440\u0435\u0448\u0430\u0439,
+      \u043A\u043E\u043C\u0430\u043D\u0434\u0438\u0440. \u041D\u043E \u0435\u0441\u043B\u0438
+      \u043C\u044B \u043E\u0448\u0438\u0431\u0451\u043C\u0441\u044F \u2014 \u044F
+      \u0442\u0435\u0431\u0435 \u0422\u041D\u0412\u0414 \u0432 \u043F\u043E\u0434\u0430\u0440\u043E\u043A
+      \u043D\u0435 \u043F\u0440\u0438\u0432\u0435\u0437\u0443."
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 0e4e4599-4540-41be-bba7-3b2c6961630c
+    Position: {x: 9441, y: 220}
+    ResponseText: "\u0420\u0430\u0437\u0443\u043C\u043D\u043E. \u0422\u043E\u043B\u044C\u043A\u043E
+      \u0431\u0435\u0437 \u0433\u0435\u0440\u043E\u0438\u0437\u043C\u0430, \u043B\u0430\u0434\u043D\u043E?
+      \u042F \u0437\u0430 \u0433\u0430\u0440\u0430\u0436\u0438 \u043F\u043E\u0435\u0434\u0443,
+      \u0442\u0430\u043C \u0433\u0440\u0443\u043D\u0442 \u043B\u0443\u0447\u0448\u0435."
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  ExposedProperties: []
+  IntExposedProperties: []
+  StringExposedProperties: []
+  IntConditionNodeDatas: []
+  StringConditionNodeDatas: []
+  ModifyIntNodeDatas: []
+  EndNodeDatas:
+  - Guid: end-001
+    Position: {x: 10000, y: 100}
+    NextDialogueName: 
+    ShouldEndDialogue: 1
+    DialogueEndName: 
+  SpeechNodeImageDatas: []
+  OptionNodeImageDatas: []
+  BaseCharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+  EventNodeDatas: []
+  CharacterIntConditionNodeDatas: []
+  CharacterModifyIntNodeDatas: []
+  DebugLogNodeDatas:
+  - Guid: debug-003
+    Position: {x: 5950, y: 100}
+    MessageText: "[\u0421\u0422\u0410\u0422\u0423\u0421] TSVETOCHEK: offline. \u041F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F
+      \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0441\u0442\u044C: 5 \u043C\u0438\u043D\u0443\u0442
+      \u043D\u0430\u0437\u0430\u0434."
+  - Guid: debug-001
+    Position: {x: 488, y: 93}
+    MessageText: "[\u0424\u041E\u041D] \u0414\u0430\u0447\u0430 \u0422\u0435\u043C\u0430,
+      16 \u043C\u0430\u044F 2026, \u0432\u0435\u0447\u0435\u0440. \u0413\u0440\u0443\u043F\u043F\u0430
+      \u0441\u043E\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u043D\u0430 \u0448\u0430\u0448\u043B\u044B\u043A\u0438
+      \u043F\u0435\u0440\u0435\u0434 \u044D\u043A\u0437\u0430\u043C\u0435\u043D\u0430\u043C\u0438."
+  - Guid: debug-002
+    Position: {x: 3705, y: 100}
+    MessageText: "[\u041C\u0415\u0414\u0418\u0410] TSVETOCHEK \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442
+      \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435: rusty_hatch_forest.jpg"
+  DebugWarningNodeDatas: []
+  DebugErrorNodeDatas: []
+  SpeechRandNodeDatas: []
+  RandomBranchNodeDatas: []
+  noteNodeDatas: []
+  TimerNodeDatas: []
+  PauseNodeDatas: []
+  WireNodeDatas: []
+  CharacterButtonPressNodeDatas: []
+  SwitchUIModeNodeDatas: []
+  ChangeChatIconNodeDatas: []
+  ChangeChatNameNodeDatas: []
+  SubDialogueNodeDatas: []
+  ShowSpriteInSlotNodeDatas: []
+  SetBackgroundNodeDatas: []
+  ClearBackgroundNodeDatas: []
+  CharacterStringConditionNodeDatas: []
+  CharacterModifyStringNodeDatas: []
+  CharacterFloatConditionNodeDatas: []
+  CharacterModifyFloatNodeDatas: []
+  CharacterBoolConditionNodeDatas: []
+  CharacterModifyBoolNodeDatas: []
+  SpeechMessageNodeDatas:
+  - Guid: 8ed3c2cf-9058-4e50-bda8-1b55fcf0b66e
+    Position: {x: 9093, y: 89}
+    DialogueText: "\u0415\u0445\u0430\u0442\u044C \u0432\u0441\u0435\u043C \u043A
+      \u0433\u0430\u0440\u0430\u0436\u0430\u043C (\u0431\u044B\u0441\u0442\u0440\u043E,
+      \u043D\u043E \u0440\u0438\u0441\u043A\u043E\u0432\u0430\u043D\u043D\u043E)\n\u0420\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F:
+      \u044F \u0441 \u0412\u0430\u043D\u0435\u0439 \u043D\u0430 \u043A\u0430\u0440\u044C\u0435\u0440,
+      \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u043A \u0433\u0430\u0440\u0430\u0436\u0430\u043C"
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+  SpeechNovellNodeDatas: []
+  PreviewDialogueNodeDatas: []
+  RequestNodeDatas: []
+  SetBgOverlayNodeDatas: []

@@ -1382,18 +1382,30 @@ public class DialogueGraphView : GraphView
     {
         if (string.IsNullOrEmpty(GUIUtility.systemCopyBuffer)) return;
 
+        var buffer = GUIUtility.systemCopyBuffer.Trim();
+        if (!buffer.StartsWith("{"))
+        {
+            Debug.LogWarning("[GraphView] Буфер обмена не содержит данных узлов (текст проигнорирован).");
+            return;
+        }
+
         try
         {
-            // Используем тип ClipboardData из PasteNodesCommand
-            var clipboardData = JsonUtility.FromJson<ClipboardData>(GUIUtility.systemCopyBuffer);
-            if (clipboardData.nodes.Count == 0) return;
+            var clipboardData = JsonUtility.FromJson<ClipboardData>(buffer);
+
+            if (clipboardData == null || clipboardData.nodes == null || clipboardData.nodes.Count == 0)
+            {
+                Debug.LogWarning("[GraphView] Данные в буфере обмена пусты или имеют неверную структуру.");
+                return;
+            }
 
             var command = new PasteNodesCommand(this, clipboardData, position);
             undoManager.ExecuteCommand(command);
         }
         catch (Exception e)
         {
-            Debug.LogError($"Failed to paste nodes: {e.Message}");
+            string snippet = buffer.Length > 50 ? buffer.Substring(0, 50) + "..." : buffer;
+            Debug.LogError($"[GraphView] Ошибка парсинга JSON при вставке: {e.Message} Буфер: { snippet}");
         }
     }
     public void CreateNode(Type nodeType, Vector2 position)

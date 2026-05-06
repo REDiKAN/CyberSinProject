@@ -124,4 +124,7 @@ public class DialogueContainer : ScriptableObject
     [Header("Request / Advance Nodes")]
     public List<RequestNodeData> RequestNodeDatas = new();
 
+    [Header("BG Overlay Nodes")]
+    public List<SetBgOverlayNodeData> SetBgOverlayNodeDatas = new List<SetBgOverlayNodeData>();
+
 }

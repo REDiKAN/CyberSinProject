@@ -531,6 +531,15 @@ public class GraphSaveUtility
                     AdvanceMode = requestNode.AdvanceMode
                 });
             }
+            else if (node is SetBgOverlayNode bgOverlayNode)
+            {
+                dialogueContainer.SetBgOverlayNodeDatas.Add(new SetBgOverlayNodeData
+                {
+                    Guid = bgOverlayNode.GUID,
+                    Position = node.GetPosition().position,
+                    SpriteAddress = bgOverlayNode.SpriteAddress ?? string.Empty
+                });
+            }
         }
     }
 
@@ -1323,6 +1332,19 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.SetBgOverlayNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSetBgOverlayNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            if (tempNode is SetBgOverlayNode overlayNode)
+            {
+                overlayNode.SpriteAddress = nodeData.SpriteAddress;
+                overlayNode.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1600,6 +1622,7 @@ public class GraphSaveUtility
             existingContainer.SpeechNovellNodeDatas.Clear();
             existingContainer.PreviewDialogueNodeDatas.Clear();
             existingContainer.RequestNodeDatas.Clear();
+            existingContainer.SetBgOverlayNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);
