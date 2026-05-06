@@ -1,12 +1,14 @@
+using System;
+
 namespace DialogueSystem.Editor
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using UnityEditor;
-    using UnityEditor.Experimental.GraphView;
     using UnityEditor.AddressableAssets;
     using UnityEditor.AddressableAssets.Settings;
+    using UnityEditor.Experimental.GraphView;
     using UnityEditor.UIElements;
     using UnityEngine;
     using UnityEngine.UIElements;
@@ -34,6 +36,14 @@ namespace DialogueSystem.Editor
 
         private static Dictionary<string, List<string>> _spriteAddressCache = new Dictionary<string, List<string>>();
         private static readonly string[] SlotDisplayNames = { "[0] SlotLeftFar", "[1] SlotLeftNear", "[2] SlotRightNear", "[3] SlotRightFar" };
+
+        [Serializable]
+        private class ColorCorrectionClipboardDto
+        {
+            public float H;
+            public float S;
+            public float B;
+        }
 
         public override void Initialize(Vector2 position)
         {
@@ -113,22 +123,92 @@ namespace DialogueSystem.Editor
 
         private void AddColorCorrectionUI()
         {
-            var header = new Label("Color Correction") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
+            var header = new Label("Color Correction")
+            { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
             mainContainer.Add(header);
 
             (_hueSlider, _hueField) = CreateSlider("Hue", -180f, 180f, Hue, 1, v => { Hue = v; UpdatePreview(); MarkGraphDirty(); });
             (_satSlider, _satField) = CreateSlider("Saturation", -1f, 1f, Saturation, 2, v => { Saturation = v; UpdatePreview(); MarkGraphDirty(); });
             (_brightSlider, _brightField) = CreateSlider("Brightness", -1f, 1f, Brightness, 2, v => { Brightness = v; UpdatePreview(); MarkGraphDirty(); });
 
+            var controlRow = new VisualElement
+            { style = { flexDirection = FlexDirection.Row, marginTop = 4, width = Length.Percent(100) } };
+
+            var copyBtn = new Button(OnCopyColorCorrection)
+            {
+                text = "Copy",
+                style = { flexGrow = 1, marginRight = 4 }
+            };
+
+            var pasteBtn = new Button(OnPasteColorCorrection)
+            {
+                text = "Paste",
+                style = { flexGrow = 1, marginRight = 4 }
+            };
+
             var resetBtn = new Button(() =>
             {
                 Hue = 0f; Saturation = 0f; Brightness = 0f;
                 _hueSlider.SetValueWithoutNotify(0f); _satSlider.SetValueWithoutNotify(0f); _brightSlider.SetValueWithoutNotify(0f);
                 _hueField.SetValueWithoutNotify(0f); _satField.SetValueWithoutNotify(0f); _brightField.SetValueWithoutNotify(0f);
-                UpdatePreview(); MarkGraphDirty();
+                UpdatePreview();
+                MarkGraphDirty();
             })
-            { text = "Reset", style = { marginTop = 4 } };
-            mainContainer.Add(resetBtn);
+            {
+                text = "Reset",
+                style = { flexGrow = 1 }
+            };
+
+            controlRow.Add(copyBtn);
+            controlRow.Add(pasteBtn);
+            controlRow.Add(resetBtn);
+            mainContainer.Add(controlRow);
+        }
+
+        /// <summary>
+        /// Сериализует текущие настройки цветокоррекции в JSON и записывает в системный буфер обмена.
+        /// </summary>
+        private void OnCopyColorCorrection()
+        {
+            var dto = new ColorCorrectionClipboardDto
+            {
+                H = Hue,
+                S = Saturation,
+                B = Brightness
+            };
+
+            GUIUtility.systemCopyBuffer = JsonUtility.ToJson(dto);
+        }
+
+        /// <summary>
+        /// Читает данные из буфера, валидирует JSON и применяет настройки к узлу.
+        /// При ошибке парсинга или пустом буфере молча игнорирует операцию.
+        /// </summary>
+        private void OnPasteColorCorrection()
+        {
+            string json = GUIUtility.systemCopyBuffer;
+            if (string.IsNullOrEmpty(json)) return;
+
+            try
+            {
+                var dto = JsonUtility.FromJson<ColorCorrectionClipboardDto>(json);
+                Hue = dto.H;
+                Saturation = dto.S;
+                Brightness = dto.B;
+
+                _hueSlider.SetValueWithoutNotify(Hue);
+                _satSlider.SetValueWithoutNotify(Saturation);
+                _brightSlider.SetValueWithoutNotify(Brightness);
+                _hueField.SetValueWithoutNotify(Hue);
+                _satField.SetValueWithoutNotify(Saturation);
+                _brightField.SetValueWithoutNotify(Brightness);
+
+                UpdatePreview();
+                MarkGraphDirty();
+            }
+            catch
+            { // Silent fail: игнорируем невалидный JSON или ошибки десериализации
+            }
         }
 
         private (Slider slider, FloatField field) CreateSlider(string label, float min, float max, float start, int decimals, Action<float> onChg)
@@ -301,4 +381,6 @@ namespace DialogueSystem.Editor
         private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
         private void OnDetach(DetachFromPanelEvent evt) { CleanupTempSprites(); UnregisterCallback<DetachFromPanelEvent>(OnDetach); }
     }
+
 }
+

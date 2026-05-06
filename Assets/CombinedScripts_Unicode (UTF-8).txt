@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 06.05.2026 18:23:18
+// Generation Time: 06.05.2026 18:48:16
 // Encoding: Unicode (UTF-8)
 // Total Files: 203
 // =================================
@@ -4860,10 +4860,16 @@ namespace DialogueSystem.Editor
             {
                 bool wasUpdated = false;
 
-                // === Проверка поля Speaker ===
-                if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                if (node is SpeechNovellNode novNode && novNode.Speaker == null)
                 {
-                    speechNode.SetSpeaker(character);
+                    novNode.SetSpeaker(character);
+                    novNode.ApplyCharacterSettings(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechMessageNode msgNode && msgNode.Speaker == null)
+                {
+                    msgNode.SetSpeaker(character);
                     wasUpdated = true;
                     speakerCount++;
                 }
@@ -4885,7 +4891,18 @@ namespace DialogueSystem.Editor
                     wasUpdated = true;
                     speakerCount++;
                 }
-                // === Проверка поля CharacterAsset ===
+                else if (node is SpeechNodeAudio speechAudioNode && speechAudioNode.Speaker == null)
+                {
+                    speechAudioNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
+                else if (node is SpeechNode speechNode && speechNode.Speaker == null)
+                {
+                    speechNode.SetSpeaker(character);
+                    wasUpdated = true;
+                    speakerCount++;
+                }
                 else if (node is CharacterIntConditionNode charIntCond && charIntCond.CharacterAsset == null)
                 {
                     charIntCond.CharacterAsset = character;
@@ -4942,22 +4959,12 @@ namespace DialogueSystem.Editor
                     wasUpdated = true;
                     characterCount++;
                 }
-                else if (node is SpeechNovellNode novNode && novNode.Speaker == null)
-                {
-                    novNode.SetSpeaker(character);
-                    novNode.ApplyCharacterSettings(character);
-                    wasUpdated = true;
-                    speakerCount++;
-                }
 
-                if (wasUpdated)
-                    updatedCount++;
+                if (wasUpdated) updatedCount++;
             }
 
             Debug.Log($"[Base Character] Updated {updatedCount} nodes (Speaker: {speakerCount}, Character: {characterCount}) with '{character.name}'");
-
-            if (updatedCount > 0)
-                graphView.MarkUnsavedChangeWithoutFile();
+            if (updatedCount > 0) graphView.MarkUnsavedChangeWithoutFile();
         }
 
         /// <summary>
@@ -29858,9 +29865,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 // ============ Statistics =============
 // Total Files: 203
-// Total Size: 1161,27 KB
-// Total Lines: 30072
+// Total Size: 1161,63 KB
+// Total Lines: 30079
 // Classes: 287
 // Methods: 2005
-// Comments (Blocks): 2170
+// Comments (Blocks): 2168
 // =====================================
