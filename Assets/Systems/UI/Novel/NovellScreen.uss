@@ -138,6 +138,7 @@
     align-content: flex-start;
     padding-left: 1%;
     padding-right: 1%;
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 .image {
@@ -151,7 +152,7 @@
     align-content: flex-start;
     left: 0;
     bottom: 0;
-    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-scale-mode: scale-and-crop;
     background-position-y: bottom 0;
 }
 

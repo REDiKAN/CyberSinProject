@@ -259,55 +259,89 @@ namespace Systems.UI.Novel
             _root = screenRoot;
             _rootVisualElement = screenRoot;
 
-            // Поиск основных элементов
+            FindUIElements();
+            ValidateEssentialElements();
+            ConfigureBackgroundOverlay();
+            RegisterClickHandler();
+
+            _isUIInitialized = true;
+
+            int commandsCount = _pendingCommands.Count;
+            ProcessPendingCommands();
+
+            CUL.Success($"UI инициализирован. Выполнено {commandsCount} отложенных команд.");
+        }
+
+        private void FindUIElements()
+        {
+            // Основные элементы
             _backgroundImage = _root.Q<Image>("BG");
             _nameLabel = _root.Q<Label>("Name");
             _textLabel = _root.Q<Label>("Text");
-            
-            // Поиск элементов управления
+
+            // Элементы управления
             _optionContainer = _root.Q<VisualElement>("OptionContainer");
             _optionBar = _root.Q<VisualElement>("OptionBar");
             _bottomBar = _root.Q<VisualElement>("BottomBar");
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
             _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
-            _soloSlot = _root.Q<VisualElement>("SoloSlot");
             _bgOverlay = _root.Q<VisualElement>("BGOverlay");
             
-            
-            if (_bgOverlay == null)
-                CUL.LogWarning(" Элемент BGOverlay не найден в UXML.");
-            
-            if (_soloSlot == null)
-                CUL.LogWarning(" SoloSlot не найден в UXML.");
-
-            if (_backgroundOverlay != null)
-            {
-                _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
-                _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
-            }
-
-            if (_optionContainer == null)
-                CUL.LogWarning(" OptionContainer не найден в UXML.");
-
             for (int i = 0; i < _characterSlotsCount; i++)
             {
-                _characterSlots[i] = _root.Q<VisualElement>($"Image{i + 1}");
+                // 1. Ищем родительский контейнер (Slot1, Slot2, Slot3, Slot4)
+                var slotContainer = _root.Q<VisualElement>($"Slot{i + 1}");
+        
+                if (slotContainer != null)
+                {
+                    // 2. Ищем внутренний холст просто по классу "image"
+                    _characterSlots[i] = slotContainer.Q<VisualElement>(className: "image");
+                }
+                else
+                {
+                    CUL.LogWarning($"Родительский контейнер Slot{i + 1} не найден в UXML.");
+                }
+
                 if (_characterSlots[i] == null)
-                    CUL.LogWarning($" Слот персонажа Image{i + 1} не найден в UXML.");
+                    CUL.LogWarning($"Элемент с классом 'image' внутри Slot{i + 1} не найден.");
             }
+
+            // SoloSlot (вложенный элемент)
+            var soloSlotContainer = _root.Q<VisualElement>("SoloSlot");
+            _soloSlot = soloSlotContainer?.Q<VisualElement>(className: "image");
+        }
+
+        private void ValidateEssentialElements()
+        {
+            if (_optionContainer == null)
+                CUL.LogWarning("OptionContainer не найден в UXML.");
 
             if (_nameLabel == null || _textLabel == null || _backgroundImage == null)
-                CUL.LogWarning(" Не все элементы найдены (BG, Name, Text) в корне NovellScreen.");
+                CUL.LogWarning("Не все основные элементы найдены (BG, Name, Text) в корне NovellScreen.");
 
-            if (_root != null)
-            {
-                _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
-                _root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
-            }
+            if (_bgOverlay == null)
+                CUL.LogWarning("Элемент BGOverlay не найден в UXML.");
 
-            _isUIInitialized = true;
-            CUL.Log($" UI инициализирован. Выполняем {_pendingCommands.Count} отложенных команд");
+            if (_soloSlot == null)
+                CUL.LogWarning("SoloSlot не найден в UXML.");
+        }
 
+        private void ConfigureBackgroundOverlay()
+        {
+            if (_backgroundOverlay == null) return;
+            _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
+        }
+
+        private void RegisterClickHandler()
+        {
+            if (_root == null) return;
+            _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
+            _root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
+        }
+
+        private void ProcessPendingCommands()
+        {
             while (_pendingCommands.Count > 0)
             {
                 var command = _pendingCommands.Dequeue();
@@ -567,9 +601,6 @@ namespace Systems.UI.Novel
             _soloSlot.style.display = DisplayStyle.Flex;
 
             _soloSlot.style.backgroundImage = Background.FromSprite(sprite);
-            _soloSlot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            _soloSlot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
-            _soloSlot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
             _soloSlotSprite = sprite;
             ApplyFlip(_soloSlot, flipped);
@@ -620,9 +651,6 @@ namespace Systems.UI.Novel
             }
 
             slot.style.backgroundImage = Background.FromSprite(sprite);
-            slot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            slot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
-            slot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
             _characterSprites[slotIndex] = sprite;
             ApplyHorizontalOffset(slot, horizontalOffset);
@@ -1096,9 +1124,6 @@ namespace Systems.UI.Novel
 
             slot.style.backgroundImage = StyleKeyword.Null; // Сброс перед установкой
             slot.style.backgroundImage = new StyleBackground(finalSprite);
-            slot.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            slot.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
-            slot.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
             slot.MarkDirtyRepaint();
             _characterSprites[slotIndex] = sprite;
