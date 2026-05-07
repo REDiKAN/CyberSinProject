@@ -1477,24 +1477,31 @@ public class DialogueGraphView : GraphView
             (e.output.node == nodeA && e.input.node == nodeB) ||
             (e.output.node == nodeB && e.input.node == nodeA));
 
-        if (edgeBetween == null) return;
-
-        if (nodeA.EntryPoint || nodeB.EntryPoint) return;
+        if (edgeBetween == null || nodeA.EntryPoint || nodeB.EntryPoint) return;
 
         evt.menu.AppendSeparator();
 
-        var nodeTypes = GetInsertableNodeTypes();
-        foreach (var nt in nodeTypes)
+        Vector2 capturedLocalPos = evt.localMousePosition;
+
+        evt.menu.AppendAction("Insert Node Into Incision", (action) =>
         {
-            Type capturedType = nt.Type;
-            string itemPath = $"Insert the node into the incision/{nt.Name}";
-            evt.menu.AppendAction(itemPath, a =>
+            if (editorWindow == null || undoManager == null) return;
+
+            Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
+
+            var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
+            searchWindow.Init(editorWindow, this);
+
+            searchWindow.ForcePosition = midPos;
+            searchWindow.OnNodeCreated = (type, pos) =>
             {
-                Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
-                var command = new InsertNodeInBetweenCommand(this, edgeBetween, capturedType, midPos);
+                var command = new InsertNodeInBetweenCommand(this, edgeBetween, type, pos);
                 undoManager.ExecuteCommand(command);
-            });
-        }
+            };
+
+            Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
+            SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
+        });
 
         evt.menu.AppendAction("Swap places", a =>
         {

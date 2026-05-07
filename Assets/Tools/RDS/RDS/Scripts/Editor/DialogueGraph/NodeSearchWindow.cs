@@ -14,6 +14,9 @@ namespace DialogueSystem.Editor
         private EditorWindow editorWindow;
         private Texture2D indentationIcon;
 
+        public Vector2? ForcePosition = null;
+        public Action<Type, Vector2> OnNodeCreated = null;
+
         private Dictionary<string, string> _nodeTypeDisplayNames = new Dictionary<string, string>
         {
             {"SpeechNodeText", "Speech Node"}, {"SpeechNodeImage", "Speech Image Node"},
@@ -38,21 +41,28 @@ namespace DialogueSystem.Editor
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
             {"PreviewDialogueNode", "Preview Dialogue" }, {"SetBgOverlayNode", "Set BG Overlay"},
+            {"RequestNode", "Request / Advance Mode"}
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)
         {
             this.graphView = graphView;
             this.editorWindow = editorWindow;
+
             indentationIcon = new Texture2D(1, 1);
             indentationIcon.SetPixel(0, 0, new Color(0, 0, 0, 0));
             indentationIcon.Apply();
+
+            ForcePosition = null;
+            OnNodeCreated = null;
         }
 
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
-            var settings = LoadDialogueSettings();
+            var tree = new List<SearchTreeEntry>();
+            tree.Add(new SearchTreeGroupEntry(new GUIContent("Create Node"), 0));
 
+            var settings = LoadDialogueSettings();
             return DialogueNodeTreeBuilder.BuildTree(settings, allowedTypes: null, indentationIcon: indentationIcon);
         }
 
@@ -83,7 +93,13 @@ namespace DialogueSystem.Editor
                 editorWindow.rootVisualElement.parent,
                 context.screenMousePosition - editorWindow.position.position
             );
-            var localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
+
+            Vector2 localMousePosition;
+
+            if (ForcePosition.HasValue)
+                localMousePosition = ForcePosition.Value;
+            else
+                localMousePosition = graphView.contentViewContainer.WorldToLocal(worldMousePosition);
 
             if (searchTreeEntry.userData is Type nodeType)
             {
@@ -91,12 +107,16 @@ namespace DialogueSystem.Editor
                 {
                     if (graphView.nodes.ToList().Any(n => n is EntryNode))
                     {
-                        EditorUtility.DisplayDialog("Cannot Create Start Node",
-                            "Only one Start Node is allowed.", "OK");
+                        EditorUtility.DisplayDialog("Cannot Create Start Node", "Only one Start Node is allowed.", "OK");
                         return false;
                     }
                 }
-                graphView.CreateNode(nodeType, localMousePosition);
+
+                if (OnNodeCreated != null)
+                    OnNodeCreated(nodeType, localMousePosition);
+                else
+                    graphView.CreateNode(nodeType, localMousePosition);
+
                 return true;
             }
             return false;
