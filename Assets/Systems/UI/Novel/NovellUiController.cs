@@ -653,7 +653,7 @@ namespace Systems.UI.Novel
             slot.style.backgroundImage = Background.FromSprite(sprite);
 
             _characterSprites[slotIndex] = sprite;
-            ApplyHorizontalOffset(slot, horizontalOffset);
+            // ApplyHorizontalOffset(slot, horizontalOffset);
             ApplyFlip(slot, flipped);
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
@@ -756,7 +756,7 @@ namespace Systems.UI.Novel
         public void SetCharacterOffset(int slotIndex, int offsetPercent)
         {
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
-            ApplyHorizontalOffset(_characterSlots[slotIndex], offsetPercent);
+            // ApplyHorizontalOffset(_characterSlots[slotIndex], offsetPercent);
         }
 
         public void SetCharacterFlip(int slotIndex, bool flipped)
@@ -1103,14 +1103,14 @@ namespace Systems.UI.Novel
 
         private bool IsValidSlot(int slotIndex) => slotIndex >= 0 && slotIndex < _characterSlotsCount;
 
-        private void ApplyHorizontalOffset(VisualElement slot, int offsetPercent)
-        {
-            offsetPercent = Mathf.Clamp(offsetPercent, -50, 50);
-            slot.style.translate = new Translate(
-                new Length(offsetPercent, LengthUnit.Percent),
-                Length.Auto()
-            );
-        }
+        // private void ApplyHorizontalOffset(VisualElement slot, int offsetPercent)
+        // {
+        //     offsetPercent = Mathf.Clamp(offsetPercent, -50, 50);
+        //     slot.style.translate = new Translate(
+        //         new Length(offsetPercent, LengthUnit.Percent),
+        //         Length.Auto()
+        //     );
+        // }
 
         public void SetCharacterSpriteWithColorCorrection(int slotIndex, Sprite sprite, float hue, float saturation, float brightness, int horizontalOffset = 0, bool flipped = false)
         {
@@ -1127,7 +1127,7 @@ namespace Systems.UI.Novel
 
             slot.MarkDirtyRepaint();
             _characterSprites[slotIndex] = sprite;
-            ApplyHorizontalOffset(slot, horizontalOffset);
+            // ApplyHorizontalOffset(slot, horizontalOffset);
             ApplyFlip(slot, flipped);
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
