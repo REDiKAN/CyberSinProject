@@ -15,34 +15,41 @@ MonoBehaviour:
   MaxProcessingPerFrame: 150
   HistoryLimit: 2000
   CollapseDuplicates: 1
+  AutoPrependClassName: 1
   PauseOnError: 0
   ShowRuntimeConsole: 0
   SearchDebounceMs: 250
   MinLogLevel: 0
   SortByLevel: 0
   SourceRules:
-  - Pattern: ProjectAssetCache
-    TagName: '[CACHE]'
+  - Pattern: TestLogsFromNetwork
+    TagName: '[NETWORK]'
     Color: {r: 0.3, g: 0.7, b: 1, a: 1}
     Priority: 10
-    IgnoreLogs: 1
+    IgnoreLogs: 0
     EnableSemanticSorting: 1
-  - Pattern: UI
-    TagName: '[UI]'
+  - Pattern: TestLogsFromGameplay
+    TagName: '[GAMEPLAY]'
     Color: {r: 0.2, g: 1, b: 0.2, a: 1}
     Priority: 10
     IgnoreLogs: 0
     EnableSemanticSorting: 1
-  - Pattern: RDS
-    TagName: '[RDS]'
-    Color: {r: 0.8117647, g: 0.050980393, b: 0.09019608, a: 1}
+  - Pattern: TestLogsFromAudio
+    TagName: '[AUDIO]'
+    Color: {r: 1, g: 0.8, b: 0.2, a: 1}
     Priority: 10
     IgnoreLogs: 0
     EnableSemanticSorting: 1
-  - Pattern: DialogueDebugHandler
-    TagName: '[RDS-Dialogue]'
-    Color: {r: 0.8113208, g: 0.049750824, b: 0.088193156, a: 1}
-    Priority: 11
+  - Pattern: UISystem
+    TagName: '[UI]'
+    Color: {r: 1, g: 0.3, b: 0.7, a: 1}
+    Priority: 10
+    IgnoreLogs: 0
+    EnableSemanticSorting: 1
+  - Pattern: MoneySystem
+    TagName: '[ECONOMY]'
+    Color: {r: 1, g: 0.84, b: 0, a: 1}
+    Priority: 10
     IgnoreLogs: 0
     EnableSemanticSorting: 1
   LevelRules:

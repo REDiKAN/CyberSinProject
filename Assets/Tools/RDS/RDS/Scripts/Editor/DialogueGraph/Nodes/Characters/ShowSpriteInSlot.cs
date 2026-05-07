@@ -1,18 +1,19 @@
-using System;
-
 namespace DialogueSystem.Editor
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using UnityEditor;
-    using UnityEditor.AddressableAssets;
-    using UnityEditor.AddressableAssets.Settings;
     using UnityEditor.Experimental.GraphView;
     using UnityEditor.UIElements;
     using UnityEngine;
     using UnityEngine.UIElements;
+    using CustomLogger;
 
+    /// <summary>
+    /// Узел графа для отображения спрайта в слоте с поддержкой Addressables Drag & Drop.
+    /// Рефакторинг: заменен DropdownField на ObjectField для нативного перетаскивания.
+    /// </summary>
     public class ShowSpriteInSlot : BaseNode
     {
         public SpriteDisplayMode DisplayMode = SpriteDisplayMode.Standard;
@@ -25,16 +26,17 @@ namespace DialogueSystem.Editor
         private EnumField _modeDropdown;
         private DropdownField _characterDropdown;
         private DropdownField _slotDropdown;
-        private DropdownField _spriteDropdown;
+
+        private ObjectField _spriteField;
+        private Label _addressLabel;
+
         private Toggle _flippedToggle;
         private VisualElement _previewContainer;
         private Slider _hueSlider, _satSlider, _brightSlider;
         private FloatField _hueField, _satField, _brightField;
-
         private Sprite _previewSprite;
         private Sprite _tempCorrectedSprite;
 
-        private static Dictionary<string, List<string>> _spriteAddressCache = new Dictionary<string, List<string>>();
         private static readonly string[] SlotDisplayNames = { "[0] SlotLeftFar", "[1] SlotLeftNear", "[2] SlotRightNear", "[3] SlotRightFar" };
 
         [Serializable]
@@ -58,6 +60,7 @@ namespace DialogueSystem.Editor
 
             BuildUI();
             SetPosition(new Rect(position, new Vector2(320, 480)));
+
             RefreshExpandedState();
             RefreshPorts();
             RegisterCallback<DetachFromPanelEvent>(OnDetach);
@@ -66,7 +69,12 @@ namespace DialogueSystem.Editor
         private void BuildUI()
         {
             _modeDropdown = new EnumField("Display Mode", SpriteDisplayMode.Standard);
-            _modeDropdown.RegisterValueChangedCallback(evt => { DisplayMode = (SpriteDisplayMode)evt.newValue; UpdateSlotVisibility(); MarkGraphDirty(); });
+            _modeDropdown.RegisterValueChangedCallback(evt =>
+            {
+                DisplayMode = (SpriteDisplayMode)evt.newValue;
+                UpdateSlotVisibility();
+                MarkGraphDirty();
+            });
             mainContainer.Add(_modeDropdown);
 
             _characterDropdown = new DropdownField("Character");
@@ -74,7 +82,6 @@ namespace DialogueSystem.Editor
             _characterDropdown.RegisterValueChangedCallback(evt =>
             {
                 CharacterGuid = evt.newValue == "-- None --" ? string.Empty : GetGuidByName(evt.newValue);
-                RefreshSpriteDropdown();
                 MarkGraphDirty();
             });
             mainContainer.Add(_characterDropdown);
@@ -83,14 +90,18 @@ namespace DialogueSystem.Editor
             _slotDropdown.RegisterValueChangedCallback(evt => { SlotIndex = Array.IndexOf(SlotDisplayNames, evt.newValue); MarkGraphDirty(); });
             mainContainer.Add(_slotDropdown);
 
-            _spriteDropdown = new DropdownField("Sprite");
-            _spriteDropdown.RegisterValueChangedCallback(evt =>
+            _spriteField = new ObjectField("Sprite")
             {
-                SpriteAddress = evt.newValue == "-- None --" ? string.Empty : evt.newValue;
-                UpdatePreview();
-                MarkGraphDirty();
-            });
-            mainContainer.Add(_spriteDropdown);
+                objectType = typeof(Sprite),
+                allowSceneObjects = false,
+                tooltip = "Перетащите спрайт из Project Window. Путь автоматически конвертируется в Addressable."
+            };
+            _spriteField.RegisterValueChangedCallback(evt => OnSpriteDropped(evt.newValue as Sprite));
+            mainContainer.Add(_spriteField);
+
+            _addressLabel = new Label("Address: -")
+            { style = { fontSize = 9, color = Color.gray, marginTop = 2, marginBottom = 8 } };
+            mainContainer.Add(_addressLabel);
 
             _flippedToggle = new Toggle("Flipped (Horizontal)");
             _flippedToggle.value = Flipped;
@@ -115,6 +126,73 @@ namespace DialogueSystem.Editor
             UpdatePreview();
         }
 
+        /// <summary>
+        /// Обрабатывает событие Drag & Drop для спрайтов.
+        /// Конвертирует путь ассета в Addressables Address через ProjectAddressablesSetup.
+        /// </summary>
+        private void OnSpriteDropped(Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                SpriteAddress = string.Empty;
+                UpdateAddressLabel();
+                UpdatePreview();
+                MarkGraphDirty();
+                return;
+            }
+
+            string assetPath = UnityEditor.AssetDatabase.GetAssetPath(sprite);
+            string resolvedAddress = ProjectAddressablesSetup.GetLegacyAddress(assetPath);
+
+            if (string.IsNullOrEmpty(resolvedAddress))
+            {
+                CUL.LogWarning($"[ShowSpriteInSlot] Спрайт '{sprite.name}' не добавлен в Addressables или находится вне LegacyRoots. Drag & Drop проигнорирован.");
+                SpriteAddress = string.Empty;
+                _spriteField.SetValueWithoutNotify(null);
+            }
+            else
+            {
+                SpriteAddress = resolvedAddress;
+                Debug.Log($"[ShowSpriteInSlot] Address resolved: {resolvedAddress}");
+            }
+
+            UpdateAddressLabel();
+            UpdatePreview();
+            MarkGraphDirty();
+        }
+
+        /// <summary>
+        /// Обновляет визуальное состояние лейбла адреса.
+        /// Зеленый = валидный адрес, Серый = пусто.
+        /// </summary>
+        private void UpdateAddressLabel()
+        {
+            if (_addressLabel == null) return;
+            bool isValid = !string.IsNullOrEmpty(SpriteAddress);
+            _addressLabel.text = isValid ? $"Address: {SpriteAddress}" : "Address: Not set";
+            _addressLabel.style.color = isValid ? new Color(0.3f, 0.8f, 0.3f) : Color.gray;
+        }
+
+        /// <summary>
+        /// Синхронизирует значение ObjectField с сохраненным SpriteAddress 
+        /// во время десериализации или обновления UI.
+        /// </summary>
+        private void UpdateSpriteFieldFromAddress()
+        {
+            if (_spriteField == null) return;
+
+            if (string.IsNullOrEmpty(SpriteAddress))
+            {
+                _spriteField.SetValueWithoutNotify(null);
+                UpdateAddressLabel();
+                return;
+            }
+
+            Sprite loadedSprite = RdsEditorAssetLoader.LoadSprite(SpriteAddress);
+            _spriteField.SetValueWithoutNotify(loadedSprite);
+            UpdateAddressLabel();
+        }
+
         private void UpdateSlotVisibility()
         {
             if (_slotDropdown != null)
@@ -123,92 +201,26 @@ namespace DialogueSystem.Editor
 
         private void AddColorCorrectionUI()
         {
-            var header = new Label("Color Correction")
-            { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
+            var header = new Label("Color Correction") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
             mainContainer.Add(header);
 
             (_hueSlider, _hueField) = CreateSlider("Hue", -180f, 180f, Hue, 1, v => { Hue = v; UpdatePreview(); MarkGraphDirty(); });
             (_satSlider, _satField) = CreateSlider("Saturation", -1f, 1f, Saturation, 2, v => { Saturation = v; UpdatePreview(); MarkGraphDirty(); });
             (_brightSlider, _brightField) = CreateSlider("Brightness", -1f, 1f, Brightness, 2, v => { Brightness = v; UpdatePreview(); MarkGraphDirty(); });
 
-            var controlRow = new VisualElement
-            { style = { flexDirection = FlexDirection.Row, marginTop = 4, width = Length.Percent(100) } };
-
-            var copyBtn = new Button(OnCopyColorCorrection)
-            {
-                text = "Copy",
-                style = { flexGrow = 1, marginRight = 4 }
-            };
-
-            var pasteBtn = new Button(OnPasteColorCorrection)
-            {
-                text = "Paste",
-                style = { flexGrow = 1, marginRight = 4 }
-            };
-
-            var resetBtn = new Button(() =>
-            {
+            var controlRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 4, width = Length.Percent(100) } };
+            var copyBtn = new Button(OnCopyColorCorrection) { text = "Copy", style = { flexGrow = 1, marginRight = 4 } };
+            var pasteBtn = new Button(OnPasteColorCorrection) { text = "Paste", style = { flexGrow = 1, marginRight = 4 } };
+            var resetBtn = new Button(() => {
                 Hue = 0f; Saturation = 0f; Brightness = 0f;
                 _hueSlider.SetValueWithoutNotify(0f); _satSlider.SetValueWithoutNotify(0f); _brightSlider.SetValueWithoutNotify(0f);
                 _hueField.SetValueWithoutNotify(0f); _satField.SetValueWithoutNotify(0f); _brightField.SetValueWithoutNotify(0f);
-                UpdatePreview();
-                MarkGraphDirty();
+                UpdatePreview(); MarkGraphDirty();
             })
-            {
-                text = "Reset",
-                style = { flexGrow = 1 }
-            };
+            { text = "Reset", style = { flexGrow = 1 } };
 
-            controlRow.Add(copyBtn);
-            controlRow.Add(pasteBtn);
-            controlRow.Add(resetBtn);
+            controlRow.Add(copyBtn); controlRow.Add(pasteBtn); controlRow.Add(resetBtn);
             mainContainer.Add(controlRow);
-        }
-
-        /// <summary>
-        /// Сериализует текущие настройки цветокоррекции в JSON и записывает в системный буфер обмена.
-        /// </summary>
-        private void OnCopyColorCorrection()
-        {
-            var dto = new ColorCorrectionClipboardDto
-            {
-                H = Hue,
-                S = Saturation,
-                B = Brightness
-            };
-
-            GUIUtility.systemCopyBuffer = JsonUtility.ToJson(dto);
-        }
-
-        /// <summary>
-        /// Читает данные из буфера, валидирует JSON и применяет настройки к узлу.
-        /// При ошибке парсинга или пустом буфере молча игнорирует операцию.
-        /// </summary>
-        private void OnPasteColorCorrection()
-        {
-            string json = GUIUtility.systemCopyBuffer;
-            if (string.IsNullOrEmpty(json)) return;
-
-            try
-            {
-                var dto = JsonUtility.FromJson<ColorCorrectionClipboardDto>(json);
-                Hue = dto.H;
-                Saturation = dto.S;
-                Brightness = dto.B;
-
-                _hueSlider.SetValueWithoutNotify(Hue);
-                _satSlider.SetValueWithoutNotify(Saturation);
-                _brightSlider.SetValueWithoutNotify(Brightness);
-                _hueField.SetValueWithoutNotify(Hue);
-                _satField.SetValueWithoutNotify(Saturation);
-                _brightField.SetValueWithoutNotify(Brightness);
-
-                UpdatePreview();
-                MarkGraphDirty();
-            }
-            catch
-            { // Silent fail: игнорируем невалидный JSON или ошибки десериализации
-            }
         }
 
         private (Slider slider, FloatField field) CreateSlider(string label, float min, float max, float start, int decimals, Action<float> onChg)
@@ -220,6 +232,27 @@ namespace DialogueSystem.Editor
             field.RegisterValueChangedCallback(e => { slider.SetValueWithoutNotify(Mathf.Clamp(e.newValue, min, max)); onChg(e.newValue); });
             row.Add(new Label(label) { style = { width = 75 } }); row.Add(slider); row.Add(field);
             mainContainer.Add(row); return (slider, field);
+        }
+
+        private void OnCopyColorCorrection()
+        {
+            var dto = new ColorCorrectionClipboardDto { H = Hue, S = Saturation, B = Brightness };
+            GUIUtility.systemCopyBuffer = JsonUtility.ToJson(dto);
+        }
+
+        private void OnPasteColorCorrection()
+        {
+            string json = GUIUtility.systemCopyBuffer;
+            if (string.IsNullOrEmpty(json)) return;
+            try
+            {
+                var dto = JsonUtility.FromJson<ColorCorrectionClipboardDto>(json);
+                Hue = dto.H; Saturation = dto.S; Brightness = dto.B;
+                _hueSlider.SetValueWithoutNotify(Hue); _satSlider.SetValueWithoutNotify(Saturation); _brightSlider.SetValueWithoutNotify(Brightness);
+                _hueField.SetValueWithoutNotify(Hue); _satField.SetValueWithoutNotify(Saturation); _brightField.SetValueWithoutNotify(Brightness);
+                UpdatePreview(); MarkGraphDirty();
+            }
+            catch { /* Silent fail for invalid JSON */ }
         }
 
         private void UpdatePreview()
@@ -291,44 +324,6 @@ namespace DialogueSystem.Editor
             }
         }
 
-        private void RefreshSpriteDropdown()
-        {
-            if (_spriteDropdown == null) return;
-            var chars = GetAllCharacters();
-            var current = chars.FirstOrDefault(c => AssetDatabaseHelper.GetAssetGuid(c) == CharacterGuid);
-
-            if (current == null || string.IsNullOrEmpty(current.SpritesAddressPath))
-            {
-                _spriteDropdown.choices = new List<string> { "-- Set Path in Character --" };
-                return;
-            }
-
-            string prefix = current.SpritesAddressPath.TrimEnd('/');
-            if (_spriteAddressCache.TryGetValue(current.name, out var cached))
-            {
-                ApplySpriteOptions(cached); return;
-            }
-
-            var settings = AddressableAssetSettingsDefaultObject.Settings;
-            var matches = new List<string> { "-- None --" };
-            if (settings != null)
-            {
-                matches.AddRange(settings.groups.SelectMany(g => g.entries)
-                    .Where(e => e.address.StartsWith(prefix) && !e.address.EndsWith("/"))
-                    .Select(e => e.address)
-                    .Distinct()
-                    .OrderBy(x => x));
-            }
-            _spriteAddressCache[current.name] = matches;
-            ApplySpriteOptions(matches);
-        }
-
-        private void ApplySpriteOptions(List<string> options)
-        {
-            _spriteDropdown.choices = options;
-            _spriteDropdown.value = !string.IsNullOrEmpty(SpriteAddress) && options.Contains(SpriteAddress) ? SpriteAddress : "-- None --";
-        }
-
         [Serializable]
         private class SerializedData
         {
@@ -358,7 +353,10 @@ namespace DialogueSystem.Editor
             DisplayMode = d.DisplayMode; CharacterGuid = d.CharacterGuid; SpriteAddress = d.SpriteAddress;
             SlotIndex = Mathf.Clamp(d.SlotIndex, 0, 3); Flipped = d.Flipped;
             Hue = d.Hue; Saturation = d.Saturation; Brightness = d.Brightness;
-            RefreshCharacterDropdown(); RefreshSpriteDropdown();
+
+            RefreshCharacterDropdown();
+            UpdateSpriteFieldFromAddress();
+
             if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
             if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
             if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
@@ -369,7 +367,8 @@ namespace DialogueSystem.Editor
         public void UpdateUIFromData()
         {
             RefreshCharacterDropdown();
-            RefreshSpriteDropdown();
+            UpdateSpriteFieldFromAddress();
+
             if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
             if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
             if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
@@ -381,6 +380,4 @@ namespace DialogueSystem.Editor
         private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
         private void OnDetach(DetachFromPanelEvent evt) { CleanupTempSprites(); UnregisterCallback<DetachFromPanelEvent>(OnDetach); }
     }
-
 }
-
