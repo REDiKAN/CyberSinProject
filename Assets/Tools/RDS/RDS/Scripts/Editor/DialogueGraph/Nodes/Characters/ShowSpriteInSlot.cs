@@ -11,8 +11,8 @@ namespace DialogueSystem.Editor
     using CustomLogger;
 
     /// <summary>
-    /// Узел графа для отображения спрайта в слоте с поддержкой Addressables Drag & Drop.
-    /// Рефакторинг: заменен DropdownField на ObjectField для нативного перетаскивания.
+    /// Узел графа для отображения спрайта в слоте с поддержкой Addressables Drag & Drop
+    /// и валидацией принадлежности спрайта выбранному персонажу.
     /// </summary>
     public class ShowSpriteInSlot : BaseNode
     {
@@ -29,6 +29,7 @@ namespace DialogueSystem.Editor
 
         private ObjectField _spriteField;
         private Label _addressLabel;
+        private Label _characterValidationLabel;
 
         private Toggle _flippedToggle;
         private VisualElement _previewContainer;
@@ -59,7 +60,7 @@ namespace DialogueSystem.Editor
             outputPort.portName = "Next"; outputContainer.Add(outputPort);
 
             BuildUI();
-            SetPosition(new Rect(position, new Vector2(320, 480)));
+            SetPosition(new Rect(position, new Vector2(320, 520)));
 
             RefreshExpandedState();
             RefreshPorts();
@@ -83,6 +84,7 @@ namespace DialogueSystem.Editor
             {
                 CharacterGuid = evt.newValue == "-- None --" ? string.Empty : GetGuidByName(evt.newValue);
                 MarkGraphDirty();
+                UpdateCharacterValidation();
             });
             mainContainer.Add(_characterDropdown);
 
@@ -99,9 +101,14 @@ namespace DialogueSystem.Editor
             _spriteField.RegisterValueChangedCallback(evt => OnSpriteDropped(evt.newValue as Sprite));
             mainContainer.Add(_spriteField);
 
+
             _addressLabel = new Label("Address: -")
-            { style = { fontSize = 9, color = Color.gray, marginTop = 2, marginBottom = 8 } };
+            { style = { fontSize = 9, color = Color.gray, marginTop = 2, marginBottom = 2 } };
             mainContainer.Add(_addressLabel);
+
+            _characterValidationLabel = new Label()
+            { style = { fontSize = 9, color = Color.white, marginTop = 2, marginBottom = 8, whiteSpace = WhiteSpace.Normal } };
+            mainContainer.Add(_characterValidationLabel);
 
             _flippedToggle = new Toggle("Flipped (Horizontal)");
             _flippedToggle.value = Flipped;
@@ -127,8 +134,7 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Обрабатывает событие Drag & Drop для спрайтов.
-        /// Конвертирует путь ассета в Addressables Address через ProjectAddressablesSetup.
+        /// Обрабатывает событие Drag & Drop. Конвертирует путь ассета в Addressables Address.
         /// </summary>
         private void OnSpriteDropped(Sprite sprite)
         {
@@ -136,12 +142,13 @@ namespace DialogueSystem.Editor
             {
                 SpriteAddress = string.Empty;
                 UpdateAddressLabel();
+                UpdateCharacterValidation();
                 UpdatePreview();
                 MarkGraphDirty();
                 return;
             }
 
-            string assetPath = UnityEditor.AssetDatabase.GetAssetPath(sprite);
+            string assetPath = AssetDatabase.GetAssetPath(sprite);
             string resolvedAddress = ProjectAddressablesSetup.GetLegacyAddress(assetPath);
 
             if (string.IsNullOrEmpty(resolvedAddress))
@@ -153,17 +160,17 @@ namespace DialogueSystem.Editor
             else
             {
                 SpriteAddress = resolvedAddress;
-                Debug.Log($"[ShowSpriteInSlot] Address resolved: {resolvedAddress}");
+                CUL.SLog($"[ShowSpriteInSlot] Address resolved: {resolvedAddress}");
             }
 
             UpdateAddressLabel();
+            UpdateCharacterValidation();
             UpdatePreview();
             MarkGraphDirty();
         }
 
         /// <summary>
-        /// Обновляет визуальное состояние лейбла адреса.
-        /// Зеленый = валидный адрес, Серый = пусто.
+        /// Обновляет статус Addressables (зеленый/серый).
         /// </summary>
         private void UpdateAddressLabel()
         {
@@ -174,8 +181,52 @@ namespace DialogueSystem.Editor
         }
 
         /// <summary>
-        /// Синхронизирует значение ObjectField с сохраненным SpriteAddress 
-        /// во время десериализации или обновления UI.
+        /// Валидирует принадлежность спрайта пути персонажа (SpritesAddressPath).
+        /// </summary>
+        private void UpdateCharacterValidation()
+        {
+            if (_characterValidationLabel == null) return;
+
+            CharacterData selectedChar = string.IsNullOrEmpty(CharacterGuid)
+                ? null
+                : AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(CharacterGuid);
+
+            if (selectedChar == null)
+            {
+                _characterValidationLabel.text = "No character selected";
+                _characterValidationLabel.style.color = Color.gray;
+                return;
+            }
+
+            string charPath = selectedChar.SpritesAddressPath?.Trim() ?? string.Empty;
+            if (string.IsNullOrEmpty(charPath))
+            {
+                _characterValidationLabel.text = "Selected character has no file path specified (the Sprites Address Path variable is empty)";
+                _characterValidationLabel.style.color = Color.white;
+                return;
+            }
+
+            if (string.IsNullOrEmpty(SpriteAddress))
+            {
+                _characterValidationLabel.text = string.Empty;
+                return;
+            }
+
+            string cleanCharPath = charPath.TrimEnd('/');
+            if (SpriteAddress.StartsWith(cleanCharPath, StringComparison.OrdinalIgnoreCase))
+            {
+                _characterValidationLabel.text = "Sprite is specified correctly, it belongs to the selected character";
+                _characterValidationLabel.style.color = new Color(0.3f, 0.8f, 0.3f);
+            }
+            else
+            {
+                _characterValidationLabel.text = "Picture is not a sprite of the selected character";
+                _characterValidationLabel.style.color = new Color(0.8f, 0.3f, 0.3f);
+            }
+        }
+
+        /// <summary>
+        /// Синхронизирует ObjectField с сохраненным SpriteAddress для Editor Preview.
         /// </summary>
         private void UpdateSpriteFieldFromAddress()
         {
@@ -185,12 +236,14 @@ namespace DialogueSystem.Editor
             {
                 _spriteField.SetValueWithoutNotify(null);
                 UpdateAddressLabel();
+                UpdateCharacterValidation();
                 return;
             }
 
             Sprite loadedSprite = RdsEditorAssetLoader.LoadSprite(SpriteAddress);
             _spriteField.SetValueWithoutNotify(loadedSprite);
             UpdateAddressLabel();
+            UpdateCharacterValidation();
         }
 
         private void UpdateSlotVisibility()
@@ -252,7 +305,7 @@ namespace DialogueSystem.Editor
                 _hueField.SetValueWithoutNotify(Hue); _satField.SetValueWithoutNotify(Saturation); _brightField.SetValueWithoutNotify(Brightness);
                 UpdatePreview(); MarkGraphDirty();
             }
-            catch { /* Silent fail for invalid JSON */ }
+            catch { /* Silent fail */ }
         }
 
         private void UpdatePreview()
