@@ -127,4 +127,6 @@ public class DialogueContainer : ScriptableObject
     [Header("BG Overlay Nodes")]
     public List<SetBgOverlayNodeData> SetBgOverlayNodeDatas = new List<SetBgOverlayNodeData>();
 
+    [Header("Groups")]
+    public List<GroupData> GroupDatas = new List<GroupData>();
 }

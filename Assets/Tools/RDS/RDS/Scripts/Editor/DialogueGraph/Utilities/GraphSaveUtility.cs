@@ -1551,9 +1551,30 @@ public class GraphSaveUtility
         ClearGraph();
         CreateNodes();
         ConnectNodes();
+        CreateGroups();
         CreateExposedProperties();
 
         targetGraphView._textLodController?.InvalidateCache();
+    }
+
+    private void CreateGroups()
+    {
+        if (containerCache == null) return;
+
+        var nodesByGuid = new Dictionary<string, BaseNode>();
+        foreach (var node in targetGraphView.nodes.OfType<BaseNode>())
+            if (!string.IsNullOrEmpty(node.GUID))
+                nodesByGuid[node.GUID] = node;
+
+        foreach (var groupData in containerCache.GroupDatas)
+        {
+            var group = new DialogueGroup(groupData.Title, groupData.Guid, groupData.Position, targetGraphView);
+            targetGraphView.AddElement(group);
+
+            foreach (var nodeGuid in groupData.NodeGuids)
+                if (nodesByGuid.TryGetValue(nodeGuid, out var node))
+                    group.AddElement(node);
+        }
     }
 
     private DialogueSettingsData LoadDialogueSettings()
@@ -1565,6 +1586,28 @@ public class GraphSaveUtility
             return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
         }
         return null;
+    }
+
+    private void SaveGroups(DialogueContainer container)
+    {
+        container.GroupDatas.Clear();
+
+        var groups = targetGraphView.graphElements.OfType<DialogueGroup>().ToList();
+        foreach (var group in groups)
+        {
+            var groupData = new DialogueSystem.GroupData
+            {
+                Guid = group.GroupGuid,
+                Title = group.title,
+                Position = group.GetPosition().position
+            };
+
+            foreach (var element in group.containedElements)
+                if (element is BaseNode node)
+                    groupData.NodeGuids.Add(node.GUID);
+
+            container.GroupDatas.Add(groupData);
+        }
     }
 
     /// <summary>
@@ -1630,6 +1673,8 @@ public class GraphSaveUtility
 
             EditorUtility.SetDirty(existingContainer);
             AssetDatabase.SaveAssetIfDirty(existingContainer);
+
+            SaveGroups(existingContainer);
         }
         finally { AssetDatabase.StopAssetEditing(); }
     }

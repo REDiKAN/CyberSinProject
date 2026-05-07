@@ -995,12 +995,35 @@ public class DialogueGraphView : GraphView
     public override EventPropagation DeleteSelection()
     {
         var selectionCopy = selection.ToList();
-        foreach (var selectedElement in selectionCopy)
+
+        foreach (var element in selectionCopy)
         {
-            var command = new DeleteElementCommand(this, selectedElement);
-            undoManager.ExecuteCommand(command);
+            if (element == null) continue;
+
+            switch (element)
+            {
+                case BaseNode node when node.EntryPoint:
+                    EditorUtility.DisplayDialog("Нельзя удалить", "Стартовый узел (EntryNode) не может быть удалён.", "OK");
+                    break;
+
+                case BaseNode node:
+                    undoManager.ExecuteCommand(new DeleteElementCommand(this, node));
+                    break;
+
+                case Edge edge:
+                    undoManager.ExecuteCommand(new DeleteEdgeCommand(this, edge));
+                    break;
+
+                case DialogueGroup group:
+                    undoManager.ExecuteCommand(new DeleteGroupCommand(this, group));
+                    break;
+
+                default:
+                    break;
+            }
         }
 
+        MarkUnsavedChangeWithoutFile();
         return EventPropagation.Stop;
     }
 
@@ -1506,6 +1529,17 @@ public class DialogueGraphView : GraphView
         evt.menu.AppendAction("Swap places", a =>
         {
             var command = new SwapNodesCommand(this, nodeA, nodeB);
+            undoManager.ExecuteCommand(command);
+        });
+
+        evt.menu.AppendAction("Create Group", (action) =>
+        {
+            var selectedNodes = selection.OfType<BaseNode>().ToList();
+            Vector2 center = selectedNodes.Count > 0
+                ? selectedNodes.Aggregate(Vector2.zero, (acc, node) => acc + node.GetPosition().center) / selectedNodes.Count
+                : contentViewContainer.WorldToLocal(new Vector2(500, 500));
+
+            var command = new CreateGroupCommand(this, "New Group", center - new Vector2(150, 100), selectedNodes);
             undoManager.ExecuteCommand(command);
         });
     }
