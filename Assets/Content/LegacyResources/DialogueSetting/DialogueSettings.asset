@@ -48,9 +48,10 @@ MonoBehaviour:
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
-  - DebugLogNode
-  - DebugWarningNode
-  - DebugErrorNode
+  - SpeechNodeText
+  - OptionNodeText
+  - IntConditionNode
+  - EndNode
   Testing:
     RequireButtonPress: 1
   CloseTextEditorOnBackgroundClick: 1

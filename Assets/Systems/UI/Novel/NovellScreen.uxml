@@ -4,7 +4,7 @@
     <ui:Image name="BG" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="BG">
         <ui:VisualElement name="SlotsContainer" class="SlotsContainer">
             <ui:VisualElement name="SoloSlot" class="SpryteSlot" style="position: absolute; left: 40%;">
-                <ui:VisualElement name="Image1" class="image" style="background-image: none;"/>
+                <ui:VisualElement name="Image0" class="image" style="background-image: none;"/>
             </ui:VisualElement>
             <ui:VisualElement name="Slot1" class="SpryteSlot">
                 <ui:VisualElement name="Image1" class="image" style="background-image: none;"/>
