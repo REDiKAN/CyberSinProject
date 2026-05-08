@@ -173,17 +173,15 @@
     filter: tint(rgb(166, 166, 166));
 }
 
-.OpitonButtonStyle {
-    padding-bottom: 1%;
-    flex-grow: 1;
-    padding-right: 1%;
-    padding-top: 1%;
-    padding-left: 1%;
+.OptionButtonStyle {
+    margin: 0; 
 }
 
-.OptionBarVisible {
-    translate: 0% 0%;
-    opacity: 1;
+#OptionContainer.OptionBarVisible {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px;
 }
 
 .OptionBarHidden {

@@ -439,11 +439,12 @@ namespace Systems.UI.Messenger
             yield break;
         }
 
-        private OptionButton CreateOptionButton(string buttonText, System.Action onClick)
+        private OptionButton CreateOptionButton(string buttonText, Action onClick)
         {
             var button = new OptionButton { ButtonText = buttonText };
+            button.AddToClassList("OptionButtonStyle");
             button.OnClick += onClick;
-            _optionContainer.Add(button);
+            _optionContainer?.Add(button);
             return button;
         }
 

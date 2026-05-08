@@ -1005,10 +1005,8 @@ namespace Systems.UI.Novel
         /// </summary>
         private IEnumerator ShowOptionsRoutine(string[] options)
         {
-            // 1. Очищаем старые кнопки
             ClearAllOptions();
 
-            // 2. Создаем новые кнопки
             for (int i = 0; i < options.Length; i++)
             {
                 int index = i;
@@ -1021,7 +1019,6 @@ namespace Systems.UI.Novel
                 });
             }
 
-            // 3. Показываем контейнер
             ShowOptionsPanel();
             OnOptionsShown?.Invoke();
 
@@ -1034,13 +1031,12 @@ namespace Systems.UI.Novel
         private OptionButton CreateOptionButton(string buttonText, Action onClick)
         {
             var button = new OptionButton
-            {
-                ButtonText = buttonText
-            };
+            { ButtonText = buttonText };
 
-            // Добавляем стиль для корректного отображения (flex-grow, padding)
-            // Класс должен соответствовать имени в NovellScreen.uss (.OpitonButtonStyle)
-            button.AddToClassList("OpitonButtonStyle");
+            button.style.marginBottom = 12f;
+            button.style.flexGrow = 1;
+
+            button.AddToClassList("OptionButtonStyle");
 
             button.OnClick += onClick;
             _optionContainer?.Add(button);
@@ -1056,6 +1052,8 @@ namespace Systems.UI.Novel
 
             if (_optionContainer != null)
             {
+                _optionContainer.style.flexDirection = FlexDirection.Column;
+
                 _optionContainer.RemoveFromClassList("OptionBarHidden");
                 _optionContainer.AddToClassList("OptionBarVisible");
             }

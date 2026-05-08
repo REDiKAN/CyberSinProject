@@ -1,5 +1,6 @@
-﻿using System.Threading.Tasks;
-using CustomLogger;
+﻿using CustomLogger;
+using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Systems.UI.Messenger.Components.Messages
@@ -8,7 +9,7 @@ namespace Systems.UI.Messenger.Components.Messages
     public partial class OptionButton : VisualElement
     {
         protected virtual string BUTTON_TEMPLATE_PATH { get; } = "UI/ReplyButton";
-        
+
         private Label _textLabel;
         private VisualTreeAsset _uxmlFile;
         private bool _isTemplateLoaded;
@@ -54,10 +55,8 @@ namespace Systems.UI.Messenger.Components.Messages
 
         private void OnAttachedToPanelSafe(AttachToPanelEvent evt)
         {
-            // Отписываемся, чтобы не вызывать повторно
             UnregisterCallback<AttachToPanelEvent>(OnAttachedToPanelSafe);
             
-            // Если шаблон еще не загружен и не задан вручную через uxmlFile
             if (!_isTemplateLoaded && _uxmlFile == null)
             {
                 TryLoadDefaultTemplate();
@@ -66,32 +65,65 @@ namespace Systems.UI.Messenger.Components.Messages
 
         public virtual void LoadTemplate(VisualTreeAsset uxmlFileTemplate)
         {
-            if (ReferenceEquals(uxmlFile, null))
+            if (ReferenceEquals(uxmlFileTemplate, null))
             {
-                CUL.LogWarning($"UXML template is null.");
+                CUL.LogError($"[OptionButton] UXML template is null. Applying Fallback UI.");
+                ApplyFallbackUI();
                 return;
             }
 
-            // Очищаем предыдущее содержимое перед новым клонированием
             if (_isTemplateLoaded)
             {
                 Clear();
                 _textLabel = null;
             }
 
-            _uxmlFile = uxmlFile;
+            _uxmlFile = uxmlFileTemplate;
             _uxmlFile.CloneTree(this);
-        
-            // Находим элементы по именам
-            _textLabel = this.Q<Label>("Text");
-        
-            _isTemplateLoaded = true;
 
-            // Если текст был задан до загрузки шаблона, применяем его сейчас
+            _textLabel = this.Q<Label>("Text");
+
+            if (_textLabel == null)
+            {
+                CUL.LogWarning("[OptionButton] Label 'Text' not found in UXML. Creating fallback Label.");
+                ApplyFallbackUI();
+            }
+
+
+            _isTemplateLoaded = true;
             if (!string.IsNullOrEmpty(_buttonText) && _textLabel != null)
             {
                 _textLabel.text = _buttonText;
             }
+        }
+
+        /// <summary>
+        /// Создает минимально необходимый UI программно, если шаблон не загрузился.
+        /// Это гарантирует, что кнопка всегда будет видна и кликабельна.
+        /// </summary>
+        private void ApplyFallbackUI()
+        {
+            var background = new VisualElement
+            { name = "FallbackBackground" };
+
+            background.style.backgroundColor = new StyleColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
+            background.style.paddingTop = 10;
+            background.style.paddingBottom = 10;
+            background.style.paddingLeft = 20;
+            background.style.paddingRight = 20;
+            background.style.flexGrow = 1;
+            background.style.justifyContent = Justify.Center;
+            background.style.alignItems = Align.Center;
+
+            Add(background);
+
+            _textLabel = new Label("Fallback Text");
+            _textLabel.name = "Text";
+            _textLabel.style.color = new StyleColor(Color.white);
+            _textLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _textLabel.style.flexGrow = 1;
+
+            background.Add(_textLabel);
         }
 
         [UxmlAttribute]     
@@ -116,12 +148,10 @@ namespace Systems.UI.Messenger.Components.Messages
 
         private async void TryLoadDefaultTemplate()
         {
-            // ПРОВЕРКА: Если кэш еще не создан, ждем его асинхронно
             if (ProjectAssetCache.Instance == null)
             {
                 CUL.LogWarning("ProjectAssetCache.Instance is null. Waiting for initialization...");
                 
-                // Запускаем асинхронное ожидание и загрузку
                 await LoadTemplateAsync();
                 return;
             }
@@ -134,7 +164,6 @@ namespace Systems.UI.Messenger.Components.Messages
             }
             else
             {
-                // Если ассет еще не загружен в кэше, подписываемся на событие инициализации
                 RegisterDeferredTemplateLoad();
             }
         }
@@ -143,7 +172,6 @@ namespace Systems.UI.Messenger.Components.Messages
         {
             try
             {
-                // Ждем получения инстанса
                 var cache = await ProjectAssetCache.GetInstanceAsync();
                 
                 if (cache == null)
@@ -152,13 +180,11 @@ namespace Systems.UI.Messenger.Components.Messages
                     return;
                 }
                 
-                // Ждем полной инициализации
                 while (!cache.IsInitialized)
                 {
                     await Task.Yield();
                 }
                 
-                // Теперь загружаем шаблон
                 var template = cache.GetAsset<VisualTreeAsset>(BUTTON_TEMPLATE_PATH);
                 
                 if (template != null)
