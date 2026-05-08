@@ -84,13 +84,21 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 859791b5-2eec-4900-acfc-5cea12683cc1
     TargetPortName: Input
-  - BaseNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
+  - BaseNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
     PortName: Next
-    TargetNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
+    TargetNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
+    TargetPortName: Input
+  - BaseNodeGuid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
+    PortName: Next
+    TargetNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
     TargetPortName: Input
   - BaseNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
     PortName: Next
     TargetNodeGuid: 0fe4c39b-b3ab-45a7-bca2-6b6b93df89cf
+    TargetPortName: Input
+  - BaseNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
+    PortName: Next
+    TargetNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
     TargetPortName: Input
   - BaseNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
     PortName: Next
@@ -208,14 +216,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 78d07221-c1a2-4540-bd8f-ff0f6011ca25
     TargetPortName: Input
-  - BaseNodeGuid: 19a6a637-a83f-497e-bf9c-afcebade2c0e
-    PortName: Next
-    TargetNodeGuid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
-    TargetPortName: Input
-  - BaseNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
-    PortName: Next
-    TargetNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
-    TargetPortName: Input
   - BaseNodeGuid: faf6d527-7c64-4e84-8f78-c535066380e0
     PortName: Next
     TargetNodeGuid: 2e34a075-84b3-4b88-bf02-450121781cbc
@@ -240,17 +240,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: ce08308d-88a1-45b3-bc58-74f10fcaedf0
     TargetPortName: Input
+  - BaseNodeGuid: 19a6a637-a83f-497e-bf9c-afcebade2c0e
+    PortName: Next
+    TargetNodeGuid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
+    TargetPortName: Input
   - BaseNodeGuid: c99a25c8-cac3-4e9c-8c18-95e1e7aac4e6
     PortName: Next
     TargetNodeGuid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
     TargetPortName: Input
-  - BaseNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
+  - BaseNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
     PortName: Next
-    TargetNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
-    TargetPortName: Input
-  - BaseNodeGuid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
-    PortName: Next
-    TargetNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
+    TargetNodeGuid: d8e5b93a-43cb-451f-afd6-cf462134c274
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas: []
@@ -926,3 +926,4 @@ MonoBehaviour:
   PreviewDialogueNodeDatas: []
   RequestNodeDatas: []
   SetBgOverlayNodeDatas: []
+  GroupDatas: []

@@ -562,35 +562,34 @@ namespace DialogueSystem
 
         private void ProcessSpeechNovellNode(SpeechNovellNodeData node)
         {
-            if (currentChatIndex != 1) { GoToNextNode(node.Guid); return; }
+            if (currentChatIndex != 1)
+            {
+                GoToNextNode(node.Guid);
+                return;
+            }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
+
             string displayName = speaker != null ? speaker.FirstName : node.SpeakerName;
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputBlocking = GetRequireButtonPress();
             _advanceInputReceived = false;
             _skipMessageWait = false;
+
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
-
             novellUIController?.Say(messageText, displayName);
 
             if (node.FocusOnSpeaker && !string.IsNullOrEmpty(node.SpeakerGuid) && novellUIController != null)
             {
-                // Ищем, в каком слоте находится этот персонаж
                 int slotIndex = novellUIController.GetSlotIndexByCharacterGuid(node.SpeakerGuid);
 
                 if (slotIndex != -1)
-                {
                     novellUIController.FocusOnCharacter(slotIndex);
-                }
-                else
-                {
-                    // Если персонаж не найден в слотах, возможно, ноды ShowSpriteInSlot не было.
-                    // Можно добавить логирование для отладки.
-                }
             }
+            else if (!node.FocusOnSpeaker && novellUIController != null)
+                novellUIController.ActivateAllCharacters();
 
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
         }
