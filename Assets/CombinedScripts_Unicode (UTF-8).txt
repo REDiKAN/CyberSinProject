@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 10.05.2026 17:06:16
+// Generation Time: 10.05.2026 17:39:17
 // Encoding: Unicode (UTF-8)
 // Total Files: 211
 // =================================
@@ -16967,6 +16967,8 @@ namespace DialogueSystem
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.RequestNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.RemoveSpriteFromSlotNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
         }
 
         public object GetNodeByGuid(string guid)
@@ -30627,9 +30629,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 // ============ Statistics =============
 // Total Files: 211
-// Total Size: 1186,30 KB
-// Total Lines: 30831
+// Total Size: 1186,45 KB
+// Total Lines: 30833
 // Classes: 298
-// Methods: 2058
+// Methods: 2059
 // Comments (Blocks): 2171
 // =====================================
