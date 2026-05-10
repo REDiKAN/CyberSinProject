@@ -45,7 +45,8 @@ namespace DialogueSystem
         [Tooltip("Разрешить игроку пропускать задержки диалога удержанием Left Ctrl")]
         [SerializeField] private bool _fastForwardEnabled = true;
 
-        private const float UI_TRANSITION_DELAY = 3f;
+        [Header("Задержка перехода")]
+        [SerializeField] private const float UI_TRANSITION_DELAY = 3f;
         public bool IsFastForwardActive { get; private set; }
         private const int FAST_FORWARD_DELAY_MS = 30;
 

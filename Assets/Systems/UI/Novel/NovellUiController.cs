@@ -104,11 +104,15 @@ namespace Systems.UI.Novel
         // Корутины
         private Coroutine _typingCoroutine;
         private Coroutine _demoCoroutine;
+        
+        private Coroutine[] _fadeCoroutines;
+        private Coroutine _soloFadeCoroutine;
 
         // Очередь команд для инициализации
         private Queue<Action> _pendingCommands = new Queue<Action>();
 
-        private Color _currentNameColor = Color.white; // Цвет по умолчанию
+        private Color _currentNameColor = Color.white;
+        private const float FADE_DURATION_SEC = 0.4f;
         #endregion
 
         #region Initialization
@@ -172,6 +176,7 @@ namespace Systems.UI.Novel
             _characterSlots = new VisualElement[_characterSlotsCount];
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
+            _fadeCoroutines = new Coroutine[_characterSlotsCount]; 
         }
 
         private async Task WaitForAssetCacheAndCreateLoaderAsync()
@@ -562,13 +567,17 @@ namespace Systems.UI.Novel
 
         #region Public API: Characters
 
-        public void SetSoloSprite(Sprite sprite, bool flipped = false)
+        public void SetSoloSprite(Sprite sprite, bool flipped = false, bool instant = false)
         {
-            if (_soloSlot == null)
+            if (_soloSlot == null) return;
+
+            if (_soloFadeCoroutine != null)
             {
-                CUL.LogWarning(" SoloSlot не инициализирован.");
-                return;
+                StopCoroutine(_soloFadeCoroutine);
+                _soloFadeCoroutine = null;
             }
+
+            bool isNewCharacter = _soloSlotSprite == null;
 
             for (int i = 0; i < _characterSlotsCount; i++)
             {
@@ -577,82 +586,149 @@ namespace Systems.UI.Novel
             }
 
             _soloSlot.style.display = DisplayStyle.Flex;
-
             _soloSlot.style.backgroundImage = Background.FromSprite(sprite);
-
             _soloSlotSprite = sprite;
             ApplyFlip(_soloSlot, flipped);
+            
             _soloSlot.RemoveFromClassList("CharInactive");
             _soloSlot.AddToClassList("CharActive");
             _soloSlotActive = true;
+
+            if (instant || !isNewCharacter)
+            {
+                _soloSlot.RemoveFromClassList("imageTransitionAnimation");
+                _soloSlot.RemoveFromClassList("CharHidden");
+            }
+            else
+            {
+                _soloFadeCoroutine = StartCoroutine(FadeInRoutine(_soloSlot));
+            }
+
             OnCharacterSpriteChanged?.Invoke(-1, sprite);
         }
 
-
-        public void ClearSoloSlot()
+        public void ClearSoloSlot(bool instant = false)
         {
-            if (_soloSlot == null) return;
+            if (_soloSlot == null || _soloSlotSprite == null) return;
 
-            _soloSlot.style.backgroundImage = StyleKeyword.Null;
+            if (_soloFadeCoroutine != null)
+            {
+                StopCoroutine(_soloFadeCoroutine);
+                _soloFadeCoroutine = null;
+            }
 
             _soloSlotSprite = null;
             _soloSlotActive = false;
 
+            if (instant)
+            {
+                ExecuteClearSoloSlot();
+            }
+            else
+            {
+                _soloFadeCoroutine = StartCoroutine(FadeOutRoutine(_soloSlot, ExecuteClearSoloSlot));
+            }
+            
+            OnCharacterHidden?.Invoke(-1);
+        }
+
+        private void ExecuteClearSoloSlot()
+        {
+            if (_soloSlot == null) return;
+
+            _soloSlot.style.backgroundImage = StyleKeyword.Null;
             _soloSlot.RemoveFromClassList("CharActive");
-            _soloSlot.AddToClassList("CharInactive");
+            _soloSlot.RemoveFromClassList("CharInactive");
+            _soloSlot.RemoveFromClassList("CharHidden");
+            _soloSlot.RemoveFromClassList("imageTransitionAnimation");
 
             for (int i = 0; i < _characterSlotsCount; i++)
                 if (_characterSlots[i] != null)
                     _characterSlots[i].style.display = DisplayStyle.Flex;
-
-            OnCharacterHidden?.Invoke(-1);
         }
 
         public bool IsSoloSlotActive => _soloSlotActive;
         public Sprite GetSoloSlotSprite => _soloSlotSprite;
 
-        public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false)
+        public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false, bool instant = false)
         {
             if (!IsValidSlot(slotIndex)) return;
-
             var slot = _characterSlots[slotIndex];
-
             if (slot == null) return;
 
-            slot.style.display = DisplayStyle.Flex;
+            // Останавливаем идущую анимацию, если игрок быстро проскипал
+            if (_fadeCoroutines[slotIndex] != null)
+            {
+                StopCoroutine(_fadeCoroutines[slotIndex]);
+                _fadeCoroutines[slotIndex] = null;
+            }
 
+            bool isNewCharacter = _characterSprites[slotIndex] == null;
+
+            slot.style.display = DisplayStyle.Flex;
             slot.style.backgroundImage = Background.FromSprite(sprite);
             _characterSprites[slotIndex] = sprite;
 
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
-
+            ApplyFlip(slot, flipped);
             _characterActive[slotIndex] = true;
+
+            if (instant || !isNewCharacter)
+            {
+                // Если персонаж уже стоял или сказано появиться моментально
+                slot.RemoveFromClassList("imageTransitionAnimation");
+                slot.RemoveFromClassList("CharHidden");
+            }
+            else
+            {
+                // Запускаем плавное появление
+                _fadeCoroutines[slotIndex] = StartCoroutine(FadeInRoutine(slot));
+            }
+
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
 
-        public void ClearCharacterSlot(int slotIndex)
+        public void ClearCharacterSlot(int slotIndex, bool instant = false)
         {
             if (_characterSlots == null || !IsValidSlot(slotIndex)) return;
             var slot = _characterSlots[slotIndex];
             if (slot == null) return;
 
-            slot.style.backgroundImage = StyleKeyword.Null;
+            // Останавливаем предыдущие анимации
+            if (_fadeCoroutines[slotIndex] != null)
+            {
+                StopCoroutine(_fadeCoroutines[slotIndex]);
+                _fadeCoroutines[slotIndex] = null;
+            }
+
+            // Очищаем логическое состояние сразу (чтобы следующий клик считал слот пустым)
             if (_characterSprites != null) _characterSprites[slotIndex] = null;
             if (_characterActive != null) _characterActive[slotIndex] = false;
 
-            slot.RemoveFromClassList("CharActive");
-            slot.RemoveFromClassList("CharInactive");
-            slot.RemoveFromClassList("CharFlipped");
+            if (instant)
+            {
+                ExecuteClearSlot(slotIndex);
+            }
+            else
+            {
+                // Визуально плавно скрываем
+                _fadeCoroutines[slotIndex] = StartCoroutine(FadeOutRoutine(slot, () => ExecuteClearSlot(slotIndex)));
+            }
+            
             OnCharacterHidden?.Invoke(slotIndex);
         }
+
 
         public void ActivateSlot(int slotIndex)
         {
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
+            
+            slot.AddToClassList("imageTransitionAnimation"); // Включаем плавность для filter
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
+            
             _characterActive[slotIndex] = true;
         }
 
@@ -660,18 +736,15 @@ namespace Systems.UI.Novel
         {
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
+            
+            slot.AddToClassList("imageTransitionAnimation"); // Включаем плавность для filter
             slot.RemoveFromClassList("CharActive");
             slot.AddToClassList("CharInactive");
         }
 
         public void FocusOnCharacter(int activeSlotIndex)
         {
-            // -1 = соло слот, он всегда один и всегда активен
-            if (activeSlotIndex == -1)
-            {
-                // Соло слот уже активен по определению, ничего не делаем
-                return;
-            }
+            if (activeSlotIndex == -1) return;
 
             if (!IsValidSlot(activeSlotIndex))
             {
@@ -679,7 +752,6 @@ namespace Systems.UI.Novel
                 return;
             }
 
-            // Если соло режим активен — фокус на обычные слоты не работает
             if (_soloSlotActive)
             {
                 CUL.LogWarning(" FocusOnCharacter проигнорирован: активен соло-слот.");
@@ -732,6 +804,50 @@ namespace Systems.UI.Novel
         {
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             ApplyFlip(_characterSlots[slotIndex], flipped);
+        }
+        
+        private void ExecuteClearSlot(int slotIndex)
+        {
+            var slot = _characterSlots[slotIndex];
+            if (slot == null) return;
+
+            slot.style.backgroundImage = StyleKeyword.Null;
+            slot.RemoveFromClassList("CharActive");
+            slot.RemoveFromClassList("CharInactive");
+            slot.RemoveFromClassList("CharFlipped");
+            slot.RemoveFromClassList("CharHidden");
+            slot.RemoveFromClassList("imageTransitionAnimation");
+        }
+        
+        private IEnumerator FadeInRoutine(VisualElement slot)
+        {
+            // 1. Убираем анимацию и делаем невидимым моментально
+            slot.RemoveFromClassList("imageTransitionAnimation");
+            slot.AddToClassList("CharHidden");
+
+            // Ждем 1 кадр, чтобы UI Toolkit применил opacity: 0 без анимации
+            yield return null;
+
+            // 2. Включаем анимацию и убираем невидимость (начинается плавное появление)
+            slot.AddToClassList("imageTransitionAnimation");
+            slot.RemoveFromClassList("CharHidden");
+
+            // Ждем завершения анимации
+            yield return new WaitForSeconds(FADE_DURATION_SEC);
+        }
+
+        private IEnumerator FadeOutRoutine(VisualElement slot, Action onComplete)
+        {
+            // Убеждаемся, что анимация включена
+            slot.AddToClassList("imageTransitionAnimation");
+            
+            // Запускаем плавное исчезновение
+            slot.AddToClassList("CharHidden");
+
+            yield return new WaitForSeconds(FADE_DURATION_SEC);
+
+            // Очищаем слот после завершения анимации
+            onComplete?.Invoke();
         }
 
         #endregion
@@ -1079,11 +1195,13 @@ namespace Systems.UI.Novel
         //     );
         // }
 
-        public void SetCharacterSpriteWithColorCorrection(int slotIndex, Sprite sprite, float hue, float saturation, float brightness, int horizontalOffset = 0, bool flipped = false)
+        public void SetCharacterSpriteWithColorCorrection(int slotIndex, Sprite sprite, float hue, float saturation, float brightness, int horizontalOffset = 0, bool flipped = false, bool instant = false)
         {
             if (!IsValidSlot(slotIndex)) return;
             var slot = _characterSlots[slotIndex];
             if (slot == null) return;
+
+            bool isNewCharacter = _characterSprites[slotIndex] == null;
 
             Sprite finalSprite = sprite;
             if (SpriteColorCorrection.NeedsColorCorrection(hue, saturation, brightness))
@@ -1094,11 +1212,22 @@ namespace Systems.UI.Novel
 
             slot.MarkDirtyRepaint();
             _characterSprites[slotIndex] = sprite;
-            // ApplyHorizontalOffset(slot, horizontalOffset);
             ApplyFlip(slot, flipped);
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
             _characterActive[slotIndex] = true;
+
+            // ЛОГИКА ПЛАВНОГО ПОЯВЛЕНИЯ
+            if (isNewCharacter && !instant)
+            {
+                slot.AddToClassList("CharHidden");
+                slot.schedule.Execute(() => slot.RemoveFromClassList("CharHidden")).StartingIn(10);
+            }
+            else
+            {
+                slot.RemoveFromClassList("CharHidden");
+            }
+
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
 
