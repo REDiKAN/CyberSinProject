@@ -96,6 +96,8 @@ public static class NodeFactory
             return CreateRequestNode(position);
         else if (nodeType == typeof(SetBgOverlayNode))
             return CreateSetBgOverlayNode(position);
+        else if (nodeType == typeof(RemoveSpriteFromSlot))
+            return CreateRemoveSpriteFromSlot(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
@@ -103,6 +105,8 @@ public static class NodeFactory
         }
     }
 
+    public static RemoveSpriteFromSlot CreateRemoveSpriteFromSlot(Vector2 position)
+    { var node = new RemoveSpriteFromSlot(); node.Initialize(position); return node; }
     public static SetBgOverlayNode CreateSetBgOverlayNode(Vector2 position)
     { var node = new SetBgOverlayNode(); node.Initialize(position); return node;}
     public static RequestNode CreateRequestNode(Vector2 position)

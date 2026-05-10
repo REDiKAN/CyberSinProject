@@ -441,12 +441,44 @@ namespace DialogueSystem
                 case SetBgOverlayNodeData overlayData:
                     ProcessSetBgOverlayNode(overlayData);
                     break;
+                case RemoveSpriteFromSlotNodeData removeSprite:
+                    ProcessRemoveSpriteFromSlot(removeSprite);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessRemoveSpriteFromSlot(RemoveSpriteFromSlotNodeData nodeData)
+        {
+            if (novellUIController == null)
+            {
+                Debug.LogError("[RemoveSpriteFromSlot] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            switch (nodeData.RemoveMode)
+            {
+                case RemoveSpriteMode.SpecificSlot:
+                    int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                    novellUIController.ClearCharacterSlot(slot);
+                    Debug.Log($"[RemoveSpriteFromSlot] Cleared slot {slot}");
+                    break;
+                case RemoveSpriteMode.SoloSlot:
+                    novellUIController.ClearSoloSlot();
+                    Debug.Log("[RemoveSpriteFromSlot] Cleared solo slot");
+                    break;
+                case RemoveSpriteMode.AllSlots:
+                    novellUIController.ClearAllCharacters();
+                    Debug.Log("[RemoveSpriteFromSlot] Cleared all character slots");
+                    break;
+            }
+
+            GoToNextNode(nodeData.Guid);
         }
 
         private void ProcessSetBgOverlayNode(SetBgOverlayNodeData nodeData)

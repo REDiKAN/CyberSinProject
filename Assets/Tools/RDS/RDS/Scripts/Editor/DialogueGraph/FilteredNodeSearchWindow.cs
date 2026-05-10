@@ -55,7 +55,8 @@
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"},
             {"SpeechNovellNode", "Speech Novell (Text)"},
-            {"PreviewDialogueNode", "Preview Dialogue" }
+            {"PreviewDialogueNode", "Preview Dialogue" },
+            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)

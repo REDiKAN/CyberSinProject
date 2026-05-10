@@ -40,6 +40,7 @@ namespace DialogueSystem.Editor
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
             {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}, {"SetBgOverlayNode", "Set BG Overlay"},
+            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
@@ -49,7 +50,7 @@ namespace DialogueSystem.Editor
             ("Player Choice", new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }),
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),
             ("Variables", new[] { "ModifyIntNode" }),
-            ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
+            ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "RemoveSpriteFromSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
             ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })

@@ -60,11 +60,9 @@ namespace DialogueSystem.Editor
                 return false;
             }
 
-            // ������������� ������ ��� ���������� ������������������ O(1)
             var allGuids = new HashSet<string>(capacity: 512);
             AddGuid(container.EntryNodeData, allGuids, n => n.Guid);
 
-            // ���� GUID �� ���� ������� �����
             AddGuids(container.SpeechNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.SpeechNodeImageDatas, allGuids, n => n.Guid);
             AddGuids(container.SpeechRandNodeDatas, allGuids, n => n.Guid);
@@ -102,6 +100,7 @@ namespace DialogueSystem.Editor
             AddGuids(container.CharacterBoolConditionNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.CharacterModifyBoolNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.PreviewDialogueNodeDatas, allGuids, n => n.Guid);
+            AddGuids(container.RemoveSpriteFromSlotNodeDatas, allGuids, n => n.Guid);
 
             var invalidLink = container.NodeLinks.FirstOrDefault(l =>
                 string.IsNullOrEmpty(l.TargetNodeGuid) || !allGuids.Contains(l.TargetNodeGuid));

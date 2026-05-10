@@ -489,14 +489,10 @@ namespace Systems.UI.Novel
             _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
             _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
 
-            // Ждем длительность анимации
             yield return new WaitForSeconds(0.5f);
         }
 
-        public void ClearBackground()
-        {
-            SetBackground(null);
-        }
+        public void ClearBackground() => SetBackground(null);
 
         #endregion
 
@@ -523,25 +519,17 @@ namespace Systems.UI.Novel
                 return;
             }
             
-            // Если цвет не передан, используем белый по умолчанию (можно изменить на _currentNameColor, если нужно сохранять цвет)
             Color finalColor = nameColor ?? Color.white;
             SayInternal(text, speakerName, finalColor, characterSprite);
         }
 
         private void SayInternal(string text, string speakerName = null, Color nameColor = default, Sprite characterSprite = null)
         {
-            // Если color не передан явно (равен default/черный при перегрузке без nullable), ставим белый
-            if (nameColor == default && nameColor != Color.black) 
-            {
-                // Эта проверка нужна, если вызов идет из очереди без цвета. 
-                // Лучше всегда передавать явный цвет.
+            if (nameColor == default && nameColor != Color.black)
                 nameColor = Color.white;
-            }
 
             if (characterSprite != null)
-            {
                 SetCharacterSprite(0, characterSprite);
-            }
 
             SetSpeakerName(speakerName, nameColor);
 
@@ -555,22 +543,16 @@ namespace Systems.UI.Novel
         {
             if (_nameLabel != null)
             {
-                // Если цвет передан, обновляем текущий сохраненный цвет
                 if (color.HasValue)
-                {
                     _currentNameColor = color.Value;
-                }
 
                 if (string.IsNullOrEmpty(name))
-                {
                     _nameLabel.style.display = DisplayStyle.None;
-                }
                 else
                 {
                     _nameLabel.text = name;
                     _nameLabel.style.display = DisplayStyle.Flex;
                     
-                    // Применяем цвет через UI Toolkit Style API
                     _nameLabel.style.color = new StyleColor(_currentNameColor);
                 }
             }
@@ -651,18 +633,17 @@ namespace Systems.UI.Novel
 
         public void ClearCharacterSlot(int slotIndex)
         {
-            if (!IsValidSlot(slotIndex)) return;
+            if (_characterSlots == null || !IsValidSlot(slotIndex)) return;
             var slot = _characterSlots[slotIndex];
             if (slot == null) return;
 
             slot.style.backgroundImage = StyleKeyword.Null;
-            _characterSprites[slotIndex] = null;
-            _characterActive[slotIndex] = false;
+            if (_characterSprites != null) _characterSprites[slotIndex] = null;
+            if (_characterActive != null) _characterActive[slotIndex] = false;
 
             slot.RemoveFromClassList("CharActive");
             slot.RemoveFromClassList("CharInactive");
             slot.RemoveFromClassList("CharFlipped");
-
             OnCharacterHidden?.Invoke(slotIndex);
         }
 

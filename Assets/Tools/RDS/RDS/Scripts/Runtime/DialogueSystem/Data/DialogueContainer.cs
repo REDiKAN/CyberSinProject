@@ -129,4 +129,7 @@ public class DialogueContainer : ScriptableObject
 
     [Header("Groups")]
     public List<GroupData> GroupDatas = new List<GroupData>();
+
+    [Header("Remove Sprite From Slot Nodes")]
+    public List<RemoveSpriteFromSlotNodeData> RemoveSpriteFromSlotNodeDatas = new List<RemoveSpriteFromSlotNodeData>();
 }

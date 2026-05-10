@@ -540,6 +540,16 @@ public class GraphSaveUtility
                     SpriteAddress = bgOverlayNode.SpriteAddress ?? string.Empty
                 });
             }
+            else if (node is RemoveSpriteFromSlot removeNode)
+            {
+                dialogueContainer.RemoveSpriteFromSlotNodeDatas.Add(new RemoveSpriteFromSlotNodeData
+                {
+                    Guid = removeNode.GUID,
+                    Position = node.GetPosition().position,
+                    RemoveMode = removeNode.RemoveMode,
+                    SlotIndex = removeNode.SlotIndex
+                });
+            }
         }
     }
 
@@ -1345,6 +1355,19 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.RemoveSpriteFromSlotNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateRemoveSpriteFromSlot(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is RemoveSpriteFromSlot removeNode)
+            {
+                removeNode.RemoveMode = nodeData.RemoveMode;
+                removeNode.SlotIndex = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
+                removeNode.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1666,6 +1689,8 @@ public class GraphSaveUtility
             existingContainer.PreviewDialogueNodeDatas.Clear();
             existingContainer.RequestNodeDatas.Clear();
             existingContainer.SetBgOverlayNodeDatas.Clear();
+            existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
+            existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);
