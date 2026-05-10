@@ -505,10 +505,7 @@ namespace Systems.UI.Novel
         public void SetCharacterInSlot(int slotIndex, string characterId)
         {
             if (slotIndex == -1)
-            {
                 _slotCharacterMap[-1] = characterId;
-                for (int i = 0; i < 4; i++) _slotCharacterMap.Remove(i);
-            }
             else
             {
                 _slotCharacterMap[slotIndex] = characterId;
@@ -521,7 +518,6 @@ namespace Systems.UI.Novel
             if (!_isUIInitialized || _textLabel == null)
             {
                 CUL.LogWarning($" Say() вызван до инициализации UI! Добавлено в очередь: '{text}'");
-                // Сохраняем цвет в замыкание для отложенного вызова
                 Color cachedColor = nameColor ?? Color.white;
                 _pendingCommands.Enqueue(() => SayInternal(text, speakerName, cachedColor, characterSprite));
                 return;
@@ -616,18 +612,16 @@ namespace Systems.UI.Novel
             if (_soloSlot == null) return;
 
             _soloSlot.style.backgroundImage = StyleKeyword.Null;
+
             _soloSlotSprite = null;
             _soloSlotActive = false;
 
             _soloSlot.RemoveFromClassList("CharActive");
             _soloSlot.AddToClassList("CharInactive");
 
-            // Возвращаем видимость обычных слотов
             for (int i = 0; i < _characterSlotsCount; i++)
-            {
-                if (_characterSlots[i] != null && _characterSprites[i] != null)
+                if (_characterSlots[i] != null)
                     _characterSlots[i].style.display = DisplayStyle.Flex;
-            }
 
             OnCharacterHidden?.Invoke(-1);
         }
@@ -637,26 +631,20 @@ namespace Systems.UI.Novel
 
         public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false)
         {
-            if (!IsValidSlot(slotIndex))
-            {
-                CUL.LogWarning($" Неверный индекс слота: {slotIndex}. Допустимо: 0-{_characterSlotsCount - 1}");
-                return;
-            }
+            if (!IsValidSlot(slotIndex)) return;
 
             var slot = _characterSlots[slotIndex];
-            if (slot == null)
-            {
-                CUL.LogWarning($" Слот {slotIndex} не инициализирован.");
-                return;
-            }
+
+            if (slot == null) return;
+
+            slot.style.display = DisplayStyle.Flex;
 
             slot.style.backgroundImage = Background.FromSprite(sprite);
-
             _characterSprites[slotIndex] = sprite;
-            // ApplyHorizontalOffset(slot, horizontalOffset);
-            ApplyFlip(slot, flipped);
+
             slot.RemoveFromClassList("CharInactive");
             slot.AddToClassList("CharActive");
+
             _characterActive[slotIndex] = true;
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
         }
