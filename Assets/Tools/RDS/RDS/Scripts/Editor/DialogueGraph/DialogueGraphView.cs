@@ -129,7 +129,6 @@ public class DialogueGraphView : GraphView
 
         MarkUnsavedChangeWithoutFile();
 
-        evt.PreventDefault();
         evt.StopPropagation();
     }
 
@@ -1178,7 +1177,7 @@ public class DialogueGraphView : GraphView
 
         Vector3 position = new Vector3(viewWidth * 0.5f - center.x, viewHeight * 0.5f - center.y, 0f);
 
-        UpdateViewTransform(position, viewTransform.scale);
+        UpdateViewTransform(position, contentContainer.resolvedStyle.scale.value);
 
         MarkDirtyRepaint();
     }

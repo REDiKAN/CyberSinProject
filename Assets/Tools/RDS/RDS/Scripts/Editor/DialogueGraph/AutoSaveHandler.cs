@@ -305,7 +305,7 @@ namespace DialogueSystem.Editor
 
             string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
 
-            string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetInstanceID()}.asset";
+            string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetEntityId()}.asset";
             return Path.Combine(folderPath, fileName).Replace("\\", "/");
         }
 

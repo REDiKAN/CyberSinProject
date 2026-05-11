@@ -796,7 +796,6 @@ namespace DialogueSystem.Editor
             var progressDialog = ProgressDialog.Show("Saving Dialogue", "Preparing...");
             float progress = 0f;
 
-            // Проверка файла
             var container = GetCurrentLoadedContainer();
             if (container == null)
             {
@@ -805,47 +804,33 @@ namespace DialogueSystem.Editor
                 yield break;
             }
 
-            // Фаза 1: Подготовка данных
             progress = 0.2f;
             progressDialog.UpdateProgress(progress, "Collecting data...");
             yield return null;
 
-            // Фаза 2: Сериализация (Самая тяжелая часть)
-            // Для очень больших диалогов здесь можно добавить разбивку на чанки, если GraphSaveUtility поддерживает
             progress = 0.5f;
             progressDialog.UpdateProgress(progress, "Serializing graph (Nodes & Edges)...");
             yield return null;
-
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
 
-            // Фаза 3: Запись на диск
             progress = 0.8f;
             progressDialog.UpdateProgress(progress, "Writing to disk...");
             yield return null;
-
             EditorUtility.SetDirty(container);
             AssetDatabase.SaveAssets();
 
-            // === НОВОЕ: Обновляем фон после сохранения настроек ===
             DialogueGraphView.UpdateGraphBackgroundForAllInstances();
 
-            // Фаза 4: Оптимизация памяти (Undo Stack)
-            // Решает проблему переполнения памяти из-за неограниченного Undo стека
             progress = 0.9f;
             progressDialog.UpdateProgress(progress, "Optimizing memory...");
             yield return null;
-
-            // Схлопываем undo-операции, чтобы стек не рос бесконечно
             Undo.CollapseUndoOperations(0);
 
-            // Завершение
             progress = 1.0f;
             progressDialog.UpdateProgress(progress, "Finished!");
             yield return null;
-
             progressDialog.CloseWhenDone();
-            EditorUtility.DisplayDialog("Saved", "Dialogue saved successfully!", "OK");
         }
 
         /// <summary>

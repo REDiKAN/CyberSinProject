@@ -124,7 +124,7 @@ namespace DialogueSystem.Editor
         {
             if (!_isEnabled) return;
 
-            var scale = _graphView.viewTransform.scale.x;
+            var scale = _graphView.contentContainer.resolvedStyle.scale.value.x;
             var shouldHide = scale <= _hideThreshold;
             var shouldShow = scale >= _showThreshold;
 

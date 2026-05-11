@@ -121,7 +121,7 @@ backgroundRepeat = StyleKeyword.Null
                 _cachedBgTexture = bgNode.BackgroundSprite.texture;
                 if (_cachedBgTexture != null)
                 {
-                    _bgLayer.style.backgroundImage = new StyleBackground(new Background(_cachedBgTexture));
+                    _bgLayer.style.backgroundImage = new StyleBackground(Background.FromTexture2D(_cachedBgTexture));
                     _bgStatusLabel.text = $"BG: {bgNode.BackgroundSprite.name}";
                     _bgStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
                     return;
@@ -131,8 +131,6 @@ backgroundRepeat = StyleKeyword.Null
             _bgStatusLabel.text = "BG: Отключён";
             _bgStatusLabel.style.color = Color.gray;
         }
-        // === ИСПРАВЛЕННЫЙ МЕТОД ===
-        [System.Obsolete]
         private void UpdateSpriteLayer(Port port)
         {
             var spriteNode = port?.connections.FirstOrDefault()?.output?.node as ShowSpriteInSlot;
@@ -144,11 +142,9 @@ backgroundRepeat = StyleKeyword.Null
                 return;
             }
             Sprite previewSprite = null;
-            // Загружаем спрайт для превью через систему Addressables/Legacy (работает синхронно в Editor)
+
             if (!string.IsNullOrEmpty(spriteNode.SpriteAddress))
-            {
                 previewSprite = RdsEditorAssetLoader.LoadSprite(spriteNode.SpriteAddress);
-            }
             if (previewSprite != null && previewSprite.texture != null)
             {
                 Texture tex = previewSprite.texture;
@@ -159,7 +155,7 @@ backgroundRepeat = StyleKeyword.Null
                     previewSprite, spriteNode.Hue, spriteNode.Saturation, spriteNode.Brightness);
                     if (_tempCorrectedSprite != null) tex = _tempCorrectedSprite.texture;
                 }
-                _charLayer.style.backgroundImage = new StyleBackground(new Background(tex as Texture2D));
+                _charLayer.style.backgroundImage = new StyleBackground(Background.FromTexture2D(tex as Texture2D));
                 _charStatusLabel.text = $"Sprite: {previewSprite.name}";
                 _charStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
             }

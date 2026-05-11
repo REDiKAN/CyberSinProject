@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 10.05.2026 17:39:17
+// Generation Time: 11.05.2026 14:18:09
 // Encoding: Unicode (UTF-8)
 // Total Files: 211
 // =================================
@@ -6961,7 +6961,7 @@ namespace DialogueSystem.Editor
 
             string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
 
-            string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetInstanceID()}.asset";
+            string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetEntityId()}.asset";
             return Path.Combine(folderPath, fileName).Replace("\\", "/");
         }
 
@@ -7233,7 +7233,6 @@ public class DialogueGraphView : GraphView
 
         MarkUnsavedChangeWithoutFile();
 
-        evt.PreventDefault();
         evt.StopPropagation();
     }
 
@@ -8282,7 +8281,7 @@ public class DialogueGraphView : GraphView
 
         Vector3 position = new Vector3(viewWidth * 0.5f - center.x, viewHeight * 0.5f - center.y, 0f);
 
-        UpdateViewTransform(position, viewTransform.scale);
+        UpdateViewTransform(position, contentContainer.resolvedStyle.scale.value);
 
         MarkDirtyRepaint();
     }
@@ -10164,7 +10163,7 @@ namespace DialogueSystem.Editor
         {
             if (!_isEnabled) return;
 
-            var scale = _graphView.viewTransform.scale.x;
+            var scale = _graphView.contentContainer.resolvedStyle.scale.value.x;
             var shouldHide = scale <= _hideThreshold;
             var shouldShow = scale >= _showThreshold;
 
@@ -21539,7 +21538,7 @@ backgroundRepeat = StyleKeyword.Null
                 _cachedBgTexture = bgNode.BackgroundSprite.texture;
                 if (_cachedBgTexture != null)
                 {
-                    _bgLayer.style.backgroundImage = new StyleBackground(new Background(_cachedBgTexture));
+                    _bgLayer.style.backgroundImage = new StyleBackground(Background.FromTexture2D(_cachedBgTexture));
                     _bgStatusLabel.text = $"BG: {bgNode.BackgroundSprite.name}";
                     _bgStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
                     return;
@@ -21549,8 +21548,6 @@ backgroundRepeat = StyleKeyword.Null
             _bgStatusLabel.text = "BG: Отключён";
             _bgStatusLabel.style.color = Color.gray;
         }
-        // === ИСПРАВЛЕННЫЙ МЕТОД ===
-        [System.Obsolete]
         private void UpdateSpriteLayer(Port port)
         {
             var spriteNode = port?.connections.FirstOrDefault()?.output?.node as ShowSpriteInSlot;
@@ -21562,11 +21559,9 @@ backgroundRepeat = StyleKeyword.Null
                 return;
             }
             Sprite previewSprite = null;
-            // Загружаем спрайт для превью через систему Addressables/Legacy (работает синхронно в Editor)
+
             if (!string.IsNullOrEmpty(spriteNode.SpriteAddress))
-            {
                 previewSprite = RdsEditorAssetLoader.LoadSprite(spriteNode.SpriteAddress);
-            }
             if (previewSprite != null && previewSprite.texture != null)
             {
                 Texture tex = previewSprite.texture;
@@ -21577,7 +21572,7 @@ backgroundRepeat = StyleKeyword.Null
                     previewSprite, spriteNode.Hue, spriteNode.Saturation, spriteNode.Brightness);
                     if (_tempCorrectedSprite != null) tex = _tempCorrectedSprite.texture;
                 }
-                _charLayer.style.backgroundImage = new StyleBackground(new Background(tex as Texture2D));
+                _charLayer.style.backgroundImage = new StyleBackground(Background.FromTexture2D(tex as Texture2D));
                 _charStatusLabel.text = $"Sprite: {previewSprite.name}";
                 _charStatusLabel.style.color = new Color(0.45f, 0.85f, 0.45f);
             }
@@ -25928,26 +25923,39 @@ namespace DialogueSystem.Editor
 
 //==== File 152 of 211: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Nodes\UIChatControl\SetBgOverlayNode.cs ====
 #if UNITY_EDITOR
+using System;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
+using CustomLogger;
+using DialogueSystem;
+using UnityEditor.UIElements;
 
 namespace DialogueSystem.Editor
 {
+    /// <summary>
+    /// ���� ��� ��������� ������� ���� (BG Overlay).
+    /// ������������ Drag & Drop, ��������� ������� � ���������� ������ ��������.
+    /// ����������� UI ������������� � ����� ShowSpriteInSlot.
+    /// </summary>
     public class SetBgOverlayNode : BaseNode
     {
-        // ������ ������ �����, � �� ������ �� ������
+        /// <summary>
+        /// ����������� Addressables/Legacy �����.
+        /// </summary>
         public string SpriteAddress { get; set; }
 
-        private TextField _addressField;
+        private ObjectField _spriteField;
+        private Label _addressLabel;
+        private VisualElement _previewContainer;
+        private Sprite _previewSprite;
 
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);
             title = "Set BG Overlay";
 
-            // Input/Output �����
             var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
             inputPort.portName = "Input";
             inputContainer.Add(inputPort);
@@ -25956,54 +25964,165 @@ namespace DialogueSystem.Editor
             outputPort.portName = "Next";
             outputContainer.Add(outputPort);
 
-            // ���� ����� ������ (������������ Ctrl+V)
-            _addressField = new TextField("Overlay Address")
+            _spriteField = new ObjectField("Overlay Sprite")
             {
-                value = SpriteAddress,
-                tooltip = "�������� Addressable Address ���� (��������: Content/Characters/Alise/Overlays/Shower1)"
+                objectType = typeof(Sprite),
+                allowSceneObjects = false,
+                tooltip = "���������� ������ �� Project Window. ����� ����� �������� �������������."
             };
+            _spriteField.RegisterValueChangedCallback(evt => OnSpriteDropped(evt.newValue as Sprite));
+            mainContainer.Add(_spriteField);
 
-            _addressField.RegisterValueChangedCallback(evt =>
+            _addressLabel = new Label("Address: -")
+            { style = { fontSize = 9, color = Color.gray, marginTop = 2, marginBottom = 8, whiteSpace = WhiteSpace.Normal } };
+
+            mainContainer.Add(_addressLabel);
+
+            _previewContainer = new VisualElement
             {
-                SpriteAddress = evt.newValue;
-                // �������� ���� ��� ����������
-                GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
-            });
-
-            mainContainer.Add(_addressField);
+                style = {
+                    height = 120,
+                    marginTop = 4,
+                    marginBottom = 8,
+                    justifyContent = Justify.Center,
+                    alignItems = Align.Center,
+                    backgroundColor = new Color(0.12f, 0.12f, 0.12f, 0.6f),
+                    backgroundSize = new BackgroundSize(BackgroundSizeType.Contain),
+                    backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center),
+                    backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center),
+                    borderTopLeftRadius = 4, borderTopRightRadius = 4,
+                    borderBottomLeftRadius = 4, borderBottomRightRadius = 4
+                }
+            };
+            mainContainer.Add(_previewContainer);
 
             RefreshExpandedState();
             RefreshPorts();
             capabilities |= Capabilities.Deletable;
-            SetPosition(new Rect(position, new Vector2(280f, 120f)));
+            SetPosition(new Rect(position, new Vector2(280f, 350f)));
+
+            UpdateSpriteFieldFromAddress();
+            RegisterCallback<DetachFromPanelEvent>(OnDetach);
         }
 
-        [System.Serializable]
-        private class SerializedData
+        /// <summary>
+        /// ���������� ������ ������� ����� ObjectField.
+        /// </summary>
+        private void OnSpriteDropped(Sprite sprite)
         {
-            public string SpriteAddress;
+            if (sprite == null)
+            {
+                SpriteAddress = string.Empty;
+                UpdateAddressLabel();
+                UpdatePreview();
+                MarkGraphDirty();
+                return;
+            }
+
+            string assetPath = AssetDatabase.GetAssetPath(sprite);
+            string resolvedAddress = ProjectAddressablesSetup.GetLegacyAddress(assetPath);
+
+            if (string.IsNullOrEmpty(resolvedAddress))
+            {
+                CUL.LogWarning($"[SetBgOverlayNode] ������ '{sprite.name}' �� ������ � Addressables. ���� ��������������.");
+                SpriteAddress = string.Empty;
+                _spriteField.SetValueWithoutNotify(null);
+            }
+            else
+            {
+                SpriteAddress = resolvedAddress;
+                CUL.SLog($"[SetBgOverlayNode] Address resolved: {resolvedAddress}");
+            }
+
+            UpdateAddressLabel();
+            UpdatePreview();
+            MarkGraphDirty();
         }
+
+        /// <summary>
+        /// ��������� ��������� ����� ������.
+        /// </summary>
+        private void UpdateAddressLabel()
+        {
+            if (_addressLabel == null) return;
+
+            bool isValid = !string.IsNullOrEmpty(SpriteAddress);
+
+            _addressLabel.text = isValid ? $"Address: {SpriteAddress}" : "Address: Not set";
+            _addressLabel.style.color = isValid ? new Color(0.3f, 0.8f, 0.3f) : Color.gray;
+        }
+
+        /// <summary>
+        /// ��������� ���� ����� � ������ �� ������ ����������� ������.
+        /// </summary>
+        private void UpdateSpriteFieldFromAddress()
+        {
+            if (_spriteField == null) return;
+
+            UpdatePreview();
+
+            if (string.IsNullOrEmpty(SpriteAddress))
+            {
+                _spriteField.SetValueWithoutNotify(null);
+                UpdateAddressLabel();
+                return;
+            }
+
+            Sprite loadedSprite = RdsEditorAssetLoader.LoadSprite(SpriteAddress);
+            _spriteField.SetValueWithoutNotify(loadedSprite);
+            UpdateAddressLabel();
+        }
+
+        /// <summary>
+        /// ������ ���������� ���� ������.
+        /// ���������������� � ShowSpriteInSlot.
+        /// </summary>
+        private void UpdatePreview()
+        {
+            if (_previewContainer == null) return;
+
+            if (_previewSprite != null)
+                _previewSprite = null;
+
+            if (string.IsNullOrEmpty(SpriteAddress))
+            {
+                _previewContainer.style.backgroundImage = StyleKeyword.Null;
+                return;
+            }
+
+            _previewSprite = RdsEditorAssetLoader.LoadSprite(SpriteAddress);
+
+            if (_previewSprite != null && _previewSprite.texture != null)
+                _previewContainer.style.backgroundImage = new StyleBackground(_previewSprite);
+            else
+                _previewContainer.style.backgroundImage = StyleKeyword.Null;
+        }
+
+        #region Serialization
+
+        [Serializable]
+        private class SerializedData
+        { public string SpriteAddress; }
 
         public override string SerializeNodeData()
-        {
-            return JsonUtility.ToJson(new SerializedData { SpriteAddress = SpriteAddress ?? string.Empty });
-        }
+        { return JsonUtility.ToJson(new SerializedData { SpriteAddress = SpriteAddress ?? string.Empty }); }
 
         public override void DeserializeNodeData(string jsonData)
         {
+            if (string.IsNullOrEmpty(jsonData)) return;
+
             var data = JsonUtility.FromJson<SerializedData>(jsonData);
             SpriteAddress = data.SpriteAddress;
-
-            // ��������� UI ����� �������� ������
-            if (_addressField != null)
-                _addressField.SetValueWithoutNotify(SpriteAddress);
+            UpdateSpriteFieldFromAddress();
         }
 
-        public void UpdateUIFromData()
-        {
-            if (_addressField != null)
-                _addressField.SetValueWithoutNotify(SpriteAddress);
-        }
+        public void UpdateUIFromData() => UpdateSpriteFieldFromAddress();
+
+        #endregion
+
+        private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
+
+        private void OnDetach(DetachFromPanelEvent evt) => UnregisterCallback<DetachFromPanelEvent>(OnDetach);
     }
 }
 #endif
@@ -30629,9 +30748,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 // ============ Statistics =============
 // Total Files: 211
-// Total Size: 1186,45 KB
-// Total Lines: 30833
+// Total Size: 1190,90 KB
+// Total Lines: 30952
 // Classes: 298
-// Methods: 2059
-// Comments (Blocks): 2171
+// Methods: 2073
+// Comments (Blocks): 2185
 // =====================================
