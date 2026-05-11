@@ -67,6 +67,10 @@ public class UIManager : MonoBehaviour
     
     [Tooltip("Разрешить игроку пропустить затемнение (Fade) кликом мыши.")]
     [SerializeField] private bool _allowSkipFade = true;
+    
+    [Header("Transition Settings")]
+    [Tooltip("Длительность анимации перехода (в секундах)")]
+    [SerializeField] private float _transitionDuration = 0.3f;
 
     #endregion
 
@@ -426,7 +430,7 @@ public class UIManager : MonoBehaviour
 
         // Фэйд-ин: плавно набираем непрозрачность до 100%
         // После завершения AnimateOpacity сам установит pickingMode = Position
-        yield return StartCoroutine(AnimateOpacity(1.0f, 1.0f));
+        yield return StartCoroutine(AnimateOpacity(1.0f, _transitionDuration));
         
         OnTransitionBlackout?.Invoke(nextScreen);
 
@@ -443,7 +447,7 @@ public class UIManager : MonoBehaviour
         _blackScreen.pickingMode = PickingMode.Ignore;
         
         // Фэйд-аут: плавно набираем прозрачность до 0%
-        yield return StartCoroutine(AnimateOpacity(0.0f, 1.0f));
+        yield return StartCoroutine(AnimateOpacity(0.0f, _transitionDuration));
 
         // После фэйд-аута скрываем и полностью отключаем blackscreen
         _blackScreen.style.display = DisplayStyle.None;
