@@ -375,7 +375,7 @@ namespace Systems.UI.Novel
         #endregion
 
         #region Public API: Background
-        
+
         /// <summary>
         /// Заменяет фоновое изображение элемента BGOverlay.
         /// Работает синхронно, с поддержкой очереди команд до инициализации UI.
@@ -384,29 +384,29 @@ namespace Systems.UI.Novel
         {
             if (!_isUIInitialized)
             {
-                // Ставим в очередь, если UI ещё не готов
                 _pendingCommands.Enqueue(() => SetBgOverlaySprite(sprite));
                 return;
             }
 
             if (_bgOverlay == null)
             {
-                CUL.LogError(" Ссылка на BGOverlay отсутствует.");
+                CUL.LogError("[SetBgOverlay] Визуальный элемент BGOverlay не найден в UXML. Проверьте атрибут name=\"BGOverlay\".");
                 return;
             }
 
             if (sprite == null)
             {
-                // Очищаем фон, если передан null
                 _bgOverlay.style.backgroundImage = StyleKeyword.Null;
             }
             else
             {
-                // Устанавливаем спрайт по аналогии с SetCharacterSprite
-                _bgOverlay.style.backgroundImage = Background.FromSprite(sprite);
+                _bgOverlay.style.backgroundImage = new StyleBackground(sprite);
+
+                _bgOverlay.MarkDirtyRepaint();
+                CUL.SLog($"[SetBgOverlay] Фон успешно установлен: {sprite.name}");
             }
         }
-        
+
         /// <summary>
         /// Очищает фоновое изображение элемента BGOverlay.
         /// Поддерживает очередь команд до инициализации UI.

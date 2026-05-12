@@ -371,7 +371,6 @@ namespace DialogueSystem.Editor
         {
             var toolbar = new Toolbar();
 
-            // Поле выбора существующего файла диалога
             var dialogueAssetField = new ObjectField("Dialogue File")
             {
                 objectType = typeof(DialogueContainer),
@@ -387,20 +386,16 @@ namespace DialogueSystem.Editor
             });
             toolbar.Add(dialogueAssetField);
 
-            // Кнопка создания нового диалога
             toolbar.Add(new Button(CreateNewDialogue) { text = "Create New..." });
 
-            // Кнопка сохранения
             toolbar.Add(new Button(() => SaveCurrentDialogueAsync()) { text = "Save" });
 
-            // Base Character field
             var baseCharacterField = new ObjectField("Base Character")
             {
                 objectType = typeof(CharacterData),
                 value = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(graphView.BaseCharacterGuid)
             };
 
-            // Кнопка массового заполнения
             var applyButton = new Button(() => FillEmptyCharacterFields(baseCharacterField))
             {
                 text = "⬇ Apply",
@@ -453,6 +448,14 @@ namespace DialogueSystem.Editor
                 style = { marginLeft = 10 }
             };
             toolbar.Add(alignButton);
+
+            var searchButton = new Button(() => graphView.ShowSearchOverlay())
+            {
+                text = "🔍 Search",
+                tooltip = "Найти узлы по тексту, персонажу или типу",
+                style = { marginLeft = 10 }
+            };
+            toolbar.Add(searchButton);
 
             rootVisualElement.Add(toolbar);
         }

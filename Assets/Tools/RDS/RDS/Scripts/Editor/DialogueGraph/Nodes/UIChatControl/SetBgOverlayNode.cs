@@ -100,14 +100,23 @@ namespace DialogueSystem.Editor
 
             if (string.IsNullOrEmpty(resolvedAddress))
             {
-                CUL.LogWarning($"[SetBgOverlayNode] Спрайт '{sprite.name}' не найден в Addressables. Ввод проигнорирован.");
-                SpriteAddress = string.Empty;
-                _spriteField.SetValueWithoutNotify(null);
+                if (assetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
+                {
+                    SpriteAddress = assetPath.Substring(7);
+                    CUL.LogWarning($"[SetBgOverlayNode] Ассет вне LegacyRoots. Используется fallback-путь: {SpriteAddress}");
+                }
+                else
+                {
+                    SpriteAddress = string.Empty;
+                    CUL.LogError("[SetBgOverlayNode] Ассет находится вне папки Assets. Загрузка невозможна.");
+                    _spriteField.SetValueWithoutNotify(null);
+                    return;
+                }
             }
             else
             {
                 SpriteAddress = resolvedAddress;
-                CUL.SLog($"[SetBgOverlayNode] Address resolved: {resolvedAddress}");
+                CUL.SLog($"[SetBgOverlayNode] Legacy Address resolved: {SpriteAddress}");
             }
 
             UpdateAddressLabel();

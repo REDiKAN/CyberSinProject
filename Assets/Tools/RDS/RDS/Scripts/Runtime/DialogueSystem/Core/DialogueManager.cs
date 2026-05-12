@@ -497,25 +497,46 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndSetBgOverlayByAddressAsync(SetBgOverlayNodeData nodeData)
         {
-            Sprite sprite = null;
-
-            if (!string.IsNullOrEmpty(nodeData.SpriteAddress))
+            if (novellUIController == null)
             {
-                var task = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
-                while (!task.IsCompleted) yield return null;
+                Debug.LogError("[SetBgOverlay] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
 
-                sprite = task.Result;
+            Sprite sprite = null;
+            string address = nodeData.SpriteAddress?.Trim();
 
-                if (sprite == null)
+            if (!string.IsNullOrEmpty(address))
+            {
+                if (_resourceProvider == null || !_resourceProvider.IsInitialized)
                 {
-                    Debug.LogWarning($"[SetBgOverlay] Не удалось загрузить спрайт по адресу: {nodeData.SpriteAddress}");
+                    CUL.LogWarning("[SetBgOverlay] ResourceProvider не инициализирован. Пропуск загрузки.");
+                    GoToNextNode(nodeData.Guid);
+
+                    yield break;
+                }
+
+                var loadTask = _resourceProvider.LoadSpriteByPathAsync(address);
+
+                while (!loadTask.IsCompleted)
+                    yield return null;
+
+                if (loadTask.IsFaulted)
+                    CUL.LogError($"[SetBgOverlay] Критическая ошибка загрузки: {loadTask.Exception?.InnerException?.Message}");
+                else
+                {
+                    sprite = loadTask.Result;
+
+                    if (sprite == null)
+                        CUL.LogWarning($"[SetBgOverlay] Спрайт не найден по адресу: '{address}'. Проверьте настройку Addressables или папку Assets.");
                 }
             }
 
             novellUIController.SetBgOverlaySprite(sprite);
+
             GoToNextNode(nodeData.Guid);
         }
-
         /// <summary>
         /// Динамически меняет режим продвижения диалога (Авто/Ручной/Переключение).
         /// </summary>

@@ -40,6 +40,8 @@ public class DialogueGraphView : GraphView
 
     private BlackboardSection IntSection;
     private BlackboardSection StringSection;
+
+    //private NodeSearchController _searchController;
     public string BaseCharacterGuid
     {
         get => _baseCharacterGuid;
@@ -179,6 +181,17 @@ public class DialogueGraphView : GraphView
                     window.graphView._textLodController.SetEnabled(false);
             }
         }
+    }
+
+    /// <summary>
+    /// Открывает панель поиска и навигации по узлам.
+    /// </summary>
+    public void ShowSearchOverlay()
+    {
+        //if (_searchController == null)
+        //    _searchController = new NodeSearchController(this);
+
+        //_searchController.Show();
     }
 
     private static DialogueSettingsData LoadDialogueSettingsStatic()
@@ -1047,6 +1060,8 @@ public class DialogueGraphView : GraphView
 
         ClearBlackBoardAndExposedProperties();
         BaseCharacterGuid = string.Empty;
+
+        //_searchController?.Close();
     }
 
     public void MarkUnsavedChangeWithoutFile()
