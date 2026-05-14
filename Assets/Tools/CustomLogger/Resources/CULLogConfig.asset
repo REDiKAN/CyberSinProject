@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CUL.Runtime::CustomLogger.LogConfig
   MaxProcessingPerFrame: 150
   HistoryLimit: 2000
-  CollapseDuplicates: 1
+  CollapseDuplicates: 0
   AutoPrependClassName: 1
   PauseOnError: 0
   ShowRuntimeConsole: 0
