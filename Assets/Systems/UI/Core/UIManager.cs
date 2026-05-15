@@ -269,9 +269,7 @@ public class UIManager : MonoBehaviour
         _currentScreen = (GameScreen)(-1);
         SwitchScreen(_startScreen);
         
-        CUL.Log("UIManager: Система UI успешно инициализирована.");
-        CUL.LogError("UIManager: Система UI успешно инициализирована.");
-        
+        CUL.Success("UIManager: Система UI успешно инициализирована.");
     }
 
     private void LoadBlackScreen(VisualElement container)

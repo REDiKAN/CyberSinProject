@@ -325,8 +325,23 @@ namespace DialogueSystem
         private void ProcessNextNode()
         {
             var context = CurrentContext;
-            if (context == null || context.CurrentNode == null || isWaitingForInput)
+            if (context == null )
+            {
+                CUL.LogError("Context = null");
                 return;
+            }
+            
+            if (context.CurrentNode == null)
+            {
+                CUL.LogError("CurrentNode = null");
+                return;
+            }
+            
+            if (isWaitingForInput)
+            {
+                return;
+            }
+                
 
             if (!context.VisitedNodes.Contains(context.CurrentNode))
                 context.VisitedNodes.Add(context.CurrentNode);
@@ -497,6 +512,7 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndSetBgOverlayByAddressAsync(SetBgOverlayNodeData nodeData)
         {
+            
             if (novellUIController == null)
             {
                 Debug.LogError("[SetBgOverlay] NovellUiController не назначен в DialogueManager!");
@@ -1765,6 +1781,7 @@ namespace DialogueSystem
                     context.CurrentNode = null;
             }
         }
+
 
         private void GoToNextNode(string currentGuid)
         {

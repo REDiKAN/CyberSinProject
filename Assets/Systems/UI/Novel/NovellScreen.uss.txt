@@ -163,6 +163,17 @@
     aspect-ratio: 1;
     width: auto;
     flex-wrap: nowrap;
+    opacity: 1;
+}
+
+.imageTransitionAnimation {
+    transition-property: opacity, filter;
+    transition-duration: 400ms;
+    transition-timing-function: ease-in-out;
+}
+
+.CharHidden {
+    opacity: 0;
 }
 
 .CharFlipped {
@@ -193,32 +204,6 @@
 .TextHidden {
     display: none;
     visibility: hidden;
-}
-
-.CharFadeIn {
-    opacity: 0;
-    transition-property: opacity;
-    transition-duration: 2000ms;
-    transition-timing-function: ease-in-out;
-}
-
-.CharFadeInActive {
-    opacity: 1;
-}
-
-.CharFadeOut {
-    opacity: 1;
-    transition-property: opacity;
-    transition-duration: 2000ms;
-    transition-timing-function: ease-in-out;
-}
-
-.CharFadeOutComplete {
-    opacity: 0;
-}
-
-.CharInstant {
-    transition-property: none;
 }
 
 .BackgroundOverlay {
