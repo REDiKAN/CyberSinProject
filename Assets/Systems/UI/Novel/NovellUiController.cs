@@ -561,7 +561,12 @@ namespace Systems.UI.Novel
                     _nameLabel.style.color = new StyleColor(_currentNameColor);
                 }
             }
-}
+        }
+        
+        public void ClearSpeakerName()
+        {
+            _nameLabel.style.display = DisplayStyle.None;
+        }
 
         #endregion
 
