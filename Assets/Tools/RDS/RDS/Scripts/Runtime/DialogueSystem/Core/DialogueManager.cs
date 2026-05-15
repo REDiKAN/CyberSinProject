@@ -594,25 +594,37 @@ namespace DialogueSystem
 
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
         {
-            if (currentChatIndex != 0) { GoToNextNode(node.Guid); return; }
+            if (currentChatIndex != 0)
+            {
+                GoToNextNode(node.Guid);
+                return;
+            }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-            if (speaker == null) { Debug.LogError($"Speaker not found for MessageNode {node.Guid}"); GoToNextNode(node.Guid); return; }
+
+            if (speaker == null)
+            {
+                Debug.LogError($"Speaker not found for MessageNode {node.Guid}");
+                GoToNextNode(node.Guid);
+                return;
+            }
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
+
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
             int delayMs = _isAdvanceInputBlocking ? 0 : (1000 + CalculateMessageDelay(messageText));
+            string displayName = SanitizeSpeakerName(speaker.FirstName);
 
-            chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
-
+            chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
         }
+
 
         private void ProcessSpeechNovellNode(SpeechNovellNodeData node)
         {
@@ -624,7 +636,9 @@ namespace DialogueSystem
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
 
-            string displayName = speaker != null ? speaker.FirstName : node.SpeakerName;
+            string rawName = speaker != null ? speaker.FirstName : node.SpeakerName;
+            string displayName = SanitizeSpeakerName(rawName);
+
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputBlocking = GetRequireButtonPress();
@@ -633,6 +647,7 @@ namespace DialogueSystem
 
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
+
             novellUIController?.Say(messageText, displayName);
 
             if (node.FocusOnSpeaker && !string.IsNullOrEmpty(node.SpeakerGuid) && novellUIController != null)
@@ -857,10 +872,15 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
-            if (novellUIController == null) { GoToNextNode(nodeData.Guid); yield break; }
+            if (novellUIController == null)
+            {
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
 
             var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
-            while (!loadTask.IsCompleted) yield return null;
+            while (!loadTask.IsCompleted)
+                yield return null;
 
             Sprite sprite = loadTask.Result;
             if (sprite == null)
@@ -877,24 +897,50 @@ namespace DialogueSystem
                     sprite, nodeData.Hue, nodeData.Saturation, nodeData.Brightness);
             }
 
+            bool instantMode = IsFastForwardActive;
+
             string charId = nodeData.CharacterGuid;
 
             if (nodeData.DisplayMode == SpriteDisplayMode.Solo)
             {
                 novellUIController.ClearAllCharacters();
-                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped);
+                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped, instantMode);
                 novellUIController.SetCharacterInSlot(-1, charId);
             }
             else
             {
                 novellUIController.ClearSoloSlot();
                 int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped);
+                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped, instantMode);
                 novellUIController.SetCharacterInSlot(slot, charId);
             }
 
-            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
+            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)} (Instant: {instantMode})");
             GoToNextNode(nodeData.Guid);
+        }
+
+        private static string SanitizeSpeakerName(string rawName)
+        {
+            if (string.IsNullOrEmpty(rawName))
+                return rawName;
+
+            const string suffixRu = " (мысли)";
+            const string suffixEn = " (thoughts)";
+            const string suffixNoSpaceRu = "(мысли)";
+            const string suffixNoSpaceEn = "(thoughts)";
+
+            string lower = rawName.ToLowerInvariant();
+
+            if (lower.EndsWith(suffixRu))
+                return rawName.Substring(0, rawName.Length - suffixRu.Length).Trim();
+            if (lower.EndsWith(suffixEn))
+                return rawName.Substring(0, rawName.Length - suffixEn.Length).Trim();
+            if (lower.EndsWith(suffixNoSpaceRu))
+                return rawName.Substring(0, rawName.Length - suffixNoSpaceRu.Length).Trim();
+            if (lower.EndsWith(suffixNoSpaceEn))
+                return rawName.Substring(0, rawName.Length - suffixNoSpaceEn.Length).Trim();
+
+            return rawName;
         }
 
 
@@ -1059,18 +1105,23 @@ namespace DialogueSystem
         private void ProcessSpeechRandNode(SpeechRandNodeData speechRandNode)
         {
             CharacterData speaker = null;
+
             if (!string.IsNullOrEmpty(speechRandNode.SpeakerName))
                 speaker = CharacterManager.Instance?.GetCharacter(speechRandNode.SpeakerName);
+
             string selectedText = "";
+
             if (speechRandNode.Variants.Count > 0)
             {
                 float totalWeight = speechRandNode.Variants.Sum(v => v.WeightPercent);
+
                 if (totalWeight <= 0f)
                     selectedText = speechRandNode.Variants[0].Text;
                 else
                 {
                     float pick = (float)random.NextDouble() * totalWeight;
                     float current = 0f;
+
                     foreach (var v in speechRandNode.Variants)
                     {
                         current += v.WeightPercent;
@@ -1082,8 +1133,11 @@ namespace DialogueSystem
                     }
                 }
             }
+
             Sprite avatar = speaker?.Icon;
-            string senderName = speaker?.FirstName ?? "Unknown";
+
+            string senderName = SanitizeSpeakerName(speaker?.FirstName ?? "Unknown");
+
             chatUIController.SendIncomeMessage(selectedText, senderName, avatar);
             ProcessOptionsAfterSpeechNode(speechRandNode);
         }
@@ -1126,17 +1180,17 @@ namespace DialogueSystem
             _advanceInputReceived = false;
             _skipMessageWait = false;
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(true);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(true);
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(true);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(true);
 
             int delayMs = _isAdvanceInputBlocking ? 0 : (1000 + CalculateMessageDelay(messageText));
 
+            string displayName = SanitizeSpeakerName(speaker.FirstName);
+
             if (currentChatIndex == 0)
-                chatUIController.SendIncomeMessage(messageText, speaker.FirstName, speaker.Icon, delayMs);
+                chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
             else if (currentChatIndex == 1)
-                novellUIController.Say(messageText, speaker.FirstName);
+                novellUIController.Say(messageText, displayName);
 
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
@@ -1271,6 +1325,7 @@ namespace DialogueSystem
 
             var context = CurrentContext;
             if (context == null) return;
+
             CharacterData speaker = GetCharacterByName(speechImageNode.SpeakerName);
             if (speaker == null)
             {
@@ -1282,10 +1337,8 @@ namespace DialogueSystem
             _advanceInputReceived = false;
             _skipMessageWait = false;
 
-            if (chatUIController != null)
-                chatUIController.SetAdvanceInputEnabled(true);
-            if (novellUIController != null)
-                novellUIController.SetAdvanceInputEnabled(true);
+            if (chatUIController != null) chatUIController.SetAdvanceInputEnabled(true);
+            if (novellUIController != null) novellUIController.SetAdvanceInputEnabled(true);
 
             StartCoroutine(LoadAndProcessSpeechImageAsync(speechImageNode, speaker));
         }
@@ -1293,29 +1346,33 @@ namespace DialogueSystem
         private IEnumerator LoadAndProcessSpeechImageAsync(SpeechNodeImageData speechImageNode, CharacterData speaker)
         {
             Sprite imageSprite = null;
-            
             if (!string.IsNullOrEmpty(speechImageNode.ImageSpriteGuid))
             {
                 var loadTask = _resourceProvider.LoadSpriteByGuidAsync(speechImageNode.ImageSpriteGuid);
                 while (!loadTask.IsCompleted) yield return null;
                 imageSprite = loadTask.Result;
             }
-            
+
             if (imageSprite == null && !string.IsNullOrEmpty(speechImageNode.ImageSpritePath))
             {
                 var loadTask = _resourceProvider.LoadSpriteByPathAsync(speechImageNode.ImageSpritePath);
                 while (!loadTask.IsCompleted) yield return null;
                 imageSprite = loadTask.Result;
             }
-            
+
             if (imageSprite != null)
-                chatUIController.SendIncomeMessageImage(imageSprite, speaker.FirstName, speaker.Icon);
+            {
+                string displayName = SanitizeSpeakerName(speaker.FirstName);
+                chatUIController.SendIncomeMessageImage(imageSprite, displayName, speaker.Icon);
+            }
             else
             {
                 Debug.LogError($"Не удалось загрузить изображение для SpeechImageNode '{speechImageNode.Guid}'");
-                chatUIController.SendIncomeMessage("Изображение не найдено", speaker.FirstName, speaker.Icon);
+
+                string displayName = SanitizeSpeakerName(speaker.FirstName);
+                chatUIController.SendIncomeMessage("Изображение не найдено", displayName, speaker.Icon);
             }
-            
+
             ProcessOptionsAfterSpeechImageNode(speechImageNode);
         }
 

@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 12.05.2026 17:17:59
+// Generation Time: 15.05.2026 16:33:44
 // Encoding: Unicode (UTF-8)
 // Total Files: 215
 // =================================
@@ -18161,25 +18161,46 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndSetBgOverlayByAddressAsync(SetBgOverlayNodeData nodeData)
         {
-            Sprite sprite = null;
-
-            if (!string.IsNullOrEmpty(nodeData.SpriteAddress))
+            if (novellUIController == null)
             {
-                var task = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
-                while (!task.IsCompleted) yield return null;
+                Debug.LogError("[SetBgOverlay] NovellUiController не назначен в DialogueManager!");
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
 
-                sprite = task.Result;
+            Sprite sprite = null;
+            string address = nodeData.SpriteAddress?.Trim();
 
-                if (sprite == null)
+            if (!string.IsNullOrEmpty(address))
+            {
+                if (_resourceProvider == null || !_resourceProvider.IsInitialized)
                 {
-                    Debug.LogWarning($"[SetBgOverlay] Не удалось загрузить спрайт по адресу: {nodeData.SpriteAddress}");
+                    CUL.LogWarning("[SetBgOverlay] ResourceProvider не инициализирован. Пропуск загрузки.");
+                    GoToNextNode(nodeData.Guid);
+
+                    yield break;
+                }
+
+                var loadTask = _resourceProvider.LoadSpriteByPathAsync(address);
+
+                while (!loadTask.IsCompleted)
+                    yield return null;
+
+                if (loadTask.IsFaulted)
+                    CUL.LogError($"[SetBgOverlay] Критическая ошибка загрузки: {loadTask.Exception?.InnerException?.Message}");
+                else
+                {
+                    sprite = loadTask.Result;
+
+                    if (sprite == null)
+                        CUL.LogWarning($"[SetBgOverlay] Спрайт не найден по адресу: '{address}'. Проверьте настройку Addressables или папку Assets.");
                 }
             }
 
             novellUIController.SetBgOverlaySprite(sprite);
+
             GoToNextNode(nodeData.Guid);
         }
-
         /// <summary>
         /// Динамически меняет режим продвижения диалога (Авто/Ручной/Переключение).
         /// </summary>
@@ -18500,10 +18521,15 @@ namespace DialogueSystem
 
         private IEnumerator LoadAndShowSpriteInSlotAsync(ShowSpriteInSlotNodeData nodeData)
         {
-            if (novellUIController == null) { GoToNextNode(nodeData.Guid); yield break; }
+            if (novellUIController == null)
+            {
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
 
             var loadTask = _resourceProvider.LoadSpriteByPathAsync(nodeData.SpriteAddress);
-            while (!loadTask.IsCompleted) yield return null;
+            while (!loadTask.IsCompleted)
+                yield return null;
 
             Sprite sprite = loadTask.Result;
             if (sprite == null)
@@ -18520,23 +18546,25 @@ namespace DialogueSystem
                     sprite, nodeData.Hue, nodeData.Saturation, nodeData.Brightness);
             }
 
+            bool instantMode = IsFastForwardActive;
+
             string charId = nodeData.CharacterGuid;
 
             if (nodeData.DisplayMode == SpriteDisplayMode.Solo)
             {
                 novellUIController.ClearAllCharacters();
-                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped);
+                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped, instantMode);
                 novellUIController.SetCharacterInSlot(-1, charId);
             }
             else
             {
                 novellUIController.ClearSoloSlot();
                 int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped);
+                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped, instantMode);
                 novellUIController.SetCharacterInSlot(slot, charId);
             }
 
-            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)}");
+            Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)} (Instant: {instantMode})");
             GoToNextNode(nodeData.Guid);
         }
 
@@ -26723,14 +26751,23 @@ namespace DialogueSystem.Editor
 
             if (string.IsNullOrEmpty(resolvedAddress))
             {
-                CUL.LogWarning($"[SetBgOverlayNode] ������ '{sprite.name}' �� ������ � Addressables. ���� ��������������.");
-                SpriteAddress = string.Empty;
-                _spriteField.SetValueWithoutNotify(null);
+                if (assetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
+                {
+                    SpriteAddress = assetPath.Substring(7);
+                    CUL.LogWarning($"[SetBgOverlayNode] ����� ��� LegacyRoots. ������������ fallback-����: {SpriteAddress}");
+                }
+                else
+                {
+                    SpriteAddress = string.Empty;
+                    CUL.LogError("[SetBgOverlayNode] ����� ��������� ��� ����� Assets. �������� ����������.");
+                    _spriteField.SetValueWithoutNotify(null);
+                    return;
+                }
             }
             else
             {
                 SpriteAddress = resolvedAddress;
-                CUL.SLog($"[SetBgOverlayNode] Address resolved: {resolvedAddress}");
+                CUL.SLog($"[SetBgOverlayNode] Legacy Address resolved: {SpriteAddress}");
             }
 
             UpdateAddressLabel();
@@ -29647,7 +29684,7 @@ namespace Systems.UI.Novel
         #endregion
 
         #region Public API: Background
-        
+
         /// <summary>
         /// Заменяет фоновое изображение элемента BGOverlay.
         /// Работает синхронно, с поддержкой очереди команд до инициализации UI.
@@ -29656,29 +29693,29 @@ namespace Systems.UI.Novel
         {
             if (!_isUIInitialized)
             {
-                // Ставим в очередь, если UI ещё не готов
                 _pendingCommands.Enqueue(() => SetBgOverlaySprite(sprite));
                 return;
             }
 
             if (_bgOverlay == null)
             {
-                CUL.LogError(" Ссылка на BGOverlay отсутствует.");
+                CUL.LogError("[SetBgOverlay] Визуальный элемент BGOverlay не найден в UXML. Проверьте атрибут name=\"BGOverlay\".");
                 return;
             }
 
             if (sprite == null)
             {
-                // Очищаем фон, если передан null
                 _bgOverlay.style.backgroundImage = StyleKeyword.Null;
             }
             else
             {
-                // Устанавливаем спрайт по аналогии с SetCharacterSprite
-                _bgOverlay.style.backgroundImage = Background.FromSprite(sprite);
+                _bgOverlay.style.backgroundImage = new StyleBackground(sprite);
+
+                _bgOverlay.MarkDirtyRepaint();
+                CUL.SLog($"[SetBgOverlay] Фон успешно установлен: {sprite.name}");
             }
         }
-        
+
         /// <summary>
         /// Очищает фоновое изображение элемента BGOverlay.
         /// Поддерживает очередь команд до инициализации UI.
@@ -31580,9 +31617,9 @@ namespace UI.MobilePhoneMessager.Components.Buttons
 
 // ============ Statistics =============
 // Total Files: 215
-// Total Size: 1224,07 KB
-// Total Lines: 31772
+// Total Size: 1225,54 KB
+// Total Lines: 31809
 // Classes: 304
-// Methods: 2123
-// Comments (Blocks): 2563
+// Methods: 2126
+// Comments (Blocks): 2560
 // =====================================
