@@ -546,28 +546,28 @@ namespace Systems.UI.Novel
 
         public void SetSpeakerName(string name, Color? color = null)
         {
-            if (_nameLabel != null)
-            {
-                if (color.HasValue)
-                    _currentNameColor = color.Value;
+            if (_nameLabel == null) return;
 
-                if (string.IsNullOrEmpty(name))
-                    _nameLabel.style.display = DisplayStyle.None;
-                else
-                {
-                    _nameLabel.text = name;
-                    _nameLabel.style.display = DisplayStyle.Flex;
-                    
-                    _nameLabel.style.color = new StyleColor(_currentNameColor);
-                }
+            if (color.HasValue)
+                _currentNameColor = color.Value;
+
+            if (string.IsNullOrEmpty(name))
+            {
+                _nameLabel.AddToClassList("NameHidden");
+            }
+            else
+            {
+                _nameLabel.RemoveFromClassList("NameHidden");
+                _nameLabel.text = name;
+                _nameLabel.style.color = new StyleColor(_currentNameColor);
             }
         }
-        
+
         public void ClearSpeakerName()
         {
-            _nameLabel.style.display = DisplayStyle.None;
+            if (_nameLabel == null) return;
+            _nameLabel.AddToClassList("NameHidden");
         }
-
         #endregion
 
         #region Public API: Characters

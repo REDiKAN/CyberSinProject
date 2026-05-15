@@ -1559,6 +1559,7 @@ namespace DialogueSystem
 
             if (currentChatIndex == 1)
             {
+                novellUIController?.ClearSpeakerName(); //???
                 novellUIController?.ClearAllOptions();
                 novellUIController?.ShowOptions(options);
             }
