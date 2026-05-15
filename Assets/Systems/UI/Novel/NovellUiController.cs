@@ -164,6 +164,8 @@ namespace Systems.UI.Novel
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged += HandleScreenChanged;
+                _uiManager.OnOverlayOpened += HandleOverlayOpened;   // ← добавь
+                _uiManager.OnOverlayClosed += HandleOverlayClosed;   // ← добавь
                 TryInitializeFromCurrentScreen();
             }
             else
@@ -177,6 +179,19 @@ namespace Systems.UI.Novel
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
             _fadeCoroutines = new Coroutine[_characterSlotsCount]; 
+        }
+        
+        private void HandleOverlayOpened(GameScreen screen, VisualElement element)
+        {
+            if (screen == GameScreen.PauseMenu || screen == GameScreen.Settings)
+                SetBlur(true);
+        }
+
+        private void HandleOverlayClosed(GameScreen screen)
+        {
+            // Снимаем блюр только если вообще не осталось оверлеев
+            if (_uiManager != null && !_uiManager.HasAnyOverlayOpen)
+                SetBlur(false);
         }
 
         private async Task WaitForAssetCacheAndCreateLoaderAsync()
@@ -240,6 +255,8 @@ namespace Systems.UI.Novel
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged -= HandleScreenChanged;
+                _uiManager.OnOverlayOpened -= HandleOverlayOpened;
+                _uiManager.OnOverlayClosed -= HandleOverlayClosed; 
             }
 
             if (_root != null)
@@ -911,6 +928,50 @@ namespace Systems.UI.Novel
             {
                 _optionContainer.SetEnabled(enabled);
             }
+        }
+        
+        /// <summary>
+        /// Включает или выключает размытие всего UI новеллы (NovellUIHandler).
+        /// Меню должно быть ВНЕ этого элемента, иначе оно тоже заблюрится.
+        /// </summary>
+        public void SetBlur(bool enabled)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SetBlur(enabled));
+                return;
+            }
+
+            if (_root == null)
+            {
+                CUL.LogWarning("[SetBlur] NovellUIHandler (_root) не найден. Проверьте инициализацию UI.");
+                return;
+            }
+
+            if (enabled)
+            {
+                _root.AddToClassList("blured");
+                CUL.SLog("[SetBlur] Блюр включён на NovellUIHandler.");
+            }
+            else
+            {
+                _root.RemoveFromClassList("blured");
+                CUL.SLog("[SetBlur] Блюр выключен.");
+            }
+        }
+
+        /// <summary>
+        /// Переключает блюр текущего экрана новеллы.
+        /// </summary>
+        public void ToggleBlur()
+        {
+            if (_root == null)
+            {
+                SetBlur(false);
+                return;
+            }
+
+            SetBlur(!_root.ClassListContains("blured"));
         }
 
         #endregion

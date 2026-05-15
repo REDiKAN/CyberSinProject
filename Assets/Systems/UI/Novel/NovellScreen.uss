@@ -245,3 +245,7 @@
     bottom: 0;
     right: 0;
 }
+
+.blured {
+    filter: blur(20);
+}

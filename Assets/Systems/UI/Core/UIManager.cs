@@ -146,6 +146,7 @@ public class UIManager : MonoBehaviour
     public void ShowPauseMenu() => SwitchScreen(GameScreen.PauseMenu);
     public void ShowSettingsUI() => SwitchScreen(GameScreen.Settings);
     public void CloseCurrentOverlay() => CloseOverlay();
+    public bool HasAnyOverlayOpen => _overlayStack.Count > 0;
 
     public void SwitchScreen(GameScreen screen)
     {
