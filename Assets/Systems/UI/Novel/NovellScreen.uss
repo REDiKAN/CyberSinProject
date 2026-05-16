@@ -249,3 +249,5 @@
 .blured {
     filter: blur(20);
 }
+
+

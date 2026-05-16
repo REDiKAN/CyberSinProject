@@ -731,6 +731,7 @@ GameObject:
   - component: {fileID: 1814901145}
   - component: {fileID: 1814901143}
   - component: {fileID: 1814901150}
+  - component: {fileID: 1814901151}
   m_Layer: 5
   m_Name: Dialogue Manager
   m_TagString: Untagged
@@ -879,6 +880,7 @@ MonoBehaviour:
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 1
   _allowSkipFade: 1
+  _transitionDuration: 0.3
 --- !u!114 &1814901150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,6 +899,24 @@ MonoBehaviour:
   _demoOn: 0
   _scrollDebounceMs: 250
   _characterSlotsCount: 4
+--- !u!114 &1814901151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814901142}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db38aa0f96e1ed47bad91e09cfac96c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Systems.UI.Novel.NovellUiTester
+  _target: {fileID: 1814901150}
+  _testBackground: {fileID: 0}
+  _testCharacter1: {fileID: 0}
+  _testCharacter2: {fileID: 0}
+  _runOnStart: 0
+  _stepDelay: 0.5
 --- !u!1 &1830099584
 GameObject:
   m_ObjectHideFlags: 0
