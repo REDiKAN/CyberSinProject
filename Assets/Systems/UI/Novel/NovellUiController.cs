@@ -258,6 +258,9 @@ namespace Systems.UI.Novel
                 _uiManager.OnOverlayOpened -= HandleOverlayOpened;
                 _uiManager.OnOverlayClosed -= HandleOverlayClosed; 
             }
+            
+            if (_hideBottomBarButton != null)
+                _hideBottomBarButton.clicked -= ToggleBottomBar;
 
             if (_root != null)
                 _root.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
@@ -308,6 +311,11 @@ namespace Systems.UI.Novel
             _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
             _backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
             _bgOverlay = _root.Q<VisualElement>("BGOverlay");
+            _hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
+            if (_hideBottomBarButton != null)
+            {
+                _hideBottomBarButton.clicked += ToggleBottomBar;
+            }
             
             for (int i = 0; i < _characterSlotsCount; i++)
             {
