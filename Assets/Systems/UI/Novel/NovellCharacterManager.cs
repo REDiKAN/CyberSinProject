@@ -13,10 +13,12 @@ namespace Systems.UI.Novel
         public event Action<int> OnCharacterHidden;
 
         private readonly VisualElement[] _characterSlots;
+        private readonly VisualElement _soloSlot;
+        private readonly VisualElement[] _slotContainers;
+        private readonly VisualElement _soloSlotContainer;
         private readonly bool[] _characterActive;
         private readonly Sprite[] _characterSprites;
         private readonly Coroutine[] _fadeCoroutines;
-        private readonly VisualElement _soloSlot;
         private readonly MonoBehaviour _coroutineRunner;
         private readonly int _characterSlotsCount;
         private const float FADE_DURATION_SEC = 0.4f;
@@ -35,6 +37,12 @@ namespace Systems.UI.Novel
             _characterActive = new bool[_characterSlotsCount];
             _characterSprites = new Sprite[_characterSlotsCount];
             _fadeCoroutines = new Coroutine[_characterSlotsCount];
+            _slotContainers = new VisualElement[_characterSlotsCount];
+            for (int i = 0; i < _characterSlotsCount; i++)
+            {
+                _slotContainers[i] = characterSlots[i]?.parent;
+            }
+            _soloSlotContainer = soloSlot?.parent;
         }
 
         public void SetCharacterInSlot(int slotIndex, string characterId)
@@ -48,7 +56,7 @@ namespace Systems.UI.Novel
             }
         }
 
-        public void SetSoloSprite(Sprite sprite, bool flipped = false, bool instant = false)
+        public void SetSoloSprite(Sprite sprite, bool flipped = false, bool instant = false, float heightScale = 1f)
         {
             if (_soloSlot == null) return;
 
@@ -86,6 +94,7 @@ namespace Systems.UI.Novel
             }
 
             OnCharacterSpriteChanged?.Invoke(-1, sprite);
+            SetCharacterScale(-1, heightScale);
         }
 
         public void ClearSoloSlot(bool instant = false)
@@ -122,13 +131,16 @@ namespace Systems.UI.Novel
             _soloSlot.RemoveFromClassList("CharInactive");
             _soloSlot.RemoveFromClassList("CharHidden");
             _soloSlot.RemoveFromClassList("imageTransitionAnimation");
+            
+            if (_soloSlotContainer != null)
+                _soloSlotContainer.style.paddingTop = 0;
 
             for (int i = 0; i < _characterSlotsCount; i++)
                 if (_characterSlots[i] != null)
                     _characterSlots[i].style.display = DisplayStyle.Flex;
         }
 
-        public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false, bool instant = false)
+        public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false, bool instant = false, float heightScale = 1f)
         {
             if (!IsValidSlot(slotIndex)) return;
             var slot = _characterSlots[slotIndex];
@@ -162,6 +174,7 @@ namespace Systems.UI.Novel
             }
 
             OnCharacterSpriteChanged?.Invoke(slotIndex, sprite);
+            SetCharacterScale(slotIndex, heightScale);
         }
 
         public void ClearCharacterSlot(int slotIndex, bool instant = false)
@@ -285,6 +298,48 @@ namespace Systems.UI.Novel
             }
             return -1;
         }
+        
+        public void SetCharacterScale(int slotIndex, float scale)
+        {
+            VisualElement container = null;
+            if (slotIndex == -1)
+                container = _soloSlotContainer;
+            else if (IsValidSlot(slotIndex))
+                container = _slotContainers[slotIndex];
+
+            if (container == null) return;
+
+            float clamped = Mathf.Clamp01(scale);   // 1 = полный рост, 0 = полностью сжат
+            float cut = 1f - clamped;                 // насколько убираем сверху
+
+            void Apply()
+            {
+                float h = container.resolvedStyle.height;
+                if (h > 0)
+                {
+                    container.style.paddingTop = new Length(h * cut, LengthUnit.Pixel);
+                }
+                else
+                {
+                    // Layout ещё не рассчитан — отложим на кадр
+                    container.schedule.Execute(_ => Apply()).StartingIn(16);
+                }
+            }
+
+            Apply();
+        }
+
+        public void ResetCharacterScale(int slotIndex)
+        {
+            VisualElement container = null;
+            if (slotIndex == -1)
+                container = _soloSlotContainer;
+            else if (IsValidSlot(slotIndex))
+                container = _slotContainers[slotIndex];
+
+            if (container != null)
+                container.style.paddingTop = 0;
+        }
 
         public bool IsSoloSlotActive => _soloSlotActive;
         public Sprite GetSoloSlotSprite => _soloSlotSprite;
@@ -300,6 +355,9 @@ namespace Systems.UI.Novel
             slot.RemoveFromClassList("CharFlipped");
             slot.RemoveFromClassList("CharHidden");
             slot.RemoveFromClassList("imageTransitionAnimation");
+            
+            if (_slotContainers[slotIndex] != null)
+                _slotContainers[slotIndex].style.paddingTop = 0;
         }
 
         private IEnumerator FadeInRoutine(VisualElement slot)

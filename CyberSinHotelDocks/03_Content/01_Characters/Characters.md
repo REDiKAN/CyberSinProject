@@ -14,7 +14,10 @@ girl,bob cut dark blue gradient hair,cyan gradient hair tips,blue eyes,beautiful
 - **Характер:** Дочь важного корпората, избалованная, но нуждающаяся в "надёжном парне"
 - **Фансервис:** Основной поставщик откровенного контента
 - **Особенность:** Постоянно просит ГГ помогать со съёмками (свет, реквизит, "живой" участие)
-(catgirl:1.1), young girl, skinny, solo, half-turned, looking at viewer, long white hair, multicolored hair, red inner hair, golden hair tips, (long tight white tank top:1.2), form-fitting, (white tennis skirt:1.1), (sheer fabric:1.3), translucent skirt, white stockings, b-cup, simple background, black background, best quality, masterpiece, high resolution
+- 
+ 1girl, solo, (catgirl:1.1), young girl, skinny, half-turned, looking at viewer, long white hair, multicolored hair, red inner hair, (long tight white tank top:1.2), form-fitting, (white tennis skirt:1.1), (sheer fabric:1.3), translucent skirt, white stockings, b-cup,
+
+Техническая часть (masterpiece, best quality, very aesthetic, 8K,) -> основное содержимое -> модификаторы -> свет -> фон/композиция -> стилистика
 ![[1_nobg.png]]
 ## Трис TRIS
 - **Роль:** Нелегальный техник, опциональный персонаж

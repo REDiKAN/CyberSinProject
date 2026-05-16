@@ -20,13 +20,13 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 62b7ac49-6d2d-4926-82bd-77b0cbb93a25
     TargetPortName: Input
-  - BaseNodeGuid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
-    PortName: Next
-    TargetNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
-    TargetPortName: Input
   - BaseNodeGuid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
     PortName: Next
     TargetNodeGuid: 5d79f03c-5d66-430e-8bfd-88e2b4e6e14a
+    TargetPortName: Input
+  - BaseNodeGuid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
+    PortName: Next
+    TargetNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
     TargetPortName: Input
   - BaseNodeGuid: 62b7ac49-6d2d-4926-82bd-77b0cbb93a25
     PortName: Output
@@ -36,21 +36,9 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
     TargetPortName: Input
-  - BaseNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
-    PortName: Next
-    TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
-    TargetPortName: Input
   - BaseNodeGuid: 874bc77c-c699-4f57-b6e7-456977d795d0
     PortName: Next
     TargetNodeGuid: 8b653e62-d1bc-4b32-ad0c-e910a06403bc
-    TargetPortName: Input
-  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
-    PortName: Next
-    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
-    TargetPortName: Input
-  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
-    PortName: Next
-    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
     TargetPortName: Input
   - BaseNodeGuid: d5045eb6-f8d4-4814-8505-c908a0abc514
     PortName: Next
@@ -63,6 +51,18 @@ MonoBehaviour:
   - BaseNodeGuid: feef6491-f406-49c9-88f2-ba55879b1dc3
     PortName: Next
     TargetNodeGuid: faefc3c1-43a7-456e-9fb7-681b6894bb98
+    TargetPortName: Input
+  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    PortName: Next
+    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
+    TargetPortName: Input
+  - BaseNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    PortName: Next
+    TargetNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
+    TargetPortName: Input
+  - BaseNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    PortName: Next
+    TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     TargetPortName: Input
   - BaseNodeGuid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     PortName: Next
@@ -196,14 +196,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
     TargetPortName: Input
-  - BaseNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
-    PortName: Next
-    TargetNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
-    TargetPortName: Input
-  - BaseNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
-    PortName: Next
-    TargetNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
-    TargetPortName: Input
   - BaseNodeGuid: b842696d-44d3-48ab-83c6-5a914fc1040b
     PortName: Next
     TargetNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
@@ -223,10 +215,6 @@ MonoBehaviour:
   - BaseNodeGuid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
     PortName: Next
     TargetNodeGuid: 3ccf3211-19a7-42e1-adb8-991e674cabf3
-    TargetPortName: Input
-  - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
-    PortName: Next
-    TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
     TargetPortName: Input
   - BaseNodeGuid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
     PortName: Next
@@ -312,6 +300,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 26c92c46-b3f1-4a43-9206-1f3f98cef950
     TargetPortName: Input
+  - BaseNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
+    PortName: Next
+    TargetNodeGuid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    TargetPortName: Input
+  - BaseNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
+    PortName: Next
+    TargetNodeGuid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
+    TargetPortName: Input
+  - BaseNodeGuid: 39eb0409-5878-4d3d-af24-3cac536790a3
+    PortName: Next
+    TargetNodeGuid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    TargetPortName: Input
   - BaseNodeGuid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     PortName: Next
     TargetNodeGuid: ae580e15-8773-40df-8fae-3b6b869cc64b
@@ -335,6 +335,14 @@ MonoBehaviour:
   - BaseNodeGuid: 769e4a7b-31f1-4368-9aea-569bb4de2829
     PortName: Next
     TargetNodeGuid: 1633732a-6226-4c29-8197-86ff97a8b7f1
+    TargetPortName: Input
+  - BaseNodeGuid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
+    PortName: Next
+    TargetNodeGuid: f3ade3d7-75db-4a91-b167-c2f2bb78171c
+    TargetPortName: Input
+  - BaseNodeGuid: 5b81a0f6-9f84-47f7-8bf5-1d98ef8cc656
+    PortName: Next
+    TargetNodeGuid: 10f8df97-7c44-4ccf-869e-4fafb72395c6
     TargetPortName: Input
   - BaseNodeGuid: faefc3c1-43a7-456e-9fb7-681b6894bb98
     PortName: Next
@@ -360,10 +368,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
     TargetPortName: Input
-  - BaseNodeGuid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
-    PortName: Next
-    TargetNodeGuid: f3ade3d7-75db-4a91-b167-c2f2bb78171c
-    TargetPortName: Input
   - BaseNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
     PortName: Next
     TargetNodeGuid: 3e686078-8d58-4c56-b815-631ce59f52e2
@@ -375,10 +379,6 @@ MonoBehaviour:
   - BaseNodeGuid: 3e686078-8d58-4c56-b815-631ce59f52e2
     PortName: Next
     TargetNodeGuid: 7722e410-c2d9-4f55-874f-ec6b0662969e
-    TargetPortName: Input
-  - BaseNodeGuid: 5b81a0f6-9f84-47f7-8bf5-1d98ef8cc656
-    PortName: Next
-    TargetNodeGuid: 10f8df97-7c44-4ccf-869e-4fafb72395c6
     TargetPortName: Input
   - BaseNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
     PortName: Next
@@ -394,14 +394,14 @@ MonoBehaviour:
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
-  - Guid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
-    Position: {x: 30130, y: 300}
-    ResponseText: "\u0425\u043E\u0440\u043E\u0448\u043E."
-    AudioClipGuid: 
-    NodeType: OptionNodeText
   - Guid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
     Position: {x: 30130, y: -65}
     ResponseText: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0442\u0443 \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C."
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
+    Position: {x: 30130, y: 300}
+    ResponseText: "\u0425\u043E\u0440\u043E\u0448\u043E."
     AudioClipGuid: 
     NodeType: OptionNodeText
   ExposedProperties: []
@@ -454,16 +454,6 @@ MonoBehaviour:
     Hue: 21
     Saturation: 0.1
     Brightness: 0
-  - Guid: c19f5158-c68e-4637-ba29-ebe731b830f2
-    Position: {x: 7510, y: 100}
-    DisplayMode: 1
-    CharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
-    SlotIndex: 1
-    SpriteAddress: Content/Characters/Alise/Sprites/9
-    Flipped: 0
-    Hue: 0
-    Saturation: 0
-    Brightness: 0
   - Guid: 874bc77c-c699-4f57-b6e7-456977d795d0
     Position: {x: 9460, y: 100}
     DisplayMode: 1
@@ -471,19 +461,9 @@ MonoBehaviour:
     SlotIndex: 1
     SpriteAddress: Content/Characters/Alise/Sprites/8
     Flipped: 0
-    Hue: 0
-    Saturation: 0
-    Brightness: 0
-  - Guid: a3195b85-4d50-4b47-9b19-da12ce17472b
-    Position: {x: 6340, y: 100}
-    DisplayMode: 1
-    CharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
-    SlotIndex: 1
-    SpriteAddress: Content/Characters/Alise/Sprites/10
-    Flipped: 0
-    Hue: 0
-    Saturation: -0.002
-    Brightness: -0.084
+    Hue: -2
+    Saturation: 0.18
+    Brightness: -0.07
   - Guid: d5045eb6-f8d4-4814-8505-c908a0abc514
     Position: {x: 13750, y: 100}
     DisplayMode: 1
@@ -521,9 +501,29 @@ MonoBehaviour:
     SlotIndex: 0
     SpriteAddress: Characters/Alise/Sprites/11
     Flipped: 0
-    Hue: 0
-    Saturation: 0
-    Brightness: 0
+    Hue: -2
+    Saturation: 0.18
+    Brightness: -0.07
+  - Guid: c19f5158-c68e-4637-ba29-ebe731b830f2
+    Position: {x: 7510, y: 100}
+    DisplayMode: 1
+    CharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SlotIndex: 1
+    SpriteAddress: Content/Characters/Alise/Sprites/9
+    Flipped: 0
+    Hue: -2
+    Saturation: 0.18
+    Brightness: -0.07
+  - Guid: a3195b85-4d50-4b47-9b19-da12ce17472b
+    Position: {x: 6340, y: 100}
+    DisplayMode: 1
+    CharacterGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SlotIndex: 1
+    SpriteAddress: Content/Characters/Alise/Sprites/10
+    Flipped: 0
+    Hue: -2
+    Saturation: 0.18
+    Brightness: -0.07
   SetBackgroundNodeDatas:
   - Guid: d70ddaf6-2d77-430c-9d0e-41fcf6d8d7b9
     Position: {x: 11800, y: 100}
@@ -940,31 +940,6 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
-  - Guid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
-    Position: {x: 7120, y: 100}
-    DialogueText: "\u041E\u0439... \u0422\u0435\u0441\u043D\u043E \u0442\u0443\u0442
-      \u0443 \u0442\u0435\u0431\u044F. \u041B\u0430\u0434\u043D\u043E, \u0434\u0430\u0432\u0430\u0439
-      \u0441\u0440\u0430\u0437\u0443 \u043A \u0434\u0435\u043B\u0443.  \u0423 \u043D\u0430\u0441
-      \u0441\u0435\u0433\u043E\u0434\u043D\u044F \u043F\u0435\u0440\u0432\u0430\u044F
-      \u043A\u043B\u0438\u0435\u043D\u0442\u043A\u0430, \u0430 \u0442\u044B \u0432\u0441\u0451
-      \u0435\u0449\u0451 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438."
-    AudioClipGuid: 
-    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
-    SpeakerName: Alise
-    FocusOnSpeaker: 1
-  - Guid: 2bb36822-5a14-4d13-be7b-cde612209253
-    Position: {x: 6730, y: 100}
-    DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0442\u0438\u0441\u043D\u0443\u043B\u0430\u0441\u044C
-      \u043C\u0438\u043C\u043E \u043C\u0435\u043D\u044F \u0432 \u0442\u0435\u0441\u043D\u043E\u043C
-      \u0434\u0432\u0435\u0440\u043D\u043E\u043C \u043F\u0440\u043E\u0451\u043C\u0435.
-      \u041F\u043B\u0435\u0447\u043E\u043C \u0437\u0430\u0434\u0435\u043B\u0430 \u043C\u043E\u044E
-      \u0433\u0440\u0443\u0434\u044C, \u0430 \u0435\u0451 \u0433\u0440\u0443\u0434\u044C
-      \u0441\u043A\u043E\u043B\u044C\u0437\u043D\u0443\u043B\u0430 \u043F\u043E \u043F\u043E
-      \u043C\u043E\u0435\u0439 \u0440\u0443\u043A\u0435."
-    AudioClipGuid: 
-    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
-    SpeakerName: StoryTeller
-    FocusOnSpeaker: 0
   - Guid: b842696d-44d3-48ab-83c6-5a914fc1040b
     Position: {x: 4390, y: 100}
     DialogueText: "\u042F \u043A\u043E\u0435-\u043A\u0430\u043A \u0441\u043F\u043E\u043B\u0437
@@ -1032,19 +1007,6 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
-  - Guid: 39eb0409-5878-4d3d-af24-3cac536790a3
-    Position: {x: 5950, y: 100}
-    DialogueText: "\u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E. \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0448\u044C
-      \u0442\u0430\u043A, \u0431\u0443\u0434\u0442\u043E \u0442\u0435\u0431\u044F
-      \u0437\u0430\u043D\u043E\u0432\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0436\u0430\u043B\u0438.
-      \u041F\u0440\u043E\u0445\u043E\u0434\u0438 \u0432\u043D\u0443\u0442\u0440\u044C,
-      \u043F\u043E\u043A\u0430 \u0432\u0435\u0441\u044C \u043A\u0432\u0430\u0440\u0442\u0430\u043B
-      \u043D\u0435 \u0443\u0432\u0438\u0434\u0435\u043B, \u043A\u0430\u043A \u044F
-      \u0441\u0442\u043E\u044E \u0443 \u0442\u0432\u043E\u0435\u0439 \u0440\u0430\u0437\u0432\u0430\u043B\u044E\u0445\u0438."
-    AudioClipGuid: 
-    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
-    SpeakerName: Alise
-    FocusOnSpeaker: 1
   - Guid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
     Position: {x: 12580, y: 100}
     DialogueText: "\u041A\u043E\u0440\u043E\u0447\u0435. \u042D\u0442\u043E\u0442
@@ -1311,6 +1273,44 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+  - Guid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
+    Position: {x: 7120, y: 100}
+    DialogueText: "\u041E\u0439... \u0422\u0435\u0441\u043D\u043E \u0442\u0443\u0442
+      \u0443 \u0442\u0435\u0431\u044F. \u041B\u0430\u0434\u043D\u043E, \u0434\u0430\u0432\u0430\u0439
+      \u0441\u0440\u0430\u0437\u0443 \u043A \u0434\u0435\u043B\u0443.  \u0423 \u043D\u0430\u0441
+      \u0441\u0435\u0433\u043E\u0434\u043D\u044F \u043F\u0435\u0440\u0432\u0430\u044F
+      \u043A\u043B\u0438\u0435\u043D\u0442\u043A\u0430, \u0430 \u0442\u044B \u0432\u0441\u0451
+      \u0435\u0449\u0451 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    FocusOnSpeaker: 1
+  - Guid: 2bb36822-5a14-4d13-be7b-cde612209253
+    Position: {x: 6730, y: 100}
+    DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0442\u0438\u0441\u043D\u0443\u043B\u0430\u0441\u044C
+      \u043C\u0438\u043C\u043E \u043C\u0435\u043D\u044F \u0432 \u0442\u0435\u0441\u043D\u043E\u043C
+      \u0434\u0432\u0435\u0440\u043D\u043E\u043C \u043F\u0440\u043E\u0451\u043C\u0435.
+      \u041F\u043B\u0435\u0447\u043E\u043C \u0437\u0430\u0434\u0435\u043B\u0430 \u043C\u043E\u044E
+      \u0433\u0440\u0443\u0434\u044C, \u0430 \u0435\u0451 \u0433\u0440\u0443\u0434\u044C
+      \u0441\u043A\u043E\u043B\u044C\u0437\u043D\u0443\u043B\u0430 \u043F\u043E \u043F\u043E
+      \u043C\u043E\u0435\u0439 \u0440\u0443\u043A\u0435."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+    FocusOnSpeaker: 0
+  - Guid: 39eb0409-5878-4d3d-af24-3cac536790a3
+    Position: {x: 5950, y: 100}
+    DialogueText: "\u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E. \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0448\u044C
+      \u0442\u0430\u043A, \u0431\u0443\u0434\u0442\u043E \u0442\u0435\u0431\u044F
+      \u0437\u0430\u043D\u043E\u0432\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0436\u0430\u043B\u0438.
+      \u041F\u0440\u043E\u0445\u043E\u0434\u0438 \u0432\u043D\u0443\u0442\u0440\u044C,
+      \u043F\u043E\u043A\u0430 \u0432\u0435\u0441\u044C \u043A\u0432\u0430\u0440\u0442\u0430\u043B
+      \u043D\u0435 \u0443\u0432\u0438\u0434\u0435\u043B, \u043A\u0430\u043A \u044F
+      \u0441\u0442\u043E\u044E \u0443 \u0442\u0432\u043E\u0435\u0439 \u0440\u0430\u0437\u0432\u0430\u043B\u044E\u0445\u0438."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    FocusOnSpeaker: 1
   - Guid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     Position: {x: 34245, y: 300}
     DialogueText: "\u041F\u043E\u0448\u043B\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0442\u044C."
@@ -1374,6 +1374,37 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+  - Guid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
+    Position: {x: 31674, y: -65}
+    DialogueText: "\u041E\u043D\u0430 \u043B\u0435\u043D\u0438\u0432\u043E \u0442\u044F\u043D\u0435\u0442\u0441\u044F
+      \u0437\u0430 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435\u043C,
+      \u0432\u0438\u0441\u044F\u0449\u0438\u043C \u043D\u0430 \u043A\u0440\u044E\u0447\u043A\u0435
+      \u0440\u044F\u0434\u043E\u043C. \u0414\u0432\u0438\u0436\u0435\u043D\u0438\u044F
+      \u043F\u043B\u0430\u0432\u043D\u044B\u0435, \u043F\u043E\u0447\u0442\u0438
+      \u0442\u0435\u0430\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0435. \u041D\u0430\u043A\u0438\u043D\u0443\u0432
+      \u043C\u0430\u0445\u0440\u043E\u0432\u0443\u044E \u0442\u043A\u0430\u043D\u044C
+      \u043D\u0430 \u043F\u043B\u0435\u0447\u0438, \u043E\u043D\u0430 \u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442
+      \u0432\u044B\u0442\u0438\u0440\u0430\u0442\u044C \u0432\u043E\u043B\u043E\u0441\u044B,
+      \u043D\u043E \u0432\u0437\u0433\u043B\u044F\u0434 \u0435\u0451 \u0433\u043E\u043B\u0443\u0431\u044B\u0445
+      \u0433\u043B\u0430\u0437 \u043E\u0441\u0442\u0430\u0435\u0442\u0441\u044F \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u043D\u044B\u043C
+      \u043A \u043B\u0438\u0446\u0443 \u043F\u0430\u0440\u043D\u044F."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+    FocusOnSpeaker: 0
+  - Guid: 5b81a0f6-9f84-47f7-8bf5-1d98ef8cc656
+    Position: {x: 31690, y: 300}
+    DialogueText: "\u042D\u0442\u043E\u0442 \u0434\u043E\u043C \u2014 \u043D\u0430\u0448\u0430
+      \u0435\u0434\u0438\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u0430\u044F \u0441\u0442\u0430\u0432\u043A\u0430
+      \u0432 \u044D\u0442\u043E\u043C \u0433\u043E\u0440\u043E\u0434\u0435, \u0438
+      \u0435\u0441\u043B\u0438 \u043C\u044B \u043E\u0431\u043B\u0430\u0436\u0430\u0435\u043C\u0441\u044F
+      \u0441 \u043F\u0435\u0440\u0432\u044B\u043C \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u043C,
+      \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0442\u044B \u0441\u044A\u0435\u0434\u044F\u0442
+      \u043D\u0430\u0441 \u0436\u0438\u0432\u044C\u0435\u043C."
+    AudioClipGuid: 
+    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    SpeakerName: Alise
+    FocusOnSpeaker: 0
   - Guid: faefc3c1-43a7-456e-9fb7-681b6894bb98
     Position: {x: 29350, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u0432\u0437\u044F\u043B\u0430 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435,
@@ -1427,24 +1458,6 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
-  - Guid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
-    Position: {x: 31674, y: -65}
-    DialogueText: "\u041E\u043D\u0430 \u043B\u0435\u043D\u0438\u0432\u043E \u0442\u044F\u043D\u0435\u0442\u0441\u044F
-      \u0437\u0430 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435\u043C,
-      \u0432\u0438\u0441\u044F\u0449\u0438\u043C \u043D\u0430 \u043A\u0440\u044E\u0447\u043A\u0435
-      \u0440\u044F\u0434\u043E\u043C. \u0414\u0432\u0438\u0436\u0435\u043D\u0438\u044F
-      \u043F\u043B\u0430\u0432\u043D\u044B\u0435, \u043F\u043E\u0447\u0442\u0438
-      \u0442\u0435\u0430\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0435. \u041D\u0430\u043A\u0438\u043D\u0443\u0432
-      \u043C\u0430\u0445\u0440\u043E\u0432\u0443\u044E \u0442\u043A\u0430\u043D\u044C
-      \u043D\u0430 \u043F\u043B\u0435\u0447\u0438, \u043E\u043D\u0430 \u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442
-      \u0432\u044B\u0442\u0438\u0440\u0430\u0442\u044C \u0432\u043E\u043B\u043E\u0441\u044B,
-      \u043D\u043E \u0432\u0437\u0433\u043B\u044F\u0434 \u0435\u0451 \u0433\u043E\u043B\u0443\u0431\u044B\u0445
-      \u0433\u043B\u0430\u0437 \u043E\u0441\u0442\u0430\u0435\u0442\u0441\u044F \u043F\u0440\u0438\u043A\u043E\u0432\u0430\u043D\u043D\u044B\u043C
-      \u043A \u043B\u0438\u0446\u0443 \u043F\u0430\u0440\u043D\u044F."
-    AudioClipGuid: 
-    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
-    SpeakerName: StoryTeller
-    FocusOnSpeaker: 0
   - Guid: 1ca6b11e-8abf-4352-b776-4cd85482a894
     Position: {x: 30520, y: 300}
     DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
@@ -1474,19 +1487,6 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
-    FocusOnSpeaker: 0
-  - Guid: 5b81a0f6-9f84-47f7-8bf5-1d98ef8cc656
-    Position: {x: 31690, y: 300}
-    DialogueText: "\u042D\u0442\u043E\u0442 \u0434\u043E\u043C \u2014 \u043D\u0430\u0448\u0430
-      \u0435\u0434\u0438\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u0430\u044F \u0441\u0442\u0430\u0432\u043A\u0430
-      \u0432 \u044D\u0442\u043E\u043C \u0433\u043E\u0440\u043E\u0434\u0435, \u0438
-      \u0435\u0441\u043B\u0438 \u043C\u044B \u043E\u0431\u043B\u0430\u0436\u0430\u0435\u043C\u0441\u044F
-      \u0441 \u043F\u0435\u0440\u0432\u044B\u043C \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u043C,
-      \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0442\u044B \u0441\u044A\u0435\u0434\u044F\u0442
-      \u043D\u0430\u0441 \u0436\u0438\u0432\u044C\u0435\u043C."
-    AudioClipGuid: 
-    SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
-    SpeakerName: Alise
     FocusOnSpeaker: 0
   PreviewDialogueNodeDatas: []
   RequestNodeDatas: []
