@@ -236,14 +236,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: d27c2475-4d66-416e-a544-d1db7fdc32d1
     TargetPortName: Input
-  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
-    PortName: Next
-    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
-    TargetPortName: Input
-  - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
-    PortName: Next
-    TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
-    TargetPortName: Input
   - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
     PortName: Next
     TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
@@ -372,6 +364,22 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: e3c7e793-0fdb-4188-9ef5-e11f7821ec4f
     TargetPortName: Input
+  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    PortName: Next
+    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    TargetPortName: Input
+  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
+    PortName: Next
+    TargetNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
+    TargetPortName: Input
+  - BaseNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
+    PortName: Next
+    TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
+    TargetPortName: Input
+  - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
+    PortName: Next
+    TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
+    TargetPortName: Input
   - BaseNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
     PortName: Next
     TargetNodeGuid: cdfacedf-bff8-4beb-bbaa-afdf6bad6241
@@ -383,14 +391,6 @@ MonoBehaviour:
   - BaseNodeGuid: 26c92c46-b3f1-4a43-9206-1f3f98cef950
     PortName: Next
     TargetNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
-    TargetPortName: Input
-  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
-    PortName: Next
-    TargetNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
-    TargetPortName: Input
-  - BaseNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
-    PortName: Next
-    TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
