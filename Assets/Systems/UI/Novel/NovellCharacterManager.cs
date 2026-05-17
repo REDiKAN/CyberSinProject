@@ -21,12 +21,18 @@ namespace Systems.UI.Novel
         private readonly Coroutine[] _fadeCoroutines;
         private readonly MonoBehaviour _coroutineRunner;
         private readonly int _characterSlotsCount;
+        private readonly float[] _characterOffsets;
+        private float _soloOffset;
         private const float FADE_DURATION_SEC = 0.4f;
+        private const float MOVE_DURATION_SEC = 0.35f;
 
         private Coroutine _soloFadeCoroutine;
+        private Coroutine _soloMoveCoroutine;
+        private readonly Coroutine[] _moveCoroutines;
         private bool _soloSlotActive;
         private Sprite _soloSlotSprite;
         private readonly Dictionary<int, string> _slotCharacterMap = new Dictionary<int, string>();
+
 
         public NovellCharacterManager(MonoBehaviour coroutineRunner, VisualElement[] characterSlots, VisualElement soloSlot)
         {
@@ -43,6 +49,8 @@ namespace Systems.UI.Novel
                 _slotContainers[i] = characterSlots[i]?.parent;
             }
             _soloSlotContainer = soloSlot?.parent;
+            _characterOffsets = new float[_characterSlotsCount];
+            _moveCoroutines = new Coroutine[_characterSlotsCount];
         }
 
         public void SetCharacterInSlot(int slotIndex, string characterId)
@@ -138,6 +146,9 @@ namespace Systems.UI.Novel
             for (int i = 0; i < _characterSlotsCount; i++)
                 if (_characterSlots[i] != null)
                     _characterSlots[i].style.display = DisplayStyle.Flex;
+            
+            _soloOffset = 0f;
+            _soloSlot.style.translate = new Translate(0, 0, 0);
         }
 
         public void SetCharacterSprite(int slotIndex, Sprite sprite, int horizontalOffset = 0, bool flipped = false, bool instant = false, float heightScale = 1f)
@@ -275,10 +286,34 @@ namespace Systems.UI.Novel
             return _characterSprites[slotIndex] != null;
         }
 
-        public void SetCharacterOffset(int slotIndex, int offsetPercent)
+        public void SetCharacterOffset(int slotIndex, float offset)
         {
-            if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
-            // Reserved for future implementation
+            offset = Mathf.Clamp(offset, -1f, 1f);
+
+            if (slotIndex == -1)
+            {
+                if (_soloSlot == null) return;
+                StartMove(-1, _soloSlot, _soloSlotContainer, _soloOffset, offset);
+            }
+            else
+            {
+                if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
+                if (_characterSprites[slotIndex] == null) return; // пустой слот не двигаем
+                StartMove(slotIndex, _characterSlots[slotIndex], _slotContainers[slotIndex], _characterOffsets[slotIndex], offset);
+            }
+        }
+
+
+        public void MoveCharacterBy(int slotIndex, float delta)
+        {
+            float current = (slotIndex == -1) ? _soloOffset : 
+                (IsValidSlot(slotIndex) ? _characterOffsets[slotIndex] : 0f);
+            SetCharacterOffset(slotIndex, current + delta);
+        }
+
+        public void ResetCharacterOffset(int slotIndex)
+        {
+            SetCharacterOffset(slotIndex, 0f);
         }
 
         public void SetCharacterFlip(int slotIndex, bool flipped)
@@ -356,8 +391,12 @@ namespace Systems.UI.Novel
             slot.RemoveFromClassList("CharHidden");
             slot.RemoveFromClassList("imageTransitionAnimation");
             
+            
             if (_slotContainers[slotIndex] != null)
                 _slotContainers[slotIndex].style.paddingTop = 0;
+            
+            _characterOffsets[slotIndex] = 0f;
+            slot.style.translate = new Translate(0, 0, 0);
         }
 
         private IEnumerator FadeInRoutine(VisualElement slot)
@@ -382,6 +421,83 @@ namespace Systems.UI.Novel
         {
             if (flipped) slot.AddToClassList("CharFlipped");
             else slot.RemoveFromClassList("CharFlipped");
+        }
+        
+        private void StartMove(int slotIndex, VisualElement element, VisualElement container, float fromOffset, float toOffset)
+        {
+            // Прерываем текущую анимацию этого слота
+            if (slotIndex == -1)
+            {
+                if (_soloMoveCoroutine != null)
+                {
+                    _coroutineRunner.StopCoroutine(_soloMoveCoroutine);
+                    _soloMoveCoroutine = null;
+                }
+                _soloMoveCoroutine = _coroutineRunner.StartCoroutine(MoveRoutine(element, container, slotIndex, fromOffset, toOffset));
+            }
+            else
+            {
+                if (_moveCoroutines[slotIndex] != null)
+                {
+                    _coroutineRunner.StopCoroutine(_moveCoroutines[slotIndex]);
+                    _moveCoroutines[slotIndex] = null;
+                }
+                _moveCoroutines[slotIndex] = _coroutineRunner.StartCoroutine(MoveRoutine(element, container, slotIndex, fromOffset, toOffset));
+            }
+        }
+
+        private IEnumerator MoveRoutine(VisualElement element, VisualElement container, int slotIndex, float startOffset, float targetOffset)
+        {
+            float elapsed = 0f;
+
+            while (elapsed < MOVE_DURATION_SEC)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / MOVE_DURATION_SEC);
+                t = t * t * (3f - 2f * t); // Smoothstep — естественное замедление в начале и конце
+
+                float currentOffset = Mathf.Lerp(startOffset, targetOffset, t);
+                ApplyTranslate(element, container, currentOffset);
+                yield return null;
+            }
+
+            ApplyTranslate(element, container, targetOffset);
+
+            if (slotIndex == -1)
+                _soloOffset = targetOffset;
+            else
+                _characterOffsets[slotIndex] = targetOffset;
+
+            // Чистим ссылку на корутину
+            if (slotIndex == -1)
+                _soloMoveCoroutine = null;
+            else
+                _moveCoroutines[slotIndex] = null;
+        }
+
+        private void ApplyTranslate(VisualElement element, VisualElement container, float normalizedOffset)
+        {
+            float containerWidth = container?.resolvedStyle.width ?? 0f;
+
+            if (containerWidth > 0f)
+            {
+                float pixelOffset = containerWidth * 0.5f * normalizedOffset;
+                element.style.translate = new Translate(new Length(pixelOffset, LengthUnit.Pixel), 0, 0);
+            }
+            else
+            {
+                // Layout ещё не рассчитан — fallback на % от ширины элемента + пересчёт через кадр
+                element.style.translate = new Translate(new Length(normalizedOffset * 50f, LengthUnit.Percent), 0, 0);
+                container?.schedule.Execute(_ =>
+                {
+                    float w = container.resolvedStyle.width;
+                    if (w > 0f)
+                    {
+                        float pixelOffset = w * 0.5f * normalizedOffset;
+                        element.style.translate = new Translate(new Length(pixelOffset, LengthUnit.Pixel), 0, 0);
+                    }
+                }).StartingIn(16);
+            }
         }
 
         private bool IsValidSlot(int slotIndex) => slotIndex >= 0 && slotIndex < _characterSlotsCount;

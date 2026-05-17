@@ -1,10 +1,6 @@
 :root {
 }
 
-
-
-
-
 .Button {
     background-color: rgb(29, 29, 29);
     border-radius: 5%;
@@ -21,7 +17,9 @@
     border-left-width: 2px;
     background-image: var(--icon-image);
     background-size: 85% 85%;
-    --icon-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/icoHeartOrange.svg?fileID=7388822144124034973&guid=798b3c74045394c418aec39a9e5a03e5&type=3#icoHeartOrange");
+    --icon-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/icoHeartOrange.svg?fileID=7388822144124034973&guid=798b3c74045394c418aec39a9e5a03e5&type=3#icoHeartOrange");
+    transition-duration: 350ms;
+    transition-timing-function: ease-out-cubic;
 }
 
 .Button:hover {
@@ -39,6 +37,6 @@
     border-bottom-width: 2px;
     border-left-width: 2px;
     background-size: 85% 85%;
-    --hover-icon-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/icoHeartGray.svg?fileID=7388822144124034973&guid=6518ba2059dacfc41b3509929ea67cf7&type=3#icoHeartGray");
+    --hover-icon-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/icoHeartGray.svg?fileID=7388822144124034973&guid=6518ba2059dacfc41b3509929ea67cf7&type=3#icoHeartGray");
     background-image: var(--hover-icon-image);
 }

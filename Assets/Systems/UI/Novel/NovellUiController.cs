@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using CustomLogger;
-using DialogueSystem;
 using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
 using UnityEngine;
@@ -363,6 +362,9 @@ namespace Systems.UI.Novel
         public int GetSlotIndexByCharacterGuid(string characterGuid) => _characterManager?.GetSlotIndexByCharacterGuid(characterGuid) ?? -1;
         public bool IsSoloSlotActive => _characterManager?.IsSoloSlotActive ?? false;
         public Sprite GetSoloSlotSprite => _characterManager?.GetSoloSlotSprite;
+        public void SetCharacterOffset(int slotIndex, float offset) => _characterManager?.SetCharacterOffset(slotIndex, offset);
+        public void MoveCharacterBy(int slotIndex, float delta) => _characterManager?.MoveCharacterBy(slotIndex, delta);
+        public void ResetCharacterOffset(int slotIndex) => _characterManager?.ResetCharacterOffset(slotIndex);
 
         #endregion
 

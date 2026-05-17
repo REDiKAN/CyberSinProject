@@ -67,14 +67,10 @@ namespace Systems.UI.Novel
             if (_isBottomBarHidden)
             {
                 _bottomBar.AddToClassList("BottomBarSizesHidden");
-                _hideBottomBarButton.AddToClassList("HideBottomBarButtonFlipped");
-                if (_nameLabel != null) _nameLabel.AddToClassList("NameHidden");
             }
             else
             {
                 _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
-                _hideBottomBarButton.RemoveFromClassList("HideBottomBarButtonFlipped");
-                if (_nameLabel != null) _nameLabel.RemoveFromClassList("NameHidden");
             }
         }
     }
