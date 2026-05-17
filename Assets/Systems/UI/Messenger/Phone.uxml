@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="ChatUI-UXML" src="project://database/Assets/Systems/UI/Messenger/ChatUI-UXML.uxml?fileID=9197481963319205126&amp;guid=604565510631b79459bd7ed60fb95800&amp;type=3#ChatUI-UXML"/>
     <Style src="project://database/Assets/phone.uss?fileID=7433441132597879392&amp;guid=eeec4d64f272e314396b161dec938f22&amp;type=3#phone"/>
-    <ui:VisualElement name="Phone" class="phone-container">
+    <ui:VisualElement name="Phone" class="phone-container" style="width: 40%; top: 2%; left: 30%; bottom: auto; right: auto; height: 96%;">
         <ui:VisualElement class="notch-area">
             <ui:VisualElement class="notch-pill">
                 <ui:VisualElement name="VisualElement" class="notch-camera"/>

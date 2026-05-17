@@ -12,7 +12,7 @@ namespace Systems.UI.Novel
     {
         public static NovellUiController Instance { get; private set; }
 
-        #region Inspector Settings
+#region Inspector Settings
 
         [Header("Links")]
         [SerializeField] private UIManager _uiManager;
@@ -28,9 +28,9 @@ namespace Systems.UI.Novel
         [Header("Character Slots")]
         [SerializeField] private int _characterSlotsCount = 4;
 
-        #endregion
+#endregion
 
-        #region Events (Public API preserved)
+#region Events (Public API preserved)
 
         public event Action OnTextFinished;
         public event Action OnTextStarted;
@@ -43,9 +43,9 @@ namespace Systems.UI.Novel
         public event Action OnOptionsShown;
         public event Action<int, string> OnOptionSelected;
 
-        #endregion
+#endregion
 
-        #region Private Fields
+#region Private Fields
 
         private VisualElement _root;
         private bool _isUIInitialized = false;
@@ -64,7 +64,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Initialization
+#region Initialization
 
         public void Construct(IResourceLoader resourceLoader) { }
 
@@ -119,8 +119,7 @@ namespace Systems.UI.Novel
 
         private void HandleOverlayOpened(GameScreen screen, VisualElement element)
         {
-            if (screen == GameScreen.PauseMenu || screen == GameScreen.Settings)
-                SetBlur(true);
+            SetBlur(true);
         }
 
         private void HandleOverlayClosed(GameScreen screen)
@@ -291,7 +290,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Background (Proxy)
+#region Public API: Background (Proxy)
 
         public void SetBgOverlaySprite(Sprite sprite)
         {
@@ -315,7 +314,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Text and Speaker (Proxy)
+#region Public API: Text and Speaker (Proxy)
 
         public void SetCharacterInSlot(int slotIndex, string characterId)
         {
@@ -345,7 +344,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Characters (Proxy)
+#region Public API: Characters (Proxy)
 
         public void SetSoloSprite(Sprite sprite, bool flipped = false, bool instant = false, float heightScale = 1f) => _characterManager?.SetSoloSprite(sprite, flipped, instant, heightScale);
         public void ClearSoloSlot(bool instant = false) => _characterManager?.ClearSoloSlot(instant);
@@ -368,7 +367,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Options (Proxy)
+#region Public API: Options (Proxy)
 
         public void ShowOptions(params string[] options)
         {
@@ -394,7 +393,7 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Effects (Proxy)
+#region Public API: Effects (Proxy)
 
         public void SetBlur(bool enabled)
         {
@@ -406,13 +405,13 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Input (Proxy)
+#region Public API: Input (Proxy)
 
         public void SetAdvanceInputEnabled(bool enabled) => _inputManager?.SetAdvanceInputEnabled(enabled);
 
         #endregion
 
-        #region Public API: Demo (Legacy Proxy to Tester)
+#region Public API: Demo (Legacy Proxy to Tester)
 
         public void StartDemo()
         {
@@ -431,14 +430,14 @@ namespace Systems.UI.Novel
 
         #endregion
 
-        #region Public API: Visual Helpers (Proxy)
+#region Public API: Visual Helpers (Proxy)
 
         public void HideText() => _textManager?.HideText();
         public void ShowText() => _textManager?.ShowText();
 
         #endregion
 
-        #region Helper Classes
+#region Helper Classes
 
         public class WaitForNovellInput : CustomYieldInstruction
         {

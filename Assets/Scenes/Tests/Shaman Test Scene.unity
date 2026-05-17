@@ -542,6 +542,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1104383976
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1104383977}
+  m_Layer: 5
+  m_Name: -----------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1104383977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104383976}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1814901144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1407339040
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,8 +583,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1407339041}
   - component: {fileID: 1407339042}
-  - component: {fileID: 1407339043}
   - component: {fileID: 1407339044}
+  - component: {fileID: 1407339043}
+  - component: {fileID: 1407339045}
   m_Layer: 5
   m_Name: Helpers
   m_TagString: Untagged
@@ -588,14 +620,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868d1f16a7e7495989e5a8a8ef67c4e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIInteractionManager
-  uiManager: {fileID: 1814901149}
+  uiManager: {fileID: 0}
   buttonBindings:
   - buttonName: SettingsButton
     targetScreens: 0000000001000000
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1814901149}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
           m_MethodName: ShowPauseMenu
           m_Mode: 1
@@ -612,7 +644,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339044}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
           m_MethodName: ContinueGame
           m_Mode: 1
@@ -629,7 +661,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1814901149}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
           m_MethodName: ShowNovellUI
           m_Mode: 1
@@ -646,7 +678,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339043}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
           m_MethodName: StartGame
           m_Mode: 1
@@ -663,7 +695,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339043}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
           m_MethodName: ExitGame
           m_Mode: 1
@@ -680,7 +712,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1407339044}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
           m_MethodName: ExitToMainMenu
           m_Mode: 1
@@ -697,7 +729,7 @@ MonoBehaviour:
     onClick:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1814901152}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: PhoneController, Assembly-CSharp
           m_MethodName: OpenPhone
           m_Mode: 1
@@ -718,10 +750,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 1407339040}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: deccf7fb15284a18ba3cc5af921d724e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6865132f5398e4449a7227f2f8013be2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuController
+  m_EditorClassIdentifier: Assembly-CSharp::ChatScrollDrag
+  scrollSpeed: 1.5
+  inertiaDrag: 5
+  elasticityStrength: 15
+  elasticityDrag: 5
+  shortClickTimeThreshold: 0.25
+  clickMovementThreshold: 10
 --- !u!114 &1407339044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407339040}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1407339045
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -730,9 +791,130 @@ MonoBehaviour:
   m_GameObject: {fileID: 1407339040}
   m_Enabled: 1
   m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db38aa0f96e1ed47bad91e09cfac96c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Systems.UI.Novel.NovellUiTester
+  _target: {fileID: 0}
+  _testBackground: {fileID: 6840857970483876212, guid: b23197bb2c001ec4dbea613487bb451f, type: 3}
+  _testCharacter1: {fileID: -3164809056393425246, guid: 70cea689b53b051448eeaa45ca232ed9, type: 3}
+  _testCharacter2: {fileID: -855298285791758126, guid: 21f9d931eda229540b7a75e1ad8e1d04, type: 3}
+  _runOnStart: 1
+  _stepDelay: 0.5
+--- !u!1 &1785846908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1785846909}
+  - component: {fileID: 1785846913}
+  - component: {fileID: 1785846912}
+  - component: {fileID: 1785846911}
+  - component: {fileID: 1785846910}
+  - component: {fileID: 1785846914}
+  m_Layer: 5
+  m_Name: UIControllers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1785846909
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1814901144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1785846910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05d31ef15b349f342b3592f2e5c2d04f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuController
+--- !u!114 &1785846911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deccf7fb15284a18ba3cc5af921d724e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuController
+--- !u!114 &1785846912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
+  _uiManager: {fileID: 1933214207}
+  _defaultDelayBetweenMessages: 1
+  _useDynamicTypingDelay: 1
+  _typingSpeedFactor: 0.05
+  _fixedTypingDelay: 1.5
+  _userMessageDelay: 0.3
+  _maxMessages: 50
+  _defaultIncomeSenderName: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044C"
+  _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
+  _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
+  testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
+  _demoOn: 1
+  _scrollDebounceMs: 250
+--- !u!114 &1785846913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9b79a373dab459098d4dcf7de9d9780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.NovellScreen.NovellUiController
+  _uiManager: {fileID: 1933214207}
+  _typingSpeed: 0.05
+  _startDelay: 0.1
+  _demoOn: 1
+  _scrollDebounceMs: 250
+  _characterSlotsCount: 4
+--- !u!114 &1785846914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 674e595dd8f839643bc9302c452cabe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneController
 --- !u!1 &1814901142
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,28 +924,136 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814901144}
-  - component: {fileID: 1814901149}
-  - component: {fileID: 1814901146}
-  - component: {fileID: 1814901147}
-  - component: {fileID: 1814901145}
-  - component: {fileID: 1814901143}
-  - component: {fileID: 1814901150}
-  - component: {fileID: 1814901151}
-  - component: {fileID: 1814901152}
   m_Layer: 5
-  m_Name: Dialogue Manager
+  m_Name: Controllers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1814901143
-MonoBehaviour:
+--- !u!4 &1814901144
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814901142}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 294838451}
+  - {fileID: 1933214206}
+  - {fileID: 1104383977}
+  - {fileID: 1785846909}
+  - {fileID: 1407339041}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1933214205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1933214206}
+  - component: {fileID: 1933214207}
+  - component: {fileID: 1933214209}
+  - component: {fileID: 1933214208}
+  m_Layer: 5
+  m_Name: Core
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1933214206
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933214205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1814901144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1933214207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933214205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87bf28578131434d87ee32431323aebb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  _mainDocument: {fileID: 1933214209}
+  _screenMappings:
+  - Type: 0
+    Uxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
+    IsOverlay: 0
+  - Type: 1
+    Uxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
+    IsOverlay: 0
+  - Type: 5
+    Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
+    IsOverlay: 0
+  - Type: 2
+    Uxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
+    IsOverlay: 1
+  - Type: 6
+    Uxml: {fileID: 9197481963319205126, guid: bd60947bae2e38d4297ed73e295e2c9f, type: 3}
+    IsOverlay: 1
+  _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
+  _fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  _startScreen: 5
+  _allowSkipFade: 1
+  _transitionDuration: 0.3
+--- !u!114 &1933214208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933214205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
+  _startDialogueAddress: Content/Intro/IC1
+  uiManager: {fileID: 1933214207}
+  chatUIController: {fileID: 1785846912}
+  novellUIController: {fileID: 1785846913}
+  defaultMessageDelay: 0.2
+  optionsDelay: 3
+  showWaitingAnimation: 1
+  chatConfigurations:
+  - chatHandler: {fileID: 294838450}
+  startDialogueEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  endDialogueEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  _fastForwardEnabled: 1
+--- !u!114 &1933214209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933214205}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -780,220 +1070,6 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!4 &1814901144
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 100, y: 100, z: 100}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 294838451}
-  - {fileID: 1407339041}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1814901145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6865132f5398e4449a7227f2f8013be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChatScrollDrag
-  scrollSpeed: 1.5
-  inertiaDrag: 5
-  elasticityStrength: 15
-  elasticityDrag: 5
-  shortClickTimeThreshold: 0.25
-  clickMovementThreshold: 10
---- !u!114 &1814901146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
-  _uiManager: {fileID: 1814901149}
-  _defaultDelayBetweenMessages: 1
-  _useDynamicTypingDelay: 1
-  _typingSpeedFactor: 0.05
-  _fixedTypingDelay: 1.5
-  _userMessageDelay: 0.3
-  _maxMessages: 50
-  _defaultIncomeSenderName: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044C"
-  _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
-  _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
-  testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
-  _demoOn: 1
-  _scrollDebounceMs: 250
---- !u!114 &1814901147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  _startDialogueAddress: 
-  uiManager: {fileID: 1814901149}
-  chatUIController: {fileID: 1814901146}
-  novellUIController: {fileID: 1814901150}
-  defaultMessageDelay: 0.2
-  optionsDelay: 3
-  showWaitingAnimation: 1
-  chatConfigurations:
-  - chatHandler: {fileID: 294838450}
-  startDialogueEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  endDialogueEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  _fastForwardEnabled: 1
---- !u!114 &1814901149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87bf28578131434d87ee32431323aebb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  _mainDocument: {fileID: 1814901143}
-  _screenMappings:
-  - Type: 0
-    Uxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
-    IsOverlay: 0
-  - Type: 1
-    Uxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
-    IsOverlay: 0
-  - Type: 2
-    Uxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
-    IsOverlay: 1
-  - Type: 5
-    Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
-    IsOverlay: 0
-  - Type: 6
-    Uxml: {fileID: 9197481963319205126, guid: bd60947bae2e38d4297ed73e295e2c9f, type: 3}
-    IsOverlay: 1
-  _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
-  _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 5
-  _allowSkipFade: 1
-  _transitionDuration: 0.3
---- !u!114 &1814901150
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9b79a373dab459098d4dcf7de9d9780, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.NovellScreen.NovellUiController
-  _uiManager: {fileID: 1814901149}
-  _typingSpeed: 0.05
-  _startDelay: 0.1
-  _demoOn: 1
-  _scrollDebounceMs: 250
-  _characterSlotsCount: 4
---- !u!114 &1814901151
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4db38aa0f96e1ed47bad91e09cfac96c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Systems.UI.Novel.NovellUiTester
-  _target: {fileID: 1814901150}
-  _testBackground: {fileID: 6840857970483876212, guid: b23197bb2c001ec4dbea613487bb451f, type: 3}
-  _testCharacter1: {fileID: -3164809056393425246, guid: 70cea689b53b051448eeaa45ca232ed9, type: 3}
-  _testCharacter2: {fileID: -855298285791758126, guid: 21f9d931eda229540b7a75e1ad8e1d04, type: 3}
-  _runOnStart: 1
-  _stepDelay: 0.5
---- !u!114 &1814901152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814901142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 674e595dd8f839643bc9302c452cabe9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PhoneController
---- !u!1 &1965012784
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1965012786}
-  - component: {fileID: 1965012785}
-  m_Layer: 0
-  m_Name: CULTests
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1965012785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965012784}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f58a3ae48447b2e4ead6c4b4568ddf2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MyMonoBehaviour
---- !u!4 &1965012786
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1965012784}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.52571, y: -2.28289, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2049304403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,4 +1215,3 @@ SceneRoots:
   - {fileID: 2049304406}
   - {fileID: 611939913}
   - {fileID: 754192908}
-  - {fileID: 1965012786}

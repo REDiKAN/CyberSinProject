@@ -18,20 +18,11 @@ public class PhoneController : MonoBehaviour
             CUL.LogError("PhoneController: UIManager не найден на сцене!");
         }
     }
-
-    /// <summary>
-    /// Открывает Phone как оверлей.
-    /// Вешай на кнопку через UIInteractionManager или вызывай из сценария новеллы.
-    /// </summary>
     public void OpenPhone()
     {
         CUL.Log("Открытие телефона");
         _uiManager?.SwitchScreen(GameScreen.Phone);
     }
-
-    /// <summary>
-    /// Закрывает Phone (снимает текущий оверлей).
-    /// </summary>
     public void ClosePhone()
     {
         CUL.Log("Закрытие телефона");
