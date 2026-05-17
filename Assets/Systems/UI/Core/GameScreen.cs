@@ -16,6 +16,7 @@
 
         Room,
     
-        MainMenu
+        MainMenu,
+        Phone
     }
 }

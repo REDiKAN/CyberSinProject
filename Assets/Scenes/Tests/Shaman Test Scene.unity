@@ -692,6 +692,23 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 1
+  - buttonName: StatsButton
+    targetScreens: 0100000000000000
+    onClick:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1814901152}
+          m_TargetAssemblyTypeName: PhoneController, Assembly-CSharp
+          m_MethodName: OpenPhone
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 1
 --- !u!114 &1407339043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -731,6 +748,8 @@ GameObject:
   - component: {fileID: 1814901145}
   - component: {fileID: 1814901143}
   - component: {fileID: 1814901150}
+  - component: {fileID: 1814901151}
+  - component: {fileID: 1814901152}
   m_Layer: 5
   m_Name: Dialogue Manager
   m_TagString: Untagged
@@ -752,7 +771,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -808,7 +827,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6725b2800ff5f1149abde7513c63dc1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatUIController
-  _uiManager: {fileID: 0}
+  _uiManager: {fileID: 1814901149}
   _defaultDelayBetweenMessages: 1
   _useDynamicTypingDelay: 1
   _typingSpeedFactor: 0.05
@@ -833,7 +852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4d2787afe9a7748a2787265ad3c13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  currentDialogue: {fileID: 11400000, guid: d88bcd74685ab4c48b2dfd68378d7b60, type: 2}
+  _startDialogueAddress: 
   uiManager: {fileID: 1814901149}
   chatUIController: {fileID: 1814901146}
   novellUIController: {fileID: 1814901150}
@@ -875,10 +894,14 @@ MonoBehaviour:
   - Type: 5
     Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
     IsOverlay: 0
+  - Type: 6
+    Uxml: {fileID: 9197481963319205126, guid: bd60947bae2e38d4297ed73e295e2c9f, type: 3}
+    IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _startScreen: 5
   _allowSkipFade: 1
+  _transitionDuration: 0.3
 --- !u!114 &1814901150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,6 +920,36 @@ MonoBehaviour:
   _demoOn: 1
   _scrollDebounceMs: 250
   _characterSlotsCount: 4
+--- !u!114 &1814901151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814901142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db38aa0f96e1ed47bad91e09cfac96c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Systems.UI.Novel.NovellUiTester
+  _target: {fileID: 1814901150}
+  _testBackground: {fileID: 6840857970483876212, guid: b23197bb2c001ec4dbea613487bb451f, type: 3}
+  _testCharacter1: {fileID: -3164809056393425246, guid: 70cea689b53b051448eeaa45ca232ed9, type: 3}
+  _testCharacter2: {fileID: -855298285791758126, guid: 21f9d931eda229540b7a75e1ad8e1d04, type: 3}
+  _runOnStart: 1
+  _stepDelay: 0.5
+--- !u!114 &1814901152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814901142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 674e595dd8f839643bc9302c452cabe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneController
 --- !u!1 &1965012784
 GameObject:
   m_ObjectHideFlags: 0

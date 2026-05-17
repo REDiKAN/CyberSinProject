@@ -356,7 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameBootstrapper
   nextScene:
-    m_AssetGUID: 40fea7231fe195541ad11bd1e640a3f7
+    m_AssetGUID: 901a11ddf7380d64d96b8c38428d284c
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 

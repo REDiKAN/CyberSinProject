@@ -182,7 +182,7 @@
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Components/PatternRuller.png?fileID=2800000&guid=3b40b002ce374564f9cdd9ee32bcc49c&type=3#PatternRuller");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Components/PatternRuller.png?fileID=2800000&guid=3b40b002ce374564f9cdd9ee32bcc49c&type=3#PatternRuller");
     background-repeat: no-repeat space;
     background-size: 12px 29px;
     background-position-x: right 0;
@@ -200,7 +200,7 @@
 
 #ChatMessagesSrollView .unity-base-slider__dragger {
     display: flex;
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Components/ScrollBar.svg?fileID=7388822144124034973&guid=72a7b72976d2ab44fb15a1c36738b5e7&type=3#ScrollBar");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Components/ScrollBar.svg?fileID=7388822144124034973&guid=72a7b72976d2ab44fb15a1c36738b5e7&type=3#ScrollBar");
     width: 23px;
     height: 228px;
     scale: 1 -1;
@@ -268,7 +268,7 @@
     width: 385px;
     height: 90px;
     margin-top: 0;
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/CharacterName.svg?fileID=7388822144124034973&guid=e4520e4b44dad00449b4fb1d3eff7a56&type=3#CharacterName");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/CharacterName.svg?fileID=7388822144124034973&guid=e4520e4b44dad00449b4fb1d3eff7a56&type=3#CharacterName");
     margin-bottom: 0;
     margin-right: 0;
     aspect-ratio: auto;
@@ -307,19 +307,19 @@
 }
 
 .ButtonSettigs > Button {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoGearOrange.svg?fileID=7388822144124034973&guid=0fd077621a274a149bb60448cd224a3e&type=3#IcoGearOrange");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoGearOrange.svg?fileID=7388822144124034973&guid=0fd077621a274a149bb60448cd224a3e&type=3#IcoGearOrange");
 }
 
 .ButtonSettigs > Button:hover {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoGearGray.svg?fileID=7388822144124034973&guid=3965bb2c2175a6e4f87426d6a7f9c876&type=3#IcoGearGray");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoGearGray.svg?fileID=7388822144124034973&guid=3965bb2c2175a6e4f87426d6a7f9c876&type=3#IcoGearGray");
 }
 
 .ButtonStats > Button {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoStatsOrange.svg?fileID=7388822144124034973&guid=7db1a8fc6f7d4cc498278c7b73983f63&type=3#IcoStatsOrange");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoStatsOrange.svg?fileID=7388822144124034973&guid=7db1a8fc6f7d4cc498278c7b73983f63&type=3#IcoStatsOrange");
 }
 
 .ButtonStats > Button:hover {
-    background-image: url("project://database/Assets/UI/MobilePhoneMessager/Assets/Icons/IcoStatsGray.svg?fileID=7388822144124034973&guid=d97c14982deae534caff3d0c4b84b5a2&type=3#IcoStatsGray");
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoStatsGray.svg?fileID=7388822144124034973&guid=d97c14982deae534caff3d0c4b84b5a2&type=3#IcoStatsGray");
 }
 
 #UIMainMenuOverlay-container {
