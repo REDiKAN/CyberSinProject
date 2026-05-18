@@ -1,25 +1,18 @@
-// Assets/UI/MobilePhoneMessager/ChatUIController.cs
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using CustomLogger;
 using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
-using UI.MobilePhoneMessager;
 using UnityEngine;
 using UnityEngine.UIElements;
-using IncomeMessage = Systems.UI.Messenger.Components.Messages.IncomeMessage;
-using IncomeMessageImage = Systems.UI.Messenger.Components.Messages.IncomeMessageImage;
-using OptionButton = Systems.UI.Messenger.Components.Messages.OptionButton;
-using UserMessage = Systems.UI.Messenger.Components.Messages.UserMessage; // Добавлено
 
 namespace Systems.UI.Messenger
 {
     /// <summary>
     /// Публичный контроллер чат-интерфейса.
-    /// Предоставляет API для управления сообщениями, опциями и диалоговыми сценариями.
+    /// Фасад: проксирует вызовы в специализированные менеджеры.
+    /// Сохраняет публичное API для обратной совместимости с DialogueManager.
     /// </summary>
     public class ChatUIController : MonoBehaviour
     {
@@ -43,13 +36,19 @@ namespace Systems.UI.Messenger
         [SerializeField] private string _defaultIncomeSenderName = "Отправитель";
         [SerializeField] private string _defaultUserSenderName = "Пользователь";
         [SerializeField] private Sprite _defaultAvatar;
-        [SerializeField] private Sprite testImage;
-        [SerializeField] private bool _demoOn = true;
 
         [Header("Ввод")]
         [SerializeField] private float _scrollDebounceMs = 250f;
 
-        #region События
+        [Header("Scroll Settings")]
+        [SerializeField] private float _scrollSpeed = 3f;
+        [SerializeField] private float _inertiaDrag = 5f;
+        [SerializeField] private float _elasticityStrength = 800f;
+        [SerializeField] private float _elasticityDrag = 20f;
+        [SerializeField] private float _shortClickTimeThreshold = 0.25f;
+        [SerializeField] private float _clickMovementThreshold = 10f;
+
+        #region События (Public API preserved)
         /// <summary> Вызывается при отправке входящего изображения. </summary>
         public event Action<Sprite, string> OnIncomeImageSent;
         /// <summary> Вызывается при отправке входящего текстового сообщения. </summary>
@@ -77,31 +76,36 @@ namespace Systems.UI.Messenger
         public float FixedTypingDelay { get => _fixedTypingDelay; set => _fixedTypingDelay = value; }
         #endregion
 
-        private VisualElement _messageHandler;
-        private VisualElement _optionContainer;
-        private VisualElement _contentContainer;
+        #region Private Fields
         private VisualElement _rootVisualElement;
-        private int _messageCount = 0;
-        private Coroutine _demoCoroutine;
-        private bool _isDemoStarted = false;
+        private bool _isUIInitialized = false;
+        private readonly Queue<Action> _pendingCommands = new Queue<Action>();
         private IResourceLoader _resourceLoader;
-        private bool _isAdvanceInputEnabled = false;
-        private readonly List<Coroutine> _activeMessageRoutines = new List<Coroutine>();
+
+        private ChatResourceManager _resourceManager;
+        private ChatMessageManager _messageManager;
+        private ChatOptionsManager _optionsManager;
+        private ChatInputManager _inputManager;
+        private ChatScrollManager _scrollManager;
+        private ChatEffectsManager _effectsManager;
+        private ChatUiTester _tester;
+
+        private Action _testerStartedHandler;
+        private Action _testerFinishedHandler;
+        #endregion
+
+        #region Initialization
 
         /// <summary>
-        /// Запускает корутину с сохранением ссылки для последующей очистки.
-        /// </summary>
-        private void StartTrackedCoroutine(IEnumerator routine)
-        {
-            var coroutine = StartCoroutine(routine);
-            _activeMessageRoutines.Add(coroutine);
-        }
-
-        /// <summary>
-        /// Внедряет зависимость загрузчика ресурсов.
+        /// Единственная точка получения IResourceLoader. Вызывается оркестратором (GameDirector) до Start().
         /// </summary>
         public void Construct(IResourceLoader resourceLoader)
         {
+            if (_resourceLoader != null)
+            {
+                CUL.LogWarning("[ChatUIController] Construct вызван повторно. Игнорирую.", this);
+                return;
+            }
             _resourceLoader = resourceLoader ?? throw new ArgumentNullException(nameof(resourceLoader));
             CUL.SLog("Загрузчик ресурсов успешно внедрен через Construct", this);
         }
@@ -121,84 +125,70 @@ namespace Systems.UI.Messenger
             }
         }
 
-        private void OnDestroy()
-        {
-            if (Instance == this) Instance = null;
-            if (_uiManager != null) _uiManager.OnScreenChanged -= HandleScreenChanged;
-            if (_rootVisualElement != null) _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
-        }
-
-        private async void Start()
+        private void Start()
         {
             if (_resourceLoader == null)
             {
-                CUL.Log("IResourceLoader не внедрён, запуск автоматического поиска кэша ассетов...", this);
-                await WaitForAssetCacheAndCreateLoaderAsync();
+                CUL.LogWarning("[ChatUIController] ResourceLoader не инъектирован через Construct. Работа с ресурсами недоступна.", this);
             }
 
-            if (_uiManager == null) _uiManager = FindAnyObjectByType<UIManager>();
+            if (_uiManager == null)
+                _uiManager = FindAnyObjectByType<UIManager>();
 
             if (_uiManager != null)
             {
                 _uiManager.OnScreenChanged += HandleScreenChanged;
+                _uiManager.OnOverlayOpened += HandleOverlayOpened;
+                _uiManager.OnOverlayClosed += HandleOverlayClosed;
                 TryInitializeFromCurrentScreen();
             }
             else
             {
-                CUL.LogWarning("UIManager не найден! Запуск в fallback режиме (UI может не инициализироваться корректно).", this);
+                CUL.LogWarning("UIManager не найден! Запуск в fallback режиме.", this);
                 InitializeUI();
             }
 
             DialogueInputUtility.ScrollDebounceMs = _scrollDebounceMs;
-        }
 
-        /// <summary>
-        /// Асинхронно ожидает инициализацию кэша ассетов и создает загрузчик.
-        /// </summary>
-        private async Task WaitForAssetCacheAndCreateLoaderAsync()
-        {
-            try
-            {
-                CUL.SLog("Ожидание инициализации ProjectAssetCache...", this);
-                var cache = await ProjectAssetCache.GetInstanceAsync();
-                
-                if (cache == null)
-                {
-                    CUL.LogError("Не удалось получить ProjectAssetCache.Instance. Загрузка ресурсов будет недоступна.", this);
-                    return;
-                }
-                
-                while (!cache.IsInitialized) await Task.Yield();
+            _tester = GetComponent<ChatUiTester>();
+            _testerStartedHandler = () => OnDemoStarted?.Invoke();
+            _testerFinishedHandler = () => OnDemoFinished?.Invoke();
 
-                _resourceLoader = new ProjectResourceLoader(cache);
-                CUL.Success("ProjectResourceLoader успешно создан и готов к работе", this);
-            }
-            catch (Exception e)
+            if (_tester != null)
             {
-                CUL.LogError($"Ошибка при создании ProjectResourceLoader: {e.Message}", this);
+                _tester.OnTestStarted += _testerStartedHandler;
+                _tester.OnTestFinished += _testerFinishedHandler;
             }
         }
 
-        /// <summary>
-        /// Пытается инициализировать UI, если текущий экран — это чат.
-        /// </summary>
-        private void TryInitializeFromCurrentScreen()
+        private void OnDestroy()
         {
-            if (_uiManager == null || _uiManager.CurrentScreen != GameScreen.Chat) return;
+            if (Instance == this) Instance = null;
 
-            var currentScreenRoot = _uiManager.GetCurrentScreenElement();
-            if (currentScreenRoot == null)
+            if (_uiManager != null)
             {
-                CUL.LogWarning("UIManager сообщает об активном экране чата, но Root элемент отсутствует.", this);
-                return;
+                _uiManager.OnScreenChanged -= HandleScreenChanged;
+                _uiManager.OnOverlayOpened -= HandleOverlayOpened;
+                _uiManager.OnOverlayClosed -= HandleOverlayClosed;
             }
 
-            InitializeUI(currentScreenRoot);
+            _effectsManager?.Unregister();
+            _inputManager?.Unregister();
+            _scrollManager?.Unregister();
 
-            if (_demoOn && !_isDemoStarted)
+            if (_tester != null)
             {
-                StartDemo();
-                _isDemoStarted = true;
+                _tester.OnTestStarted -= _testerStartedHandler;
+                _tester.OnTestFinished -= _testerFinishedHandler;
+            }
+        }
+
+        private void Update()
+        {
+            if (gameObject.activeInHierarchy && _rootVisualElement != null)
+            {
+                _inputManager?.CheckDialogueAdvanceInput();
+                _scrollManager?.Update();
             }
         }
 
@@ -207,79 +197,56 @@ namespace Systems.UI.Messenger
             if (screen == GameScreen.Chat)
             {
                 InitializeUI(screenRoot);
-                if (_demoOn && !_isDemoStarted)
-                {
-                    StartDemo();
-                    _isDemoStarted = true;
-                }
             }
         }
 
-        private void Update()
+        private void HandleOverlayOpened(GameScreen screen, VisualElement element)
         {
-            if (gameObject.activeInHierarchy && _rootVisualElement != null && _isAdvanceInputEnabled)
+            // Если открыт Phone (оверлей), не применяем blur к чату
+            if (screen == GameScreen.Phone)
             {
-                if (DialogueInputUtility.CheckAdvanceInput()) OnUserAdvanceInput?.Invoke();
+                _effectsManager?.SetOverlayActive(true);
             }
-        }
-
-        /// <summary>
-        /// Включает или выключает возможность продвижения диалога вводом пользователя.
-        /// </summary>
-        public void SetAdvanceInputEnabled(bool enabled)
-        {
-            _isAdvanceInputEnabled = enabled;
-            DialogueInputUtility.SetInputEnabled(enabled);
-            CUL.SLog($"Прослушивание ввода для диалога: {enabled}", this);
-        }
-
-        #region Публичное API: Сообщения
-        public void SendIncomeMessageImage(Sprite image, string senderName = null, Sprite avatar = null, int? delayMs = null)
-            => StartTrackedCoroutine(SendIncomeMessageImageRoutine(image, senderName, avatar, delayMs));
-
-        public void SendIncomeMessage(string text, string senderName = null, Sprite avatar = null, int? delayMs = null)
-            => StartTrackedCoroutine(SendIncomeMessageRoutine(text, senderName, avatar, delayMs));
-
-        public void SendUserMessage(string text, int? delayMs = null)
-            => StartTrackedCoroutine(SendUserMessageRoutine(text, delayMs));
-
-        /// <summary>
-        /// Проверяет количество сообщений и удаляет старые при превышении лимита.
-        /// </summary>
-        private void EnforceMessageLimit()
-        {
-            if (_maxMessages <= 0 || _messageHandler == null) return;
-            while (_messageCount > _maxMessages && _messageHandler.childCount > 0)
+            else
             {
-                _messageHandler.RemoveAt(0);
-                _messageCount--;
+                SetBlur(true);
             }
         }
-        #endregion
 
-        #region Публичное API: Опции
-        /// <summary> Отображает кнопки выбора для пользователя. </summary>
-        public void ShowOptions(params string[] options) => StartCoroutine(ShowOptionsRoutine(options));
-
-        /// <summary> CustomYieldInstruction для ожидания выбора пользователя в корутине. </summary>
-        public WaitForChatInput WaitForInput(params string[] options)
+        private void HandleOverlayClosed(GameScreen screen)
         {
-            ShowOptions(options);
-            return new WaitForChatInput(this);
+            if (screen == GameScreen.Phone)
+            {
+                _effectsManager?.SetOverlayActive(false);
+            }
+            else if (_uiManager != null && !_uiManager.HasAnyOverlayOpen)
+            {
+                SetBlur(false);
+            }
         }
 
-        /// <summary> Скрывает панель выбора вариантов. </summary>
-        public void HideOptionsPanel() => _contentContainer?.RemoveFromClassList("UserMessageSelect");
-        #endregion
+        private void TryInitializeFromCurrentScreen()
+        {
+            if (_uiManager == null || _uiManager.CurrentScreen != GameScreen.Chat)
+                return;
 
-        #region Публичное API: Управление
-        /// <summary>
-        /// Выполняет поиск и привязку VisualElements чата.
-        /// </summary>
+            var currentScreenRoot = _uiManager.GetCurrentScreenElement();
+            if (currentScreenRoot == null)
+            {
+                CUL.LogWarning("UIManager reports Chat screen as active, but the screen root is missing.", this);
+                return;
+            }
+
+            InitializeUI(currentScreenRoot);
+        }
+
         public void InitializeUI(VisualElement screenRoot = null)
         {
+            CUL.Log("[ChatUIController] InitializeUI STARTED.", this);
+
             VisualElement root;
-            if (screenRoot != null) root = screenRoot;
+            if (screenRoot != null)
+                root = screenRoot;
             else
             {
                 var uidocument = GetComponent<UIDocument>();
@@ -288,238 +255,287 @@ namespace Systems.UI.Messenger
             }
 
             _rootVisualElement = root;
-            _messageHandler = root.Q<VisualElement>("MessageHandler");
-            _optionContainer = root.Q<VisualElement>("OptionContainer");
-            _contentContainer = root.Q<VisualElement>("ContentContainer");
 
-            if (_messageHandler == null || _optionContainer == null || _contentContainer == null)
-                CUL.LogWarning("При инициализации UI найдены не все элементы (проверьте имена в UXML)", this);
+            FindUIElementsAndCreateManagers();
+            ValidateEssentialElements();
 
-            if (_rootVisualElement != null)
-            {
-                _rootVisualElement.UnregisterCallback<PointerUpEvent>(OnRootPointerUp);
-                _rootVisualElement.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
-            }
+            _isUIInitialized = true;
+            int commandsCount = _pendingCommands.Count;
+            CUL.Log($"[ChatUIController] UI initialized. Pending commands: {commandsCount}", this);
+            ProcessPendingCommands();
+
+            CUL.Success($"UI инициализирован. Выполнено {commandsCount} отложенных команд.", this);
         }
 
-        /// <summary>
-        /// Полностью очищает историю сообщений и прерывает активные очереди вывода.
-        /// </summary>
-        public void ClearAllMessages()
+        private void FindUIElementsAndCreateManagers()
         {
-            foreach (var routine in _activeMessageRoutines)
+            var messageHandler = _rootVisualElement.Q<VisualElement>("MessageHandler");
+            var optionContainer = _rootVisualElement.Q<VisualElement>("OptionContainer");
+            var contentContainer = _rootVisualElement.Q<VisualElement>("ContentContainer");
+            var scrollView = _rootVisualElement.Q<ScrollView>("ChatMessagesSrollView");
+            var bottomBar = _rootVisualElement.Q<VisualElement>("BottomBar");
+            var hideBottomBarButton = _rootVisualElement.Q<Button>("HideBottomBarButton");
+
+            CUL.Log($"[ChatUIController] FindUIElements: MessageHandler={(messageHandler == null ? "NULL!!!" : "OK")}, " +
+                      $"OptionContainer={(optionContainer == null ? "NULL" : "OK")}, " +
+                      $"ContentContainer={(contentContainer == null ? "NULL" : "OK")}, " +
+                      $"ScrollView={(scrollView == null ? "NULL" : "OK")}", this);
+
+            // Resource Manager — ленивое создание только если loader инъектирован
+            if (_resourceLoader != null)
             {
-                if (routine != null) StopCoroutine(routine);
-            }
-            _activeMessageRoutines.Clear();
-
-            if (_messageHandler != null) _messageHandler.Clear();
-            _messageCount = 0;
-
-            OnMessagesCleared?.Invoke();
-            CUL.Log("История чата очищена", this);
-        }
-
-        /// <summary>
-        /// Загружает аватар персонажа через систему ресурсов.
-        /// </summary>
-        public Sprite LoadAvatar(string characterName, string avatarId)
-        {
-            var path = $"Characters/{characterName}/Avatars/{avatarId}";
-            
-            if (_resourceLoader == null || !_resourceLoader.IsInitialized)
-            {
-                CUL.LogWarning($"ResourceLoader не готов. Загрузка '{path}' выполняется через запасной кэш.", this);
-                return ProjectAssetCache.Instance.GetAsset<Sprite>(path);
-            }
-            
-            var task = _resourceLoader.LoadAsync<Sprite>(path);
-            task.Wait();
-            return task.Result;
-        }
-        #endregion
-
-        #region Демонстрационный режим
-        public void StartDemo()
-        {
-            if (_demoCoroutine != null) StopCoroutine(_demoCoroutine);
-            _demoCoroutine = StartCoroutine(DemoRoutine());
-            CUL.Log("Запущен демонстрационный режим чата", this);
-        }
-
-        private IEnumerator DemoRoutine()
-        {
-            OnDemoStarted?.Invoke();
-            ClearAllMessages();
-            
-            if (_resourceLoader != null && !_resourceLoader.IsInitialized)
-                yield return new WaitUntil(() => _resourceLoader.IsInitialized);
-            
-            var avatarAlise = LoadAvatar("Alise", "01");
-            
-            yield return SendIncomeMessageImageRoutine(testImage, "Алиса", avatarAlise, 1000);
-            yield return SendIncomeMessageRoutine("Привет! Я собака - ты собака. 🐷", "Алиса", avatarAlise, 1000);
-            yield return SendUserMessageRoutine("Ну дарова", 1000);
-            
-            yield return new WaitForSeconds(1.0f);
-            int selectedIndex = -1;
-            Action<int, string> handler = (index, text) => selectedIndex = index;
-            OnOptionSelected += handler;
-            
-            ClearAllOptions();
-            ShowOptions("Что как?", "Как настроение?");
-            yield return new WaitForChatInput(this);
-            
-            if (selectedIndex == 0)
-            {
-                HideOptionsPanel();
-                yield return SendUserMessageRoutine("Что как?", 1000);
+                _resourceManager = new ChatResourceManager(_resourceLoader);
             }
             else
             {
-                yield return SendUserMessageRoutine("Как настроение?", 1000);
+                CUL.LogWarning("[ChatUIController] ChatResourceManager не создан: ResourceLoader отсутствует.", this);
             }
-            
-            OnOptionSelected -= handler;
-            yield return SendIncomeMessageRoutine("У меня всё хорошо", "Алиса", avatarAlise, 1000);
-            OnDemoFinished?.Invoke();
-            CUL.Success("Демонстрационный режим чата завершен", this);
+
+            // Message Manager
+            _messageManager = new ChatMessageManager(
+                this, messageHandler, _resourceManager,
+                _maxMessages, _defaultIncomeSenderName, _defaultUserSenderName, _defaultAvatar);
+
+            // Options Manager
+            _optionsManager = new ChatOptionsManager(this, optionContainer, contentContainer, _resourceManager);
+
+            // Input Manager
+            _inputManager = new ChatInputManager(_rootVisualElement);
+
+            // Scroll Manager (если ScrollView найден)
+            if (scrollView != null)
+            {
+                _scrollManager = new ChatScrollManager(
+                    scrollView, _scrollSpeed, _inertiaDrag,
+                    _elasticityStrength, _elasticityDrag,
+                    _shortClickTimeThreshold, _clickMovementThreshold);
+            }
+
+            // Effects Manager
+            _effectsManager = new ChatEffectsManager(_rootVisualElement, bottomBar, hideBottomBarButton);
+
+            // Проксирование событий
+            _messageManager.OnIncomeMessageSent += (text, sender) => OnIncomeMessageSent?.Invoke(text, sender);
+            _messageManager.OnIncomeImageSent += (image, sender) => OnIncomeImageSent?.Invoke(image, sender);
+            _messageManager.OnUserMessageSent += text => OnUserMessageSent?.Invoke(text);
+            _messageManager.OnMessagesCleared += () => OnMessagesCleared?.Invoke();
+            _optionsManager.OnOptionsShown += () => OnOptionsShown?.Invoke();
+            _optionsManager.OnOptionSelected += (index, text) => OnOptionSelected?.Invoke(index, text);
+            _inputManager.OnUserAdvanceInput += () => OnUserAdvanceInput?.Invoke();
         }
+
+        private void ValidateEssentialElements()
+        {
+            if (_rootVisualElement.Q<VisualElement>("MessageHandler") == null)
+                CUL.LogWarning("MessageHandler не найден в UXML.", this);
+            if (_rootVisualElement.Q<VisualElement>("OptionContainer") == null)
+                CUL.LogWarning("OptionContainer не найден в UXML.", this);
+            if (_rootVisualElement.Q<VisualElement>("ContentContainer") == null)
+                CUL.LogWarning("ContentContainer не найден в UXML.", this);
+        }
+
+        private void ProcessPendingCommands()
+        {
+            CUL.Log($"[ChatUIController] Processing {_pendingCommands.Count} pending commands...", this);
+            while (_pendingCommands.Count > 0)
+            {
+                var command = _pendingCommands.Dequeue();
+                try
+                {
+                    command?.Invoke();
+                }
+                catch (Exception ex)
+                {
+                    CUL.LogError($"[ChatUIController] Pending command failed: {ex.Message}", this);
+                }
+            }
+            CUL.Log("[ChatUIController] Pending commands finished.", this);
+        }
+
         #endregion
 
-        #region Внутренняя логика и хелперы
+        #region Public API: Messages (Proxy)
+
+        public void SendIncomeMessageImage(Sprite image, string senderName = null, Sprite avatar = null, int? delayMs = null)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SendIncomeMessageImage(image, senderName, avatar, delayMs));
+                return;
+            }
+
+            float delay = CalculateDelay(delayMs, null);
+            _messageManager?.SendIncomeMessageImage(image, senderName, avatar, delay);
+        }
+
+        public void SendIncomeMessage(string text, string senderName = null, Sprite avatar = null, int? delayMs = null)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SendIncomeMessage(text, senderName, avatar, delayMs));
+                return;
+            }
+
+            float delay = CalculateDelay(delayMs, text);
+            _messageManager?.SendIncomeMessage(text, senderName, avatar, delay);
+        }
+
+        public void SendUserMessage(string text, int? delayMs = null)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SendUserMessage(text, delayMs));
+                return;
+            }
+
+            float delay = delayMs.HasValue ? delayMs.Value / 1000f : _userMessageDelay;
+            _messageManager?.SendUserMessage(text, delay);
+        }
+
+        public void ClearAllMessages()
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => ClearAllMessages());
+                return;
+            }
+            _messageManager?.ClearAllMessages();
+        }
+
+        #endregion
+
+        #region Public API: Options (Proxy)
+
+        public void ShowOptions(params string[] options)
+        {
+            CUL.Log($"[ChatUIController] ShowOptions CALLED with {options?.Length ?? 0} options. Initialized={_isUIInitialized}", this);
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => ShowOptions(options));
+                return;
+            }
+            _optionsManager?.ShowOptions(options);
+        }
+
+        public WaitForChatInput WaitForInput(params string[] options)
+        {
+            ShowOptions(options);
+            return new WaitForChatInput(this);
+        }
+
+        public void HideOptionsPanel()
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => HideOptionsPanel());
+                return;
+            }
+            _optionsManager?.HideOptionsPanel();
+        }
+
+        public void ClearAllOptions()
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => ClearAllOptions());
+                return;
+            }
+            _optionsManager?.ClearAllOptions();
+        }
+
+        #endregion
+
+        #region Public API: Effects (Proxy)
+
+        public void SetBlur(bool enabled)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SetBlur(enabled));
+                return;
+            }
+            _effectsManager?.SetBlur(enabled);
+        }
+
+        public void ToggleBlur() => _effectsManager?.ToggleBlur();
+
+        #endregion
+
+        #region Public API: Input (Proxy)
+
+        public void SetAdvanceInputEnabled(bool enabled)
+        {
+            if (!_isUIInitialized)
+            {
+                _pendingCommands.Enqueue(() => SetAdvanceInputEnabled(enabled));
+                return;
+            }
+            _inputManager?.SetAdvanceInputEnabled(enabled);
+        }
+
+        #endregion
+
+        #region Public API: Resource Loading (Proxy)
+
+        public Sprite LoadAvatar(string characterName, string avatarId)
+        {
+            return _resourceManager?.LoadAvatar(characterName, avatarId);
+        }
+
+        #endregion
+
+        #region Public API: Demo / Test (Legacy Proxy to Tester)
+
+        public void StartDemo()
+        {
+            if (_tester == null)
+            {
+                CUL.LogWarning("StartDemo: ChatUiTester не найден на этом GameObject. Добавьте компонент ChatUiTester.", this);
+                return;
+            }
+            _tester.RunSelfTest();
+        }
+
+        public void StopDemo()
+        {
+            _tester?.StopSelfTest();
+        }
+
+        #endregion
+
+        #region Private Helpers
+
         private float CalculateDelay(int? manualDelayMs, string text)
         {
             if (manualDelayMs.HasValue) return manualDelayMs.Value / 1000f;
-            if (_useDynamicTypingDelay) return Mathf.Max(_defaultDelayBetweenMessages, text.Length * _typingSpeedFactor);
+            if (_useDynamicTypingDelay && !string.IsNullOrEmpty(text))
+                return Mathf.Max(_defaultDelayBetweenMessages, text.Length * _typingSpeedFactor);
             return _fixedTypingDelay;
         }
 
-        private IEnumerator SendIncomeMessageRoutine(string text, string senderName, Sprite avatar, int? delayMs)
-        {
-            float delay = CalculateDelay(delayMs, text);
-            if (delay > 0) yield return new WaitForSeconds(delay);
-            var payload = new MessagePayload(text, senderName ?? _defaultIncomeSenderName, avatar ?? _defaultAvatar);
-            CreateIncomeMessage(payload);
-            OnIncomeMessageSent?.Invoke(text, payload.SenderName);
-        }
-
-        private IEnumerator SendIncomeMessageImageRoutine(Sprite image, string senderName, Sprite avatar, int? delayMs)
-        {
-            float delay = delayMs.HasValue ? delayMs.Value / 1000f : _defaultDelayBetweenMessages;
-            if (delay > 0) yield return new WaitForSeconds(delay);
-            var payload = new ImageMessagePayload(senderName ?? _defaultIncomeSenderName, avatar ?? _defaultAvatar, image);
-            CreateIncomeMessageImage(payload);
-            OnIncomeImageSent?.Invoke(image, payload.SenderName);
-        }
-
-        private IEnumerator SendUserMessageRoutine(string text, int? delayMs)
-        {
-            float delay = delayMs.HasValue ? delayMs.Value / 1000f : _userMessageDelay;
-            if (delay > 0) yield return new WaitForSeconds(delay);
-            var payload = new MessagePayload(text, _defaultUserSenderName, _defaultAvatar);
-            CreateUserMessage(payload);
-            OnUserMessageSent?.Invoke(text);
-        }
-
-        private IEnumerator ShowOptionsRoutine(string[] options)
-        {
-            for (int i = 0; i < options.Length; i++)
-            {
-                int index = i;
-                // Теперь метод существует и ошибка исчезнет
-                CreateOptionButton(options[i], () =>
-                {
-                    HideOptionsPanel();
-                    OnOptionSelected?.Invoke(index, options[index]);
-                });
-            }
-            _contentContainer?.AddToClassList("UserMessageSelect");
-            OnOptionsShown?.Invoke();
-            yield break;
-        }
-
-        private OptionButton CreateOptionButton(string buttonText, Action onClick)
-        {
-            var button = new OptionButton { ButtonText = buttonText };
-            button.AddToClassList("OptionButtonStyle");
-            button.OnClick += onClick;
-            _optionContainer?.Add(button);
-            return button;
-        }
-
-        private IncomeMessage CreateIncomeMessage(MessagePayload payload)
-        {
-            if (_messageHandler == null)
-            {
-                CUL.LogWarning("MessageHandler отсутствует, попытка переинициализации...", this);
-                InitializeUI();
-                if (_messageHandler == null) return null;
-            }
-            var message = new IncomeMessage();
-            ApplyPayload(message, payload, _defaultIncomeSenderName);
-            _messageHandler.Add(message);
-            _messageCount++;
-            EnforceMessageLimit();
-            return message;
-        }
-
-        private IncomeMessageImage CreateIncomeMessageImage(ImageMessagePayload payload)
-        {
-            if (_messageHandler == null) { InitializeUI(); if (_messageHandler == null) return null; }
-            var message = new IncomeMessageImage();
-            ApplyPayload(message, payload, _defaultIncomeSenderName);
-            message.Image = payload.Image;
-            _messageHandler.Add(message);
-            _messageCount++;
-            EnforceMessageLimit();
-            return message;
-        }
-
-        private UserMessage CreateUserMessage(MessagePayload payload)
-        {
-            if (_messageHandler == null) { InitializeUI(); if (_messageHandler == null) return null; }
-            var message = new UserMessage();
-            ApplyPayload(message, payload, _defaultUserSenderName);
-            _messageHandler.Add(message);
-            _messageCount++;
-            EnforceMessageLimit();
-            return message;
-        }
-
-        private void ApplyPayload(Systems.UI.Messenger.Components.Messages.MessageCustomElement m, MessagePayload p, string d)
-        {
-            m.MessageText = p.Text ?? "";
-            m.Name = !string.IsNullOrEmpty(p.SenderName) ? p.SenderName : d;
-            m.AvatarSprite = p.Avatar;
-        }
-
-        public void ClearAllOptions() => _optionContainer?.Clear();
-
-        private void OnRootPointerUp(PointerUpEvent evt)
-        {
-            if (evt.target is Button || evt.target is TextField || evt.target is Slider) return;
-            if (_isAdvanceInputEnabled) OnUserAdvanceInput?.Invoke();
-        }
         #endregion
 
-        #region Вспомогательные классы
+        #region Helper Classes
+
         /// <summary>
         /// Позволяет корутине ждать, пока пользователь не выберет вариант ответа.
         /// </summary>
         public class WaitForChatInput : CustomYieldInstruction
         {
             private bool _received = false;
-            private Action<int, string> _h;
-            private ChatUIController _c;
-            public WaitForChatInput(ChatUIController c)
+            private Action<int, string> _handler;
+            private ChatUIController _controller;
+
+            public WaitForChatInput(ChatUIController controller)
             {
-                _c = c;
-                _h = (i, t) => { _received = true; _c.OnOptionSelected -= _h; };
-                _c.OnOptionSelected += _h;
+                _controller = controller;
+                _handler = (i, t) => { _received = true; _controller.OnOptionSelected -= _handler; };
+                _controller.OnOptionSelected += _handler;
             }
+
             public override bool keepWaiting => !_received;
         }
+
         #endregion
     }
 }

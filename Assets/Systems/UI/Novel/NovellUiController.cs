@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using CustomLogger;
 using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
@@ -51,6 +52,7 @@ namespace Systems.UI.Novel
         private bool _isUIInitialized = false;
         private Queue<Action> _pendingCommands = new Queue<Action>();
 
+        private IResourceLoader _resourceLoader;
         private NovellBackgroundManager _bgManager;
         private NovellTextManager _textManager;
         private NovellCharacterManager _characterManager;
@@ -66,7 +68,19 @@ namespace Systems.UI.Novel
 
 #region Initialization
 
-        public void Construct(IResourceLoader resourceLoader) { }
+        /// <summary>
+        /// Единственная точка получения IResourceLoader. Вызывается оркестратором (GameDirector) до Start().
+        /// </summary>
+        public void Construct(IResourceLoader resourceLoader)
+        {
+            if (_resourceLoader != null)
+            {
+                CUL.LogWarning("[NovellUiController] Construct вызван повторно. Игнорирую.", this);
+                return;
+            }
+            _resourceLoader = resourceLoader ?? throw new ArgumentNullException(nameof(resourceLoader));
+            CUL.SLog("ResourceLoader внедрён в NovellUiController", this);
+        }
 
         private void Awake()
         {
@@ -84,6 +98,11 @@ namespace Systems.UI.Novel
 
         private void Start()
         {
+            if (_resourceLoader == null)
+            {
+                CUL.LogWarning("[NovellUiController] ResourceLoader не инъектирован через Construct. Работа с ресурсами недоступна.", this);
+            }
+
             if (_uiManager == null)
                 _uiManager = FindAnyObjectByType<UIManager>();
 
@@ -290,7 +309,65 @@ namespace Systems.UI.Novel
 
         #endregion
 
-#region Public API: Background (Proxy)
+#region Public API: Background (Proxy + Crossfade)
+
+        /// <summary>
+        /// Асинхронная смена фона с кроссфейдом.
+        /// Fade OUT -> Load -> SetBackground -> Fade IN.
+        /// </summary>
+        public async Task SetBackgroundWithCrossfadeAsync(string address, float fadeDuration = 0.2f)
+        {
+            if (string.IsNullOrEmpty(address))
+            {
+                CUL.LogWarning("[NovellUiController] SetBackgroundWithCrossfadeAsync: пустой адрес");
+                return;
+            }
+
+            if (_resourceLoader == null)
+            {
+                CUL.LogWarning("[NovellUiController] ResourceLoader не инъектирован. Прямая установка фона.");
+                SetBackground(null);
+                return;
+            }
+
+            var overlay = _root?.Q<VisualElement>("BackgroundOverlay");
+            if (overlay != null)
+            {
+                overlay.AddToClassList("BackscreenBackgroundOn");
+                overlay.RemoveFromClassList("BackscreenBackgroundOff");
+            }
+
+            // Ждём fade out
+            await Task.Delay((int)(fadeDuration * 1000));
+
+            Sprite sprite = null;
+            try
+            {
+                sprite = await _resourceLoader.LoadAsync<Sprite>(address);
+            }
+            catch (Exception ex)
+            {
+                CUL.LogError($"[NovellUiController] Ошибка загрузки фона {address}: {ex.Message}");
+            }
+
+            if (sprite != null)
+            {
+                _bgManager?.SetBackground(sprite);
+                CUL.Log($"[NovellUiController] Фон установлен: {address}");
+            }
+            else
+            {
+                CUL.LogWarning($"[NovellUiController] Фон не найден: {address}. Экран остаётся затемнённым.");
+            }
+
+            if (overlay != null)
+            {
+                overlay.AddToClassList("BackscreenBackgroundOff");
+                overlay.RemoveFromClassList("BackscreenBackgroundOn");
+            }
+
+            await Task.Delay((int)(fadeDuration * 1000));
+        }
 
         public void SetBgOverlaySprite(Sprite sprite)
         {

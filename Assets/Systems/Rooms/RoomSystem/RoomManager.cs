@@ -5,7 +5,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DialogueSystem.Editor.UI;
-using CustomLogger; // Добавлено
+using CustomLogger;
+using Systems.Core.Addressables; // Добавлено
 
 /// <summary>
 /// Менеджер управления игровыми комнатами.
