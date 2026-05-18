@@ -653,6 +653,57 @@ public class DialogueSettingsWindow : EditorWindow
             DialogueGraphView.UpdateTextLODSettingsForAllInstances();
         });
         _rightPanel.Add(showThresholdField);
+
+        var kbNavDivider = new VisualElement
+        {
+            style = { height = 1, backgroundColor = new Color(0.3f, 0.3f, 0.3f), marginTop = 15, marginBottom = 10 }
+        };
+        _rightPanel.Add(kbNavDivider);
+
+        var kbNavHeader = new Label("Keyboard Navigation (Graph View)")
+        {
+            style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 8 }
+        };
+        _rightPanel.Add(kbNavHeader);
+
+        // === TOGGLE: ВКЛЮЧЕНИЕ ===
+        var enableKbNavToggle = new Toggle("Enable Keyboard Navigation")
+        {
+            value = _settings.UI.EnableKeyboardNavigation,
+            tooltip = "Включает быстрое перемещение камеры графа клавишами (← → / , .)."
+        };
+        enableKbNavToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.EnableKeyboardNavigation = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(enableKbNavToggle);
+
+        // === FLOAT: ШАГ ПАНЕЛИРОВАНИЯ ===
+        var panStepField = new FloatField("Pan Step (Base Pixels)")
+        {
+            value = _settings.UI.KeyboardPanStep,
+            tooltip = "Базовый шаг в пикселях при зуме 1.0x. Визуально масштабируется относительно текущего зума."
+        };
+        panStepField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.KeyboardPanStep = Mathf.Clamp(evt.newValue, 10f, 200f);
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(panStepField);
+
+        // === FLOAT: ИНТЕРВАЛ ПОВТОРА ===
+        var panIntervalField = new FloatField("Repeat Interval (Seconds)")
+        {
+            value = _settings.UI.KeyboardPanRepeatInterval,
+            tooltip = "Интервал обновления при удержании клавиши. Меньше = плавнее, но выше нагрузка на UI Toolkit."
+        };
+        panIntervalField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.UI.KeyboardPanRepeatInterval = Mathf.Clamp(evt.newValue, 0.005f, 0.05f);
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(panIntervalField);
     }
 
     private void DrawAudioSettings()

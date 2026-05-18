@@ -87,6 +87,14 @@ public class DialogueGraphView : GraphView
 
         this.graphViewChanged += OnGraphViewChanged;
 
+#if UNITY_EDITOR
+        this.AddManipulator(new DialogueSystem.Editor.KeyboardPanManipulator(
+            this,
+            () => LoadKeyboardPanStep(),
+            () => IsKeyboardNavigationBlocked(),
+            () => LoadKeyboardPanInterval()
+        ));
+#endif
         EnsureGridIsVisible();
 
         this.RegisterCallback<DetachFromPanelEvent>(OnGraphViewDetach);
@@ -182,6 +190,36 @@ public class DialogueGraphView : GraphView
             }
         }
     }
+
+#if UNITY_EDITOR
+    private float LoadKeyboardPanStep()
+    {
+        var settings = LoadDialogueSettings();
+        return settings?.UI.KeyboardPanStep ?? 50f;
+    }
+
+    private float LoadKeyboardPanInterval()
+    {
+        var settings = LoadDialogueSettings();
+        return settings?.UI.KeyboardPanRepeatInterval ?? 0.015f;
+    }
+
+    private bool IsKeyboardNavigationBlocked()
+    {
+        if (_activeTextEditorWindow != null) return true;
+
+        var focused = this.panel?.focusController.focusedElement;
+
+        VisualElement current = focused as VisualElement;
+        while (current != null)
+        {
+            if (current is TextField || current is DropdownField)
+                return true;
+            current = current.parent;
+        }
+        return false;
+    }
+#endif
 
     /// <summary>
     /// Открывает панель поиска и навигации по узлам.

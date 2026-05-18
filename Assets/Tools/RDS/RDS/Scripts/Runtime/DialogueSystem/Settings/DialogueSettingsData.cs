@@ -18,6 +18,18 @@ public class DialogueSettingsData : ScriptableObject
 
     public TestingSettings Testing = new TestingSettings();
 
+    [Header("Keyboard Navigation")]
+    [Tooltip("Включает клавиатурное перемещение камеры графа (стрелки / запятая, точка).")]
+    public bool EnableKeyboardNavigation = true;
+
+    [Tooltip("Базовый шаг панорамирования в пикселях при зуме 1.0x. Реальный шаг масштабируется обратно зуму.")]
+    [Range(10f, 200f)]
+    public float KeyboardPanStep = 50f;
+
+    [Tooltip("Интервал обновления при удержании клавиши (сек). Меньше = плавнее, но выше нагрузка на UI Toolkit.")]
+    [Range(0.005f, 0.05f)]
+    public float KeyboardPanRepeatInterval = 0.015f;
+
     [System.Serializable]
     public class TestingSettings
     {
@@ -176,6 +188,18 @@ public class DialogueSettingsData : ScriptableObject
         [Tooltip("�������, ��� ������� ����� ������������ ������� (����������). ������ ���� > HideThreshold.")]
         [Range(0.35f, 0.80f)]
         public float TextLODShowThreshold = 0.45f;
+
+        [Header("Keyboard Navigation")]
+        [Tooltip("Включает клавиатурное перемещение камеры графа (стрелки / запятая, точка).")]
+        public bool EnableKeyboardNavigation = true;
+
+        [Tooltip("Базовый шаг панорамирования в пикселях при зуме 1.0x. Реальный шаг масштабируется обратно зуму.")]
+        [Range(10f, 200f)]
+        public float KeyboardPanStep = 50f;
+
+        [Tooltip("Интервал обновления при удержании клавиши (сек). Меньше = плавнее, но выше нагрузка на UI Toolkit.")]
+        [Range(0.005f, 0.05f)]
+        public float KeyboardPanRepeatInterval = 0.015f;
     }
 
     [System.Serializable]
