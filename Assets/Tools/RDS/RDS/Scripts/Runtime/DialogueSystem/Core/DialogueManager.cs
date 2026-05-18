@@ -17,12 +17,6 @@ using Random = System.Random;
 
 namespace DialogueSystem
 {
-    /// <summary>
-    /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов.
-    /// Интегрирован с ChatUIController и NovellUiController.
-    /// Поддерживает унифицированную систему ввода (Вариант Б).
-    /// Использует IDialogueResourceProvider для загрузки ресурсов.
-    /// </summary>
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
@@ -45,8 +39,9 @@ namespace DialogueSystem
         [Tooltip("Разрешить игроку пропускать задержки диалога удержанием Left Ctrl")]
         [SerializeField] private bool _fastForwardEnabled = true;
 
-        [Header("Задержка перехода")]
-        [SerializeField] private const float UI_TRANSITION_DELAY = 3f;
+        [Header("Настройки задержек")]
+        [Tooltip("Задержка (в секундах) перед переключением UI-режима или загрузкой следующей главы. Позволяет анимациям завершиться.")]
+        public float ChapterTransitionDelaySeconds = 3f;
         public bool IsFastForwardActive { get; private set; }
         private const int FAST_FORWARD_DELAY_MS = 30;
 
@@ -583,27 +578,24 @@ namespace DialogueSystem
 
         private IEnumerator DelayedUISwitch(SwitchUIModeNodeData nodeData)
         {
-            yield return new WaitForSeconds(UI_TRANSITION_DELAY);
+            yield return new WaitForSeconds(ChapterTransitionDelaySeconds);
 
             int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
             SwitchChat(targetIndex);
-            Debug.Log($"[UI Switch] Режим переключен на {(targetIndex == 0 ? "Messenger" : "VisualNovel")} (Delay: {UI_TRANSITION_DELAY:F1}s)");
+
+            Debug.Log($"[UI Switch] Режим переключен на {(targetIndex == 0 ? "Messenger" : "VisualNovel")} (Delay: {ChapterTransitionDelaySeconds:F1}s)");
 
             GoToNextNode(nodeData.Guid);
         }
 
-        /// <summary>
-        /// Переключает режим отображения с фиксированной задержкой.
-        /// Приостанавливает обход графа, позволяя UI завершить текущие анимации.
-        /// </summary>
         private IEnumerator DelayedChatSwitch(SwitchUIModeNodeData nodeData)
         {
-            yield return new WaitForSeconds(UI_TRANSITION_DELAY);
+            yield return new WaitForSeconds(ChapterTransitionDelaySeconds);
 
             int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
             SwitchChat(targetIndex);
 
-            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {UI_TRANSITION_DELAY:F1}s)");
+            Debug.Log($"[ChatSwitch] Режим переключен на {(targetIndex == 0 ? "Chat" : "Novell")} (Delay: {ChapterTransitionDelaySeconds:F1}s)");
 
             GoToNextNode(nodeData.Guid);
         }
