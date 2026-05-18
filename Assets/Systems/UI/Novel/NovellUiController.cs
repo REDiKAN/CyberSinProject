@@ -344,6 +344,14 @@ namespace Systems.UI.Novel
             try
             {
                 sprite = await _resourceLoader.LoadAsync<Sprite>(address);
+                if (sprite == null)
+                {
+                    var texture = await _resourceLoader.LoadAsync<Texture2D>(address);
+                    if (texture != null)
+                    {
+                        sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                    }
+                }
             }
             catch (Exception ex)
             {

@@ -2,65 +2,68 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ProjectGuidMap", menuName = "CyberSin/Addressables/Guid Map")]
-public class ProjectGuidMap : ScriptableObject
+namespace Systems.Core.Addressables
 {
-    [Serializable]
-    public struct Entry
+    [CreateAssetMenu(fileName = "ProjectGuidMap", menuName = "CyberSin/Addressables/Guid Map")]
+    public class ProjectGuidMap : ScriptableObject
     {
-        public string Guid;
-        public string Address;
-        public string AssetType;
-    }
-
-    [SerializeField] private List<Entry> _entries = new();
-    private Dictionary<string, string> _guidToAddress;
-
-    public IReadOnlyList<Entry> Entries => _entries;
-
-    public void SetEntries(List<Entry> entries)
-    {
-        _entries = entries;
-        _guidToAddress = null;
-    }
-
-    public bool TryGetAddress(string guid, out string address)
-    {
-        if (_guidToAddress == null)
+        [Serializable]
+        public struct Entry
         {
-            _guidToAddress = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var entry in _entries)
-            {
-                if (!string.IsNullOrWhiteSpace(entry.Guid) && !string.IsNullOrWhiteSpace(entry.Address))
-                {
-                    _guidToAddress[entry.Guid] = entry.Address;
-                }
-            }
+            public string Guid;
+            public string Address;
+            public string AssetType;
         }
 
-        return _guidToAddress.TryGetValue(guid, out address);
-    }
+        [SerializeField] private List<Entry> _entries = new();
+        private Dictionary<string, string> _guidToAddress;
 
-    public IEnumerable<Entry> GetEntriesForType<T>() where T : UnityEngine.Object
-    {
-        var requestedType = typeof(T);
+        public IReadOnlyList<Entry> Entries => _entries;
 
-        foreach (var entry in _entries)
+        public void SetEntries(List<Entry> entries)
         {
-            if (string.IsNullOrWhiteSpace(entry.AssetType))
+            _entries = entries;
+            _guidToAddress = null;
+        }
+
+        public bool TryGetAddress(string guid, out string address)
+        {
+            if (_guidToAddress == null)
             {
-                continue;
+                _guidToAddress = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var entry in _entries)
+                {
+                    if (!string.IsNullOrWhiteSpace(entry.Guid) && !string.IsNullOrWhiteSpace(entry.Address))
+                    {
+                        _guidToAddress[entry.Guid] = entry.Address;
+                    }
+                }
             }
 
-            var assetType = Type.GetType(entry.AssetType);
-            if (assetType == null)
-            {
-                continue;
-            }
+            return _guidToAddress.TryGetValue(guid, out address);
+        }
 
-            if (requestedType.IsAssignableFrom(assetType))
+        public IEnumerable<Entry> GetEntriesForType<T>() where T : UnityEngine.Object
+        {
+            var requestedType = typeof(T);
+
+            foreach (var entry in _entries)
             {
-                yield return entry;
+                if (string.IsNullOrWhiteSpace(entry.AssetType))
+                {
+                    continue;
+                }
+
+                var assetType = Type.GetType(entry.AssetType);
+                if (assetType == null)
+                {
+                    continue;
+                }
+
+                if (requestedType.IsAssignableFrom(assetType))
+                {
+                    yield return entry;
+                }
             }
         }
     }

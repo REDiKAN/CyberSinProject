@@ -59,7 +59,15 @@ namespace Systems.ResourceLoading.Pools
             var sprite = await _loader.LoadAsync<Sprite>(address);
             if (sprite == null)
             {
-                CUL.LogWarning($"[CharacterSpritePool] Не удалось загрузить спрайт: {address}");
+                var texture = await _loader.LoadAsync<Texture2D>(address);
+                if (texture != null)
+                {
+                    sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                }
+            }
+            if (sprite == null)
+            {
+                CUL.LogWarning($"CharacterSpritePool] Спрайт - is null");
                 return null;
             }
 

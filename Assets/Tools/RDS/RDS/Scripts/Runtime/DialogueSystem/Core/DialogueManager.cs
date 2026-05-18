@@ -915,7 +915,7 @@ namespace DialogueSystem
 
             if (_spritePool != null)
             {
-                sprite = await _spritePool.GetAsync(address);
+                sprite = await _resourceProvider.LoadSpriteByPathAsync(address);
             }
             else
             {

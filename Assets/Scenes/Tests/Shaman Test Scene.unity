@@ -467,6 +467,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &883533967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 883533970}
+  - component: {fileID: 883533969}
+  m_Layer: 0
+  m_Name: '[GameDirector]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &883533969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883533967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17ef6d456929edd479fbd9a5ecfce2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameDirector
+  _chatUI: {fileID: 1785846912}
+  _novellUI: {fileID: 1785846913}
+  _dialogueManager: {fileID: 1933214208}
+  _uiManager: {fileID: 1933214207}
+  _spritePoolMaxMB: 2048
+--- !u!4 &883533970
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883533967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.59006, y: -0.58461, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1067136270
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,12 +802,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6865132f5398e4449a7227f2f8013be2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChatScrollDrag
-  scrollSpeed: 1.5
-  inertiaDrag: 5
-  elasticityStrength: 15
-  elasticityDrag: 5
-  shortClickTimeThreshold: 0.25
-  clickMovementThreshold: 10
 --- !u!114 &1407339044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -882,9 +925,13 @@ MonoBehaviour:
   _defaultIncomeSenderName: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044C"
   _defaultUserSenderName: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C"
   _defaultAvatar: {fileID: 9207449248486277787, guid: ca0800ec67aeb86409cdc49876288b18, type: 3}
-  testImage: {fileID: -2071131800922814628, guid: 4ef59adaa1262194bbbc0b3bf97f462f, type: 3}
-  _demoOn: 1
   _scrollDebounceMs: 250
+  _scrollSpeed: 3
+  _inertiaDrag: 5
+  _elasticityStrength: 800
+  _elasticityDrag: 20
+  _shortClickTimeThreshold: 0.25
+  _clickMovementThreshold: 10
 --- !u!114 &1785846913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1215,3 +1262,4 @@ SceneRoots:
   - {fileID: 2049304406}
   - {fileID: 611939913}
   - {fileID: 754192908}
+  - {fileID: 883533970}
