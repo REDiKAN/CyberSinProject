@@ -320,19 +320,14 @@ namespace DialogueSystem
                 return;
             }
 
-            if (isWaitingForInput)
-            {
-                return;
-            }
+            if (isWaitingForInput) return;
 
             if (!context.VisitedNodes.Contains(context.CurrentNode))
                 context.VisitedNodes.Add(context.CurrentNode);
 
-            // Predictive load
             if (_spritePool != null)
-            {
-                PredictiveLoadAsync(context.CurrentNode, depth: 2);
-            }
+                if (context.CurrentNode is BaseNodeData nodeData)
+                    PredictiveLoadAsync(nodeData, depth: 2);
 
             switch (context.CurrentNode)
             {
@@ -466,12 +461,11 @@ namespace DialogueSystem
 
             var addresses = new List<string>();
             var visited = new HashSet<string>();
+
             CollectSpriteAddresses(startNode, depth, visited, addresses);
 
             if (addresses.Count > 0)
-            {
                 _spritePool.PredictiveLoadAsync(addresses);
-            }
         }
 
         private void CollectSpriteAddresses(BaseNodeData node, int depth, HashSet<string> visited, List<string> addresses)
@@ -496,14 +490,14 @@ namespace DialogueSystem
             var context = CurrentContext;
             if (context == null) return;
 
-            var links = context.Container.NodeLinks
-                .Where(l => l.BaseNodeGuid == node.Guid)
-                .ToList();
+            var links = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == node.Guid).ToList();
 
             foreach (var link in links)
             {
                 var next = context.GetNodeByGuid(link.TargetNodeGuid);
-                CollectSpriteAddresses(next, depth - 1, visited, addresses);
+
+                if (next is BaseNodeData nextNode)
+                    CollectSpriteAddresses(nextNode, depth - 1, visited, addresses);
             }
         }
 
@@ -1889,8 +1883,11 @@ namespace DialogueSystem
         private void ProcessCharacterModifyInt(CharacterModifyIntNodeData modify)
         {
             var context = CurrentContext;
+
             if (context == null) return;
+
             var character = CharacterManager.Instance.GetCharacter(modify.CharacterName);
+
             if (character == null)
             {
                 Debug.LogError($"Character '{modify.CharacterName}' not found");
@@ -1916,7 +1913,9 @@ namespace DialogueSystem
                 case OperatorType.Increment: variable.Value++; break;
                 case OperatorType.Decrement: variable.Value--; break;
             }
+
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modify.Guid);
+
             if (nextLink != null)
             {
                 context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
@@ -1960,9 +1959,12 @@ namespace DialogueSystem
                     if (chatHandler.useIconPanel && chatHandler.iconChatPanel != null && !string.IsNullOrEmpty(nodeData.IconSpritePath))
                     {
                         string cleanPath = nodeData.IconSpritePath;
+
                         if (cleanPath.EndsWith(".sprite"))
                             cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+
                         var sprite = ProjectAssetCache.Instance.GetAsset<Sprite>(cleanPath);
+
                         if (sprite != null)
                             chatHandler.iconChatPanel.sprite = sprite;
                     }
