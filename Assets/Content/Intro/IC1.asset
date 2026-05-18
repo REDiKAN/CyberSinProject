@@ -364,21 +364,21 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
     TargetPortName: Input
-  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
-    PortName: Next
-    TargetNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
-    TargetPortName: Input
   - BaseNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
     PortName: Next
     TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
+    TargetPortName: Input
+  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    PortName: Next
+    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
     TargetPortName: Input
   - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
     PortName: Next
     TargetNodeGuid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
     TargetPortName: Input
-  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+  - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
     PortName: Next
-    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    TargetNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
     TargetPortName: Input
   - BaseNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
     PortName: Next
@@ -555,6 +555,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 8b653e62-d1bc-4b32-ad0c-e910a06403bc
     Position: {x: 10900, y: 100}
     DialogueText: "\u0410\u043B\u0438\u0441\u0430 \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430\u0441\u044C
@@ -569,6 +570,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: bb4c4cb6-2031-47c6-8b2e-893c00dc8ea3
     Position: {x: 11800, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u0442\u044F\u0436\u0435\u043B\u043E \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430,
@@ -577,6 +579,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 1227737d-ff4c-43bd-aa21-dfe8c5ae7d1d
     Position: {x: 12250, y: 100}
     DialogueText: "\u041B\u0430\u0434\u043D\u043E, \u0441\u043B\u0443\u0448\u0430\u0439.
@@ -588,6 +591,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: d9fa9bbf-8ccf-4d7e-a81c-2ab6df0083d4
     Position: {x: 19450, y: 100}
     DialogueText: "\u0410 \u0447\u0442\u043E \u0434\u043E \u0442\u0432\u043E\u0435\u0439
@@ -604,6 +608,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 6815de02-7f29-438b-b8e5-659f2f90fda5
     Position: {x: 19900, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0432\u0435\u043B\u0430
@@ -617,6 +622,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: bfcbabf6-be1b-4993-9186-1e6d57f25841
     Position: {x: 20350, y: 100}
     DialogueText: "\u0421\u0443\u0434\u044F \u043F\u043E \u0432\u0441\u0435\u043C\u0443
@@ -626,6 +632,7 @@ MonoBehaviour:
     SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
     SpeakerName: PlayerT
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 1f99711e-09bd-447b-a944-fffa5fae9628
     Position: {x: 20800, y: 100}
     DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u0442\u043E\u0433\u0434\u0430,
@@ -639,6 +646,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: e41e93a9-42a0-4fcd-a362-cd4087fc9e7e
     Position: {x: 21250, y: 100}
     DialogueText: "\u0417\u0430 \u0441\u0442\u0435\u043A\u043B\u043E\u043C \u0440\u0430\u0437\u0434\u0430\u043B\u0441\u044F
@@ -650,6 +658,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: f5161633-74bc-4a3a-890d-f21d00e72d29
     Position: {x: 24850, y: 100}
     DialogueText: "\u0422\u043E \u0435\u0441\u0442\u044C \u044F \u0431\u044B\u043B\u2026
@@ -660,6 +669,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: f74699e2-6f36-4ea8-8dbd-5df7230a8366
     Position: {x: 25300, y: 100}
     DialogueText: "\u0410\u0433\u0430. \u0418 \u0434\u043E\u0432\u043E\u043B\u044C\u043D\u043E
@@ -674,6 +684,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: e218f2c2-077d-42fc-a327-bba1ac453ac8
     Position: {x: 26200, y: 100}
     DialogueText: "\u0410 \u0442\u0435\u043F\u0435\u0440\u044C \u043F\u0440\u043E
@@ -685,6 +696,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 83fc69f7-3a41-4d4e-91f8-67513dc3961e
     Position: {x: 26650, y: 100}
     DialogueText: "\u041F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u0441\u0442\u043E
@@ -697,6 +709,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 2b08fa5d-de7c-49b6-817a-ba2df3853c25
     Position: {x: 28450, y: 100}
     DialogueText: "\u0420\u0430\u0437\u043B\u043E\u043C\u044B \u0431\u044B\u0432\u0430\u044E\u0442
@@ -716,6 +729,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 481a948f-6743-4dea-abc0-0134cae8ce4b
     Position: {x: 12700, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043D\u044F\u043B\u0430\u0441\u044C
@@ -731,6 +745,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: c670946f-ee32-41ff-ad49-abd08240df49
     Position: {x: 27100, y: 100}
     DialogueText: "\u041A\u043E\u0440\u043F\u043E\u0440\u0430\u0446\u0438\u0438 \u0438
@@ -744,6 +759,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 18e4e042-f167-474d-ad44-caefff2d1cdf
     Position: {x: 27550, y: 100}
     DialogueText: "\u0427\u0430\u0449\u0435 \u0432\u0441\u0435\u0433\u043E \u2014
@@ -759,6 +775,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 06f8c4d2-83c5-4d48-b741-db9beab80c97
     Position: {x: 28900, y: 100}
     DialogueText: "\u0420\u0430\u0437\u043B\u043E\u043C\u044B \u0431\u044B\u0432\u0430\u044E\u0442
@@ -777,6 +794,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 413475ae-73b5-4e08-a209-02bfb75f692f
     Position: {x: 29350, y: 100}
     DialogueText: "\u0421\u0442\u0430\u0431\u0438\u043B\u044C\u043D\u044B\u0435 \u2014
@@ -799,6 +817,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 732726a4-fe43-4b44-beb4-2b92fc355e61
     Position: {x: 30250, y: 100}
     DialogueText: "\u041C\u0430\u0433\u0438\u044F\u2026 \u0432 \u0441\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u043C
@@ -807,6 +826,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: dcd56ce1-0b47-4a38-a21e-b89a43112a58
     Position: {x: 30700, y: 100}
     DialogueText: "\u0410\u0433\u0430. \u041C\u0438\u0440 \u0441\u043E\u0448\u0451\u043B
@@ -830,6 +850,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: d444324d-b4e6-4f5d-9d7e-899800444a72
     Position: {x: 5500, y: 100}
     DialogueText: "\u041D\u0430 \u043F\u043E\u0440\u043E\u0433\u0435 \u0441\u0442\u043E\u044F\u043B\u0430
@@ -855,6 +876,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: fffcc194-4b7d-400b-961d-d5f28fd17dde
     Position: {x: 5950, y: 100}
     DialogueText: "\u041E\u0433\u043E, \u0430 \u043E\u043D\u0430 \u0445\u043E\u0440\u043E\u0448\u0435\u043D\u044C\u043A\u0430\u044F..."
@@ -862,6 +884,7 @@ MonoBehaviour:
     SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
     SpeakerName: PlayerT
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: bc01ba40-164e-4a03-a189-e12093191af4
     Position: {x: 21700, y: 100}
     DialogueText: "\u041D\u0423 \u0434\u0430... \u0414\u0430\u0432\u0430\u0439 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0443
@@ -871,6 +894,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 48ffc12a-3d41-4597-92e5-2a5498277666
     Position: {x: 22150, y: 100}
     DialogueText: "\u0418 \u0441\u043B\u043E\u0432\u043D\u043E \u043F\u043E\u044F\u0441\u043B\u043D\u044F\u044F
@@ -884,6 +908,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 3151cae6-e50c-4d2a-a025-a7d872b63542
     Position: {x: 22600, y: 100}
     DialogueText: "\u041E\u0445... \u041E\u0434\u043D\u043E\u0437\u043D\u0430\u0447\u043D\u043E
@@ -893,6 +918,7 @@ MonoBehaviour:
     SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
     SpeakerName: PlayerT
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 5138c561-c6dc-48da-be47-ce1af4031f25
     Position: {x: 23050, y: 100}
     DialogueText: "\u0422\u044B \u2014 \u0410\u043B\u0435\u043A\u0441. \u0411\u044B\u0432\u0448\u0438\u0439
@@ -907,6 +933,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: d53290a7-6733-492a-8115-9f15d7fa5006
     Position: {x: 23500, y: 100}
     DialogueText: "\u0421\u043F\u0438\u0441\u0430\u043D\u043D\u043E\u0435 \u0431\u0430\u0440\u0430\u0445\u043B\u043E,
@@ -919,6 +946,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: b1e7ed1d-30e1-4533-b348-cf417d84ab61
     Position: {x: 23950, y: 100}
     DialogueText: "\u0422\u044B \u044D\u0442\u043E \u0434\u0435\u0440\u044C\u043C\u043E
@@ -933,6 +961,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 758a9bb5-f969-44b6-b35e-ecfcdeee23e1
     Position: {x: 24400, y: 100}
     DialogueText: "\u041F\u043E\u043A\u0430 \u0434\u0435\u0432\u0443\u0448\u043A\u0430
@@ -945,6 +974,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: e3a623a9-8425-4615-ae00-8e24fb1f3ad6
     Position: {x: 25750, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u0445\u0438\u0445\u0438\u043A\u043D\u0443\u043B\u0430
@@ -954,6 +984,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 6c73b40c-94b5-4b32-a293-c0e874846d16
     Position: {x: 28000, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C
@@ -967,6 +998,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: a9d8a13d-35df-46ff-9872-658034a15d7f
     Position: {x: 29800, y: 100}
     DialogueText: "\u0410\u043B\u0435\u043A\u0441 \u0430\u0436 \u0437\u0430\u0432\u0438\u0441
@@ -981,6 +1013,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: faefc3c1-43a7-456e-9fb7-681b6894bb98
     Position: {x: 33400, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u0432\u0437\u044F\u043B\u0430 \u043F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0435,
@@ -991,6 +1024,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 340eef0b-bfb1-4c23-9a92-f877d2dc1bf6
     Position: {x: 9550, y: 100}
     DialogueText: "\u042F \u043F\u043E\u0442\u0451\u0440 \u0432\u0438\u0441\u043A\u0438,
@@ -1001,6 +1035,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 1a2c5a5d-c0fc-432c-983d-9ec98218e279
     Position: {x: 7750, y: 100}
     DialogueText: "\u041E\u0439... \u0422\u0435\u0441\u043D\u043E \u0442\u0443\u0442
@@ -1013,6 +1048,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 2bb36822-5a14-4d13-be7b-cde612209253
     Position: {x: 7300, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0442\u0438\u0441\u043D\u0443\u043B\u0430\u0441\u044C
@@ -1026,6 +1062,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: b842696d-44d3-48ab-83c6-5a914fc1040b
     Position: {x: 4600, y: 100}
     DialogueText: "\u042F \u043A\u043E\u0435-\u043A\u0430\u043A \u0441\u043F\u043E\u043B\u0437
@@ -1039,6 +1076,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 3371ecc4-23f0-4c99-b9f4-c1fdfdfdd654
     Position: {x: 3250, y: 100}
     DialogueText: "\u0415\u0441\u043B\u0438 \u0447\u0435\u0440\u0435\u0437 \u043C\u0438\u043D\u0443\u0442\u0443
@@ -1049,6 +1087,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 78ebbbbb-d848-4f1b-af56-1c148c261198
     Position: {x: 3700, y: 100}
     DialogueText: "\u0410\u043B\u0438\u0441\u0430\u2026 \u041F\u043E\u0434\u0440\u0443\u0433\u0430?
@@ -1068,6 +1107,7 @@ MonoBehaviour:
     SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
     SpeakerName: PlayerT
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: aa05020b-6ee6-4cc7-a07c-5a32a34003ff
     Position: {x: 8650, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u0430 \u0432
@@ -1083,6 +1123,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 39eb0409-5878-4d3d-af24-3cac536790a3
     Position: {x: 6400, y: 100}
     DialogueText: "\u041D\u0430\u043A\u043E\u043D\u0435\u0446-\u0442\u043E. \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0448\u044C
@@ -1096,6 +1137,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 5d79f03c-5d66-430e-8bfd-88e2b4e6e14a
     Position: {x: 34750, y: 100}
     DialogueText: "\u041D\u0435\u0430, \u043F\u0440\u0435\u0434\u043F\u043E\u0447\u0442\u0443
@@ -1104,6 +1146,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 7a824f49-a6bd-48a9-90b4-41ef560294d4
     Position: {x: 14050, y: 100}
     DialogueText: "\u041A\u043E\u0440\u043E\u0447\u0435. \u042D\u0442\u043E\u0442
@@ -1118,6 +1161,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 1e7bd2da-aac9-40b7-b270-78904f58d3d6
     Position: {x: 14950, y: 100}
     DialogueText: "\u041F\u0440\u044F\u043C\u043E \u043F\u0435\u0440\u0435\u0434\u043E
@@ -1131,6 +1175,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: aa70793c-3e0c-4116-a08c-46bad3bcddfc
     Position: {x: 14500, y: 100}
     DialogueText: "\u041D\u0435 \u043E\u0447\u0435\u043D\u044C \u043B\u0435\u0433\u0430\u043B\u044C\u043D\u044B\u0439,
@@ -1144,6 +1189,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: 0254551c-d7e1-4713-b64f-f1bdaca0bf21
     Position: {x: 15850, y: 100}
     DialogueText: "\u0421\u043B\u0435\u0434\u043E\u043C \u0410\u043B\u0438\u0441\u0430
@@ -1159,6 +1205,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 9dcb8a18-8089-4059-9e50-45ca790a9f03
     Position: {x: 37900, y: 100}
     DialogueText: "\u041D\u0443, \u0442\u0435\u043B\u043E \u0438 \u043F\u0440\u0430\u0432\u0434\u0430
@@ -1170,6 +1217,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 8e715df8-9a1b-453f-a4a5-46da84cd983e
     Position: {x: 35200, y: 100}
     DialogueText: "\u0423\u0433\u043E\u043B\u043A\u0438 \u0433\u0443\u0431 \u0410\u043B\u0438\u0441\u044B
@@ -1187,6 +1235,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 16a3ded3-d405-496e-84c0-669f06824c3a
     Position: {x: 35650, y: 100}
     DialogueText: "\u0425\u0438\u0445... \u0422\u044B \u0432\u0441\u0451 \u0442\u0430\u043A\u043E\u0439
@@ -1196,6 +1245,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: f3ade3d7-75db-4a91-b167-c2f2bb78171c
     Position: {x: 36550, y: 100}
     DialogueText: "\u041B\u0430\u0434\u043D\u043E, \u043B\u044E\u0431\u0438\u0442\u0435\u043B\u044C
@@ -1207,6 +1257,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 769e4a7b-31f1-4368-9aea-569bb4de2829
     Position: {x: 37000, y: 100}
     DialogueText: "\u0418 \u043F\u043E\u0441\u0442\u0430\u0440\u0430\u0439\u0441\u044F
@@ -1219,6 +1270,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 1633732a-6226-4c29-8197-86ff97a8b7f1
     Position: {x: 37450, y: 100}
     DialogueText: "\u042D\u0442\u043E\u0442 \u0434\u043E\u043C \u2014 \u043D\u0430\u0448\u0430
@@ -1232,6 +1284,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: db76c5b6-94db-402b-a355-0e7ab6f5a0d0
     Position: {x: 36100, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043B\u0435\u043D\u0438\u0432\u043E \u0442\u044F\u043D\u0435\u0442\u0441\u044F
@@ -1250,6 +1303,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 557bd852-6dd9-46c4-8837-134eb225139b
     Position: {x: 33850, y: 100}
     DialogueText: "\u0411\u0443\u0434\u0435\u0448\u044C \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C,
@@ -1259,6 +1313,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: cdfacedf-bff8-4beb-bbaa-afdf6bad6241
     Position: {x: 19000, y: 100}
     DialogueText: "\u0422\u0440\u0438\u0441 \u0441\u043A\u0430\u0437\u0430\u043B\u0430,
@@ -1270,6 +1325,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: f6a8ad28-6f26-48e9-a372-4c2c85d80d50
     Position: {x: 16750, y: 100}
     DialogueText: "\u0410 \u043D\u0430\u0441\u0447\u0451\u0442 \u0442\u0432\u043E\u0435\u0439
@@ -1283,6 +1339,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
   - Guid: c1219f5c-0d88-4a6c-b855-e31489127168
     Position: {x: 17200, y: 100}
     DialogueText: "\u042D\u043A\u0441\u043F\u0435\u0440\u0438\u043C\u0435\u043D\u0442\u0430\u043B\u044C\u043D\u044B\u0439
@@ -1297,6 +1354,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: be5e3b12-81f1-4217-9b6b-ca07f703e860
     Position: {x: 17650, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u043E\u0442\u043A\u0440\u044B\u043B\u0430
@@ -1316,6 +1374,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 1ca6b11e-8abf-4352-b776-4cd85482a894
     Position: {x: 34750, y: 366}
     DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
@@ -1323,6 +1382,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 7722e410-c2d9-4f55-874f-ec6b0662969e
     Position: {x: 35650, y: 366}
     DialogueText: "\u0418 \u043F\u043E\u0441\u0442\u0430\u0440\u0430\u0439\u0441\u044F
@@ -1335,6 +1395,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 3e686078-8d58-4c56-b815-631ce59f52e2
     Position: {x: 35200, y: 366}
     DialogueText: "\u042F \u043E\u0442\u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F
@@ -1346,6 +1407,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 5b81a0f6-9f84-47f7-8bf5-1d98ef8cc656
     Position: {x: 36100, y: 366}
     DialogueText: "\u042D\u0442\u043E\u0442 \u0434\u043E\u043C \u2014 \u043D\u0430\u0448\u0430
@@ -1359,6 +1421,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 6e1c3e2a-3b24-488e-b743-f5faae45c5eb
     Position: {x: 38718, y: 366}
     DialogueText: "\u041F\u043E\u0448\u043B\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0442\u044C."
@@ -1366,6 +1429,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 4ef06822-f72d-46ab-8de5-1aaaf88ad671
     Position: {x: 31150, y: 100}
     DialogueText: "\u041E\u043D\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u043B\u0430
@@ -1374,6 +1438,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 589b8f10-e9c1-4ff1-b91a-392cdefb0f2d
     Position: {x: 31600, y: 100}
     DialogueText: "\u041A\u043E\u0440\u043E\u0447\u0435, \u043C\u0438\u0440 \u043D\u0430
@@ -1391,6 +1456,7 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 10f8df97-7c44-4ccf-869e-4fafb72395c6
     Position: {x: 38268, y: 366}
     DialogueText: "\u0410\u043B\u0438\u0441\u0430 \u043D\u0430\u0447\u0430\u043B\u0430
@@ -1400,6 +1466,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 3ccf3211-19a7-42e1-adb8-991e674cabf3
     Position: {x: 9100, y: 100}
     DialogueText: "\u0410\u043B\u0438\u0441\u0430\u2026 \u043F\u043E\u0434\u043E\u0436\u0434\u0438."
@@ -1407,6 +1474,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: a8d75acf-592d-4e26-acb8-fbf0c02a2976
     Position: {x: 10000, y: 100}
     DialogueText: "\u042F\u2026 \u044F \u043F\u043E\u0447\u0442\u0438 \u043D\u0438\u0447\u0435\u0433\u043E
@@ -1421,6 +1489,7 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: d49f47d1-d469-4eb9-a58f-2c664264bfe0
     Position: {x: 32037, y: 100}
     DialogueText: "\u0414\u0432\u0435\u0440\u0446\u0430 \u0434\u0443\u0448\u0435\u0432\u043E\u0439
@@ -1432,24 +1501,7 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
-  - Guid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
-    Position: {x: 1897, y: 100}
-    DialogueText: "\u041E\u0445, \u043A\u0430\u043A \u0436\u0435 \u0431\u043E\u043B\u0438\u0442
-      \u0433\u043E\u043B\u043E\u0432\u0430... "
-    AudioClipGuid: 
-    SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
-    SpeakerName: PlayerT
-    FocusOnSpeaker: 0
-  - Guid: e6b82023-ce9e-485b-9971-2d1525745f99
-    Position: {x: 2202, y: 100}
-    DialogueText: "\u041A\u043E\u043C\u043D\u0430\u0442\u0430 \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u043C
-      \u044D\u0442\u0430\u0436\u0435 \u0441\u0442\u0430\u0440\u043E\u0433\u043E \u0442\u0440\u0451\u0445\u044D\u0442\u0430\u0436\u043D\u043E\u0433\u043E
-      \u0434\u043E\u043C\u0430 \u043A\u0430\u0437\u0430\u043B\u0430\u0441\u044C \u0441\u043B\u0438\u0448\u043A\u043E\u043C
-      \u043F\u0443\u0441\u0442\u043E\u0439."
-    AudioClipGuid: 
-    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
-    SpeakerName: StoryTeller
-    FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 476cff18-32e6-4a90-a588-db0dc8f0395f
     Position: {x: 2580, y: 100}
     DialogueText: "\u0421\u0443\u0434\u044F \u043F\u043E \u0441\u043C\u0443\u0442\u043D\u044B\u043C
@@ -1464,8 +1516,9 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 0
+    HeightScale: 0.47
   - Guid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
-    Position: {x: 2959, y: 100}
+    Position: {x: 2919, y: 100}
     DialogueText: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0439 \u0434\u0432\u0435\u0440\u044C,
       \u0441\u043E\u043D\u044F. \u042F \u0443\u0436\u0435 \u0437\u0434\u0435\u0441\u044C.
       \u041C\u044B \u0432\u0447\u0435\u0440\u0430 \u0434\u043E\u0433\u043E\u0432\u0430\u0440\u0438\u0432\u0430\u043B\u0438\u0441\u044C,
@@ -1478,8 +1531,20 @@ MonoBehaviour:
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
     FocusOnSpeaker: 1
+    HeightScale: 1
+  - Guid: e6b82023-ce9e-485b-9971-2d1525745f99
+    Position: {x: 2225, y: 100}
+    DialogueText: "\u041A\u043E\u043C\u043D\u0430\u0442\u0430 \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u043C
+      \u044D\u0442\u0430\u0436\u0435 \u0441\u0442\u0430\u0440\u043E\u0433\u043E \u0442\u0440\u0451\u0445\u044D\u0442\u0430\u0436\u043D\u043E\u0433\u043E
+      \u0434\u043E\u043C\u0430 \u043A\u0430\u0437\u0430\u043B\u0430\u0441\u044C \u0441\u043B\u0438\u0448\u043A\u043E\u043C
+      \u043F\u0443\u0441\u0442\u043E\u0439."
+    AudioClipGuid: 
+    SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
+    SpeakerName: StoryTeller
+    FocusOnSpeaker: 0
+    HeightScale: 1
   - Guid: 75b06f55-c94f-49f9-b663-c512c48a7945
-    Position: {x: 1450, y: 100}
+    Position: {x: 1410, y: 100}
     DialogueText: "\u042F \u0440\u0435\u0437\u043A\u043E \u043E\u0442\u043A\u0440\u044B\u043B
       \u0433\u043B\u0430\u0437\u0430 \u043E\u0442 \u043D\u0430\u0441\u0442\u043E\u0439\u0447\u0438\u0432\u043E\u0439
       \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u0438 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430
@@ -1488,6 +1553,16 @@ MonoBehaviour:
     SpeakerGuid: 4266fcbe8edfd0e4fa4d59c18bf217cd
     SpeakerName: StoryTeller
     FocusOnSpeaker: 0
+    HeightScale: 0
+  - Guid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    Position: {x: 1802, y: 100}
+    DialogueText: "\u041E\u0445, \u043A\u0430\u043A \u0436\u0435 \u0431\u043E\u043B\u0438\u0442
+      \u0433\u043E\u043B\u043E\u0432\u0430... "
+    AudioClipGuid: 
+    SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
+    SpeakerName: PlayerT
+    FocusOnSpeaker: 0
+    HeightScale: 0.318
   PreviewDialogueNodeDatas: []
   RequestNodeDatas: []
   SetBgOverlayNodeDatas:

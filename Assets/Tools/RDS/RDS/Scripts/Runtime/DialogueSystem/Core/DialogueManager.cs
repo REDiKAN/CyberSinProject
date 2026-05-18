@@ -643,10 +643,8 @@ namespace DialogueSystem
             }
 
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-
             string rawName = speaker != null ? speaker.FirstName : node.SpeakerName;
             string displayName = SanitizeSpeakerName(rawName);
-
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
 
             _isAdvanceInputBlocking = GetRequireButtonPress();
@@ -670,6 +668,7 @@ namespace DialogueSystem
 
             StartCoroutine(WaitForNovellTextThenContinue(node, messageText));
         }
+
         /// <summary>
         /// Корутина ожидания завершения печати текста в режиме новеллы перед продолжением.
         /// Поддерживает режим быстрого пропуска (Fast-Forward).

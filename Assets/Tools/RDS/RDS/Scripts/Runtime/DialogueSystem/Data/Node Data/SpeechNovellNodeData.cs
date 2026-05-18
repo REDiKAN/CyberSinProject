@@ -11,5 +11,6 @@ namespace DialogueSystem
         public string SpeakerGuid;
         public string SpeakerName;
         public bool FocusOnSpeaker;
+        public float HeightScale = 1f;
     }
 }

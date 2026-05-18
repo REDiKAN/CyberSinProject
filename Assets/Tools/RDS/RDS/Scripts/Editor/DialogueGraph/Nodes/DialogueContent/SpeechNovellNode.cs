@@ -12,7 +12,12 @@ namespace DialogueSystem.Editor
         private Button _editButton;
         private Toggle _focusToggle;
 
-        // Свойство для хранения состояния (internal set для доступа из GraphSaveUtility)
+        private Slider _heightScaleSlider;
+        private FloatField _heightScaleField;
+        private Button _copyHeightBtn;
+        private Button _pasteHeightBtn;
+        internal float _heightScale = 1f;
+
         public bool FocusOnSpeaker { get; internal set; }
 
         private float _lastHeight = -1f;
@@ -23,23 +28,17 @@ namespace DialogueSystem.Editor
             base.Initialize(position);
             title = "Speech Novell (Text)";
 
-            // Удаляем базовые поля
             if (dialogueTextField != null) { mainContainer.Remove(dialogueTextField); dialogueTextField = null; }
             if (audioField != null) { mainContainer.Remove(audioField); audioField = null; AudioClip = null; }
 
-            // Настройки ширины
             DialogueSettingsData settings = LoadDialogueSettings();
             bool limitWidth = settings?.UI.LimitSpeechNodeWidth ?? true;
 
-            // === PREVIEW ===
             _previewLabel = new Label(DialogueText)
-            {
-                style = { whiteSpace = WhiteSpace.Normal, overflow = Overflow.Visible, flexGrow = 1, flexShrink = 0, alignSelf = Align.Stretch }
-            };
+            { style = { whiteSpace = WhiteSpace.Normal, overflow = Overflow.Visible, flexGrow = 1, flexShrink = 0, alignSelf = Align.Stretch } };
             if (limitWidth) _previewLabel.style.maxWidth = 230f;
             _previewLabel.AddToClassList("speech-text-preview");
 
-            // === EDIT BUTTON ===
             _editButton = new Button(OpenTextEditor) { text = "✎" };
             _editButton.style.position = Position.Absolute;
             _editButton.style.top = 2; _editButton.style.right = 2;
@@ -48,7 +47,6 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
 
-            // === NEW: TOGGLE "Focus on speaker" ===
             _focusToggle = new Toggle("Focus on speaker")
             {
                 value = FocusOnSpeaker,
@@ -61,31 +59,74 @@ namespace DialogueSystem.Editor
             });
             mainContainer.Add(_focusToggle);
 
-            // === SYNC WITH CHARACTER DATA ===
-            // Автоматическая подстановка дефолтной настройки персонажа
             if (speakerField != null)
             {
                 speakerField.RegisterValueChangedCallback(evt =>
                 {
                     var character = evt.newValue as CharacterData;
-                    if (character != null)
-                    {
-                        FocusOnSpeaker = character.FocusOnSpeakerByDefault;
-                    }
-                    else
-                    {
-                        FocusOnSpeaker = false;
-                    }
+
+                    if (character != null) FocusOnSpeaker = character.FocusOnSpeakerByDefault;
+                    else FocusOnSpeaker = false;
+
                     UpdateFocusToggleState();
                 });
             }
 
-            // === STYLES (Green border) ===
             ApplyBorderStyles();
 
-            // === CALLBACKS ===
+            mainContainer.Add(_focusToggle);
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
             SetupDoubleClickHandler();
+
+            var heightRow = new VisualElement
+            {
+                style = { flexDirection = FlexDirection.Row, marginTop = 6, marginBottom = 4, alignItems = Align.Center }
+            };
+
+            _heightScaleSlider = new Slider(0f, 1f) { value = _heightScale, style = { flexGrow = 1, marginRight = 4 } };
+            _heightScaleField = new FloatField { value = _heightScale, style = { width = 50 } };
+
+            _heightScaleSlider.RegisterValueChangedCallback(evt => {
+                _heightScale = evt.newValue;
+                _heightScaleField.SetValueWithoutNotify(_heightScale);
+                MarkGraphDirty();
+            });
+
+            _heightScaleField.RegisterValueChangedCallback(evt => {
+                _heightScale = Mathf.Clamp(evt.newValue, 0f, 1f);
+                _heightScaleSlider.SetValueWithoutNotify(_heightScale);
+                MarkGraphDirty();
+            });
+
+            _copyHeightBtn = new Button(() => GUIUtility.systemCopyBuffer = _heightScale.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))
+            {
+                text = "📋",
+                tooltip = "Копировать HeightScale",
+                style = { width = 24, height = 20, marginLeft = 4 }
+            };
+
+            _pasteHeightBtn = new Button(() => {
+                if (float.TryParse(GUIUtility.systemCopyBuffer, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float val))
+                {
+                    _heightScale = Mathf.Clamp(val, 0f, 1f);
+                    _heightScaleSlider.SetValueWithoutNotify(_heightScale);
+                    _heightScaleField.SetValueWithoutNotify(_heightScale);
+                    MarkGraphDirty();
+                }
+            })
+            {
+                text = "📥",
+                tooltip = "Вставить HeightScale",
+                style = { width = 24, height = 20, marginLeft = 2 }
+            };
+
+            heightRow.Add(new Label("Height") { style = { width = 48, marginRight = 2, fontSize = 10 } });
+            heightRow.Add(_heightScaleSlider);
+            heightRow.Add(_heightScaleField);
+            heightRow.Add(_copyHeightBtn);
+            heightRow.Add(_pasteHeightBtn);
+            mainContainer.Add(heightRow);
         }
 
         private void ApplyBorderStyles()
@@ -202,6 +243,7 @@ namespace DialogueSystem.Editor
             public string DialogueText;
             public string SpeakerGuid;
             public bool FocusOnSpeaker;
+            public float HeightScale;
         }
 
         public override string SerializeNodeData()
@@ -211,7 +253,8 @@ namespace DialogueSystem.Editor
             {
                 DialogueText = DialogueText,
                 SpeakerGuid = speakerGuid,
-                FocusOnSpeaker = FocusOnSpeaker
+                FocusOnSpeaker = FocusOnSpeaker,
+                HeightScale = _heightScale
             });
         }
 
@@ -219,15 +262,22 @@ namespace DialogueSystem.Editor
         {
             var data = JsonUtility.FromJson<SerializedNovellData>(jsonData);
             DialogueText = data.DialogueText;
-            FocusOnSpeaker = data.FocusOnSpeaker; // Восстанавливаем состояние
+            FocusOnSpeaker = data.FocusOnSpeaker;
+
+            _heightScale = (data.HeightScale > 0f) ? Mathf.Clamp(data.HeightScale, 0f, 1f) : 1f;
 
             if (!string.IsNullOrEmpty(data.SpeakerGuid))
                 Speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.SpeakerGuid);
 
             if (_previewLabel != null) _previewLabel.text = DialogueText;
             if (speakerField != null) speakerField.SetValueWithoutNotify(Speaker);
+
             UpdateFocusToggleState();
+
+            if (_heightScaleSlider != null) _heightScaleSlider.SetValueWithoutNotify(_heightScale);
+            if (_heightScaleField != null) _heightScaleField.SetValueWithoutNotify(_heightScale);
         }
+
         #endregion
     }
 }
