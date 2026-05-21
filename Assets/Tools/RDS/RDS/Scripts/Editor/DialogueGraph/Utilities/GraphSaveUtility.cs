@@ -512,7 +512,7 @@ public class GraphSaveUtility
                     SpeakerGuid = novNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(novNode.Speaker) : "",
                     SpeakerName = novNode.Speaker ? novNode.Speaker.name : "",
                     FocusOnSpeaker = novNode.FocusOnSpeaker,
-                    HeightScale = novNode.HeightScale
+                    HeightScale = novNode._heightScale
                 });
             }
             else if (node is PreviewDialogueNode previewNode)
@@ -648,7 +648,6 @@ public class GraphSaveUtility
     /// </summary>
     private void CreateNodes()
     {
-        // Восстанавливаем EntryNode
         if (containerCache.EntryNodeData != null)
         {
             var entryNode = GetNodes().FirstOrDefault(x => x.EntryPoint);
@@ -659,7 +658,6 @@ public class GraphSaveUtility
             }
         }
 
-        // Создаем SpeechNode
         foreach (var nodeData in containerCache.SpeechNodeDatas)
         {
             BaseNode tempNode = null;
@@ -667,106 +665,91 @@ public class GraphSaveUtility
             {
                 case "SpeechNodeText":
                     tempNode = NodeFactory.CreateSpeechNodeText(nodeData.Position);
+
                     if (tempNode is SpeechNode speechNodeText)
-                    {
                         speechNodeText.SetDialogueText(nodeData.DialogueText);
-                    }
                     break;
                 case "SpeechNodeAudio":
                     tempNode = NodeFactory.CreateSpeechNodeAudio(nodeData.Position);
                     break;
                 default:
                     tempNode = NodeFactory.CreateSpeechNode(nodeData.Position);
+
                     if (tempNode is SpeechNode speechNode)
-                    {
                         speechNode.SetDialogueText(nodeData.DialogueText);
-                    }
                     break;
             }
             tempNode.GUID = nodeData.Guid;
 
-            // Восстанавливаем аудио клип по GUID
             if (!string.IsNullOrEmpty(nodeData.AudioClipGuid))
             {
-                var audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                    AssetDatabase.GUIDToAssetPath(nodeData.AudioClipGuid));
+                var audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(nodeData.AudioClipGuid));
+
                 if (tempNode is SpeechNode speechNode)
-                {
                     speechNode.AudioClip = audioClip;
-                }
             }
 
-            // Восстанавливаем спикера по GUID
             if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
             {
                 var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
+
                 if (tempNode is SpeechNode speechNode)
-                {
                     speechNode.SetSpeaker(speaker);
-                }
             }
 
             targetGraphView.AddElement(tempNode);
         }
 
-        // Создаем SpeechNodeImage
         foreach (var nodeData in containerCache.SpeechNodeImageDatas)
         {
             var tempNode = NodeFactory.CreateSpeechNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
+
             if (tempNode is SpeechNodeImage speechNodeImage)
             {
-                // Исправленная логика загрузки спрайта
                 Sprite imageSprite = null;
-                // Сначала пробуем загрузить по GUID
+
                 if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
                 {
                     string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
+
                     if (!string.IsNullOrEmpty(assetPath))
                     {
                         imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+
                         if (imageSprite == null)
-                        {
                             Debug.LogWarning($"Failed to load sprite by GUID from path: {assetPath}");
-                        }
                     }
                 }
-                // Если не получилось по GUID, пробуем через Resources
+
                 if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
                 {
                     string cleanPath = nodeData.ImageSpritePath;
-                    // Убираем возможные расширения
-                    if (cleanPath.EndsWith(".sprite"))
-                        cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+
+                    if (cleanPath.EndsWith(".sprite")) cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
+
                     imageSprite = RdsEditorAssetLoader.LoadSprite(cleanPath);
+
                     if (imageSprite == null)
-                    {
                         Debug.LogWarning($"Failed to load sprite from Resources path: {cleanPath}");
-                    }
                 }
-                // Присваиваем спрайт узлу
+
                 speechNodeImage.ImageSprite = imageSprite;
-                // Обновляем поле в UI
+
                 if (speechNodeImage.imageField != null && imageSprite != null)
-                {
                     speechNodeImage.imageField.SetValueWithoutNotify(imageSprite);
-                }
-                // Восстанавливаем спикера
+
                 CharacterData speaker = null;
+
                 if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
-                {
                     speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
-                }
                 else if (!string.IsNullOrEmpty(nodeData.SpeakerName))
-                {
                     speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
-                }
+
                 speechNodeImage.SetSpeaker(speaker);
-                // Дополнительная валидация
+
                 if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
-                {
                     Debug.LogWarning($"SpeechImageNode '{nodeData.Guid}' could not load sprite from path '{nodeData.ImageSpritePath}'");
-                }
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -1320,8 +1303,9 @@ public class GraphSaveUtility
                     novNode.SetSpeaker(speaker);
                 }
                 novNode.FocusOnSpeaker = nodeData.FocusOnSpeaker;
-                novNode._heightScale = nodeData.HeightScale;
                 novNode.UpdateFocusToggleState();
+
+                novNode.SetHeightScale(nodeData.HeightScale);
             }
             targetGraphView.AddElement(tempNode);
         }

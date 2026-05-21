@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
-using DialogueSystem;
 
 namespace DialogueSystem.Editor
 {
@@ -276,6 +275,17 @@ namespace DialogueSystem.Editor
 
             if (_heightScaleSlider != null) _heightScaleSlider.SetValueWithoutNotify(_heightScale);
             if (_heightScaleField != null) _heightScaleField.SetValueWithoutNotify(_heightScale);
+        }
+
+        public void SetHeightScale(float value)
+        {
+            _heightScale = value;
+
+            if (_heightScaleSlider != null)
+                _heightScaleSlider.SetValueWithoutNotify(value);
+
+            if (_heightScaleField != null)
+                _heightScaleField.SetValueWithoutNotify(value);
         }
 
         #endregion
