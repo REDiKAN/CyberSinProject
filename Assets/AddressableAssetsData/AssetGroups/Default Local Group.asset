@@ -15,11 +15,6 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 75b1c1eb749e48d4a9d50b8c2439982d
   m_SerializeEntries:
-  - m_GUID: 40fea7231fe195541ad11bd1e640a3f7
-    m_Address: Assets/Scenes/Tests/RDS Scene.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 901a11ddf7380d64d96b8c38428d284c
     m_Address: Assets/Scenes/Tests/Shaman Test Scene.unity
     m_ReadOnly: 0

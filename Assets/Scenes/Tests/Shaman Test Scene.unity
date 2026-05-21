@@ -632,8 +632,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1407339041}
   - component: {fileID: 1407339042}
-  - component: {fileID: 1407339044}
-  - component: {fileID: 1407339043}
   - component: {fileID: 1407339045}
   m_Layer: 5
   m_Name: Helpers
@@ -669,7 +667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868d1f16a7e7495989e5a8a8ef67c4e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIInteractionManager
-  uiManager: {fileID: 0}
+  uiManager: {fileID: 1933214207}
   buttonBindings:
   - buttonName: SettingsButton
     targetScreens: 0000000001000000
@@ -790,41 +788,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 1
---- !u!114 &1407339043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1407339040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6865132f5398e4449a7227f2f8013be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChatScrollDrag
---- !u!114 &1407339044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1407339040}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 239a0dc3056ba2844ae8529e6292c89b, type: 2}
-  m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 0}
-  m_SortingOrder: 0
-  m_Position: 0
-  m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 1920
-  m_WorldSpaceHeight: 1080
-  m_PivotReferenceSize: 0
-  m_Pivot: 0
-  m_WorldSpaceCollider: {fileID: 0}
 --- !u!114 &1407339045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -945,7 +908,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.NovellScreen.NovellUiController
   _uiManager: {fileID: 1933214207}
-  _typingSpeed: 0.05
+  _typingSpeed: 0.01
   _startDelay: 0.1
   _demoOn: 1
   _scrollDebounceMs: 250
@@ -1063,7 +1026,7 @@ MonoBehaviour:
     IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 0
+  _startScreen: 5
   _allowSkipFade: 1
   _transitionDuration: 0.3
 --- !u!114 &1933214208
