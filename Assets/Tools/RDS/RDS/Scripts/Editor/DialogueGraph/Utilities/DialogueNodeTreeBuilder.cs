@@ -6,10 +6,6 @@ using UnityEngine;
 
 namespace DialogueSystem.Editor
 {
-    /// <summary>
-    /// Централизованный билдер дерева узлов для SearchWindow.
-    /// Реализует DRY: единая точка конфигурации для стандартного и быстрого создания.
-    /// </summary>
     public static class DialogueNodeTreeBuilder
     {
         private static readonly Dictionary<string, string> DisplayNames = new()
@@ -40,7 +36,8 @@ namespace DialogueSystem.Editor
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
             {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}, {"SetBgOverlayNode", "Set BG Overlay"},
-            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}
+            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"},
+            {"TranslateCharacterSpriteNode", "Translate Character"}
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
@@ -50,31 +47,32 @@ namespace DialogueSystem.Editor
             ("Player Choice", new[] { "OptionNodeText", "OptionNodeImage", "OptionNodeAudio", "TimerNode" }),
             ("Conditions & Logic", new[] { "IntConditionNode", "StringConditionNode" }),
             ("Variables", new[] { "ModifyIntNode" }),
-            ("Characters", new[] { "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode", "ShowSpriteInSlot", "RemoveSpriteFromSlot", "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode", "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode" }),
+            ("Characters", new[] {
+                "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode",
+                "ShowSpriteInSlot", "RemoveSpriteFromSlot", "TranslateCharacterSpriteNode",
+                "CharacterStringConditionNode", "CharacterModifyStringNode",
+                "CharacterFloatConditionNode", "CharacterModifyFloatNode",
+                "CharacterBoolConditionNode", "CharacterModifyBoolNode"
+            }),
             ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })
         };
 
-        /// <summary>
-        /// Генерирует дерево поиска узлов с учётом разрешённых типов и избранного.
-        /// </summary>
-        public static List<SearchTreeEntry> BuildTree(
-            DialogueSettingsData settings,
-            HashSet<Type> allowedTypes,
-            Texture2D indentationIcon = null)
+        public static List<SearchTreeEntry> BuildTree(DialogueSettingsData settings, HashSet<Type> allowedTypes, Texture2D indentationIcon = null)
         {
             var tree = new List<SearchTreeEntry>();
             tree.Add(new SearchTreeGroupEntry(new GUIContent("Create Node"), 0));
 
-            AddFavorites(tree, settings, allowedTypes, indentationIcon);
+            try { AddFavorites(tree, settings, allowedTypes, indentationIcon); } catch (Exception e) { Debug.LogError($"[TreeBuilder] Favorites failed: {e.Message}"); }
+            try
+            {
+                bool hasPinned = AddPinnedNodes(tree, allowedTypes, indentationIcon);
+                if (hasPinned) tree.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
+            }
+            catch (Exception e) { Debug.LogError($"[TreeBuilder] Pinned failed: {e.Message}"); }
 
-            bool hasPinned = AddPinnedNodes(tree, allowedTypes, indentationIcon);
-
-            if (hasPinned)
-                tree.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
-
-            AddCategories(tree, allowedTypes, indentationIcon);
+            try { AddCategories(tree, allowedTypes, indentationIcon); } catch (Exception e) { Debug.LogError($"[TreeBuilder] Categories failed: {e.Message}"); }
 
             return tree;
         }
@@ -85,23 +83,16 @@ namespace DialogueSystem.Editor
             if (favorites.Count == 0) return;
 
             bool hasValid = false;
-            foreach (var className in favorites)
-            {
-                if (IsTypeValid(className, allowedTypes)) hasValid = true;
-            }
-
+            foreach (var className in favorites) if (IsTypeValid(className, allowedTypes)) hasValid = true;
             if (!hasValid) return;
 
             tree.Add(new SearchTreeGroupEntry(new GUIContent("Favorite Nodes"), 1));
-
             foreach (var className in favorites)
             {
                 if (!IsTypeValid(className, allowedTypes)) continue;
-
                 DisplayNames.TryGetValue(className, out var displayName);
                 tree.Add(new SearchTreeEntry(new GUIContent(displayName ?? className, icon)) { level = 2, userData = ResolveType(className) });
             }
-
             tree.Add(new SearchTreeEntry(new GUIContent("────────────────────")) { level = 1, userData = null });
         }
 
@@ -109,11 +100,9 @@ namespace DialogueSystem.Editor
         {
             var pinned = new[] { "SpeechMessageNode", "SpeechNovellNode" };
             int addedCount = 0;
-
             foreach (var className in pinned)
             {
                 if (!IsTypeValid(className, allowedTypes)) continue;
-
                 DisplayNames.TryGetValue(className, out var displayName);
                 tree.Add(new SearchTreeEntry(new GUIContent(displayName ?? className, icon)) { level = 1, userData = ResolveType(className) });
                 addedCount++;
@@ -126,21 +115,17 @@ namespace DialogueSystem.Editor
             foreach (var (categoryName, nodeClasses) in Categories)
             {
                 var validNodes = new List<(Type Type, string DisplayName)>();
-
                 foreach (var className in nodeClasses)
                 {
                     if (!IsTypeValid(className, allowedTypes)) continue;
                     DisplayNames.TryGetValue(className, out var displayName);
                     validNodes.Add((ResolveType(className), displayName ?? className));
                 }
-
                 if (validNodes.Count == 0) continue;
 
                 tree.Add(new SearchTreeGroupEntry(new GUIContent(categoryName), 1));
                 foreach (var (type, displayName) in validNodes)
-                {
                     tree.Add(new SearchTreeEntry(new GUIContent(displayName, icon)) { level = 2, userData = type });
-                }
             }
         }
 
@@ -148,10 +133,7 @@ namespace DialogueSystem.Editor
         {
             var type = ResolveType(className);
             if (type == null) return false;
-
-            // Если allowedTypes null или пуст, разрешаем всё (для стандартного окна)
             if (allowedTypes == null || allowedTypes.Count == 0) return true;
-
             return allowedTypes.Contains(type);
         }
 

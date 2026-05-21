@@ -132,4 +132,7 @@ public class DialogueContainer : ScriptableObject
 
     [Header("Remove Sprite From Slot Nodes")]
     public List<RemoveSpriteFromSlotNodeData> RemoveSpriteFromSlotNodeDatas = new List<RemoveSpriteFromSlotNodeData>();
+
+    [Header("Translate Character Nodes")]
+    public List<TranslateCharacterSpriteNodeData> TranslateCharacterSpriteNodeDatas = new List<TranslateCharacterSpriteNodeData>();
 }

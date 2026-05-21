@@ -551,6 +551,18 @@ public class GraphSaveUtility
                     SlotIndex = removeNode.SlotIndex
                 });
             }
+            else if (node is TranslateCharacterSpriteNode transNode)
+            {
+                dialogueContainer.TranslateCharacterSpriteNodeDatas.Add(new TranslateCharacterSpriteNodeData
+                {
+                    Guid = transNode.GUID,
+                    Position = node.GetPosition().position,
+                    SlotIndex = transNode.SlotIndex,
+                    Mode = transNode.Mode,
+                    Offset = transNode.Offset,
+                    Duration = transNode.Duration
+                });
+            }
         }
     }
 
@@ -1354,6 +1366,21 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.TranslateCharacterSpriteNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateTranslateCharacterSpriteNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+
+            tempNode.SlotIndex = nodeData.SlotIndex;
+            tempNode.Mode = nodeData.Mode;
+            tempNode.Offset = nodeData.Offset;
+            tempNode.Duration = nodeData.Duration;
+
+            tempNode.UpdateUIFromData();
+
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     /// <summary>
@@ -1677,6 +1704,7 @@ public class GraphSaveUtility
             existingContainer.SetBgOverlayNodeDatas.Clear();
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
+            existingContainer.TranslateCharacterSpriteNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);

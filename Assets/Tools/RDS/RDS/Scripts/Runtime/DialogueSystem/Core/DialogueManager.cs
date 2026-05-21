@@ -1,10 +1,11 @@
+using CustomLogger;
+using DialogueSystem.Core;
+using DialogueSystem.ResourceLoading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using CustomLogger;
-using DialogueSystem.ResourceLoading;
 using Systems.ResourceLoading.Core;
 using Systems.UI.Messenger;
 using Systems.UI.Novel;
@@ -455,12 +456,39 @@ namespace DialogueSystem
                 case RemoveSpriteFromSlotNodeData removeSprite:
                     ProcessRemoveSpriteFromSlot(removeSprite);
                     break;
+                case TranslateCharacterSpriteNodeData transNode:
+                    ProcessTranslateCharacterSpriteNode(transNode);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
 
             }
+        }
+
+        private void ProcessTranslateCharacterSpriteNode(TranslateCharacterSpriteNodeData nodeData)
+        {
+            var wrapper = new DefaultNovelUiControllerWrapper();
+            if (!wrapper.IsControllerReady)
+            {
+                Debug.LogWarning($"[TranslateCharacterSprite] Controller missing. Skipping node {nodeData.Guid}");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            if (nodeData.Mode == TranslateMode.Absolute)
+                wrapper.SetCharacterOffset(nodeData.SlotIndex, nodeData.Offset);
+            else
+                wrapper.MoveCharacterBy(nodeData.SlotIndex, nodeData.Offset);
+
+            StartCoroutine(WaitForAnimationThenContinue(nodeData));
+        }
+
+        private IEnumerator WaitForAnimationThenContinue(TranslateCharacterSpriteNodeData nodeData)
+        {
+            yield return new WaitForSeconds(nodeData.Duration);
+            GoToNextNode(nodeData.Guid);
         }
 
         private void ProcessRemoveSpriteFromSlot(RemoveSpriteFromSlotNodeData nodeData)

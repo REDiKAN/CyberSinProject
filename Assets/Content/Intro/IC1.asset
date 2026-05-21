@@ -52,10 +52,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 2bb36822-5a14-4d13-be7b-cde612209253
     TargetPortName: Input
-  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
-    PortName: Next
-    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
-    TargetPortName: Input
   - BaseNodeGuid: d5045eb6-f8d4-4814-8505-c908a0abc514
     PortName: Next
     TargetNodeGuid: 0254551c-d7e1-4713-b64f-f1bdaca0bf21
@@ -360,17 +356,9 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: e3c7e793-0fdb-4188-9ef5-e11f7821ec4f
     TargetPortName: Input
-  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
-    PortName: Next
-    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
-    TargetPortName: Input
   - BaseNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
     PortName: Next
     TargetNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
-    TargetPortName: Input
-  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
-    PortName: Next
-    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
     TargetPortName: Input
   - BaseNodeGuid: 60977cb9-9f5f-4ab3-b7fe-4f7a18fc4d2d
     PortName: Next
@@ -379,6 +367,10 @@ MonoBehaviour:
   - BaseNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
     PortName: Next
     TargetNodeGuid: 476cff18-32e6-4a90-a588-db0dc8f0395f
+    TargetPortName: Input
+  - BaseNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    PortName: Next
+    TargetNodeGuid: e6b82023-ce9e-485b-9971-2d1525745f99
     TargetPortName: Input
   - BaseNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
     PortName: Next
@@ -391,6 +383,14 @@ MonoBehaviour:
   - BaseNodeGuid: 26c92c46-b3f1-4a43-9206-1f3f98cef950
     PortName: Next
     TargetNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
+    TargetPortName: Input
+  - BaseNodeGuid: 75b06f55-c94f-49f9-b663-c512c48a7945
+    PortName: Next
+    TargetNodeGuid: 24c78183-a37d-4a40-8a77-27d4513e6ce6
+    TargetPortName: Input
+  - BaseNodeGuid: 30f2d0ab-b743-4e07-ae2c-c218f374c478
+    PortName: Next
+    TargetNodeGuid: d444324d-b4e6-4f5d-9d7e-899800444a72
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -1578,3 +1578,4 @@ MonoBehaviour:
     Position: {x: 18100, y: 100}
     RemoveMode: 1
     SlotIndex: 0
+  TranslateCharacterSpriteNodeDatas: []
