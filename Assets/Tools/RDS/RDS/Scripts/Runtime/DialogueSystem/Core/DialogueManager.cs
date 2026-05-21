@@ -1572,6 +1572,7 @@ namespace DialogueSystem
             float actualDelay = (skipDelay || IsFastForwardActive) ? 0f : optionsDelay;
             yield return new WaitForSeconds(actualDelay);
 
+            CUL.Success($"[ПОИСК КНОПОК] Пытаюсь показать {options.Length} кнопок. Чат индекс: {currentChatIndex}");
             if (currentChatIndex == 1)
             {
                 novellUIController?.ClearSpeakerName();

@@ -1,0 +1,289 @@
+﻿:root {
+}
+
+.BottomBarSizes {
+    flex-grow: 1;
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 25%;
+    transition-property: translate;
+    transition-duration: 300ms;
+}
+
+.BottomBarSizesHidden {
+    translate: 0% 100%;
+}
+
+.BottomBarButtonPos {
+    translate: 3% -66px;
+}
+
+.BottomBarButtonStyle {
+    background-color: rgba(188, 188, 188, 0);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    width: 64px;
+    height: auto;
+    aspect-ratio: 1;
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    transition-property: scale;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.BottomBarButtonHideIcon {
+    border-top-color: rgb(107, 35, 32);
+    border-left-color: rgb(107, 35, 32);
+    border-right-color: rgb(107, 35, 32);
+    border-bottom-color: rgb(107, 35, 32);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 8px;
+    border-left-width: 8px;
+    width: 39px;
+    height: 39px;
+    rotate: -45deg;
+    translate: 29% 5px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.BottomBarButtonStyle:hover > .BottomBarButtonHideIcon {
+    border-top-color: rgb(154, 105, 32);
+    border-left-color: rgb(154, 105, 32);
+    border-right-color: rgb(154, 105, 32);
+    border-bottom-color: rgb(154, 105, 32);
+}
+
+.BottomBarSizesHidden .BottomBarButtonStyle {
+    scale: 1 -1;
+}
+
+.Name {
+    color: rgb(183, 162, 161);
+    font-size: 48px;
+    padding-bottom: 0;
+    padding-top: 0;
+    transition-property: opacity;
+    transition-duration: 500ms;
+    transition-timing-function: ease-out-cubic;
+    transition-delay: 0s;
+    padding-right: 0;
+    padding-left: 0;
+    opacity: 1;
+}
+
+.BottomBarSizesHidden .Name {
+    opacity: 0;
+    color: rgb(255, 0, 0);
+}
+
+.BottomBarStyle {
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    background-color: rgba(32, 32, 32, 0.93);
+}
+
+.OptionBarStyle {
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    background-color: rgb(32, 32, 32);
+}
+
+.OptionBarSizes {
+    flex-grow: 1;
+    position: absolute;
+    height: 25%;
+    flex-direction: column;
+    bottom: 8px;
+    right: 18px;
+    justify-content: space-around;
+    margin-right: 2px;
+}
+
+.MainText {
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-left: 22px;
+    padding-right: 22px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    font-size: 29px;
+    color: rgb(183, 162, 161);
+    white-space: normal;
+    text-overflow: ellipsis;
+}
+
+.NameHidden {
+    opacity: 0;
+}
+
+.SlotsContainer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10%;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    flex-grow: 0;
+    padding-left: 1%;
+    padding-right: 1px;
+    overflow: visible;
+}
+
+.SpryteSlot {
+    height: 100%;
+    width: 60%;
+    min-height: 100px;
+    justify-content: flex-start;
+    align-content: flex-start;
+    padding-left: 1%;
+    padding-right: 1%;
+    -unity-background-scale-mode: scale-and-crop;
+    align-items: flex-end;
+    flex-shrink: 0;
+    margin-left: -17.5%;
+    margin-bottom: 0;
+    margin-right: -17.5%;
+}
+
+.image {
+    max-height: 100%;
+    max-width: 100%;
+    align-self: flex-start;
+    height: 100%;
+    background-size: contain;
+    align-items: flex-start;
+    align-content: flex-start;
+    left: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    background-position-y: bottom 0;
+    background-position-x: center;
+    aspect-ratio: 1;
+    width: auto;
+    flex-wrap: nowrap;
+    opacity: 1;
+}
+
+.imageTransitionAnimation {
+    transition-property: opacity, filter;
+    transition-duration: 400ms;
+    transition-timing-function: ease-in-out;
+}
+
+.CharHidden {
+    opacity: 0;
+}
+
+.CharFlipped {
+    scale: -1 1;
+}
+
+.CharInactive {
+    filter: tint(rgb(166, 166, 166));
+}
+
+.OptionButtonStyle {
+    margin: 0;
+}
+
+#OptionContainer.OptionBarVisible {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px;
+}
+
+.OptionBarHidden {
+    translate: 0% 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.BackgroundOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+}
+
+.BackscreenBackgroundOn {
+    transition: opacity 0.5s ease-out;
+    opacity: 1;
+}
+
+.BackscreenBackgroundOff {
+    transition: opacity 0.5s ease-in;
+    opacity: 0;
+}
+
+.BG {
+    flex-grow: 1;
+    border-left-color: rgb(185, 50, 39);
+    border-right-color: rgb(185, 50, 39);
+    border-top-color: rgb(185, 50, 39);
+    border-bottom-color: rgb(185, 50, 39);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.BGOverlay {
+    flex-grow: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+}
+
+.blured {
+    filter: blur(20);
+}

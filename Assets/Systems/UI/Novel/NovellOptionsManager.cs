@@ -89,9 +89,7 @@ namespace Systems.UI.Novel
                 {
                     text = buttonText
                 };
-
-                button.style.marginBottom = 12f;
-                button.style.flexGrow = 1;
+                
                 button.AddToClassList("OptionButtonStyle");
 
                 _optionContainer.Add(button);
