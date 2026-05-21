@@ -1,42 +1,47 @@
 ﻿using CustomLogger;
-using UnityEngine;
+using UnityEngine.UIElements;
 
-/// <summary>
-/// Контроллер экрана настроек.
-/// Содержит публичные методы для вызова через UIInteractionManager.
-/// </summary>
-public class SettingsController : MonoBehaviour
+namespace Systems.UI.Core
 {
-    private UIManager _uiManager;
-
-    private void Awake()
+    public class SettingsController : BaseScreenController
     {
-        _uiManager = FindAnyObjectByType<UIManager>();
-        if (_uiManager == null)
+        private Button _closeButton;
+        private Slider _volumeSlider;
+        private Slider _textSpeedSlider;
+        private DropdownField _resolutionDropdown;
+
+        protected override void BindUI()
         {
-            CUL.LogError("UIManager не найден!");
-        }
-    }
+            _closeButton = _rootElement.Q<Button>("CloseButton");
+            _volumeSlider = _rootElement.Q<Slider>("VolumeSlider");
+            _textSpeedSlider = _rootElement.Q<Slider>("TextSpeedSlider");
+            _resolutionDropdown = _rootElement.Q<DropdownField>("ResolutionDropdown");
 
-    /// <summary>
-    /// Закрывает настройки. Вызывается через UIInteractionManager.
-    /// </summary>
-    public void CloseSettings()
-    {
-        CUL.Log("Закрытие настроек");
-        if (_uiManager != null)
+            if (_closeButton != null) _closeButton.clicked += _uiManager.CloseCurrentOverlay;
+        
+            if (_volumeSlider != null) 
+                _volumeSlider.RegisterValueChangedCallback(evt => ApplyAudioSettings(evt.newValue));
+            
+            if (_textSpeedSlider != null)
+                _textSpeedSlider.RegisterValueChangedCallback(evt => ApplyTextSpeed(evt.newValue));
+        }
+
+        protected override void UnbindUI()
         {
-            _uiManager.CloseCurrentOverlay();
+            if (_closeButton != null) _closeButton.clicked -= _uiManager.CloseCurrentOverlay;
+            // Коллбэки Slider'ов отписывать не обязательно, UI Toolkit сам их очистит при уничтожении
         }
-    }
 
-    /// <summary>
-    /// Применяет настройки громкости (вызывается при изменении ползунков через UnityEvent).
-    /// </summary>
-    public void ApplyAudioSettings(float masterVolume, float musicVolume, float sfxVolume, float voiceVolume)
-    {
-        CUL.Log($"Применение настроек звука - Master: {masterVolume}, Music: {musicVolume}, SFX: {sfxVolume}, Voice: {voiceVolume}");
-        // Здесь будет логика применения настроек звука
-        // Например: AudioMixer.SetFloat("MasterVol", Mathf.Log10(masterVolume) * 20);
+        private void ApplyAudioSettings(float volume)
+        {
+            CUL.Log($"[Settings] Громкость изменена на: {volume}");
+            // Здесь будет логика AudioMixer
+        }
+
+        private void ApplyTextSpeed(float speed)
+        {
+            CUL.Log($"[Settings] Скорость текста изменена на: {speed}");
+            // Здесь будешь передавать значение в DialogueManager / NovellTextManager
+        }
     }
 }

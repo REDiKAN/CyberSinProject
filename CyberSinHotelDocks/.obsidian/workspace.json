@@ -11,14 +11,17 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
-                "mode": "source",
-                "source": false
+                "file": "Без названия.canvas",
+                "viewState": {
+                  "x": -905.9786202384909,
+                  "y": -2097.5727117484794,
+                  "zoom": 0.6666666666666667
+                }
               },
-              "icon": "lucide-file",
-              "title": "Price list для подписчиков на Boosty ; Patreon ; OnlyFans"
+              "icon": "lucide-layout-dashboard",
+              "title": "Без названия"
             }
           },
           {
@@ -213,8 +216,8 @@
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
-    "01_Management/Roadmap.md",
     "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
+    "01_Management/Roadmap.md",
     "03_Content/01_Characters/Characters.md",
     "03_Content/Гача + новелла ЯДРО.md",
     "03_Content/Без названия.md",

@@ -1,40 +1,24 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <!-- Фон (аналогично MainMenu) -->
-    <ui:VisualElement name="BG" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex&quot;); -unity-background-scale-mode: scale-and-crop; filter: blur(10);"/>
-
-    <!-- Заголовок -->
-    <ui:VisualElement style="flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 5%; width: 100%;">
-        <ui:Label text="НАСТРОЙКИ" style="font-size: 32px; color: rgb(255, 69, 0); font-weight: bold; margin-bottom: 30px;"/>
-
-        <!-- Контейнер настроек -->
-        <ui:VisualElement style="flex-direction: column; align-items: center; width: 40%; background-color: rgb(32, 32, 32); border-top-color: rgb(255, 69, 0); border-left-color: rgb(255, 69, 0); border-right-color: rgb(255, 69, 0); border-bottom-color: rgb(255, 69, 0); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; padding: 20px;">
-
-            <!-- Ползунок общей громкости -->
-            <ui:VisualElement style="flex-direction: column; width: 100%; margin-bottom: 20px;">
-                <ui:Label text="Общая громкость" style="font-size: 18px; color: rgb(255, 255, 255); margin-bottom: 8px;"/>
-                <ui:Slider name="MasterVolumeSlider" value="0.7" low-value="0" high-value="1" style="flex-grow: 1;"/>
-            </ui:VisualElement>
-
-            <!-- Ползунок музыки -->
-            <ui:VisualElement style="flex-direction: column; width: 100%; margin-bottom: 20px;">
-                <ui:Label text="Музыка" style="font-size: 18px; color: rgb(255, 255, 255); margin-bottom: 8px;"/>
-                <ui:Slider name="MusicVolumeSlider" value="0.8" low-value="0" high-value="1" style="flex-grow: 1;"/>
-            </ui:VisualElement>
-
-            <!-- Ползунок звуковых эффектов -->
-            <ui:VisualElement style="flex-direction: column; width: 100%; margin-bottom: 20px;">
-                <ui:Label text="Звуковые эффекты" style="font-size: 18px; color: rgb(255, 255, 255); margin-bottom: 8px;"/>
-                <ui:Slider name="SFXVolumeSlider" value="0.9" low-value="0" high-value="1" style="flex-grow: 1;"/>
-            </ui:VisualElement>
-
-            <!-- Ползунок голосов -->
-            <ui:VisualElement style="flex-direction: column; width: 100%; margin-bottom: 30px;">
-                <ui:Label text="Голоса" style="font-size: 18px; color: rgb(255, 255, 255); margin-bottom: 8px;"/>
-                <ui:Slider name="VoiceVolumeSlider" value="1.0" low-value="0" high-value="1" style="flex-grow: 1;"/>
-            </ui:VisualElement>
-
-            <!-- Кнопка закрытия -->
-            <ui:Button name="CloseButton" text="ЗАКРЫТЬ" style="font-size: 18px; color: rgb(255, 255, 255); background-color: rgb(255, 69, 0); border-radius: 5px; padding-top: 10px; padding-bottom: 10px; padding-left: 30px; padding-right: 30px;"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Systems/UI/Options/SettingsPanel.uss" />
+    
+    <ui:VisualElement name="SettingsRoot" class="SettingsRoot">
+        <ui:Label text="НАСТРОЙКИ" class="SettingsHeader" />
+        
+        <ui:VisualElement class="SettingsGroup">
+            <ui:Label text="Звук" class="SettingsGroupHeader" />
+            <ui:Slider label="Общая громкость" name="VolumeSlider" low-value="0" high-value="100" value="50" class="CustomSlider" />
         </ui:VisualElement>
+
+        <ui:VisualElement class="SettingsGroup">
+            <ui:Label text="Геймплей" class="SettingsGroupHeader" />
+            <ui:Slider label="Скорость текста" name="TextSpeedSlider" low-value="1" high-value="10" value="5" class="CustomSlider" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="SettingsGroup">
+            <ui:Label text="Графика" class="SettingsGroupHeader" />
+            <ui:DropdownField label="Разрешение экрана" name="ResolutionDropdown" choices="1920x1080, 1280x720" index="0" class="CustomDropdown" />
+        </ui:VisualElement>
+
+        <ui:Button name="CloseButton" text="ЗАКРЫТЬ" class="CloseButton" />
     </ui:VisualElement>
 </ui:UXML>

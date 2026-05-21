@@ -1,0 +1,56 @@
+:root {
+}
+
+.SettingsRoot {
+    background-color: rgba(30, 30, 30, 0.95);
+    border-width: 2px;
+    border-color: rgb(134, 44, 41);
+    padding: 30px;
+    width: 600px;
+    align-self: center;
+    border-radius: 10px;
+    margin-top: 25%;
+}
+
+.SettingsHeader {
+    font-size: 32px;
+    color: rgb(255, 100, 100);
+    -unity-text-align: middle-center;
+    margin-bottom: 20px;
+}
+
+.SettingsGroup {
+    margin-bottom: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.SettingsGroupHeader {
+    font-size: 20px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.CustomSlider Label {
+    color: rgb(200, 200, 200);
+    width: 150px;
+}
+
+.CustomDropdown Label {
+    color: rgb(200, 200, 200);
+    width: 150px;
+}
+
+.CloseButton {
+    margin-top: 20px;
+    height: 40px;
+    background-color: rgb(134, 44, 41);
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.CloseButton:hover {
+    background-color: rgb(180, 60, 50);
+}

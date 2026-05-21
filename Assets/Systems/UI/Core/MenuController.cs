@@ -1,59 +1,52 @@
-﻿using CustomLogger;
+﻿using System;
 using DialogueSystem.Editor.UI;
-using UnityEngine;
+using UnityEngine.UIElements;
 
-/// <summary>
-/// Простой контроллер для управления главным меню.
-/// Содержит публичные методы для вызова через UIInteractionManager.
-/// </summary>
-public class MenuController : MonoBehaviour
+namespace Systems.UI.Core
 {
-    private UIManager _uiManager;
+    public class MainMenuController : BaseScreenController
+    {
+        // Событие, которое слушает GameDirector, чтобы начать игру
+        public event Action OnPlayRequested; 
+
+        private Button _playButton;
+        private Button _settingsButton;
+        private Button _exitButton;
+
+        protected override void BindUI()
+        {
+            _playButton = _rootElement.Q<Button>("PlayButton");
+            _settingsButton = _rootElement.Q<Button>("SettingsButton");
+            _exitButton = _rootElement.Q<Button>("ExitButton");
+
+            if (_playButton != null) _playButton.clicked += HandlePlayClicked;
+            if (_settingsButton != null) _settingsButton.clicked += HandleSettingsClicked;
+            if (_exitButton != null) _exitButton.clicked += HandleExitClicked;
+        }
+
+        protected override void UnbindUI()
+        {
+            if (_playButton != null) _playButton.clicked -= HandlePlayClicked;
+            if (_settingsButton != null) _settingsButton.clicked -= HandleSettingsClicked;
+            if (_exitButton != null) _exitButton.clicked -= HandleExitClicked;
+        }
+
+        private void HandlePlayClicked()
+        {
+            CustomLogger.CUL.Log("Main Menu: Play clicked");
+            OnPlayRequested?.Invoke(); // Передаем управление GameDirector'у
+        }
+
+        private void HandleSettingsClicked() => _uiManager.SwitchScreen(GameScreen.Settings);
     
-    private void Awake()
-    {
-        // Автоматически находим UIManager на сцене
-        _uiManager = FindAnyObjectByType<UIManager>();
-        if (_uiManager == null)
+        private void HandleExitClicked()
         {
-            CUL.LogError("UIManager не найден!");
-        }
-    }
-
-    /// <summary>
-    /// Запускает игру (переход в чат). Вызывается через UIInteractionManager.
-    /// </summary>
-    public void StartGame()
-    {
-        CUL.Log("Starting game...");
-        if (_uiManager != null)
-        {
-            _uiManager.SwitchScreen(GameScreen.Chat);
-        }
-    }
-
-    /// <summary>
-    /// Открывает настройки. Вызывается через UIInteractionManager.
-    /// </summary>
-    public void OpenSettings()
-    {
-        CUL.Log("Opening settings...");
-        if (_uiManager != null)
-        {
-            _uiManager.SwitchScreen(GameScreen.Settings);
-        }
-    }
-
-    /// <summary>
-    /// Выход из игры. Вызывается через UIInteractionManager.
-    /// </summary>
-    public void ExitGame()
-    {
-        CUL.Log("Exiting game...");
+            CustomLogger.CUL.Log("Exiting game...");
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
+        }
     }
 }

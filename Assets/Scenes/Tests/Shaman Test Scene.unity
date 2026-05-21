@@ -496,10 +496,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ef6d456929edd479fbd9a5ecfce2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameDirector
-  _chatUI: {fileID: 1785846912}
-  _novellUI: {fileID: 1785846913}
   _dialogueManager: {fileID: 1933214208}
   _uiManager: {fileID: 1933214207}
+  _chatUI: {fileID: 1785846912}
+  _novellUI: {fileID: 1785846913}
+  _mainMenu: {fileID: 1785846911}
+  _pauseMenu: {fileID: 1785846910}
+  _settings: {fileID: 1785846915}
   _spritePoolMaxMB: 2048
 --- !u!4 &883533970
 Transform:
@@ -631,7 +634,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1407339041}
-  - component: {fileID: 1407339042}
   - component: {fileID: 1407339045}
   m_Layer: 5
   m_Name: Helpers
@@ -655,139 +657,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1814901144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1407339042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1407339040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 868d1f16a7e7495989e5a8a8ef67c4e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInteractionManager
-  uiManager: {fileID: 1933214207}
-  buttonBindings:
-  - buttonName: SettingsButton
-    targetScreens: 0000000001000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-          m_MethodName: ShowPauseMenu
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: ContinueButton
-    targetScreens: 02000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
-          m_MethodName: ContinueGame
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: HeartButton
-    targetScreens: 00000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-          m_MethodName: ShowNovellUI
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: PlayButton
-    targetScreens: 05000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
-          m_MethodName: StartGame
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: ExitButton
-    targetScreens: 05000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
-          m_MethodName: ExitGame
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: MainMenuButton
-    targetScreens: 02000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
-          m_MethodName: ExitToMainMenu
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
-  - buttonName: StatsButton
-    targetScreens: 0100000000000000
-    onClick:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: PhoneController, Assembly-CSharp
-          m_MethodName: OpenPhone
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 1
 --- !u!114 &1407339045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -820,6 +689,7 @@ GameObject:
   - component: {fileID: 1785846911}
   - component: {fileID: 1785846910}
   - component: {fileID: 1785846914}
+  - component: {fileID: 1785846915}
   m_Layer: 5
   m_Name: UIControllers
   m_TagString: Untagged
@@ -854,6 +724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05d31ef15b349f342b3592f2e5c2d04f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuController
+  _screenType: 2
 --- !u!114 &1785846911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -866,6 +737,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deccf7fb15284a18ba3cc5af921d724e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
+  _screenType: 5
 --- !u!114 &1785846912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -925,6 +797,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 674e595dd8f839643bc9302c452cabe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhoneController
+--- !u!114 &1785846915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785846908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c80ad2dd5514d39a8d789ad2a3ab103, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Systems.UI.Core.SettingsController
+  _screenType: 3
 --- !u!1 &1814901142
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,9 +909,11 @@ MonoBehaviour:
   - Type: 6
     Uxml: {fileID: 9197481963319205126, guid: bd60947bae2e38d4297ed73e295e2c9f, type: 3}
     IsOverlay: 1
+  - Type: 3
+    Uxml: {fileID: 9197481963319205126, guid: 32dc7261bd3d2324fa0830743a81eea0, type: 3}
+    IsOverlay: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  _startScreen: 5
   _allowSkipFade: 1
   _transitionDuration: 0.3
 --- !u!114 &1933214208

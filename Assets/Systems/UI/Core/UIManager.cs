@@ -59,11 +59,6 @@ public class UIManager : MonoBehaviour
     
     [Tooltip("Цвет шторки для затемнения экрана.")]
     [SerializeField] private Color _fadeColor = Color.black;
-
-    [FormerlySerializedAs("Starting Screen")]
-    [Header("Settings")]
-    [Tooltip("Экран, отображаемый при старте игры.")]
-    [SerializeField] private GameScreen _startScreen = GameScreen.Chat;
     
     [Tooltip("Разрешить игроку пропустить затемнение (Fade) кликом мыши.")]
     [SerializeField] private bool _allowSkipFade = true;
@@ -236,7 +231,7 @@ public class UIManager : MonoBehaviour
         OnGamePauseChanged?.Invoke(isPaused);
     }
 
-    private void InitializeUIManager()
+    public void InitializeUIManager()
     {
         if (_mainDocument == null)
         {
@@ -268,7 +263,6 @@ public class UIManager : MonoBehaviour
         HideAllScreens();
 
         _currentScreen = (GameScreen)(-1);
-        SwitchScreen(_startScreen);
         
         CUL.Success("UIManager: Система UI успешно инициализирована.");
     }

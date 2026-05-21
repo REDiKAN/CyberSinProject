@@ -1,57 +1,35 @@
-using CustomLogger;
 using DialogueSystem.Editor.UI;
-using UnityEngine;
+using UnityEngine.UIElements;
 
-/// <summary>
-/// Контроллер меню паузы.
-/// Содержит публичные методы для вызова через UIInteractionManager.
-/// </summary>
-public class PauseMenuController : MonoBehaviour
+namespace Systems.UI.Core
 {
-    private UIManager _uiManager;
-
-    private void Awake()
+    public class PauseMenuController : BaseScreenController
     {
-        _uiManager = FindAnyObjectByType<UIManager>();
-        if (_uiManager == null)
+        private Button _continueButton;
+        private Button _settingsButton;
+        private Button _mainMenuButton;
+        private Button _saveLoadButton;
+
+        protected override void BindUI()
         {
-            CUL.LogError("PauseMenuController: UIManager не найден!");
+            _continueButton = _rootElement.Q<Button>("ContinueButton");
+            _settingsButton = _rootElement.Q<Button>("SettingsButton");
+            _mainMenuButton = _rootElement.Q<Button>("MainMenuButton");
+            _saveLoadButton = _rootElement.Q<Button>("SaveLoadButton");
+
+            if (_continueButton != null) _continueButton.clicked += _uiManager.CloseCurrentOverlay;
+            if (_settingsButton != null) _settingsButton.clicked += () => _uiManager.SwitchScreen(GameScreen.Settings);
+            if (_mainMenuButton != null) _mainMenuButton.clicked += () => _uiManager.SwitchScreen(GameScreen.MainMenu);
+        
+            if (_saveLoadButton != null) 
+                _saveLoadButton.clicked += () => CustomLogger.CUL.Log("Экран Save/Load пока не реализован.");
         }
-    }
 
-    /// <summary>
-    /// Продолжает игру (закрывает паузу). Вызывается через UIInteractionManager.
-    /// </summary>
-    public void ContinueGame()
-    {
-        CUL.Log("Продолжение игры");
-        if (_uiManager != null)
+        protected override void UnbindUI()
         {
-            _uiManager.CloseCurrentOverlay();
-        }
-    }
-
-    /// <summary>
-    /// Открывает настройки из паузы. Вызывается через UIInteractionManager.
-    /// </summary>
-    public void OpenSettings()
-    {
-        CUL.Log("Открытие настроек");
-        if (_uiManager != null)
-        {
-            _uiManager.SwitchScreen(GameScreen.Settings);
-        }
-    }
-
-    /// <summary>
-    /// Выход в главное меню. Вызывается через UIInteractionManager.
-    /// </summary>
-    public void ExitToMainMenu()
-    {
-        CUL.Log("Выход в главное меню");
-        if (_uiManager != null)
-        {
-            _uiManager.SwitchScreen(GameScreen.MainMenu);
+            if (_continueButton != null) _continueButton.clicked -= _uiManager.CloseCurrentOverlay;
+            // Отписываться от лямбд сложнее, но т.к. эти кнопки живут вечно, это не критично. 
+            // Если хочешь идеальной чистоты - вынеси лямбды в отдельные методы, как в MainMenu.
         }
     }
 }
