@@ -512,7 +512,6 @@ public class GraphSaveUtility
                     SpeakerGuid = novNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(novNode.Speaker) : "",
                     SpeakerName = novNode.Speaker ? novNode.Speaker.name : "",
                     FocusOnSpeaker = novNode.FocusOnSpeaker,
-                    HeightScale = novNode._heightScale
                 });
             }
             else if (node is PreviewDialogueNode previewNode)
@@ -1316,8 +1315,6 @@ public class GraphSaveUtility
                 }
                 novNode.FocusOnSpeaker = nodeData.FocusOnSpeaker;
                 novNode.UpdateFocusToggleState();
-
-                novNode.SetHeightScale(nodeData.HeightScale);
             }
             targetGraphView.AddElement(tempNode);
         }

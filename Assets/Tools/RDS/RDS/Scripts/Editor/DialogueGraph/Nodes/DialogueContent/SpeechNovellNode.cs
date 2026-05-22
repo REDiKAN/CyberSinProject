@@ -11,12 +11,6 @@ namespace DialogueSystem.Editor
         private Button _editButton;
         private Toggle _focusToggle;
 
-        private Slider _heightScaleSlider;
-        private FloatField _heightScaleField;
-        private Button _copyHeightBtn;
-        private Button _pasteHeightBtn;
-        internal float _heightScale = 1f;
-
         public bool FocusOnSpeaker { get; internal set; }
 
         private float _lastHeight = -1f;
@@ -78,53 +72,8 @@ namespace DialogueSystem.Editor
             SetupDoubleClickHandler();
 
             var heightRow = new VisualElement
-            {
-                style = { flexDirection = FlexDirection.Row, marginTop = 6, marginBottom = 4, alignItems = Align.Center }
-            };
+            { style = { flexDirection = FlexDirection.Row, marginTop = 6, marginBottom = 4, alignItems = Align.Center } };
 
-            _heightScaleSlider = new Slider(0f, 1f) { value = _heightScale, style = { flexGrow = 1, marginRight = 4 } };
-            _heightScaleField = new FloatField { value = _heightScale, style = { width = 50 } };
-
-            _heightScaleSlider.RegisterValueChangedCallback(evt => {
-                _heightScale = evt.newValue;
-                _heightScaleField.SetValueWithoutNotify(_heightScale);
-                MarkGraphDirty();
-            });
-
-            _heightScaleField.RegisterValueChangedCallback(evt => {
-                _heightScale = Mathf.Clamp(evt.newValue, 0f, 1f);
-                _heightScaleSlider.SetValueWithoutNotify(_heightScale);
-                MarkGraphDirty();
-            });
-
-            _copyHeightBtn = new Button(() => GUIUtility.systemCopyBuffer = _heightScale.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))
-            {
-                text = "📋",
-                tooltip = "Копировать HeightScale",
-                style = { width = 24, height = 20, marginLeft = 4 }
-            };
-
-            _pasteHeightBtn = new Button(() => {
-                if (float.TryParse(GUIUtility.systemCopyBuffer, System.Globalization.NumberStyles.Float,
-                    System.Globalization.CultureInfo.InvariantCulture, out float val))
-                {
-                    _heightScale = Mathf.Clamp(val, 0f, 1f);
-                    _heightScaleSlider.SetValueWithoutNotify(_heightScale);
-                    _heightScaleField.SetValueWithoutNotify(_heightScale);
-                    MarkGraphDirty();
-                }
-            })
-            {
-                text = "📥",
-                tooltip = "Вставить HeightScale",
-                style = { width = 24, height = 20, marginLeft = 2 }
-            };
-
-            heightRow.Add(new Label("Height") { style = { width = 48, marginRight = 2, fontSize = 10 } });
-            heightRow.Add(_heightScaleSlider);
-            heightRow.Add(_heightScaleField);
-            heightRow.Add(_copyHeightBtn);
-            heightRow.Add(_pasteHeightBtn);
             mainContainer.Add(heightRow);
         }
 
@@ -153,9 +102,6 @@ namespace DialogueSystem.Editor
         }
 
         private void MarkGraphDirty() => GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile();
-
-        // ... [Остальные методы SetupDoubleClickHandler, OnPointerDown, OnMouseMove, OnPreviewLabelResized, OpenTextEditor оставляем без изменений или берем из предыдущего ответа] ...
-        // Для краткости здесь опущены методы обработки кликов и ресайза, они стандартные.
 
         private void SetupDoubleClickHandler()
         {
@@ -242,7 +188,6 @@ namespace DialogueSystem.Editor
             public string DialogueText;
             public string SpeakerGuid;
             public bool FocusOnSpeaker;
-            public float HeightScale;
         }
 
         public override string SerializeNodeData()
@@ -253,7 +198,6 @@ namespace DialogueSystem.Editor
                 DialogueText = DialogueText,
                 SpeakerGuid = speakerGuid,
                 FocusOnSpeaker = FocusOnSpeaker,
-                HeightScale = _heightScale
             });
         }
 
@@ -263,8 +207,6 @@ namespace DialogueSystem.Editor
             DialogueText = data.DialogueText;
             FocusOnSpeaker = data.FocusOnSpeaker;
 
-            _heightScale = (data.HeightScale > 0f) ? Mathf.Clamp(data.HeightScale, 0f, 1f) : 1f;
-
             if (!string.IsNullOrEmpty(data.SpeakerGuid))
                 Speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.SpeakerGuid);
 
@@ -272,20 +214,6 @@ namespace DialogueSystem.Editor
             if (speakerField != null) speakerField.SetValueWithoutNotify(Speaker);
 
             UpdateFocusToggleState();
-
-            if (_heightScaleSlider != null) _heightScaleSlider.SetValueWithoutNotify(_heightScale);
-            if (_heightScaleField != null) _heightScaleField.SetValueWithoutNotify(_heightScale);
-        }
-
-        public void SetHeightScale(float value)
-        {
-            _heightScale = value;
-
-            if (_heightScaleSlider != null)
-                _heightScaleSlider.SetValueWithoutNotify(value);
-
-            if (_heightScaleField != null)
-                _heightScaleField.SetValueWithoutNotify(value);
         }
 
         #endregion
