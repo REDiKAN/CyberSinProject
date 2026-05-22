@@ -1,24 +1,19 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/Systems/UI/Options/SettingsPanel.uss" />
-    
+    <Style src="project://database/Assets/Systems/UI/Settings/Settings.uss?fileID=7433441132597879392&amp;guid=1ee4265791c97be49b670ab2bab1ddf5&amp;type=3#Settings"/>
     <ui:VisualElement name="SettingsRoot" class="SettingsRoot">
-        <ui:Label text="НАСТРОЙКИ" class="SettingsHeader" />
-        
+        <ui:Label text="НАСТРОЙКИ" class="SettingsHeader"/>
         <ui:VisualElement class="SettingsGroup">
-            <ui:Label text="Звук" class="SettingsGroupHeader" />
-            <ui:Slider label="Общая громкость" name="VolumeSlider" low-value="0" high-value="100" value="50" class="CustomSlider" />
+            <ui:Label text="Звук" class="SettingsGroupHeader"/>
+            <ui:Slider label="Общая громкость" name="VolumeSlider" low-value="0" high-value="100" value="50" class="CustomSlider"/>
         </ui:VisualElement>
-
         <ui:VisualElement class="SettingsGroup">
-            <ui:Label text="Геймплей" class="SettingsGroupHeader" />
-            <ui:Slider label="Скорость текста" name="TextSpeedSlider" low-value="1" high-value="10" value="5" class="CustomSlider" />
+            <ui:Label text="Геймплей" class="SettingsGroupHeader"/>
+            <ui:Slider label="Скорость текста" name="TextSpeedSlider" low-value="1" high-value="10" value="5" class="CustomSlider"/>
         </ui:VisualElement>
-
         <ui:VisualElement class="SettingsGroup">
-            <ui:Label text="Графика" class="SettingsGroupHeader" />
-            <ui:DropdownField label="Разрешение экрана" name="ResolutionDropdown" choices="1920x1080, 1280x720" index="0" class="CustomDropdown" />
+            <ui:Label text="Графика" class="SettingsGroupHeader"/>
+            <ui:DropdownField label="Разрешение экрана" name="ResolutionDropdown" choices="1920x1080, 1280x720" index="0" class="CustomDropdown"/>
         </ui:VisualElement>
-
-        <ui:Button name="CloseButton" text="ЗАКРЫТЬ" class="CloseButton" />
+        <ui:Button name="CloseButton" text="ЗАКРЫТЬ" class="CloseButton"/>
     </ui:VisualElement>
 </ui:UXML>

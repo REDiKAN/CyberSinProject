@@ -1,10 +1,11 @@
-/* ================= ОСНОВНОЙ КАРКАС ================= */
 .ScreenRoot {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
 }
 
-/* ================= ФОН И СПРАЙТЫ ================= */
 .BG {
     flex-grow: 1;
     border-width: 2px;
@@ -13,7 +14,10 @@
 
 .SlotsContainer {
     position: absolute;
-    left: 0; right: 0; top: 10%; bottom: 0;
+    left: 0;
+    right: 0;
+    top: 10%;
+    bottom: 0;
     flex-direction: row;
     justify-content: center;
     align-items: flex-end;
@@ -49,16 +53,27 @@
     opacity: 1;
 }
 
-.imageTransitionAnimation { transition: opacity 400ms ease-in-out, filter 400ms ease-in-out; }
-.CharHidden { opacity: 0; }
-.CharFlipped { scale: -1 1; }
-.CharInactive { filter: tint(rgb(166, 166, 166)); }
+.imageTransitionAnimation {
+    transition: opacity 400ms ease-in-out, filter 400ms ease-in-out;
+}
 
-/* ================= ДИАЛОГОВОЕ ОКНО (BottomBar) ================= */
+.CharHidden {
+    opacity: 0;
+}
+
+.CharFlipped {
+    scale: -1 1;
+}
+
+.CharInactive {
+    filter: tint(rgb(166, 166, 166));
+}
+
 .BottomBarSizes {
     position: absolute;
     bottom: 0;
-    left: 10%; right: 10%;
+    left: 10%;
+    right: 10%;
     height: 25%;
     transition: translate 300ms;
 }
@@ -90,10 +105,13 @@
     opacity: 1;
 }
 
-.BottomBarSizesHidden .Name { opacity: 0; }
+.BottomBarSizesHidden .Name {
+    opacity: 0;
+}
 
 .MainText {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: 100%;
     padding: 22px;
     font-size: 29px;
     color: rgb(183, 162, 161);
@@ -102,12 +120,13 @@
     margin: 0;
 }
 
-/* ================= КНОПКА СКРЫТИЯ ДИАЛОГА ================= */
 .BottomBarButtonStyle {
     background-color: transparent;
     border-width: 0;
-    margin: 0; padding: 0;
-    width: 64px; height: auto;
+    margin: 0;
+    padding: 0;
+    width: 64px;
+    height: auto;
     aspect-ratio: 1;
     transition: scale 0.5s ease-in-out;
 }
@@ -116,19 +135,25 @@
     border-color: rgb(107, 35, 32);
     border-bottom-width: 8px;
     border-left-width: 8px;
-    width: 39px; height: 39px;
+    width: 39px;
+    height: 39px;
     rotate: -45deg;
     translate: 29% 5px;
 }
 
-.BottomBarButtonStyle:hover > .BottomBarButtonHideIcon { border-color: rgb(154, 105, 32); }
-.BottomBarSizesHidden .BottomBarButtonStyle { scale: 1 -1; }
+.BottomBarButtonStyle:hover > .BottomBarButtonHideIcon {
+    border-color: rgb(154, 105, 32);
+}
 
-/* ================= КНОПКИ ВЫБОРА (Options) ================= */
+.BottomBarSizesHidden .BottomBarButtonStyle {
+    scale: 1 -1;
+}
+
 .OptionContainerStyle {
     position: absolute;
-    bottom: 30%; /* Появятся чуть выше панели диалога */
-    left: 20%; right: 20%; /* Центрируем */
+    bottom: 30%;
+    left: 20%;
+    right: 20%;
     flex-direction: column;
     justify-content: flex-end;
     align-items: stretch;
@@ -143,11 +168,10 @@
 
 .OptionBarHidden {
     opacity: 0;
-    translate: 0 50px; /* Красиво выезжают снизу */
-    pointer-events: none; /* Запрещаем кликать, пока невидимы */
+    translate: 0 50px;
+    pointer-events: none;
 }
 
-/* Стиль самой кнопки выбора */
 .OptionButtonStyle {
     margin-bottom: 12px;
     min-height: 50px;
@@ -165,17 +189,46 @@
     scale: 1.02;
 }
 
-/* ================= ОВЕРЛЕИ И НАСТРОЙКИ ================= */
 .OptionBarSizes {
     position: absolute;
     height: 25%;
     flex-direction: column;
-    bottom: 8px; right: 18px;
+    bottom: 8px;
+    right: 18px;
     justify-content: space-around;
 }
 
-.BackgroundOverlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: black; flex-grow: 1; }
-.BGOverlay { position: absolute; top: 0; left: 0; bottom: 0; right: 0; flex-grow: 1; }
-.BackscreenBackgroundOn { transition: opacity 0.5s ease-out; opacity: 1; }
-.BackscreenBackgroundOff { transition: opacity 0.5s ease-in; opacity: 0; pointer-events: none; }
-.blured { filter: blur(20px); }
+.BackgroundOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    flex-grow: 1;
+}
+
+.BGOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    flex-grow: 1;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.BackscreenBackgroundOn {
+    transition: opacity 0.5s ease-out;
+    opacity: 1;
+}
+
+.BackscreenBackgroundOff {
+    transition: opacity 0.5s ease-in;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.blured {
+    filter: blur(20px);
+}

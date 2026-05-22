@@ -635,7 +635,9 @@ namespace DialogueSystem
 
         private IEnumerator DelayedUISwitch(SwitchUIModeNodeData nodeData)
         {
-            yield return new WaitForSeconds(ChapterTransitionDelaySeconds);
+            //yield return new WaitForSeconds(ChapterTransitionDelaySeconds);
+            int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
+            SwitchChat(targetIndex);
             
             if (uiManager != null)
             {
@@ -644,9 +646,7 @@ namespace DialogueSystem
                     yield return null;
                 }
             }
-
-            int targetIndex = Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
-            SwitchChat(targetIndex);
+            
             Debug.Log($"[UI Switch] Режим переключен на {(targetIndex == 0 ? "Messenger" : "VisualNovel")} (Delay: {ChapterTransitionDelaySeconds:F1}s)");
 
             GoToNextNode(nodeData.Guid);

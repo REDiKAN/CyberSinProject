@@ -1,12 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml" />
-    <Style src="project://database/Assets/Systems/UI/Novel/NovellScreen.uss" />
-    
-    <!-- Главный контейнер экрана -->
+    <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
+    <Style src="project://database/Assets/Systems/UI/Novel/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
     <ui:VisualElement name="NovellUIHandler" class="ScreenRoot">
-        
-        <!-- Слой фона и персонажей -->
-        <ui:Image name="BG" class="BG">
+        <ui:Image name="BG" scale-mode="ScaleAndCrop" class="BG">
             <ui:VisualElement name="SlotsContainer" class="SlotsContainer">
                 <ui:VisualElement name="SoloSlot" class="SpryteSlot SoloSlotStyle">
                     <ui:VisualElement name="Image0" class="image"/>
@@ -25,21 +21,12 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:Image>
-        
-        <!-- Эффекты и оверлеи -->
         <ui:VisualElement name="BGOverlay" class="BGOverlay"/>
         <ui:VisualElement name="BackgroundOverlay" class="BackgroundOverlay BackscreenBackgroundOff"/>
-        
-        <!-- Панель настроек (Справа сверху) -->
         <ui:VisualElement name="OptionBar" class="OptionBarSizes">
             <ui:Instance template="SettingsPanel" class="vertical"/>
         </ui:VisualElement>
-
-        <!-- Контейнер для кнопок выбора (Центр экрана) -->
-        <!-- Вынесен из BottomBar, чтобы не сжиматься! -->
         <ui:VisualElement name="OptionContainer" class="OptionContainerStyle OptionBarHidden"/>
-        
-        <!-- Диалоговое окно (Снизу) -->
         <ui:VisualElement name="BottomBar" class="BottomBar BottomBarStyle BottomBarSizes">
             <ui:VisualElement name="HeaderHandler" class="HeaderHandlerStyle">
                 <ui:Label name="Name" class="Name"/>
@@ -49,6 +36,5 @@
             </ui:VisualElement>
             <ui:Label text="" name="Text" class="MainText"/>
         </ui:VisualElement>
-        
     </ui:VisualElement>
 </ui:UXML>
