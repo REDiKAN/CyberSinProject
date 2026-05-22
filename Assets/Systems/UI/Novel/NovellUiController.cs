@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using CustomLogger;
 using DialogueSystem.Editor.UI;
 using Systems.ResourceLoading.Core;
+using Systems.UI.NavigationPanel;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -60,6 +61,7 @@ namespace Systems.UI.Novel
         private NovellInputManager _inputManager;
         private NovellEffectsManager _effectsManager;
         private NovellUiTester _tester;
+        private NavigationPanelManager _navPanelManager;
 
         private Action _testerStartedHandler;
         private Action _testerFinishedHandler;
@@ -217,6 +219,7 @@ namespace Systems.UI.Novel
             var hideBottomBarButton = _root.Q<Button>("HideBottomBarButton");
             var backgroundOverlay = _root.Q<VisualElement>("BackgroundOverlay");
             var bgOverlay = _root.Q<VisualElement>("BGOverlay");
+            _navPanelManager = new NavigationPanelManager(_root, _uiManager);
 
             CUL.Log("[NovellUiController] FindUIElements: OptionContainer=" + (optionContainer == null ? "NULL!!!" : "OK") + 
                       ", Name=" + (nameLabel == null ? "NULL" : "OK") + 

@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="ButtonWhithIcon" src="project://database/Assets/Systems/UI/Messenger/Components/Buttons/OptionButton/ButtonWhithIcon.uxml?fileID=9197481963319205126&amp;guid=22f8780272186d84484292c8a946229a&amp;type=3#ButtonWhithIcon"/>
-    <Style src="project://database/Assets/Systems/UI/Options/SettingsPanel.uss?fileID=7433441132597879392&amp;guid=eb054ae1d414d9847b3deee25d533693&amp;type=3#SettingsPanel"/>
+    <Style src="project://database/Assets/Systems/UI/NavigationPanel/NavigationPanel.uss?fileID=7433441132597879392&amp;guid=eb054ae1d414d9847b3deee25d533693&amp;type=3#NavigationPanel"/>
     <ui:VisualElement name="NavigationContainer" class="direction mainContainer">
         <ui:Instance template="ButtonWhithIcon" name="StatsButton"/>
         <ui:Image source="project://database/Assets/Systems/UI/Messenger/Assets/Icons/PatternRuller.svg?fileID=7388822144124034973&amp;guid=b9e0d8d81f7a81f4ea03e9c3699f6f3a&amp;type=3#PatternRuller" name="Separator" class="Separator"/>

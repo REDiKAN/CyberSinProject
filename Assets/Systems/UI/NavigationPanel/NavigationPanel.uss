@@ -70,3 +70,7 @@
 #SettingsButton > Button:hover {
     background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/Icons/IcoGearGray.svg?fileID=7388822144124034973&guid=3965bb2c2175a6e4f87426d6a7f9c876&type=3#IcoGearGray");
 }
+
+.inactive {
+    filter: grayscale(1);
+}
