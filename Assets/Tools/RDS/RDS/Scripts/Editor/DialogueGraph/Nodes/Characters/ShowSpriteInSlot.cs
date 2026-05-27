@@ -38,6 +38,10 @@ namespace DialogueSystem.Editor
         private Sprite _previewSprite;
         private Sprite _tempCorrectedSprite;
 
+        private Slider _heightSlider;
+        private FloatField _heightField;
+        public float _heightScale = 1f;
+
         private static readonly string[] SlotDisplayNames = { "[0] SlotLeftFar", "[1] SlotLeftNear", "[2] SlotRightNear", "[3] SlotRightFar" };
 
         [Serializable]
@@ -66,6 +70,33 @@ namespace DialogueSystem.Editor
             RefreshPorts();
             RegisterCallback<DetachFromPanelEvent>(OnDetach);
         }
+
+        private void AddHeightScaleUI()
+        {
+            var header = new Label("Height Scale") { style = { unityFontStyleAndWeight = FontStyle.Bold, marginTop = 8, marginBottom = 4 } };
+            mainContainer.Add(header);
+            _heightSlider = new Slider(0f, 1f) { value = _heightScale, style = { flexGrow = 1, marginRight = 4 } };
+            _heightField = new FloatField { value = _heightScale, style = { width = 45 }, formatString = "F2" };
+            _heightSlider.RegisterValueChangedCallback(e => { _heightField.SetValueWithoutNotify(Mathf.Clamp(e.newValue, 0f, 1f)); OnHeightScaleChanged(Mathf.Clamp(e.newValue, 0f, 1f)); });
+            _heightField.RegisterValueChangedCallback(e => { _heightSlider.SetValueWithoutNotify(Mathf.Clamp(e.newValue, 0f, 1f)); OnHeightScaleChanged(Mathf.Clamp(e.newValue, 0f, 1f)); });
+            var row = new VisualElement { style = { flexDirection = FlexDirection.Row, marginBottom = 3 } };
+            row.Add(new Label("Height") { style = { width = 75 } }); row.Add(_heightSlider); row.Add(_heightField);
+            mainContainer.Add(row);
+            var controlRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 4, width = Length.Percent(100) } };
+            var copyBtn = new Button(OnCopyHeightScale) { text = "Copy", style = { flexGrow = 1, marginRight = 4 } };
+            var pasteBtn = new Button(OnPasteHeightScale) { text = "Paste", style = { flexGrow = 1, marginRight = 4 } };
+            var resetBtn = new Button(() => { _heightScale = 1f; UpdateHeightUI(); MarkGraphDirty(); }) { text = "Reset", style = { flexGrow = 1 } };
+            controlRow.Add(copyBtn); controlRow.Add(pasteBtn); controlRow.Add(resetBtn);
+            mainContainer.Add(controlRow);
+        }
+
+        private void OnHeightScaleChanged(float value) { _heightScale = value; UpdatePreview(); MarkGraphDirty(); }
+        private void OnCopyHeightScale() { var dto = new HeightScaleClipboardDto { Value = _heightScale }; GUIUtility.systemCopyBuffer = JsonUtility.ToJson(dto); }
+        private void OnPasteHeightScale() { try { var dto = JsonUtility.FromJson<HeightScaleClipboardDto>(GUIUtility.systemCopyBuffer); _heightScale = Mathf.Clamp(dto.Value, 0f, 1f); UpdateHeightUI(); UpdatePreview(); MarkGraphDirty(); } catch { } }
+        private void UpdateHeightUI() { if (_heightSlider != null) _heightSlider.SetValueWithoutNotify(_heightScale); if (_heightField != null) _heightField.SetValueWithoutNotify(_heightScale); }
+        [Serializable]
+        private class HeightScaleClipboardDto { public float Value; }
+
 
         private void BuildUI()
         {
@@ -129,6 +160,7 @@ namespace DialogueSystem.Editor
             mainContainer.Add(_previewContainer);
 
             AddColorCorrectionUI();
+            AddHeightScaleUI();
             UpdateSlotVisibility();
             UpdatePreview();
         }
@@ -385,6 +417,7 @@ namespace DialogueSystem.Editor
             public string SpriteAddress;
             public int SlotIndex; public bool Flipped;
             public float Hue, Saturation, Brightness;
+            public float HeightScale;
         }
 
         public override string SerializeNodeData() => JsonUtility.ToJson(new SerializedData
@@ -396,8 +429,10 @@ namespace DialogueSystem.Editor
             Flipped = Flipped,
             Hue = Hue,
             Saturation = Saturation,
-            Brightness = Brightness
+            Brightness = Brightness,
+            HeightScale = _heightScale
         });
+
 
         public override void DeserializeNodeData(string jsonData)
         {
@@ -406,6 +441,7 @@ namespace DialogueSystem.Editor
             DisplayMode = d.DisplayMode; CharacterGuid = d.CharacterGuid; SpriteAddress = d.SpriteAddress;
             SlotIndex = Mathf.Clamp(d.SlotIndex, 0, 3); Flipped = d.Flipped;
             Hue = d.Hue; Saturation = d.Saturation; Brightness = d.Brightness;
+            _heightScale = Mathf.Clamp(d.HeightScale, 0f, 1f);
 
             RefreshCharacterDropdown();
             UpdateSpriteFieldFromAddress();
@@ -413,7 +449,9 @@ namespace DialogueSystem.Editor
             if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
             if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
             if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
+
             UpdateSlotVisibility();
+            UpdateHeightUI();
             UpdatePreview();
         }
 
@@ -425,7 +463,9 @@ namespace DialogueSystem.Editor
             if (_modeDropdown != null) _modeDropdown.SetValueWithoutNotify(DisplayMode);
             if (_slotDropdown != null) _slotDropdown.SetValueWithoutNotify(SlotDisplayNames[SlotIndex]);
             if (_flippedToggle != null) _flippedToggle.SetValueWithoutNotify(Flipped);
+
             UpdateSlotVisibility();
+            UpdateHeightUI();
             UpdatePreview();
             MarkGraphDirty();
         }

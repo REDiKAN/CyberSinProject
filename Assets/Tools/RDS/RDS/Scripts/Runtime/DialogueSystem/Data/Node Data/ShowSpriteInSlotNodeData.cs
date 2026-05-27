@@ -4,7 +4,6 @@ using UnityEngine;
 namespace DialogueSystem
 {
     public enum SpriteDisplayMode { Standard = 0, Solo = 1 }
-
     [Serializable]
     public class ShowSpriteInSlotNodeData : BaseNodeData
     {
@@ -21,7 +20,7 @@ namespace DialogueSystem
         [Range(-180f, 180f)] public float Hue = 0f;
         [Range(-1f, 1f)] public float Saturation = 0f;
         [Range(-1f, 1f)] public float Brightness = 0f;
-
+        [Range(0f, 1f)] public float HeightScale = 1f;
         public bool HasColorCorrection =>
             Mathf.Abs(Hue) > 0.01f || Mathf.Abs(Saturation) > 0.01f || Mathf.Abs(Brightness) > 0.01f;
     }

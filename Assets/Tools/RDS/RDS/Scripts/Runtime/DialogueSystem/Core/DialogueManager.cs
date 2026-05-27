@@ -916,10 +916,8 @@ namespace DialogueSystem
         {
             if (novellUIController == null) { GoToNextNode(nodeData.Guid); return; }
             if (string.IsNullOrEmpty(nodeData.SpriteAddress)) { GoToNextNode(nodeData.Guid); return; }
-
             Sprite sprite = null;
             string address = nodeData.SpriteAddress;
-
             if (_spritePool != null)
             {
                 sprite = await _resourceProvider.LoadSpriteByPathAsync(address);
@@ -930,28 +928,24 @@ namespace DialogueSystem
                 if (_resourceProvider != null)
                     sprite = await _resourceProvider.LoadSpriteByPathAsync(address);
             }
-
             if (sprite == null)
             {
                 Debug.LogError($"[ShowSpriteInSlot] Failed to load sprite: {address}");
                 GoToNextNode(nodeData.Guid);
                 return;
             }
-
             Sprite finalSprite = sprite;
             if (nodeData.HasColorCorrection)
             {
                 finalSprite = DialogueSystem.SpriteColorCorrection.ApplyColorCorrection(
                     sprite, nodeData.Hue, nodeData.Saturation, nodeData.Brightness);
             }
-
             bool instantMode = IsFastForwardActive;
             string charId = nodeData.CharacterGuid;
-
             if (nodeData.DisplayMode == SpriteDisplayMode.Solo)
             {
                 novellUIController.ClearAllCharacters();
-                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped, instantMode);
+                novellUIController.SetSoloSprite(finalSprite, nodeData.Flipped, instantMode, nodeData.HeightScale);
                 novellUIController.SetCharacterInSlot(-1, charId);
                 _spritePool?.Pin("solo");
             }
@@ -959,11 +953,10 @@ namespace DialogueSystem
             {
                 novellUIController.ClearSoloSlot();
                 int slot = Mathf.Clamp(nodeData.SlotIndex, 0, 3);
-                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped, instantMode);
+                novellUIController.SetCharacterSprite(slot, finalSprite, 0, nodeData.Flipped, instantMode, nodeData.HeightScale);
                 novellUIController.SetCharacterInSlot(slot, charId);
                 _spritePool?.Pin($"slot_{slot}");
             }
-
             Debug.Log($"[ShowSpriteInSlot] Applied {nodeData.DisplayMode} sprite '{finalSprite.name}' to slot {(nodeData.DisplayMode == SpriteDisplayMode.Solo ? "Solo" : nodeData.SlotIndex)} (Instant: {instantMode})");
             GoToNextNode(nodeData.Guid);
         }

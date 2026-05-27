@@ -385,7 +385,8 @@ public class GraphSaveUtility
                     Flipped = showSpriteInSlot.Flipped,
                     Hue = showSpriteInSlot.Hue,
                     Saturation = showSpriteInSlot.Saturation,
-                    Brightness = showSpriteInSlot.Brightness
+                    Brightness = showSpriteInSlot.Brightness,
+                    HeightScale = showSpriteInSlot._heightScale
                 });
             }
             else if (node is SetBackgroundNode setBackgroundNode)
@@ -1167,6 +1168,7 @@ public class GraphSaveUtility
                 showSpriteNode.Hue = nodeData.Hue;
                 showSpriteNode.Saturation = nodeData.Saturation;
                 showSpriteNode.Brightness = nodeData.Brightness;
+                showSpriteNode._heightScale = nodeData.HeightScale;
                 showSpriteNode.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
