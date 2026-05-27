@@ -118,6 +118,7 @@ namespace CustomLogger.Editor
             // ---- Query UI elements from UXML --------------------------------- //
             var clearBtn = root.Q<Button>("clearBtn");
             var saveBtn  = root.Q<Button>("saveBtn");
+            var configBtn = root.Q<Button>("configBtn");
             _collapseToggle    = root.Q<Toggle>("collapseToggle");
             _sortByLevelToggle = root.Q<Toggle>("sortByLevelToggle");
             _pauseToggle       = root.Q<Toggle>("pauseToggle");
@@ -126,6 +127,7 @@ namespace CustomLogger.Editor
             // Toolbar callbacks
             if (clearBtn != null) clearBtn.clicked += OnClear;
             if (saveBtn != null)  saveBtn.clicked += OnSave;
+            if (configBtn != null) configBtn.clicked += OnOpenConfig;
 
             if (_collapseToggle != null)
                 _collapseToggle.RegisterValueChangedCallback(evt => RebuildAndRefresh());
@@ -504,6 +506,32 @@ namespace CustomLogger.Editor
                 AssetDatabase.OpenAsset(asset, _selectedEntry.LineNumber);
             else
                 Debug.LogWarning($"[CUL] Cannot locate asset at: {_selectedEntry.FilePath}");
+        }
+        
+        private void OnOpenConfig()
+        {
+            var config = LogConfig.Instance;
+    
+            if (config == null)
+            {
+                config = AssetDatabase.LoadAssetAtPath<LogConfig>(
+                    "Assets/Tools/CustomLogger/Resources/CULLogConfig.asset");
+            }
+            if (config == null)
+            {
+                config = AssetDatabase.LoadAssetAtPath<LogConfig>(
+                    "Assets/CustomLogger/Resources/CULLogConfig.asset");
+            }
+
+            if (config != null)
+            {
+                Selection.activeObject = config;
+                EditorGUIUtility.PingObject(config);
+            }
+            else
+            {
+                Debug.LogWarning("[CUL] CULLogConfig.asset не найден! Создайте через Assets → Create → Custom Logger → Log Config.");
+            }
         }
 
         // ------------------------------------------------------------------ //

@@ -36,7 +36,7 @@ namespace Systems.ResourceLoading
 
         private async void Start()
         {
-            CUL.Log("[GameDirector] === НАЧАЛО ИНИЦИАЛИЗАЦИИ ===");
+            CUL.Log("=== НАЧАЛО ИНИЦИАЛИЗАЦИИ ===");
 
             try
             {
@@ -45,7 +45,7 @@ namespace Systems.ResourceLoading
                 
                 // Phase 2: Инициализация ядра UI
                 _uiManager.InitializeUIManager();
-                CUL.Log("[GameDirector] UIManager инициализирован.");
+                CUL.Log("UIManager инициализирован.");
 
                 // Phase 3: Инициализация всех UI контроллеров
                 _chatUI.Construct(rls.ResourceLoader);
@@ -57,7 +57,7 @@ namespace Systems.ResourceLoading
 
                 // Подписываемся на кнопку "Играть"
                 _mainMenu.OnPlayRequested += StartGameFlow;
-                CUL.Log("[GameDirector] Все UI контроллеры подключены.");
+                CUL.Log("Все UI контроллеры подключены.");
 
                 // Phase 4: DialogueManager & Pools
                 var provider = new DialogueResourceProvider(rls.ResourceLoader);
@@ -67,14 +67,14 @@ namespace Systems.ResourceLoading
                 _spritePool = new CharacterSpritePool(rls.ResourceLoader, _spritePoolMaxMB * 1024 * 1024);
                 _dialogueManager.SetSpritePool(_spritePool);
 
-                CUL.Success("[GameDirector] === ИНИЦИАЛИЗАЦИЯ ЗАВЕРШЕНА ===");
+                CUL.Success("=== ИНИЦИАЛИЗАЦИЯ ЗАВЕРШЕНА ===");
 
                 // Phase 5: Открываем главное меню (Ждем действий игрока)
                 _uiManager.SwitchScreen(GameScreen.MainMenu);
             }
             catch (Exception ex)
             {
-                CUL.LogError($"[GameDirector] КРИТИЧЕСКАЯ ОШИБКА: {ex.Message}\n{ex.StackTrace}");
+                CUL.LogError($"КРИТИЧЕСКАЯ ОШИБКА: {ex.Message}\n{ex.StackTrace}");
                 enabled = false;
             }
         }
@@ -84,7 +84,7 @@ namespace Systems.ResourceLoading
         /// </summary>
         private void StartGameFlow()
         {
-            CUL.Log("[GameDirector] Запуск игрового процесса...");
+            CUL.Log("Запуск игрового процесса...");
             _uiManager.SwitchScreen(GameScreen.Chat); // Или Novell, в зависимости от твоей логики
             _dialogueManager.BeginDialogue();
         }

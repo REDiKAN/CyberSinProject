@@ -32,10 +32,6 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 1c291089-e8a2-4c89-b20f-fbfa0c39df4c
     TargetPortName: Input
-  - BaseNodeGuid: 53cf9bd6-93cb-41df-9575-20b03c45d712
-    PortName: Next
-    TargetNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
-    TargetPortName: Input
   - BaseNodeGuid: 8ffeb817-7442-4863-8dee-b36cb8faf97e
     PortName: Next
     TargetNodeGuid: 0d83e055-2083-4c40-8878-5e4fe9f53aa2
@@ -84,13 +80,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 859791b5-2eec-4900-acfc-5cea12683cc1
     TargetPortName: Input
+  - BaseNodeGuid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
+    PortName: Next
+    TargetNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
+    TargetPortName: Input
   - BaseNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
     PortName: Next
     TargetNodeGuid: ff82c1e5-3d1f-4e44-a725-8ad7ad5b760a
     TargetPortName: Input
-  - BaseNodeGuid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
+  - BaseNodeGuid: 53cf9bd6-93cb-41df-9575-20b03c45d712
     PortName: Next
-    TargetNodeGuid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
+    TargetNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
     TargetPortName: Input
   - BaseNodeGuid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
     PortName: Next
@@ -100,21 +100,9 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
     TargetPortName: Input
-  - BaseNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
-    PortName: Next
-    TargetNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
-    TargetPortName: Input
-  - BaseNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
-    PortName: Next
-    TargetNodeGuid: 53cf9bd6-93cb-41df-9575-20b03c45d712
-    TargetPortName: Input
   - BaseNodeGuid: b54a8d1c-f113-423a-acd5-b9f1f128147a
     PortName: Next
     TargetNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
-    TargetPortName: Input
-  - BaseNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
-    PortName: Next
-    TargetNodeGuid: 443a3709-21a1-411d-ad45-2a5bf667e85b
     TargetPortName: Input
   - BaseNodeGuid: adc68cab-e891-44e1-a08f-dea622ffdeda
     PortName: Next
@@ -252,6 +240,18 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 45f4006f-6b0f-47ea-8154-11e72ec3e110
     TargetPortName: Input
+  - BaseNodeGuid: b4c441b2-50d1-4e15-ba52-6bb70a7563bd
+    PortName: Next
+    TargetNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
+    TargetPortName: Input
+  - BaseNodeGuid: b4503acd-972e-4b2b-ac9a-e2cb61754299
+    PortName: Next
+    TargetNodeGuid: 53cf9bd6-93cb-41df-9575-20b03c45d712
+    TargetPortName: Input
+  - BaseNodeGuid: 79fb8b3f-aa32-4fd5-9aea-cb40a86769a0
+    PortName: Next
+    TargetNodeGuid: 443a3709-21a1-411d-ad45-2a5bf667e85b
+    TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas: []
   ExposedProperties: []
@@ -299,6 +299,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 443a3709-21a1-411d-ad45-2a5bf667e85b
     Position: {x: 8200, y: 100}
     DisplayMode: 0
@@ -309,6 +310,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
   - Guid: 8ffeb817-7442-4863-8dee-b36cb8faf97e
     Position: {x: 10000, y: 100}
     DisplayMode: 0
@@ -319,6 +321,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: dacf473f-ce73-4b96-ab28-68b8043e57f6
     Position: {x: 13600, y: 100}
     DisplayMode: 0
@@ -329,6 +332,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
   - Guid: ec4164cb-7726-41ff-a836-b8750b0a2e4c
     Position: {x: 16750, y: 100}
     DisplayMode: 0
@@ -339,6 +343,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
   - Guid: e3c739d1-b9df-42ce-9454-e26e7b31fe86
     Position: {x: 18100, y: 100}
     DisplayMode: 0
@@ -349,6 +354,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: f681e1e4-8107-43e3-a928-4212102497da
     Position: {x: 21700, y: 100}
     DisplayMode: 0
@@ -359,6 +365,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
   - Guid: 6f1877ab-88dc-4cca-87aa-95edeed0d42a
     Position: {x: 19900, y: 100}
     DisplayMode: 0
@@ -369,6 +376,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 9f5d1b27-929b-4470-92c5-cdaddd33bf97
     Position: {x: 20800, y: 100}
     DisplayMode: 0
@@ -379,6 +387,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 1a3a6100-88ed-45bc-b31d-022b05484ef7
     Position: {x: 23050, y: 100}
     DisplayMode: 0
@@ -389,6 +398,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 8524c09f-f87e-4047-ab4f-5e502388f044
     Position: {x: 2800, y: 100}
     DisplayMode: 1
@@ -399,16 +409,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
-  - Guid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
-    Position: {x: 5423, y: 100}
-    DisplayMode: 0
-    CharacterGuid: 6707ee704b93e5345b23dbde7f36dca3
-    SlotIndex: 2
-    SpriteAddress: Content/Characters/Elly/Sprites/02
-    Flipped: 1
-    Hue: 0
-    Saturation: 0
-    Brightness: 0
+    HeightScale: 1
   - Guid: ce08308d-88a1-45b3-bc58-74f10fcaedf0
     Position: {x: 11557, y: 100}
     DisplayMode: 0
@@ -419,6 +420,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
   - Guid: c89006a3-b2d7-4f9f-840a-67695d42dfb0
     Position: {x: 11948, y: 100}
     DisplayMode: 0
@@ -429,6 +431,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: b0c1700a-4d73-4250-859a-547c8fbb5e8d
     Position: {x: 4009, y: 100}
     DisplayMode: 1
@@ -439,6 +442,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 2fb7ff08-f159-4b14-9eed-dd5c4f38019e
     Position: {x: 4493, y: 100}
     DisplayMode: 0
@@ -449,6 +453,7 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 1
   - Guid: 53cf9bd6-93cb-41df-9575-20b03c45d712
     Position: {x: 7300, y: 100}
     DisplayMode: 0
@@ -459,6 +464,18 @@ MonoBehaviour:
     Hue: 0
     Saturation: 0
     Brightness: 0
+    HeightScale: 0.95
+  - Guid: 60a990dd-b72d-48ac-915f-cf4be316d8eb
+    Position: {x: 5423, y: 100}
+    DisplayMode: 0
+    CharacterGuid: 6707ee704b93e5345b23dbde7f36dca3
+    SlotIndex: 2
+    SpriteAddress: Content/Characters/Elly/Sprites/02
+    Flipped: 1
+    Hue: 0
+    Saturation: 0
+    Brightness: 0
+    HeightScale: 0.95
   SetBackgroundNodeDatas:
   - Guid: 3b5badf1-f38f-49bc-9277-48fda98cf4c4
     Position: {x: 550, y: 100}
@@ -928,3 +945,4 @@ MonoBehaviour:
   SetBgOverlayNodeDatas: []
   GroupDatas: []
   RemoveSpriteFromSlotNodeDatas: []
+  TranslateCharacterSpriteNodeDatas: []

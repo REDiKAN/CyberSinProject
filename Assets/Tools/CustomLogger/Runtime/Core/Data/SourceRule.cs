@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -7,10 +8,11 @@ namespace CustomLogger
     [Serializable]
     public class SourceRule
     {
-        public string Pattern;   // Regex applied to the stack trace
-        public string TagName;   // e.g. "[UI]"
+        [Tooltip("Regex applied to the stack trace. Use comma to specify multiple patterns (treated as OR).")]
+        public string Pattern;
+        public string TagName;
         public Color  Color = Color.white;
-        public int    Priority;  // Higher wins when multiple rules match
+        public int    Priority;
 
         [Tooltip("Ignore logs that match this source rule.")]
         public bool IgnoreLogs = false;
@@ -19,47 +21,71 @@ namespace CustomLogger
         public bool EnableSemanticSorting = true;
 
         [NonSerialized]
-        private Regex _compiled;
+        private List<Regex> _compiledPatterns;
 
-        /// <summary>
-        /// Compiles the pattern. Returns false and sets <paramref name="error"/> on failure.
-        /// Safe to call multiple times.
-        /// </summary>
         public bool TryCompile(out string error)
         {
             error = null;
+            _compiledPatterns = null;
+
             if (string.IsNullOrEmpty(Pattern))
             {
                 error = "Pattern is empty.";
-                _compiled = null;
                 return false;
             }
 
-            try
+            var parts = Pattern.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0)
             {
-                if (Regex.IsMatch(Pattern, "^[A-Za-z0-9_]+$") )
-                {
-                    // Treat simple alphanumeric patterns as whole-word matches to avoid accidental substring matches
-                    _compiled = new Regex("\\b" + Regex.Escape(Pattern) + "\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-                }
-                else
-                {
-                    _compiled = new Regex(Pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
-                }
-
-                return true;
-            }
-            catch (Exception e)
-            {
-                _compiled = null;
-                error = e.Message;
+                error = "Pattern is empty.";
                 return false;
             }
+
+            _compiledPatterns = new List<Regex>(parts.Length);
+
+            foreach (var raw in parts)
+            {
+                var part = raw.Trim();
+                if (string.IsNullOrEmpty(part)) continue;
+
+                try
+                {
+                    Regex rx;
+                    if (Regex.IsMatch(part, @"^[A-Za-z0-9_]+$"))
+                    {
+                        rx = new Regex("\\b" + Regex.Escape(part) + "\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                    }
+                    else
+                    {
+                        rx = new Regex(part, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+                    }
+                    _compiledPatterns.Add(rx);
+                }
+                catch (Exception e)
+                {
+                    _compiledPatterns = null;
+                    error = $"Invalid pattern '{part}': {e.Message}";
+                    return false;
+                }
+            }
+
+            if (_compiledPatterns.Count == 0)
+            {
+                error = "No valid patterns found.";
+                return false;
+            }
+
+            return true;
         }
 
         public bool IsMatch(string input)
         {
-            return _compiled != null && !string.IsNullOrEmpty(input) && _compiled.IsMatch(input);
+            if (_compiledPatterns == null || string.IsNullOrEmpty(input)) return false;
+            foreach (var rx in _compiledPatterns)
+            {
+                if (rx.IsMatch(input)) return true;
+            }
+            return false;
         }
     }
 }

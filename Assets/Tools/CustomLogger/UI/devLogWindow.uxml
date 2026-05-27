@@ -5,6 +5,7 @@
         <ui:Button name="saveBtn" text="Save"/>
         <ui:Toggle name="collapseToggle" label="Collapse"/>
         <ui:Toggle name="pauseToggle" label="Pause On Error"/>
+        <ui:Button name="configBtn" text="⚙ Config"/>
         <ui:VisualElement style="flex-grow: 1;"/>
         <ui:TextField name="searchField" label="Search" class="cul-search"/>
     </ui:VisualElement>

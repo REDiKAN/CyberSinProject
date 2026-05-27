@@ -16,6 +16,7 @@
         <ui:Toggle name="pauseToggle" label="Pause On Error" />
         <ui:VisualElement style="flex-grow: 1;" />
         <ui:TextField name="searchField" label="Search" class="cul-search" />
+        <ui:Button name="configBtn" text="⚙ Config" />
     </ui:VisualElement>
     
     <!-- FILTER BAR -->
