@@ -26,7 +26,7 @@ public class GameBootstrapper : MonoBehaviour
             if (ProjectAssetCache.Instance != null)
             {
                 await ProjectAssetCache.Instance.InitializeAsync();
-                CUL.Log("[Bootstrapper] 1/2: ProjectAssetCache готов.");
+                CUL.Log("1/2: ProjectAssetCache готов.");
             }
             else
             {
@@ -37,7 +37,7 @@ public class GameBootstrapper : MonoBehaviour
             var rls = ResourceLoadingSystem.Instance;
             if (rls != null)
             {
-                CUL.Log("[Bootstrapper] 2/2: ResourceLoadingSystem создан.");
+                CUL.Log("2/2: ResourceLoadingSystem создан.");
             }
             else
             {
@@ -47,7 +47,7 @@ public class GameBootstrapper : MonoBehaviour
             // ШАГ 3: Загрузка основной сцены
             if (nextScene != null && nextScene.RuntimeKeyIsValid())
             {
-                CUL.Success("[Bootstrapper] Все системы готовы. Переход к игровой сцене...");
+                CUL.Success("Все системы готовы. Переход к игровой сцене...");
                 await Addressables.LoadSceneAsync(nextScene).Task;
                 // После загрузки сцены Bootstrapper больше не нужен
                 // НО: нельзя обращаться к this после Destroy!
@@ -56,12 +56,12 @@ public class GameBootstrapper : MonoBehaviour
             }
             else
             {
-                CUL.LogError("[Bootstrapper] Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
+                CUL.LogError("Сцена для загрузки не назначена в инспекторе (поле Next Scene)!");
             }
         }
         catch (Exception e)
         {
-            CUL.LogError($"[Bootstrapper] КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
+            CUL.LogError($"КРИТИЧЕСКАЯ ОШИБКА: {e.Message}\n{e.StackTrace}");
         }
     }
 
@@ -71,6 +71,6 @@ public class GameBootstrapper : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
-        CUL.Log("[Bootstrapper] Объект уничтожен.");
+        CUL.Log("Объект уничтожен.");
     }
 }
