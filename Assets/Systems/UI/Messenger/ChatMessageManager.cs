@@ -7,10 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Systems.UI.Messenger
 {
-    /// <summary>
-    /// Управляет созданием, отображением и удалением сообщений в чате.
-    /// Инкапсулирует работу с кастомными элементами сообщений.
-    /// </summary>
     public class ChatMessageManager
     {
         public event Action<string, string> OnIncomeMessageSent;
@@ -29,7 +25,6 @@ namespace Systems.UI.Messenger
         private int _messageCount = 0;
         private readonly List<Coroutine> _activeRoutines = new List<Coroutine>();
 
-        // Пути к UXML-шаблонам (конфигурируемые)
         public string IncomeMessageTemplatePath { get; set; } = "UI/IncomeMessage_UXML";
         public string UserMessageTemplatePath { get; set; } = "UI/UserMessage_UXML";
         public string IncomeMessageImageTemplatePath { get; set; } = "UI/IncomeMessageImage_UXML";

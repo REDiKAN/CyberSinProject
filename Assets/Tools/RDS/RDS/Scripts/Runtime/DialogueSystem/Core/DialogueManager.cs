@@ -67,6 +67,8 @@ namespace DialogueSystem
 
         private bool _isPhoneOverlayActive = false;
 
+        private bool _isClosingPhoneViaScript = false;
+
         private bool GetRequireButtonPress()
         {
             try {
@@ -135,13 +137,17 @@ namespace DialogueSystem
             if (screen == GameScreen.Phone)
             {
                 _isPhoneOverlayActive = false;
-
+                if (_isClosingPhoneViaScript)
+                {
+                    _isClosingPhoneViaScript = false;
+                    return;
+                }
                 var context = CurrentContext;
-
                 if (context != null && context.CurrentNode != null && !isWaitingForInput)
                     ProcessNextNode();
             }
         }
+
 
         public void SetSpritePool(CharacterSpritePool pool)
         {
@@ -487,13 +493,13 @@ namespace DialogueSystem
         private void ProcessPhoneControlNode(PhoneControlNodeData node)
         {
             var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
+
             if (phoneController == null)
             {
                 CUL.LogError($"[PhoneControlNode] PhoneController не найден! Node {node.Guid}");
                 GoToNextNode(node.Guid);
                 return;
             }
-
             switch (node.Action)
             {
                 case PhoneAction.Open:
@@ -504,17 +510,16 @@ namespace DialogueSystem
                     }
                     else CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
                     break;
-
                 case PhoneAction.Close:
                     if (_isPhoneOverlayActive)
                     {
+                        _isClosingPhoneViaScript = true;
                         phoneController.ClosePhone();
                         CUL.Log($"[PhoneControlNode] Телефон закрыт (Node {node.Guid})");
                     }
                     else CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
                     break;
             }
-
             GoToNextNode(node.Guid);
         }
 

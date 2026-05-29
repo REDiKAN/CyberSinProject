@@ -1,6 +1,7 @@
 using CustomLogger;
+using DialogueSystem;
 using DialogueSystem.Editor.UI;
-using Systems.UI.Messenger;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,13 +11,13 @@ namespace Systems.UI.Messenger
     {
         private UIManager _uiManager;
         private ChatUIController _chatUI;
-        private DialogueSystem.DialogueManager _dialogueManager;
+        private DialogueManager _dialogueManager;
 
         private void Awake()
         {
             _uiManager = FindAnyObjectByType<UIManager>();
             _chatUI = ChatUIController.Instance;
-            _dialogueManager = FindAnyObjectByType<DialogueSystem.DialogueManager>();
+            _dialogueManager = FindAnyObjectByType<DialogueManager>();
 
             if (_uiManager == null)
             {
@@ -27,20 +28,16 @@ namespace Systems.UI.Messenger
         public void OpenPhone()
         {
             if (_uiManager == null) return;
-
             if (_uiManager.HasAnyOverlayOpen)
             {
                 CUL.LogWarning("PhoneController: Телефон уже открыт. Игнорирую повторный вызов.");
                 return;
             }
-
             CUL.Log("Открытие телефона");
             _uiManager.SwitchScreen(GameScreen.Phone);
-
             var phoneElement = _uiManager.GetScreenElement(GameScreen.Phone);
             if (phoneElement != null) OnPhoneOverlayOpened(phoneElement);
         }
-
 
         public void OnPhoneOverlayOpened(VisualElement phoneRoot)
         {
@@ -50,6 +47,34 @@ namespace Systems.UI.Messenger
                 _chatUI.ClearAllMessages();
                 CUL.Log("ChatUI инициализирован для Phone-оверлея");
             }
+
+            phoneRoot.RegisterCallback<PointerUpEvent>(evt =>
+            {
+                var activeOptions = phoneRoot.Query<Button>(className: "OptionButtonStyle").ToList();
+                if (activeOptions.Count > 0)
+                {
+                    return;
+                }
+
+                VisualElement target = evt.target as VisualElement;
+                bool isInteractive = false;
+
+                while (target != null && target != phoneRoot)
+                {
+                    if (target is Button ||
+                        target is TextField ||
+                        target is Slider ||
+                        target is Toggle ||
+                        target is ScrollView)
+                    {
+                        isInteractive = true;
+                        break;
+                    }
+                    target = target.parent;
+                }
+
+                if (!isInteractive) ClosePhone();
+            });
         }
 
         public void ClosePhone()
@@ -63,7 +88,8 @@ namespace Systems.UI.Messenger
             }
 
             CUL.Log("Закрытие телефона");
-            _uiManager.CloseCurrentOverlay();
+
+            _uiManager.CloseOverlay();
         }
     }
 }
