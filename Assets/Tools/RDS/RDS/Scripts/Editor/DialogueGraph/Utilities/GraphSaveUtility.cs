@@ -803,13 +803,11 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        // Создаем OptionNodeImage
         foreach (var nodeData in containerCache.OptionNodeImageDatas)
         {
             var tempNode = NodeFactory.CreateOptionNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
 
-            // Загрузка спрайта по GUID
             if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
             {
                 string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
@@ -832,7 +830,6 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        // Создаем IntConditionNode
         foreach (var nodeData in containerCache.IntConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateIntConditionNode(nodeData.Position);
@@ -844,12 +841,11 @@ public class GraphSaveUtility
                 intConditionNode.CompareValue = nodeData.CompareValue;
             }
             targetGraphView.AddElement(tempNode);
-            // Обновляем UI после добавления в граф
+
             if (tempNode is IntConditionNode icn)
                 icn.UpdateUIFromData();
         }
 
-        // Создаем StringConditionNode
         foreach (var nodeData in containerCache.StringConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateStringConditionNode(nodeData.Position);
@@ -861,12 +857,11 @@ public class GraphSaveUtility
                 stringConditionNode.CompareValue = nodeData.CompareValue;
             }
             targetGraphView.AddElement(tempNode);
-            // Обновляем UI после добавления в граф
+
             if (tempNode is StringConditionNode scn)
                 scn.UpdateUIFromData();
         }
 
-        // Создаем ModifyIntNode
         foreach (var nodeData in containerCache.ModifyIntNodeDatas)
         {
             var tempNode = NodeFactory.CreateModifyIntNode(nodeData.Position);
@@ -876,12 +871,11 @@ public class GraphSaveUtility
                 modifyIntNode.SelectedProperty = nodeData.SelectedProperty;
                 modifyIntNode.Operator = nodeData.Operator;
                 modifyIntNode.Value = nodeData.Value;
-                modifyIntNode.UpdateUIFromData(); // ← добавлено
+                modifyIntNode.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
         }
 
-        // Создаем EndNode
         foreach (var nodeData in containerCache.EndNodeDatas)
         {
             var tempNode = NodeFactory.CreateEndNode(nodeData.Position);
@@ -1038,7 +1032,9 @@ public class GraphSaveUtility
         foreach (var nodeData in containerCache.CharacterButtonPressNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterButtonPressNode(nodeData.Position);
+
             tempNode.GUID = nodeData.Guid;
+
             if (tempNode is CharacterButtonPressNode node)
             {
                 node.RequireButtonPress = nodeData.RequireButtonPress;
@@ -1046,13 +1042,16 @@ public class GraphSaveUtility
                 if (node.buttonPressToggle != null)
                     node.buttonPressToggle.SetValueWithoutNotify(node.RequireButtonPress);
             }
+
             targetGraphView.AddElement(tempNode);
         }
 
         foreach (var nodeData in containerCache.SwitchUIModeNodeDatas)
         {
             var tempNode = NodeFactory.CreateSwitchUIModeNode(nodeData.Position);
+
             tempNode.GUID = nodeData.Guid;
+
             if (tempNode is SwitchUIModeNode uiNode)
             {
                 uiNode.TargetUIMode = (SwitchUIModeNode.UIMode)Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
@@ -1062,29 +1061,31 @@ public class GraphSaveUtility
                     uiNode.uiModeDropdown.SetValueWithoutNotify(options[(int)uiNode.TargetUIMode]);
                 }
             }
+
             targetGraphView.AddElement(tempNode);
         }
 
         foreach (var nodeData in containerCache.ChangeChatIconNodeDatas)
         {
             var tempNode = new ChangeChatIconNode();
+
             tempNode.Initialize(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-            // Восстанавливаем спрайт
+
             if (!string.IsNullOrEmpty(nodeData.IconSpritePath))
             {
                 string resourcePath = nodeData.IconSpritePath;
-                // Убираем возможные расширения в пути
+
                 if (resourcePath.EndsWith(".sprite"))
                     resourcePath = resourcePath.Substring(0, resourcePath.Length - 7);
-                // Загружаем спрайт из Resources
+
                 var sprite = RdsEditorAssetLoader.LoadSprite(resourcePath);
-                // Если не получилось через Resources, пробуем через AssetDatabase
+
                 if (sprite == null)
                 {
                     string fullPath = $"Assets/Resources/{resourcePath}";
                     sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
-                    // Попытка с расширениями изображений
+
                     if (sprite == null)
                     {
                         string[] extensions = { ".png", ".jpg", ".jpeg", ".tga", ".bmp" };
@@ -1101,9 +1102,7 @@ public class GraphSaveUtility
                     iconNode.UpdateUI();
                 }
                 if (sprite == null)
-                {
                     Debug.LogWarning($"Sprite not found at path: {resourcePath}");
-                }
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -1127,26 +1126,16 @@ public class GraphSaveUtility
 
             if (tempNode is SubDialogueNode subNode)
             {
-                // 1. Сначала загрузка по GUID (приоритет)
                 if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
-                {
                     subNode.SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(nodeData.SubDialogueGuid);
-                }
 
-                // 2. Если не получилось, загрузка по пути
                 if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
-                {
                     subNode.SubDialogueContainer = RdsEditorAssetLoader.LoadDialogue(nodeData.SubDialoguePath);
-                }
 
-                // 3. КРИТИЧНО: Обновить порты ПОСЛЕ загрузки контейнера
                 subNode.UpdateOutputPorts();
 
-                // 4. Обновить UI поле
                 if (subNode.containerField != null)
-                {
                     subNode.containerField.SetValueWithoutNotify(subNode.SubDialogueContainer);
-                }
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -1199,7 +1188,6 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        // String Nodes
         foreach (var nodeData in containerCache.CharacterStringConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterStringConditionNode(nodeData.Position);
@@ -1228,7 +1216,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
-        // Float Nodes
+
         foreach (var nodeData in containerCache.CharacterFloatConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterFloatConditionNode(nodeData.Position);
@@ -1257,7 +1245,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
-        // Bool Nodes
+
         foreach (var nodeData in containerCache.CharacterBoolConditionNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterBoolConditionNode(nodeData.Position);
@@ -1388,8 +1376,10 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
+        var loadedGuids = new HashSet<string>(targetGraphView.nodes.Cast<BaseNode>().Select(n => n.GUID));
         foreach (var nodeData in containerCache.PhoneControlNodeDatas)
         {
+            if (loadedGuids.Contains(nodeData.Guid)) continue;
             var tempNode = NodeFactory.CreatePhoneControlNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
             tempNode.Action = nodeData.Action;
@@ -1398,12 +1388,6 @@ public class GraphSaveUtility
         }
     }
 
-    /// <summary>
-    /// Восстановление связей между узлами
-    /// </summary>
-    /// <summary>
-    /// Восстановление связей между узлами
-    /// </summary>
     private void ConnectNodes()
     {
         try

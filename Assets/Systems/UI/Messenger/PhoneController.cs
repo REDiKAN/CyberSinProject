@@ -1,7 +1,5 @@
 using CustomLogger;
-using DialogueSystem;
 using DialogueSystem.Editor.UI;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,18 +9,16 @@ namespace Systems.UI.Messenger
     {
         private UIManager _uiManager;
         private ChatUIController _chatUI;
-        private DialogueManager _dialogueManager;
+        private DialogueSystem.DialogueManager _dialogueManager;
 
         private void Awake()
         {
             _uiManager = FindAnyObjectByType<UIManager>();
             _chatUI = ChatUIController.Instance;
-            _dialogueManager = FindAnyObjectByType<DialogueManager>();
+            _dialogueManager = FindAnyObjectByType<DialogueSystem.DialogueManager>();
 
             if (_uiManager == null)
-            {
                 CUL.LogError("PhoneController: UIManager не найден на сцене!");
-            }
         }
 
         public void OpenPhone()
@@ -48,48 +44,30 @@ namespace Systems.UI.Messenger
                 CUL.Log("ChatUI инициализирован для Phone-оверлея");
             }
 
-            phoneRoot.RegisterCallback<PointerUpEvent>(evt =>
+            var closeButton = phoneRoot.Q<Button>("ClosePhoneButton");
+            if (closeButton != null)
             {
-                var activeOptions = phoneRoot.Query<Button>(className: "OptionButtonStyle").ToList();
-                if (activeOptions.Count > 0)
-                {
-                    return;
-                }
-
-                VisualElement target = evt.target as VisualElement;
-                bool isInteractive = false;
-
-                while (target != null && target != phoneRoot)
-                {
-                    if (target is Button ||
-                        target is TextField ||
-                        target is Slider ||
-                        target is Toggle ||
-                        target is ScrollView)
-                    {
-                        isInteractive = true;
-                        break;
-                    }
-                    target = target.parent;
-                }
-
-                if (!isInteractive) ClosePhone();
-            });
+                closeButton.clicked -= ClosePhone;
+                closeButton.clicked += ClosePhone;
+                 
+                CUL.Log("Кнопка ClosePhoneButton найдена и подписана программно.");
+            }
+            else CUL.LogError("Кнопка ClosePhoneButton не найдена в UXML. Проверьте атрибут name.");
         }
 
         public void ClosePhone()
         {
             if (_uiManager == null) return;
 
+            CUL.Log("[TRACE] ClosePhone вызван");
+
             if (!_uiManager.HasAnyOverlayOpen)
             {
                 CUL.LogWarning("PhoneController: Нет открытых оверлеев. Игнорирую вызов ClosePhone.");
                 return;
             }
-
             CUL.Log("Закрытие телефона");
-
-            _uiManager.CloseOverlay();
+            _uiManager.CloseCurrentOverlay();
         }
     }
 }
