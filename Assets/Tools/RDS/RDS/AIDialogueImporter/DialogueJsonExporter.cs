@@ -101,6 +101,7 @@ namespace DialogueSystem.Editor
             AddGuids(container.CharacterModifyBoolNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.PreviewDialogueNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.RemoveSpriteFromSlotNodeDatas, allGuids, n => n.Guid);
+            AddGuids(container.PhoneControlNodeDatas, allGuids, n => n.Guid);
 
             var invalidLink = container.NodeLinks.FirstOrDefault(l =>
                 string.IsNullOrEmpty(l.TargetNodeGuid) || !allGuids.Contains(l.TargetNodeGuid));

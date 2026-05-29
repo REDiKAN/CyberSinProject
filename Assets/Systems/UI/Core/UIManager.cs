@@ -1,13 +1,15 @@
+using CustomLogger;
+using DialogueSystem.Editor.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using DialogueSystem.Editor.UI;
+using Systems.UI.Messenger;
+using Systems.UI.Novel;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
-using CustomLogger;
 
 
 
@@ -20,12 +22,15 @@ public class ScreenMapping
 {
     [Tooltip("Тип экрана из перечисления.")]
     public GameScreen Type;
-    
+
     [Tooltip("UXML ассет этого экрана.")]
     public VisualTreeAsset Uxml;
-    
-    [Tooltip("Является ли этот экран оверлеем (поверх основного экрана, ставит игру на паузу)?")]
+
+    [Tooltip("Является ли этот экран оверлеем (поверх основного экрана)?")]
     public bool IsOverlay = false;
+
+    [Tooltip("Ставить ли игру на паузу (Time.timeScale = 0) при открытии оверлея?")]
+    public bool PauseGame = true;
 }
 
 /// <summary>
@@ -173,28 +178,28 @@ public class UIManager : MonoBehaviour
     public void CloseOverlay()
     {
         if (_overlayStack.Count == 0) return;
-
         GameScreen screenToClose = _overlayStack.Pop();
+
+        if (!_screenConfigs.TryGetValue(screenToClose, out ScreenMapping config))
+            config = new ScreenMapping { PauseGame = true };
+
         if (_screens.TryGetValue(screenToClose, out VisualElement screenElement))
-        {
             screenElement.style.display = DisplayStyle.None;
-        }
 
         if (_overlayStack.Count == 0)
         {
             _overlayLayer.pickingMode = PickingMode.Ignore;
-            SetGamePause(false);
+
+            if (config.PauseGame) SetGamePause(false);
+
             OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
         }
         else
         {
             GameScreen revealedScreen = _overlayStack.Peek();
             if (_screens.TryGetValue(revealedScreen, out VisualElement revealedElement))
-            {
                 OnOverlayOpened?.Invoke(revealedScreen, revealedElement);
-            }
         }
-
         CUL.Log($"Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
         OnOverlayClosed?.Invoke(screenToClose);
     }
@@ -241,7 +246,7 @@ public class UIManager : MonoBehaviour
 
         _screens = new Dictionary<GameScreen, VisualElement>();
         _screenConfigs = new Dictionary<GameScreen, ScreenMapping>();
-        
+
         VisualElement root = _mainDocument.rootVisualElement;
         root.Clear();
 
@@ -388,11 +393,13 @@ public class UIManager : MonoBehaviour
     private void ShowOverlay(GameScreen screen)
     {
         if (!_screens.TryGetValue(screen, out VisualElement screenElement)) return;
-        
+        if (!_screenConfigs.TryGetValue(screen, out ScreenMapping config)) return;
+
         _overlayLayer.pickingMode = PickingMode.Position;
         _overlayStack.Push(screen);
         screenElement.style.display = DisplayStyle.Flex;
-        SetGamePause(true);
+
+        if (config.PauseGame) SetGamePause(true);
 
         CUL.Log($"Открыт оверлей {screen}. Стек: {_overlayStack.Count}");
         OnOverlayOpened?.Invoke(screen, screenElement);
@@ -403,6 +410,7 @@ public class UIManager : MonoBehaviour
         while (_overlayStack.Count > 0)
         {
             GameScreen screen = _overlayStack.Pop();
+
             if (_screens.TryGetValue(screen, out VisualElement element))
             {
                 element.style.display = DisplayStyle.None;
@@ -410,10 +418,24 @@ public class UIManager : MonoBehaviour
             }
         }
         _overlayLayer.pickingMode = PickingMode.Ignore;
-        SetGamePause(false);
+
+        bool anyPausedGame = false;
+
+        foreach (var kvp in _screenConfigs)
+        {
+            if (kvp.Value.IsOverlay && kvp.Value.PauseGame)
+            {
+                anyPausedGame = true;
+                break;
+            }
+        }
+
+        if (anyPausedGame) SetGamePause(false);
     }
 
+
     #endregion
+
 
     #region Корутина перехода
 

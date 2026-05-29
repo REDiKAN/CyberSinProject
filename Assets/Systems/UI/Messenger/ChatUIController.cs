@@ -9,16 +9,8 @@ using UnityEngine.UIElements;
 
 namespace Systems.UI.Messenger
 {
-    /// <summary>
-    /// Публичный контроллер чат-интерфейса.
-    /// Фасад: проксирует вызовы в специализированные менеджеры.
-    /// Сохраняет публичное API для обратной совместимости с DialogueManager.
-    /// </summary>
     public class ChatUIController : MonoBehaviour
     {
-        /// <summary>
-        /// Глобальная ссылка на экземпляр контроллера.
-        /// </summary>
         public static ChatUIController Instance { get; private set; }
 
         [Header("Ссылки")]
@@ -96,9 +88,6 @@ namespace Systems.UI.Messenger
 
         #region Initialization
 
-        /// <summary>
-        /// Единственная точка получения IResourceLoader. Вызывается оркестратором (GameDirector) до Start().
-        /// </summary>
         public void Construct(IResourceLoader resourceLoader)
         {
             if (_resourceLoader != null)
@@ -201,15 +190,13 @@ namespace Systems.UI.Messenger
 
         private void HandleOverlayOpened(GameScreen screen, VisualElement element)
         {
-            // Если открыт Phone (оверлей), не применяем blur к чату
             if (screen == GameScreen.Phone)
             {
                 _effectsManager?.SetOverlayActive(true);
+
+                if (element != null) InitializeUI(element);
             }
-            else
-            {
-                SetBlur(true);
-            }
+            else SetBlur(true);
         }
 
         private void HandleOverlayClosed(GameScreen screen)
@@ -217,11 +204,11 @@ namespace Systems.UI.Messenger
             if (screen == GameScreen.Phone)
             {
                 _effectsManager?.SetOverlayActive(false);
+
+                _isUIInitialized = false;
             }
             else if (_uiManager != null && !_uiManager.HasAnyOverlayOpen)
-            {
                 SetBlur(false);
-            }
         }
 
         private void TryInitializeFromCurrentScreen()
@@ -268,6 +255,9 @@ namespace Systems.UI.Messenger
 
         private void FindUIElementsAndCreateManagers()
         {
+            if (_messageManager != null)
+                _messageManager.ClearAllMessages();
+
             var messageHandler = _rootVisualElement.Q<VisualElement>("MessageHandler");
             var optionContainer = _rootVisualElement.Q<VisualElement>("OptionContainer");
             var contentContainer = _rootVisualElement.Q<VisualElement>("ContentContainer");
@@ -276,32 +266,22 @@ namespace Systems.UI.Messenger
             var hideBottomBarButton = _rootVisualElement.Q<Button>("HideBottomBarButton");
 
             CUL.Log($"[ChatUIController] FindUIElements: MessageHandler={(messageHandler == null ? "NULL!!!" : "OK")}, " +
-                      $"OptionContainer={(optionContainer == null ? "NULL" : "OK")}, " +
-                      $"ContentContainer={(contentContainer == null ? "NULL" : "OK")}, " +
-                      $"ScrollView={(scrollView == null ? "NULL" : "OK")}", this);
+                    $"OptionContainer={(optionContainer == null ? "NULL" : "OK")}, " +
+                    $"ContentContainer={(contentContainer == null ? "NULL" : "OK")}, " +
+                    $"ScrollView={(scrollView == null ? "NULL" : "OK")}", this);
 
-            // Resource Manager — ленивое создание только если loader инъектирован
-            if (_resourceLoader != null)
-            {
+            if (_resourceLoader != null && _resourceManager == null)
                 _resourceManager = new ChatResourceManager(_resourceLoader);
-            }
-            else
-            {
+            else if (_resourceLoader == null)
                 CUL.LogWarning("[ChatUIController] ChatResourceManager не создан: ResourceLoader отсутствует.", this);
-            }
 
-            // Message Manager
             _messageManager = new ChatMessageManager(
                 this, messageHandler, _resourceManager,
                 _maxMessages, _defaultIncomeSenderName, _defaultUserSenderName, _defaultAvatar);
 
-            // Options Manager
             _optionsManager = new ChatOptionsManager(this, optionContainer, contentContainer, _resourceManager);
-
-            // Input Manager
             _inputManager = new ChatInputManager(_rootVisualElement);
 
-            // Scroll Manager (если ScrollView найден)
             if (scrollView != null)
             {
                 _scrollManager = new ChatScrollManager(
@@ -310,10 +290,8 @@ namespace Systems.UI.Messenger
                     _shortClickTimeThreshold, _clickMovementThreshold);
             }
 
-            // Effects Manager
             _effectsManager = new ChatEffectsManager(_rootVisualElement, bottomBar, hideBottomBarButton);
 
-            // Проксирование событий
             _messageManager.OnIncomeMessageSent += (text, sender) => OnIncomeMessageSent?.Invoke(text, sender);
             _messageManager.OnIncomeImageSent += (image, sender) => OnIncomeImageSent?.Invoke(image, sender);
             _messageManager.OnUserMessageSent += text => OnUserMessageSent?.Invoke(text);
@@ -322,7 +300,6 @@ namespace Systems.UI.Messenger
             _optionsManager.OnOptionSelected += (index, text) => OnOptionSelected?.Invoke(index, text);
             _inputManager.OnUserAdvanceInput += () => OnUserAdvanceInput?.Invoke();
         }
-
         private void ValidateEssentialElements()
         {
             if (_rootVisualElement.Q<VisualElement>("MessageHandler") == null)

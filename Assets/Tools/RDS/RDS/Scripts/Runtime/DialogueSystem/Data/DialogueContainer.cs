@@ -135,4 +135,7 @@ public class DialogueContainer : ScriptableObject
 
     [Header("Translate Character Nodes")]
     public List<TranslateCharacterSpriteNodeData> TranslateCharacterSpriteNodeDatas = new List<TranslateCharacterSpriteNodeData>();
+
+    [Header("Phone Control Nodes")]
+    public List<PhoneControlNodeData> PhoneControlNodeDatas = new List<PhoneControlNodeData>();
 }

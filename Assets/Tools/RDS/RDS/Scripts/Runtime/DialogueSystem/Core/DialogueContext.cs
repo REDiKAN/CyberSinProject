@@ -86,7 +86,7 @@ namespace DialogueSystem
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.ClearBackgroundNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SetBgOverlayNodeDatas) //Тут добавил
+            foreach (var node in Container.SetBgOverlayNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.SpeechMessageNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
@@ -95,6 +95,8 @@ namespace DialogueSystem
             foreach (var node in Container.RequestNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.RemoveSpriteFromSlotNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.PhoneControlNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
         }
 

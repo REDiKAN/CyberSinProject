@@ -9,9 +9,6 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Утилита для сохранения и загрузки диалоговых графов
-/// </summary>
 public class GraphSaveUtility
 {
     private DialogueGraphView targetGraphView;
@@ -20,17 +17,11 @@ public class GraphSaveUtility
     private List<BaseNode> GetNodes() => targetGraphView.nodes.ToList().Cast<BaseNode>().ToList();
     private List<Edge> GetEdges() => targetGraphView.edges.ToList();
 
-    /// <summary>
-    /// Получение экземпляра утилиты для сохранения
-    /// </summary>
     public static GraphSaveUtility GetInstance(DialogueGraphView targetGraphView)
         { return new GraphSaveUtility { targetGraphView = targetGraphView }; }
 
     #region Saving
 
-    /// <summary>
-    /// Сохранение графа в новый файл (Batched)
-    /// </summary>
     public void SaveGraph(string fileName)
     {
         DialogueSettingsData settings = LoadDialogueSettings();
@@ -61,9 +52,6 @@ public class GraphSaveUtility
         EditorUtility.DisplayDialog("Success", $"Graph saved as {fileName}", "OK");
     }
 
-    /// <summary>
-    /// Сохраняет узлы в контейнер
-    /// </summary>
     private void SaveNodes(DialogueContainer dialogueContainer)
     {
         dialogueContainer.BaseCharacterGuid = targetGraphView.BaseCharacterGuid;
@@ -561,6 +549,15 @@ public class GraphSaveUtility
                     Mode = transNode.Mode,
                     Offset = transNode.Offset,
                     Duration = transNode.Duration
+                });
+            }
+            else if (node is PhoneControlNode phoneNode)
+            {
+                dialogueContainer.PhoneControlNodeDatas.Add(new PhoneControlNodeData
+                {
+                    Guid = phoneNode.GUID,
+                    Position = node.GetPosition().position,
+                    Action = phoneNode.Action
                 });
             }
         }
@@ -1357,6 +1354,7 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateRemoveSpriteFromSlot(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
+
             if (tempNode is RemoveSpriteFromSlot removeNode)
             {
                 removeNode.RemoveMode = nodeData.RemoveMode;
@@ -1378,6 +1376,24 @@ public class GraphSaveUtility
 
             tempNode.UpdateUIFromData();
 
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.PhoneControlNodeDatas)
+        {
+            var tempNode = NodeFactory.CreatePhoneControlNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            tempNode.Action = nodeData.Action;
+            tempNode.UpdateUIFromData();
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.PhoneControlNodeDatas)
+        {
+            var tempNode = NodeFactory.CreatePhoneControlNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            tempNode.Action = nodeData.Action;
+            tempNode.UpdateUIFromData();
             targetGraphView.AddElement(tempNode);
         }
     }
@@ -1704,6 +1720,7 @@ public class GraphSaveUtility
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
             existingContainer.TranslateCharacterSpriteNodeDatas.Clear();
+            existingContainer.PhoneControlNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);

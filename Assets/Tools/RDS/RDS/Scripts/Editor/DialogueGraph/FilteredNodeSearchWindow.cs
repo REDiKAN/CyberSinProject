@@ -142,7 +142,7 @@
 
                 // UI & Environment
                 typeof(SwitchUIModeNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
-                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode),
+                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode), typeof(PhoneControlNode),
 
                 // Debug
                 typeof(DebugLogNode), typeof(DebugWarningNode), typeof(DebugErrorNode)

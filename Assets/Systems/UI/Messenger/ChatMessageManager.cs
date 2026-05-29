@@ -88,7 +88,7 @@ namespace Systems.UI.Messenger
         private IEnumerator SendIncomeMessageRoutine(string text, string senderName, Sprite avatar, float delaySeconds)
         {
             if (delaySeconds > 0)
-                yield return new WaitForSeconds(delaySeconds);
+                yield return new WaitForSecondsRealtime(delaySeconds);
 
             CreateIncomeMessage(text, senderName ?? _defaultIncomeSenderName, avatar ?? _defaultAvatar);
             OnIncomeMessageSent?.Invoke(text, senderName ?? _defaultIncomeSenderName);

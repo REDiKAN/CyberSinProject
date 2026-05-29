@@ -1,33 +1,25 @@
 using CustomLogger;
+using CustomLogger;
 using DialogueSystem.Core;
+using DialogueSystem.Editor.UI;
+using DialogueSystem.ResourceLoading;
 using DialogueSystem.ResourceLoading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using CustomLogger;
-using DialogueSystem.ResourceLoading;
 using Systems.Core.Addressables;
-using Systems.ResourceLoading.Core;
 using Systems.ResourceLoading.Pools;
 using Systems.UI.Messenger;
 using Systems.UI.Novel;
-using UI.MobilePhoneMessager;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 using Random = System.Random;
 
 namespace DialogueSystem
 {
-    /// <summary>
-    /// Управляет выполнением диалогов в реальном времени с поддержкой вложенных поддиалогов.
-    /// Интегрирован с ChatUIController и NovellUiController.
-    /// Поддерживает унифицированную систему ввода (Вариант Б).
-    /// Использует IDialogueResourceProvider для загрузки ресурсов.
-    /// Получает все зависимости через Construct().
-    /// </summary>
     public class DialogueManager : MonoBehaviour
     {
         [Header("Основные настройки")]
@@ -73,6 +65,8 @@ namespace DialogueSystem
         private IDialogueResourceProvider _resourceProvider;
         private CharacterSpritePool _spritePool;
 
+        private bool _isPhoneOverlayActive = false;
+
         private bool GetRequireButtonPress()
         {
             try {
@@ -95,10 +89,9 @@ namespace DialogueSystem
             public ChatHandler chatHandler;
         }
 
-        // === CONSTRUCT ===
 
-        public void Construct(IDialogueResourceProvider provider, 
-            ChatUIController chatUI, NovellUiController novellUI, UIManager uiMgr)
+        public void Construct(IDialogueResourceProvider provider,
+    ChatUIController chatUI, NovellUiController novellUI, UIManager uiMgr)
         {
             if (_resourceProvider != null)
             {
@@ -122,7 +115,32 @@ namespace DialogueSystem
                 chatUIController.OnUserAdvanceInput += HandleDialogueAdvanceInput;
             }
 
+            if (uiManager != null)
+            {
+                uiManager.OnOverlayOpened += HandleOverlayOpened;
+                uiManager.OnOverlayClosed += HandleOverlayClosed;
+            }
+
             Debug.Log("[DialogueManager] Construct завершён.");
+        }
+
+        private void HandleOverlayOpened(GameScreen screen, VisualElement element)
+        {
+            if (screen == GameScreen.Phone)
+                _isPhoneOverlayActive = true;
+        }
+
+        private void HandleOverlayClosed(GameScreen screen)
+        {
+            if (screen == GameScreen.Phone)
+            {
+                _isPhoneOverlayActive = false;
+
+                var context = CurrentContext;
+
+                if (context != null && context.CurrentNode != null && !isWaitingForInput)
+                    ProcessNextNode();
+            }
         }
 
         public void SetSpritePool(CharacterSpritePool pool)
@@ -164,6 +182,20 @@ namespace DialogueSystem
             {
                 Debug.LogError($"[DialogueManager] Error loading start dialogue: {e.Message}");
             }
+        }
+
+        public void SetPhoneOverlayActive(bool active)
+        {
+            _isPhoneOverlayActive = active;
+
+            if (!active && !_isAdvanceInputBlocking)
+                ProcessNextNode();
+        }
+
+        public void SendOverlayChatMessage(string text, string speakerName, Sprite avatar, int? delayMs = null)
+        {
+            if (chatUIController == null) return;
+            chatUIController.SendIncomeMessage(text, speakerName, avatar, delayMs);
         }
 
         private void Start()
@@ -249,10 +281,7 @@ namespace DialogueSystem
                 DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
                 endDialogueEvent?.Invoke();
             }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}");
-            }
+            catch (Exception e) { Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}"); }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)
@@ -361,8 +390,7 @@ namespace DialogueSystem
                 case EventNodeData eventNode:
                     eventNode.Event.Invoke();
                     var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == eventNode.Guid);
-                    if (nextLink != null)
-                    { context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid); ProcessNextNode();}
+                    if (nextLink != null) { context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid); ProcessNextNode();}
                     else context.CurrentNode = null;
                     break;
                 case CharacterIntConditionNodeData charIntCondition:
@@ -446,6 +474,9 @@ namespace DialogueSystem
                 case TranslateCharacterSpriteNodeData transNode:
                     ProcessTranslateCharacterSpriteNode(transNode);
                     break;
+                case PhoneControlNodeData phoneControl:
+                    ProcessPhoneControlNode(phoneControl);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
@@ -453,7 +484,40 @@ namespace DialogueSystem
             }
         }
 
-        // === PREDICTIVE LOAD ===
+        private void ProcessPhoneControlNode(PhoneControlNodeData node)
+        {
+            var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
+            if (phoneController == null)
+            {
+                CUL.LogError($"[PhoneControlNode] PhoneController не найден! Node {node.Guid}");
+                GoToNextNode(node.Guid);
+                return;
+            }
+
+            switch (node.Action)
+            {
+                case PhoneAction.Open:
+                    if (!_isPhoneOverlayActive)
+                    {
+                        phoneController.OpenPhone();
+                        CUL.Log($"[PhoneControlNode] Телефон открыт (Node {node.Guid})");
+                    }
+                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
+                    break;
+
+                case PhoneAction.Close:
+                    if (_isPhoneOverlayActive)
+                    {
+                        phoneController.ClosePhone();
+                        CUL.Log($"[PhoneControlNode] Телефон закрыт (Node {node.Guid})");
+                    }
+                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
+                    break;
+            }
+
+            GoToNextNode(node.Guid);
+        }
+
 
         private async void PredictiveLoadAsync(BaseNodeData startNode, int depth)
         {
@@ -521,7 +585,7 @@ namespace DialogueSystem
 
         private IEnumerator WaitForAnimationThenContinue(TranslateCharacterSpriteNodeData nodeData)
         {
-            yield return new WaitForSeconds(nodeData.Duration);
+            yield return new WaitForSecondsRealtime(nodeData.Duration);
             GoToNextNode(nodeData.Guid);
         }
 
@@ -666,13 +730,8 @@ namespace DialogueSystem
 
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
         {
-            if (currentChatIndex != 0)
-            {
-                GoToNextNode(node.Guid);
-                return;
-            }
-
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
+
             if (speaker == null)
             {
                 Debug.LogError($"Speaker not found for MessageNode {node.Guid}");
@@ -681,18 +740,31 @@ namespace DialogueSystem
             }
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
+            string displayName = SanitizeSpeakerName(speaker.FirstName);
+            int delayMs = CalculateMessageDelay(messageText);
+
+            if (_isPhoneOverlayActive)
+            {
+                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
+                StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
+                return;
+            }
+
+            if (currentChatIndex != 0)
+            {
+                GoToNextNode(node.Guid);
+                return;
+            }
+
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
-
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
-            int delayMs = _isAdvanceInputBlocking ? 0 : (1000 + CalculateMessageDelay(messageText));
-            string displayName = SanitizeSpeakerName(speaker.FirstName);
-
-            chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
-            StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
+            int finalDelayMs = _isAdvanceInputBlocking ? 0 : (1000 + delayMs);
+            chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, finalDelayMs);
+            StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, finalDelayMs));
         }
 
         private void ProcessSpeechNovellNode(SpeechNovellNodeData node)
@@ -739,7 +811,7 @@ namespace DialogueSystem
         {
             if (IsFastForwardActive)
             {
-                yield return new WaitForSeconds(0.02f);
+                yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
                 if (novellUIController != null)
                     novellUIController.SetAdvanceInputEnabled(false);
                 ProcessOptionsAfterSpeechNode(node);
@@ -752,7 +824,7 @@ namespace DialogueSystem
                     yield return null;
             }
             else
-                yield return new WaitForSeconds(CalculateMessageDelay(text) / 1000f + 0.2f);
+                yield return new WaitForSecondsRealtime(CalculateMessageDelay(text) / 1000f + 0.2f);
 
             novellUIController?.SetAdvanceInputEnabled(false);
             ProcessOptionsAfterSpeechNode(node);
@@ -1775,7 +1847,7 @@ namespace DialogueSystem
         private IEnumerator DelayedGoToNextNode(PauseNodeData pauseNode)
         {
             float duration = IsFastForwardActive ? 0.01f : pauseNode.DurationSeconds;
-            yield return new WaitForSeconds(duration);
+            yield return new WaitForSecondsRealtime(duration);
 
             var context = CurrentContext;
             if (context != null)

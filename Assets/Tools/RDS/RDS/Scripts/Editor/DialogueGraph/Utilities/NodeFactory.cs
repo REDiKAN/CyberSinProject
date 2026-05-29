@@ -100,13 +100,16 @@ public static class NodeFactory
             return CreateRemoveSpriteFromSlot(position);
         else if (nodeType == typeof(TranslateCharacterSpriteNode))
             return CreateTranslateCharacterSpriteNode(position);
+        else if (nodeType == typeof(PhoneControlNode))
+            return CreatePhoneControlNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
     }
-
+    public static PhoneControlNode CreatePhoneControlNode(Vector2 position)
+    { var node = new PhoneControlNode(); node.Initialize(position); return node; }
     public static TranslateCharacterSpriteNode CreateTranslateCharacterSpriteNode(Vector2 position)
     { var node = new TranslateCharacterSpriteNode(); node.Initialize(position); return node; }
     public static RemoveSpriteFromSlot CreateRemoveSpriteFromSlot(Vector2 position)
