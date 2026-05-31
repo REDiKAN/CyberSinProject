@@ -1543,50 +1543,13 @@ public class DialogueGraphView : GraphView
         base.BuildContextualMenu(evt);
 
         var selectedNodes = selection.OfType<BaseNode>().ToList();
-        if (selectedNodes.Count != 2) return;
 
-        var nodeA = selectedNodes[0];
-        var nodeB = selectedNodes[1];
+        if (selectedNodes.Count < 2) return;
 
-        Edge edgeBetween = edges.FirstOrDefault(e =>
-            (e.output.node == nodeA && e.input.node == nodeB) ||
-            (e.output.node == nodeB && e.input.node == nodeA));
-
-        if (edgeBetween == null || nodeA.EntryPoint || nodeB.EntryPoint) return;
-
-        evt.menu.AppendSeparator();
-
-        Vector2 capturedLocalPos = evt.localMousePosition;
-
-        evt.menu.AppendAction("Insert Node Into Incision", (action) =>
-        {
-            if (editorWindow == null || undoManager == null) return;
-
-            Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
-
-            var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
-            searchWindow.Init(editorWindow, this);
-
-            searchWindow.ForcePosition = midPos;
-            searchWindow.OnNodeCreated = (type, pos) =>
-            {
-                var command = new InsertNodeInBetweenCommand(this, edgeBetween, type, pos);
-                undoManager.ExecuteCommand(command);
-            };
-
-            Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
-            SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
-        });
-
-        evt.menu.AppendAction("Swap places", a =>
-        {
-            var command = new SwapNodesCommand(this, nodeA, nodeB);
-            undoManager.ExecuteCommand(command);
-        });
+        bool hasEntryPoint = selectedNodes.Any(n => n.EntryPoint);
 
         evt.menu.AppendAction("Create Group", (action) =>
         {
-            var selectedNodes = selection.OfType<BaseNode>().ToList();
             Vector2 center = selectedNodes.Count > 0
                 ? selectedNodes.Aggregate(Vector2.zero, (acc, node) => acc + node.GetPosition().center) / selectedNodes.Count
                 : contentViewContainer.WorldToLocal(new Vector2(500, 500));
@@ -1594,6 +1557,45 @@ public class DialogueGraphView : GraphView
             var command = new CreateGroupCommand(this, "New Group", center - new Vector2(150, 100), selectedNodes);
             undoManager.ExecuteCommand(command);
         });
+
+        if (selectedNodes.Count == 2 && !hasEntryPoint)
+        {
+            var nodeA = selectedNodes[0];
+            var nodeB = selectedNodes[1];
+
+            Edge edgeBetween = edges.FirstOrDefault(e =>
+                (e.output.node == nodeA && e.input.node == nodeB) ||
+                (e.output.node == nodeB && e.input.node == nodeA));
+
+            if (edgeBetween != null)
+            {
+                evt.menu.AppendSeparator();
+                Vector2 capturedLocalPos = evt.localMousePosition;
+
+                evt.menu.AppendAction("Insert Node Into Incision", (action) =>
+                {
+                    if (editorWindow == null || undoManager == null) return;
+
+                    Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
+                    var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
+                    searchWindow.Init(editorWindow, this);
+                    searchWindow.ForcePosition = midPos;
+                    searchWindow.OnNodeCreated = (type, pos) =>
+                    {
+                        var command = new InsertNodeInBetweenCommand(this, edgeBetween, type, pos);
+                        undoManager.ExecuteCommand(command);
+                    };
+                    Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
+                    SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
+                });
+
+                evt.menu.AppendAction("Swap places", a =>
+                {
+                    var command = new SwapNodesCommand(this, nodeA, nodeB);
+                    undoManager.ExecuteCommand(command);
+                });
+            }
+        }
     }
 
     private List<(Type Type, string Name)> GetInsertableNodeTypes()
