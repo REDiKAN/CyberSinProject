@@ -69,6 +69,9 @@ namespace DialogueSystem
 
         private bool _isClosingPhoneViaScript = false;
 
+        private bool _isWaitingForPhoneClose = false;
+        private string _pendingPhoneCloseNodeGuid = string.Empty;
+
         private bool GetRequireButtonPress()
         {
             try {
@@ -493,34 +496,62 @@ namespace DialogueSystem
         private void ProcessPhoneControlNode(PhoneControlNodeData node)
         {
             var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
-
             if (phoneController == null)
             {
                 CUL.LogError($"[PhoneControlNode] PhoneController не найден! Node {node.Guid}");
                 GoToNextNode(node.Guid);
                 return;
             }
+
             switch (node.Action)
             {
                 case PhoneAction.Open:
                     if (!_isPhoneOverlayActive)
                     {
-                        phoneController.OpenPhone();
-                        CUL.Log($"[PhoneControlNode] Телефон открыт (Node {node.Guid})");
+                        StartCoroutine(WaitForPhoneOpenRoutine(phoneController, node.Guid));
                     }
-                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
+                    else
+                    {
+                        CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
+                        GoToNextNode(node.Guid);
+                    }
                     break;
+
                 case PhoneAction.Close:
                     if (_isPhoneOverlayActive)
                     {
-                        _isClosingPhoneViaScript = true;
-                        phoneController.ClosePhone();
-                        CUL.Log($"[PhoneControlNode] Телефон закрыт (Node {node.Guid})");
+                        _isWaitingForPhoneClose = true;
+                        _pendingPhoneCloseNodeGuid = node.Guid;
+                        _isAdvanceInputBlocking = true;
+                        _advanceInputReceived = false;
+
+                        chatUIController?.SetAdvanceInputEnabled(true);
+                        novellUIController?.SetAdvanceInputEnabled(true);
+
+                        CUL.Log($"[PhoneControlNode] Ожидание клика для закрытия телефона (Node {node.Guid})");
                     }
-                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
+                    else
+                    {
+                        CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
+                        GoToNextNode(node.Guid);
+                    }
                     break;
             }
-            GoToNextNode(node.Guid);
+        }
+
+        private IEnumerator WaitForPhoneOpenRoutine(Systems.UI.Messenger.PhoneController phoneController, string nodeGuid)
+        {
+            phoneController.OpenPhone();
+            Debug.Log($"[PhoneControlNode] Телефон открыт (Node {nodeGuid})");
+
+            yield return new WaitUntil(() => _isPhoneOverlayActive);
+            yield return null;
+
+            _isAdvanceInputBlocking = true;
+            _advanceInputReceived = false;
+            chatUIController?.SetAdvanceInputEnabled(true);
+
+            GoToNextNode(nodeGuid);
         }
 
 
@@ -736,7 +767,6 @@ namespace DialogueSystem
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
         {
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-
             if (speaker == null)
             {
                 Debug.LogError($"Speaker not found for MessageNode {node.Guid}");
@@ -746,14 +776,23 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
             string displayName = SanitizeSpeakerName(speaker.FirstName);
-            int delayMs = CalculateMessageDelay(messageText);
 
             if (_isPhoneOverlayActive)
             {
-                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
-                StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
+                _isAdvanceInputBlocking = true;
+                _advanceInputReceived = false;
+                _skipMessageWait = false;
+
+                chatUIController?.SetAdvanceInputEnabled(true);
+                novellUIController?.SetAdvanceInputEnabled(false);
+
+                int phoneDelayMs = 0;
+                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, phoneDelayMs);
+                StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, phoneDelayMs));
                 return;
             }
+
+            int delayMs = CalculateMessageDelay(messageText);
 
             if (currentChatIndex != 0)
             {
@@ -764,6 +803,7 @@ namespace DialogueSystem
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
+
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
@@ -1891,7 +1931,10 @@ namespace DialogueSystem
             isWaitingForInput = false;
             _advanceInputReceived = false;
             _skipMessageWait = false;
+            _isWaitingForPhoneClose = false;
+            _pendingPhoneCloseNodeGuid = string.Empty;
             endDialogueEvent?.Invoke();
+
             if (chatUIController != null)
                 chatUIController.ClearAllMessages();
         }
@@ -2084,8 +2127,26 @@ namespace DialogueSystem
 
         private void HandleDialogueAdvanceInput()
         {
-            if (isWaitingForInput)
+            if (isWaitingForInput) return;
+
+            if (_isWaitingForPhoneClose)
+            {
+                _isWaitingForPhoneClose = false;
+                _isAdvanceInputBlocking = false;
+                _isClosingPhoneViaScript = true;
+
+                var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
+                if (phoneController != null)
+                {
+                    phoneController.ClosePhone();
+                }
+
+                chatUIController?.SetAdvanceInputEnabled(false);
+                novellUIController?.SetAdvanceInputEnabled(false);
+
+                GoToNextNode(_pendingPhoneCloseNodeGuid);
                 return;
+            }
 
             if (_isAdvanceInputBlocking)
                 _advanceInputReceived = true;

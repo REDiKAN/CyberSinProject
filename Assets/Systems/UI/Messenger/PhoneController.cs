@@ -34,39 +34,31 @@ namespace Systems.UI.Messenger
             var phoneElement = _uiManager.GetScreenElement(GameScreen.Phone);
             if (phoneElement != null) OnPhoneOverlayOpened(phoneElement);
         }
-
         public void OnPhoneOverlayOpened(VisualElement phoneRoot)
         {
             if (_chatUI != null && phoneRoot != null)
             {
                 _chatUI.InitializeUI(phoneRoot);
-                _chatUI.ClearAllMessages();
                 CUL.Log("ChatUI инициализирован для Phone-оверлея");
             }
-
-            var closeButton = phoneRoot.Q<Button>("ClosePhoneButton");
-            if (closeButton != null)
-            {
-                closeButton.clicked -= ClosePhone;
-                closeButton.clicked += ClosePhone;
-                 
-                CUL.Log("Кнопка ClosePhoneButton найдена и подписана программно.");
-            }
-            else CUL.LogError("Кнопка ClosePhoneButton не найдена в UXML. Проверьте атрибут name.");
         }
+
 
         public void ClosePhone()
         {
             if (_uiManager == null) return;
 
-            CUL.Log("[TRACE] ClosePhone вызван");
+            Debug.Log("[TRACE] ClosePhone вызван");
 
             if (!_uiManager.HasAnyOverlayOpen)
             {
-                CUL.LogWarning("PhoneController: Нет открытых оверлеев. Игнорирую вызов ClosePhone.");
+                Debug.LogWarning("PhoneController: Нет открытых оверлеев. Игнорирую вызов ClosePhone.");
                 return;
             }
-            CUL.Log("Закрытие телефона");
+
+            Debug.Log("Закрытие телефона");
+
+            _chatUI?.ClearAllMessages();
             _uiManager.CloseCurrentOverlay();
         }
     }
