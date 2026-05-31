@@ -364,9 +364,6 @@ namespace DialogueSystem.Editor
             EditorApplication.update += UpdateSelectionPanel;
         }
 
-        /// <summary>
-        /// Генерация тулбара с новыми элементами управления
-        /// </summary>
         private void GenerateToolbar()
         {
             var toolbar = new Toolbar();
@@ -448,14 +445,6 @@ namespace DialogueSystem.Editor
                 style = { marginLeft = 10 }
             };
             toolbar.Add(alignButton);
-
-            var searchButton = new Button(() => graphView.ShowSearchOverlay())
-            {
-                text = "🔍 Search",
-                tooltip = "Найти узлы по тексту, персонажу или типу",
-                style = { marginLeft = 10 }
-            };
-            toolbar.Add(searchButton);
 
             rootVisualElement.Add(toolbar);
         }
