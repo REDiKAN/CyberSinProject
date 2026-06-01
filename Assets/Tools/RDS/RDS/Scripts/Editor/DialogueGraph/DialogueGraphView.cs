@@ -1541,41 +1541,39 @@ public class DialogueGraphView : GraphView
     public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
     {
         base.BuildContextualMenu(evt);
+        var selectedGroups = selection.OfType<DialogueGroup>().ToList();
+        if (selectedGroups.Count == 1)
+        {
+            var group = selectedGroups[0];
+            var screenPos = GUIUtility.GUIToScreenPoint(evt.localMousePosition);
+            evt.menu.AppendAction("Change Group Color", _ => UnityEditor.PopupWindow.Show(new Rect(screenPos, Vector2.one), new GroupColorPickerPopup(group, this)));
+        }
 
         var selectedNodes = selection.OfType<BaseNode>().ToList();
-
         if (selectedNodes.Count < 2) return;
-
         bool hasEntryPoint = selectedNodes.Any(n => n.EntryPoint);
-
         evt.menu.AppendAction("Create Group", (action) =>
         {
             Vector2 center = selectedNodes.Count > 0
                 ? selectedNodes.Aggregate(Vector2.zero, (acc, node) => acc + node.GetPosition().center) / selectedNodes.Count
                 : contentViewContainer.WorldToLocal(new Vector2(500, 500));
-
             var command = new CreateGroupCommand(this, "New Group", center - new Vector2(150, 100), selectedNodes);
             undoManager.ExecuteCommand(command);
         });
-
         if (selectedNodes.Count == 2 && !hasEntryPoint)
         {
             var nodeA = selectedNodes[0];
             var nodeB = selectedNodes[1];
-
             Edge edgeBetween = edges.FirstOrDefault(e =>
                 (e.output.node == nodeA && e.input.node == nodeB) ||
                 (e.output.node == nodeB && e.input.node == nodeA));
-
             if (edgeBetween != null)
             {
                 evt.menu.AppendSeparator();
                 Vector2 capturedLocalPos = evt.localMousePosition;
-
                 evt.menu.AppendAction("Insert Node Into Incision", (action) =>
                 {
                     if (editorWindow == null || undoManager == null) return;
-
                     Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
                     var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
                     searchWindow.Init(editorWindow, this);
@@ -1588,7 +1586,6 @@ public class DialogueGraphView : GraphView
                     Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
                     SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
                 });
-
                 evt.menu.AppendAction("Swap places", a =>
                 {
                     var command = new SwapNodesCommand(this, nodeA, nodeB);
@@ -1629,5 +1626,29 @@ public class DialogueGraphView : GraphView
         list.Add((typeof(DebugErrorNode), "Debug Error"));
 
         return list;
+    }
+
+    private class GroupColorPickerPopup : PopupWindowContent
+    {
+        private readonly DialogueGroup _group;
+        private readonly DialogueGraphView _graphView;
+
+        public GroupColorPickerPopup(DialogueGroup group, DialogueGraphView graphView)
+        {
+            _group = group;
+            _graphView = graphView;
+        }
+
+        public override Vector2 GetWindowSize() => new Vector2(200, 40);
+
+        public override void OnGUI(Rect rect)
+        {
+            var newColor = EditorGUI.ColorField(rect, string.Empty, _group.BackgroundColor);
+            if (newColor != _group.BackgroundColor)
+            {
+                _group.SetBackgroundColor(newColor);
+                _graphView.MarkUnsavedChangeWithoutFile();
+            }
+        }
     }
 }

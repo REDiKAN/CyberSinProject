@@ -10,6 +10,7 @@ namespace DialogueSystem
         public string Guid;
         public string Title;
         public Vector2 Position;
+        public Color BackgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.5f);
         public List<string> NodeGuids = new List<string>();
     }
 }

@@ -1604,6 +1604,7 @@ public class GraphSaveUtility
         foreach (var groupData in containerCache.GroupDatas)
         {
             var group = new DialogueGroup(groupData.Title, groupData.Guid, groupData.Position, targetGraphView);
+            group.SetBackgroundColor(groupData.BackgroundColor);
             targetGraphView.AddElement(group);
 
             foreach (var nodeGuid in groupData.NodeGuids)
@@ -1626,7 +1627,6 @@ public class GraphSaveUtility
     private void SaveGroups(DialogueContainer container)
     {
         container.GroupDatas.Clear();
-
         var groups = targetGraphView.graphElements.OfType<DialogueGroup>().ToList();
         foreach (var group in groups)
         {
@@ -1634,7 +1634,8 @@ public class GraphSaveUtility
             {
                 Guid = group.GroupGuid,
                 Title = group.title,
-                Position = group.GetPosition().position
+                Position = group.GetPosition().position,
+                BackgroundColor = group.BackgroundColor
             };
 
             foreach (var element in group.containedElements)
@@ -1644,6 +1645,7 @@ public class GraphSaveUtility
             container.GroupDatas.Add(groupData);
         }
     }
+
 
     /// <summary>
     /// Сохраняет граф в существующий DialogueContainer (Batched)
