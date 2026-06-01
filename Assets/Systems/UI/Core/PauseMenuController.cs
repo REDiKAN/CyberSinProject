@@ -28,8 +28,6 @@ namespace Systems.UI.Core
         protected override void UnbindUI()
         {
             if (_continueButton != null) _continueButton.clicked -= _uiManager.CloseCurrentOverlay;
-            // Отписываться от лямбд сложнее, но т.к. эти кнопки живут вечно, это не критично. 
-            // Если хочешь идеальной чистоты - вынеси лямбды в отдельные методы, как в MainMenu.
         }
     }
 }

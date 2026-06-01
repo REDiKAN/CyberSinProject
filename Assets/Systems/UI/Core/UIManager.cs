@@ -191,8 +191,6 @@ public class UIManager : MonoBehaviour
             _overlayLayer.pickingMode = PickingMode.Ignore;
 
             if (config.PauseGame) SetGamePause(false);
-
-            OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
         }
         else
         {
@@ -394,6 +392,7 @@ public class UIManager : MonoBehaviour
     {
         if (!_screens.TryGetValue(screen, out VisualElement screenElement)) return;
         if (!_screenConfigs.TryGetValue(screen, out ScreenMapping config)) return;
+        if (_overlayStack.Count > 0 && _overlayStack.Peek() == screen) return; // ЭТО ГОВНО СРАБОТАЛО
 
         _overlayLayer.pickingMode = PickingMode.Position;
         _overlayStack.Push(screen);
