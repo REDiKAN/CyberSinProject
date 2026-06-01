@@ -85,8 +85,24 @@ namespace Systems.ResourceLoading
         private void StartGameFlow()
         {
             CUL.Log("Запуск игрового процесса...");
-            _uiManager.SwitchScreen(GameScreen.Chat); // Или Novell, в зависимости от твоей логики
-            _dialogueManager.BeginDialogue();
+
+            // Если RDS подключен (стандартный игровой процесс)
+            if (_dialogueManager != null)
+            {
+                // Отдаем команду RDS начать диалог.
+                // RDS сам считает первый узел и вызовет _uiManager.SwitchScreen() с нужным экраном.
+                _dialogueManager.BeginDialogue();
+            }
+            else
+            {
+                // Фолбэк для тестовых сцен: если DialogueManager отключен/удален со сцены,
+                // принудительно открываем нужный экран, чтобы игра не зависла в главном меню.
+                CUL.LogWarning("[GameDirector] DialogueManager не назначен! Запускаем резервный тестовый режим.");
+                
+                // Здесь вы можете указать GameScreen.Chat или GameScreen.Novell в зависимости от того, 
+                // какой UI вы сейчас верстаете/тестируете
+                _uiManager.SwitchScreen(GameScreen.Novell); 
+            }
         }
 
         private void OnDestroy()
