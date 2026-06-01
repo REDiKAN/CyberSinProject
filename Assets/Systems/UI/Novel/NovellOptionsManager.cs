@@ -38,8 +38,8 @@ namespace Systems.UI.Novel
         {
             if (_optionContainer != null)
             {
-                _optionContainer.RemoveFromClassList("OptionBarVisible");
-                _optionContainer.AddToClassList("OptionBarHidden");
+                _optionContainer.RemoveFromClassList("NovellScreen-OptionBarVisible");
+                _optionContainer.AddToClassList("NovellScreen-OptionBarHidden");
             }
             _onHidePanel?.Invoke();
         }
@@ -90,14 +90,14 @@ namespace Systems.UI.Novel
                     text = buttonText
                 };
                 
-                button.AddToClassList("OptionButtonStyle");
+                button.AddToClassList("NovellScreen-OptionButtonStyle");
 
                 _optionContainer.Add(button);
                 return button;
             }
             catch (Exception ex)
             {
-                CUL.LogError("[OptionsManager] CreateOptionButton EXCEPTION: " + ex.Message);
+                CUL.LogError("CreateOptionButton EXCEPTION: " + ex.Message);
                 return null;
             }
         }
@@ -107,8 +107,8 @@ namespace Systems.UI.Novel
             if (_optionContainer != null)
             {
                 _optionContainer.style.flexDirection = FlexDirection.Column;
-                _optionContainer.RemoveFromClassList("OptionBarHidden");
-                _optionContainer.AddToClassList("OptionBarVisible");
+                _optionContainer.RemoveFromClassList("NovellScreen-OptionBarHidden");
+                _optionContainer.AddToClassList("NovellScreen-OptionBarVisible");
             }
             _onShowPanel?.Invoke();
         }

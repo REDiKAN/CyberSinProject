@@ -673,7 +673,7 @@ MonoBehaviour:
   _testBackground: {fileID: 6840857970483876212, guid: b23197bb2c001ec4dbea613487bb451f, type: 3}
   _testCharacter1: {fileID: -3164809056393425246, guid: 70cea689b53b051448eeaa45ca232ed9, type: 3}
   _testCharacter2: {fileID: -855298285791758126, guid: 21f9d931eda229540b7a75e1ad8e1d04, type: 3}
-  _runOnStart: 1
+  _runOnStart: 0
   _stepDelay: 0.5
 --- !u!1 &1785846908
 GameObject:
@@ -894,24 +894,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   _mainDocument: {fileID: 1933214209}
   _screenMappings:
-  - Type: 0
-    Uxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
-    IsOverlay: 0
   - Type: 1
     Uxml: {fileID: 9197481963319205126, guid: 24734a739f9678b41af65f13bb5b02bf, type: 3}
     IsOverlay: 0
+    PauseGame: 1
+  - Type: 0
+    Uxml: {fileID: 9197481963319205126, guid: 244a65e6970d6334a987e7198bbfd224, type: 3}
+    IsOverlay: 0
+    PauseGame: 1
   - Type: 5
     Uxml: {fileID: 9197481963319205126, guid: 315e39a3dadc3b04ba576d8b1fad2c10, type: 3}
     IsOverlay: 0
+    PauseGame: 1
   - Type: 2
     Uxml: {fileID: 9197481963319205126, guid: 969304f3ddf84994087d716e4760bd69, type: 3}
     IsOverlay: 1
+    PauseGame: 1
   - Type: 6
     Uxml: {fileID: 9197481963319205126, guid: bd60947bae2e38d4297ed73e295e2c9f, type: 3}
     IsOverlay: 1
+    PauseGame: 1
   - Type: 3
     Uxml: {fileID: 9197481963319205126, guid: 32dc7261bd3d2324fa0830743a81eea0, type: 3}
     IsOverlay: 1
+    PauseGame: 1
   _blackScreenUxml: {fileID: 9197481963319205126, guid: 7a62eebdfbcf4214ba1aabfbac81eea8, type: 3}
   _fadeColor: {r: 0, g: 0, b: 0, a: 1}
   _allowSkipFade: 1
@@ -944,6 +950,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _fastForwardEnabled: 1
+  ChapterTransitionDelaySeconds: 3
 --- !u!114 &1933214209
 MonoBehaviour:
   m_ObjectHideFlags: 0

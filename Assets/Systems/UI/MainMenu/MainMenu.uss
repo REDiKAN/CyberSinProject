@@ -1,7 +1,82 @@
 :root {
 }
 
-.Button {
+/* === BG - фоновое изображение === */
+.MainMenu-BG {
+    flex-grow: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex");
+    -unity-background-scale-mode: scale-and-crop;
+    filter: blur(10);
+}
+
+/* === Logo === */
+.MainMenu-Logo {
+    flex-grow: 1;
+    background-image: url("project://database/Assets/Content/LegacyResources/Sprites/logo.png?fileID=2800000&amp;guid=0a2c4cbc6c18ece4a82524af7160f00e&amp;type=3#logo");
+    -unity-background-scale-mode: scale-to-fit;
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 39%;
+    height: 20%;
+}
+
+/* === Правая панель (обёртка с row-reverse) === */
+.MainMenu-RightPanelWrapper {
+    flex-grow: 1;
+    flex-direction: row-reverse;
+    width: 100%;
+    height: 100%;
+}
+
+/* === Внешний контейнер панели кнопок (изначально visibility: hidden) === */
+.MainMenu-ButtonPanelOuter {
+    height: auto;
+    width: 25%;
+    background-color: rgb(32, 32, 32);
+    border-top-color: rgb(255, 69, 0);
+    border-left-color: rgb(255, 69, 0);
+    border-right-color: rgb(255, 69, 0);
+    border-bottom-color: rgb(255, 69, 0);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    margin-bottom: 3%;
+    margin-top: 3%;
+    margin-right: 0;
+    margin-left: 0;
+    visibility: hidden;
+}
+
+/* === Внутренний контейнер панели кнопок === */
+.MainMenu-ButtonPanelInner {
+    flex-grow: 1;
+    justify-content: center;
+    padding-left: 6px;
+    padding-right: 6px;
+    visibility: visible;
+}
+
+/* === Заголовок "Главное меню" === */
+.MainMenu-TitleLabel {
+    color: rgb(255, 69, 0);
+    -unity-text-align: middle-center;
+    font-size: 32px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    visibility: hidden;
+}
+
+/* === Базовые стили кнопок === */
+.MainMenu-Button {
     font-size: 24px;
     color: rgb(255, 255, 255);
     background-color: rgb(32, 32, 32);
@@ -19,14 +94,11 @@
     padding-left: 40px;
     padding-right: 40px;
     margin-bottom: 15px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
     margin-top: 26px;
 }
 
-.Button:hover {
+/* === Hover состояние кнопок === */
+.MainMenu-Button:hover {
     font-size: 24px;
     color: rgb(255, 255, 255);
     background-color: rgb(255, 69, 0);
@@ -38,7 +110,8 @@
     margin-bottom: 15px;
 }
 
-.Button:active {
+/* === Active состояние кнопок === */
+.MainMenu-Button:active {
     font-size: 24px;
     color: rgb(255, 255, 255);
     background-color: rgb(214, 97, 54);
@@ -48,4 +121,9 @@
     padding-left: 40px;
     padding-right: 40px;
     margin-bottom: 15px;
+}
+
+/* === Специфичный стиль для кнопки выхода (был inline border-radius: 5px) === */
+.MainMenu-ExitButton {
+    border-radius: 5px;
 }

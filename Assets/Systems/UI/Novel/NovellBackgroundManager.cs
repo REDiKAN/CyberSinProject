@@ -79,16 +79,16 @@ namespace Systems.UI.Novel
         private IEnumerator FadeOverlayIn()
         {
             if (_backgroundOverlay == null) yield break;
-            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOff");
-            _backgroundOverlay.AddToClassList("BackscreenBackgroundOn");
+            _backgroundOverlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOff");
+            _backgroundOverlay.AddToClassList("NovellScreen-BackscreenBackgroundOn");
             yield return new WaitForSeconds(0.5f);
         }
 
         private IEnumerator FadeOverlayOut()
         {
             if (_backgroundOverlay == null) yield break;
-            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
-            _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+            _backgroundOverlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
+            _backgroundOverlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
             yield return new WaitForSeconds(0.5f);
         }
     }

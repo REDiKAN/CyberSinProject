@@ -50,12 +50,12 @@ namespace Systems.UI.Messenger
 
             if (enabled)
             {
-                _root.AddToClassList("blured");
+                _root.AddToClassList("ChatUI-blured");
                 CUL.SLog("[SetBlur] Блюр включён.");
             }
             else
             {
-                _root.RemoveFromClassList("blured");
+                _root.RemoveFromClassList("ChatUI-blured");
                 CUL.SLog("[SetBlur] Блюр выключен.");
             }
         }
@@ -67,7 +67,7 @@ namespace Systems.UI.Messenger
                 SetBlur(false);
                 return;
             }
-            SetBlur(!_root.ClassListContains("blured"));
+            SetBlur(!_root.ClassListContains("ChatUI-blured"));
         }
 
         public void Unregister()
@@ -83,9 +83,9 @@ namespace Systems.UI.Messenger
             _isBottomBarHidden = !_isBottomBarHidden;
 
             if (_isBottomBarHidden)
-                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _bottomBar.AddToClassList("ChatUI-BottomBarSizesHidden");
             else
-                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _bottomBar.RemoveFromClassList("ChatUI-BottomBarSizesHidden");
         }
     }
 }

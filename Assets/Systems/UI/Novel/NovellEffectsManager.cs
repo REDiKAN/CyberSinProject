@@ -32,12 +32,12 @@ namespace Systems.UI.Novel
 
             if (enabled)
             {
-                _root.AddToClassList("blured");
+                _root.AddToClassList("NovellScreen-blured");
                 CUL.SLog("[SetBlur] Блюр включён.");
             }
             else
             {
-                _root.RemoveFromClassList("blured");
+                _root.RemoveFromClassList("NovellScreen-blured");
                 CUL.SLog("[SetBlur] Блюр выключен.");
             }
         }
@@ -49,7 +49,7 @@ namespace Systems.UI.Novel
                 SetBlur(false);
                 return;
             }
-            SetBlur(!_root.ClassListContains("blured"));
+            SetBlur(!_root.ClassListContains("NovellScreen-blured"));
         }
 
         public void Unregister()
@@ -66,11 +66,11 @@ namespace Systems.UI.Novel
 
             if (_isBottomBarHidden)
             {
-                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _bottomBar.AddToClassList("NovellScreen-BottomBarSizesHidden");
             }
             else
             {
-                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _bottomBar.RemoveFromClassList("NovellScreen-BottomBarSizesHidden");
             }
         }
     }

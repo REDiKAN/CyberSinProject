@@ -231,14 +231,14 @@ namespace Systems.UI.Novel
             {
                 var slotContainer = _root.Q<VisualElement>("Slot" + (i + 1));
                 if (slotContainer != null)
-                    characterSlots[i] = slotContainer.Q<VisualElement>(className: "image");
+                    characterSlots[i] = slotContainer.Q<VisualElement>(className: "NovellScreen-image");
 
                 if (characterSlots[i] == null)
                     CUL.LogWarning("Элемент с классом 'image' внутри Slot" + (i + 1) + " не найден.");
             }
 
             var soloSlotContainer = _root.Q<VisualElement>("SoloSlot");
-            var soloSlot = soloSlotContainer?.Q<VisualElement>(className: "image");
+            var soloSlot = soloSlotContainer?.Q<VisualElement>(className: "NovellScreen-image");
 
             _bgManager = new NovellBackgroundManager(this, backgroundImage, bgOverlay, backgroundOverlay);
             _textManager = new NovellTextManager(this, nameLabel, textLabel, _typingSpeed, _startDelay);
@@ -273,7 +273,7 @@ namespace Systems.UI.Novel
             if (_root.Q<VisualElement>("BGOverlay") == null)
                 CUL.LogWarning("Элемент BGOverlay не найден в UXML.");
 
-            if (_root.Q<VisualElement>("SoloSlot")?.Q<VisualElement>(className: "image") == null)
+            if (_root.Q<VisualElement>("SoloSlot")?.Q<VisualElement>(className: "NovellScreen-image") == null)
                 CUL.LogWarning("SoloSlot не найден в UXML.");
         }
 
@@ -281,8 +281,8 @@ namespace Systems.UI.Novel
         {
             var overlay = _root.Q<VisualElement>("BackgroundOverlay");
             if (overlay == null) return;
-            overlay.AddToClassList("BackscreenBackgroundOff");
-            overlay.RemoveFromClassList("BackscreenBackgroundOn");
+            overlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
+            overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
         }
 
         private void ProcessPendingCommands()
@@ -335,8 +335,8 @@ namespace Systems.UI.Novel
             var overlay = _root?.Q<VisualElement>("BackgroundOverlay");
             if (overlay != null)
             {
-                overlay.AddToClassList("BackscreenBackgroundOn");
-                overlay.RemoveFromClassList("BackscreenBackgroundOff");
+                overlay.AddToClassList("NovellScreen-BackscreenBackgroundOn");
+                overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOff");
             }
 
             // Ждём fade out
@@ -372,8 +372,8 @@ namespace Systems.UI.Novel
 
             if (overlay != null)
             {
-                overlay.AddToClassList("BackscreenBackgroundOff");
-                overlay.RemoveFromClassList("BackscreenBackgroundOn");
+                overlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
+                overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
             }
 
             await Task.Delay((int)(fadeDuration * 1000));

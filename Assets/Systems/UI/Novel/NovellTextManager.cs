@@ -51,11 +51,11 @@ namespace Systems.UI.Novel
 
             if (string.IsNullOrEmpty(name))
             {
-                _nameLabel.AddToClassList("NameHidden");
+                _nameLabel.AddToClassList("NovellScreen-NameHidden");
             }
             else
             {
-                _nameLabel.RemoveFromClassList("NameHidden");
+                _nameLabel.RemoveFromClassList("NovellScreen-NameHidden");
                 _nameLabel.text = name;
             }
         }
@@ -63,19 +63,19 @@ namespace Systems.UI.Novel
         public void ClearSpeakerName()
         {
             if (_nameLabel == null) return;
-            _nameLabel.AddToClassList("NameHidden");
+            _nameLabel.AddToClassList("NovellScreen-NameHidden");
         }
 
         public void HideText()
         {
             if (_textLabel != null)
-                _textLabel.AddToClassList("TextHidden");
+                _textLabel.AddToClassList("NovellScreen-TextHidden");
         }
 
         public void ShowText()
         {
             if (_textLabel != null)
-                _textLabel.RemoveFromClassList("TextHidden");
+                _textLabel.RemoveFromClassList("NovellScreen-TextHidden");
         }
 
         private IEnumerator TypeTextRoutine(string text)

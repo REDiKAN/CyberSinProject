@@ -1,40 +1,40 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
     <Style src="project://database/Assets/Systems/UI/Novel/NovellScreen.uss?fileID=7433441132597879392&amp;guid=85ddf015a6924594c997674c6007a36c&amp;type=3#NovellScreen"/>
-    <ui:VisualElement name="NovellUIHandler" class="ScreenRoot">
-        <ui:Image name="BG" scale-mode="ScaleAndCrop" class="BG">
-            <ui:VisualElement name="SlotsContainer" class="SlotsContainer">
-                <ui:VisualElement name="SoloSlot" class="SpryteSlot SoloSlotStyle">
-                    <ui:VisualElement name="Image0" class="image"/>
+    <ui:VisualElement name="NovellUIHandler" class="NovellScreen-ScreenRoot">
+        <ui:Image name="BG" scale-mode="ScaleAndCrop" class="NovellScreen-BG">
+            <ui:VisualElement name="SlotsContainer" class="NovellScreen-SlotsContainer">
+                <ui:VisualElement name="SoloSlot" class="NovellScreen-SpryteSlot NovellScreen-SoloSlotStyle">
+                    <ui:VisualElement name="Image0" class="NovellScreen-image"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="Slot1" class="SpryteSlot">
-                    <ui:VisualElement name="Image1" class="image"/>
+                <ui:VisualElement name="Slot1" class="NovellScreen-SpryteSlot">
+                    <ui:VisualElement name="Image1" class="NovellScreen-image"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="Slot2" class="SpryteSlot">
-                    <ui:VisualElement name="Image2" class="image"/>
+                <ui:VisualElement name="Slot2" class="NovellScreen-SpryteSlot">
+                    <ui:VisualElement name="Image2" class="NovellScreen-image"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="Slot3" class="SpryteSlot">
-                    <ui:VisualElement name="Image3" class="image"/>
+                <ui:VisualElement name="Slot3" class="NovellScreen-SpryteSlot">
+                    <ui:VisualElement name="Image3" class="NovellScreen-image"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="Slot4" class="SpryteSlot">
-                    <ui:VisualElement name="Image4" class="image"/>
+                <ui:VisualElement name="Slot4" class="NovellScreen-SpryteSlot">
+                    <ui:VisualElement name="Image4" class="NovellScreen-image"/>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:Image>
-        <ui:VisualElement name="BGOverlay" class="BGOverlay"/>
-        <ui:VisualElement name="BackgroundOverlay" class="BackgroundOverlay BackscreenBackgroundOff"/>
-        <ui:VisualElement name="OptionBar" class="OptionBarSizes">
+        <ui:VisualElement name="BGOverlay" class="NovellScreen-BGOverlay"/>
+        <ui:VisualElement name="BackgroundOverlay" class="NovellScreen-BackgroundOverlay NovellScreen-BackscreenBackgroundOff"/>
+        <ui:VisualElement name="OptionBar" class="NovellScreen-OptionBarSizes">
             <ui:Instance template="SettingsPanel" class="vertical"/>
         </ui:VisualElement>
-        <ui:VisualElement name="OptionContainer" class="OptionContainerStyle OptionBarHidden"/>
-        <ui:VisualElement name="BottomBar" class="BottomBar BottomBarStyle BottomBarSizes">
-            <ui:VisualElement name="HeaderHandler" class="HeaderHandlerStyle">
-                <ui:Label name="Name" class="Name"/>
-                <ui:Button name="HideBottomBarButton" class="BottomBarButtonStyle">
-                    <ui:VisualElement class="BottomBarButtonHideIcon"/>
+        <ui:VisualElement name="OptionContainer" class="NovellScreen-OptionContainerStyle NovellScreen-OptionBarHidden"/>
+        <ui:VisualElement name="BottomBar" class="NovellScreen-BottomBar NovellScreen-BottomBarStyle NovellScreen-BottomBarSizes">
+            <ui:VisualElement name="HeaderHandler" class="NovellScreen-HeaderHandlerStyle">
+                <ui:Label name="Name" class="NovellScreen-Name"/>
+                <ui:Button name="HideBottomBarButton" class="NovellScreen-BottomBarButtonStyle">
+                    <ui:VisualElement class="NovellScreen-BottomBarButtonHideIcon"/>
                 </ui:Button>
             </ui:VisualElement>
-            <ui:Label text="" name="Text" class="MainText"/>
+            <ui:Label text="" name="Text" class="NovellScreen-MainText"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

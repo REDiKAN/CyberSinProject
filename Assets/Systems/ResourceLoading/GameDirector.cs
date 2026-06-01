@@ -97,7 +97,7 @@ namespace Systems.ResourceLoading
             {
                 // Фолбэк для тестовых сцен: если DialogueManager отключен/удален со сцены,
                 // принудительно открываем нужный экран, чтобы игра не зависла в главном меню.
-                CUL.LogWarning("[GameDirector] DialogueManager не назначен! Запускаем резервный тестовый режим.");
+                CUL.LogWarning("DialogueManager не назначен! Запускаем резервный тестовый режим.");
                 
                 // Здесь вы можете указать GameScreen.Chat или GameScreen.Novell в зависимости от того, 
                 // какой UI вы сейчас верстаете/тестируете

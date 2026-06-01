@@ -44,7 +44,7 @@ namespace Systems.UI.Messenger
 
         public void HideOptionsPanel()
         {
-            _contentContainer?.RemoveFromClassList("UserMessageSelect");
+            _contentContainer?.RemoveFromClassList("ChatUI-UserMessageSelect");
         }
 
         public void ClearAllOptions()
@@ -79,7 +79,7 @@ namespace Systems.UI.Messenger
                 });
             }
 
-            _contentContainer?.AddToClassList("UserMessageSelect");
+            _contentContainer?.AddToClassList("ChatUI-UserMessageSelect");
             OnOptionsShown?.Invoke();
             yield break;
         }
@@ -103,7 +103,7 @@ namespace Systems.UI.Messenger
                     {
                         text = buttonText
                     };
-                    button.AddToClassList("OptionButtonStyle");
+                    button.AddToClassList("ChatUI-OptionButtonStyle");
                 }
 
                 button.style.marginBottom = 12f;

@@ -87,14 +87,14 @@ namespace Systems.UI.Novel
             _soloSlotSprite = sprite;
             ApplyFlip(_soloSlot, flipped);
 
-            _soloSlot.RemoveFromClassList("CharInactive");
-            _soloSlot.AddToClassList("CharActive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharInactive");
+            _soloSlot.AddToClassList("NovellScreen-CharActive");
             _soloSlotActive = true;
 
             if (instant || !isNewCharacter)
             {
-                _soloSlot.RemoveFromClassList("imageTransitionAnimation");
-                _soloSlot.RemoveFromClassList("CharHidden");
+                _soloSlot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+                _soloSlot.RemoveFromClassList("NovellScreen-CharHidden");
             }
             else
             {
@@ -135,10 +135,10 @@ namespace Systems.UI.Novel
             if (_soloSlot == null) return;
 
             _soloSlot.style.backgroundImage = StyleKeyword.Null;
-            _soloSlot.RemoveFromClassList("CharActive");
-            _soloSlot.RemoveFromClassList("CharInactive");
-            _soloSlot.RemoveFromClassList("CharHidden");
-            _soloSlot.RemoveFromClassList("imageTransitionAnimation");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharActive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharInactive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharHidden");
+            _soloSlot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
             
             if (_soloSlotContainer != null)
                 _soloSlotContainer.style.paddingTop = 0;
@@ -169,15 +169,15 @@ namespace Systems.UI.Novel
             slot.style.backgroundImage = Background.FromSprite(sprite);
             _characterSprites[slotIndex] = sprite;
 
-            slot.RemoveFromClassList("CharInactive");
-            slot.AddToClassList("CharActive");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.AddToClassList("NovellScreen-CharActive");
             ApplyFlip(slot, flipped);
             _characterActive[slotIndex] = true;
 
             if (instant || !isNewCharacter)
             {
-                slot.RemoveFromClassList("imageTransitionAnimation");
-                slot.RemoveFromClassList("CharHidden");
+                slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+                slot.RemoveFromClassList("NovellScreen-CharHidden");
             }
             else
             {
@@ -220,9 +220,9 @@ namespace Systems.UI.Novel
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
 
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharInactive");
-            slot.AddToClassList("CharActive");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.AddToClassList("NovellScreen-CharActive");
 
             _characterActive[slotIndex] = true;
         }
@@ -232,9 +232,9 @@ namespace Systems.UI.Novel
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
 
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharActive");
-            slot.AddToClassList("CharInactive");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharActive");
+            slot.AddToClassList("NovellScreen-CharInactive");
         }
 
         public void FocusOnCharacter(int activeSlotIndex)
@@ -385,11 +385,11 @@ namespace Systems.UI.Novel
             if (slot == null) return;
 
             slot.style.backgroundImage = StyleKeyword.Null;
-            slot.RemoveFromClassList("CharActive");
-            slot.RemoveFromClassList("CharInactive");
-            slot.RemoveFromClassList("CharFlipped");
-            slot.RemoveFromClassList("CharHidden");
-            slot.RemoveFromClassList("imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharActive");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.RemoveFromClassList("NovellScreen-CharFlipped");
+            slot.RemoveFromClassList("NovellScreen-CharHidden");
+            slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
             
             
             if (_slotContainers[slotIndex] != null)
@@ -401,26 +401,26 @@ namespace Systems.UI.Novel
 
         private IEnumerator FadeInRoutine(VisualElement slot)
         {
-            slot.RemoveFromClassList("imageTransitionAnimation");
-            slot.AddToClassList("CharHidden");
+            slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+            slot.AddToClassList("NovellScreen-CharHidden");
             yield return null;
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharHidden");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharHidden");
             yield return new WaitForSeconds(FADE_DURATION_SEC);
         }
 
         private IEnumerator FadeOutRoutine(VisualElement slot, Action onComplete)
         {
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.AddToClassList("CharHidden");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.AddToClassList("NovellScreen-CharHidden");
             yield return new WaitForSeconds(FADE_DURATION_SEC);
             onComplete?.Invoke();
         }
 
         private void ApplyFlip(VisualElement slot, bool flipped)
         {
-            if (flipped) slot.AddToClassList("CharFlipped");
-            else slot.RemoveFromClassList("CharFlipped");
+            if (flipped) slot.AddToClassList("NovellScreen-CharFlipped");
+            else slot.RemoveFromClassList("NovellScreen-CharFlipped");
         }
         
         private void StartMove(int slotIndex, VisualElement element, VisualElement container, float fromOffset, float toOffset)
