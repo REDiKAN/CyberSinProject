@@ -104,7 +104,7 @@ namespace Systems.UI.NavigationPanel
 
         private void OnSettingsClicked()
         {
-            _uiManager?.SwitchScreen(GameScreen.Settings);
+            _uiManager?.SwitchScreen(GameScreen.PauseMenu);
         }
 
         private void OnStatsClicked()

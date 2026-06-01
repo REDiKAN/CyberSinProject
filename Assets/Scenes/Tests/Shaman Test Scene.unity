@@ -899,7 +899,7 @@ MonoBehaviour:
     IsOverlay: 0
     PauseGame: 1
   - Type: 0
-    Uxml: {fileID: 9197481963319205126, guid: 244a65e6970d6334a987e7198bbfd224, type: 3}
+    Uxml: {fileID: 9197481963319205126, guid: 604565510631b79459bd7ed60fb95800, type: 3}
     IsOverlay: 0
     PauseGame: 1
   - Type: 5
