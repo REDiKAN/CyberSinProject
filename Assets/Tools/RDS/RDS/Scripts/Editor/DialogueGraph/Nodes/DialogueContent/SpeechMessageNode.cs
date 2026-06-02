@@ -2,14 +2,18 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
+using System.Collections.Generic;
 using DialogueSystem;
 
 namespace DialogueSystem.Editor
 {
     public class SpeechMessageNode : SpeechNode
     {
+        public string SelectedAvatarName = string.Empty;
+
         private Label _previewLabel;
         private Button _editButton;
+        private DropdownField _avatarDropdown;
         private float _lastHeight = -1f;
         private int _resizeFrameId = -1;
 
@@ -42,21 +46,19 @@ namespace DialogueSystem.Editor
             _previewLabel = new Label(DialogueText)
             {
                 style =
-    {
-        whiteSpace = WhiteSpace.Normal,
-        overflow = Overflow.Visible,
-        flexGrow = 1,
-        flexShrink = 0,
-        alignSelf = Align.Stretch
-    }
+                {
+                    whiteSpace = WhiteSpace.Normal,
+                    overflow = Overflow.Visible,
+                    flexGrow = 1,
+                    flexShrink = 0,
+                    alignSelf = Align.Stretch
+                }
             };
 
-            // Если настройка включена (True) — применяем исправление ширины
             if (limitWidth)
             {
                 _previewLabel.style.maxWidth = 230f;
             }
-
             _previewLabel.AddToClassList("speech-text-preview");
 
             _editButton = new Button(OpenTextEditor) { text = "✎" };
@@ -67,35 +69,35 @@ namespace DialogueSystem.Editor
             _editButton.style.height = 20;
             _editButton.style.fontSize = 10;
 
+            _avatarDropdown = new DropdownField("Avatar Variation");
+            _avatarDropdown.RegisterValueChangedCallback(evt => SelectedAvatarName = evt.newValue);
+
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
+            mainContainer.Add(_avatarDropdown);
 
-            // === ФИКС: Программное применение стилей вместо Resources.Load ===
-            // Базовый стиль узла (если требуется наследование от DefNode)
-            // styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode")); 
-
-            // Фиолетовый контур (Purple Outline)
-            // Цвет: #8A2BE2 -> RGB(0.54, 0.17, 0.89)
             mainContainer.style.borderTopWidth = 1.5f;
             mainContainer.style.borderTopColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderBottomWidth = 1.5f;
             mainContainer.style.borderBottomColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderLeftWidth = 1.5f;
             mainContainer.style.borderLeftColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderRightWidth = 1.5f;
             mainContainer.style.borderRightColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderTopLeftRadius = 4f;
             mainContainer.style.borderTopRightRadius = 4f;
             mainContainer.style.borderBottomLeftRadius = 4f;
             mainContainer.style.borderBottomRightRadius = 4f;
 
-            // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
             SetupDoubleClickHandler();
+
+            speakerField.RegisterValueChangedCallback(evt =>
+            {
+                Speaker = evt.newValue as CharacterData;
+                UpdateSpeakerHighlight();
+                UpdateAvatarDropdown();
+            });
         }
 
         private void SetupDoubleClickHandler()
@@ -140,7 +142,6 @@ namespace DialogueSystem.Editor
             var minHeight = 80f;
             var newHeight = Mathf.Max(minHeight, contentHeight + 60);
             if (Mathf.Approximately(_lastHeight, newHeight)) return;
-
             _lastHeight = newHeight;
             int currentFrame = Time.frameCount;
             if (_resizeFrameId != currentFrame)
@@ -163,6 +164,31 @@ namespace DialogueSystem.Editor
             });
         }
 
+        public void UpdateAvatarDropdown()
+        {
+            var choices = new List<string> { "Default (System Fallback)" };
+            if (Speaker != null && Speaker.AvatarVariations != null)
+            {
+                foreach (var variation in Speaker.AvatarVariations)
+                {
+                    if (!string.IsNullOrEmpty(variation.Name))
+                    {
+                        choices.Add(variation.Name);
+                    }
+                }
+            }
+            _avatarDropdown.choices = choices;
+            if (!string.IsNullOrEmpty(SelectedAvatarName) && choices.Contains(SelectedAvatarName))
+            {
+                _avatarDropdown.value = SelectedAvatarName;
+            }
+            else
+            {
+                _avatarDropdown.value = choices[0];
+                SelectedAvatarName = string.Empty;
+            }
+        }
+
         public override void SetDialogueText(string text)
         {
             DialogueText = text ?? "";
@@ -175,7 +201,12 @@ namespace DialogueSystem.Editor
             if (Speaker != null)
                 speakerGuid = AssetDatabaseHelper.GetAssetGuid(Speaker);
 
-            var data = new SerializedMessageData { DialogueText = DialogueText, SpeakerGuid = speakerGuid };
+            var data = new SerializedMessageData
+            {
+                DialogueText = DialogueText,
+                SpeakerGuid = speakerGuid,
+                SelectedAvatarName = SelectedAvatarName
+            };
             return JsonUtility.ToJson(data);
         }
 
@@ -183,12 +214,13 @@ namespace DialogueSystem.Editor
         {
             var data = JsonUtility.FromJson<SerializedMessageData>(jsonData);
             DialogueText = data.DialogueText;
-
+            SelectedAvatarName = data.SelectedAvatarName;
             if (!string.IsNullOrEmpty(data.SpeakerGuid))
                 Speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.SpeakerGuid);
 
             if (_previewLabel != null) _previewLabel.text = DialogueText;
             if (speakerField != null) speakerField.SetValueWithoutNotify(Speaker);
+            UpdateAvatarDropdown();
         }
 
         [System.Serializable]
@@ -196,6 +228,7 @@ namespace DialogueSystem.Editor
         {
             public string DialogueText;
             public string SpeakerGuid;
+            public string SelectedAvatarName;
         }
     }
 }

@@ -38,7 +38,6 @@ public class CharacterEditorWindow : EditorWindow
     private void OnDisable() => SaveOnExit();
     private void SaveOnExit()
     {
-        // Если были изменения и персонаж выбран
         if (_isCharacterDirty && selectedCharacter != null)
         {
             try
@@ -49,10 +48,7 @@ public class CharacterEditorWindow : EditorWindow
 
                 _isCharacterDirty = false;
             }
-            catch (Exception e)
-            {
-                Debug.LogError($"Error saving character on exit: {e.Message}");
-            }
+            catch (Exception e) { Debug.LogError($"Error saving character on exit: {e.Message}"); }
         }
     }
 
@@ -69,7 +65,7 @@ public class CharacterEditorWindow : EditorWindow
             selectedCharacter.RemoveVariable(variableToRemove);
             MarkDirty();
             variableToRemove = -1;
-            GUIUtility.ExitGUI(); // Выходим из текущего GUI цикла
+            GUIUtility.ExitGUI();
         }
     }
 
@@ -231,14 +227,11 @@ public class CharacterEditorWindow : EditorWindow
             if (GUILayout.Toggle(isSelected, character.name, EditorStyles.toolbarButton) && !isSelected)
             {
                 selectedCharacter = character;
+
                 if (selectedCharacter != null)
-                {
-                    // Создаем копию состояния (это тоже может быть тяжело, если персонаж огромный, но это делается редко)
                     _lastSavedCharacterState = Instantiate(selectedCharacter);
-                }
                 MarkDirty();
 
-                // Сбрасываем фокус с поля поиска
                 GUI.FocusControl(null);
             }
         }
@@ -313,6 +306,28 @@ public class CharacterEditorWindow : EditorWindow
                 case VariableType.Bool: selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(GUIContent.none, selectedCharacter.Variables[i].BoolValue, GUILayout.Width(60)); break;
             }
             if (GUILayout.Button("X", GUILayout.Width(20))) { variableToRemove = i; MarkDirty(); }
+            EditorGUILayout.EndHorizontal();
+            if (GUI.changed) MarkDirty();
+        }
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Avatar Variations", EditorStyles.boldLabel);
+        if (GUILayout.Button("Add Avatar Variation"))
+        {
+            selectedCharacter.AvatarVariations.Add(new AvatarVariation { Name = "New Avatar" });
+            MarkDirty();
+        }
+
+        for (int i = 0; i < selectedCharacter.AvatarVariations.Count; i++)
+        {
+            EditorGUILayout.BeginHorizontal();
+            selectedCharacter.AvatarVariations[i].Name = EditorGUILayout.TextField("Name", selectedCharacter.AvatarVariations[i].Name);
+            selectedCharacter.AvatarVariations[i].Image = (Sprite)EditorGUILayout.ObjectField(selectedCharacter.AvatarVariations[i].Image, typeof(Sprite), false, GUILayout.Width(60));
+            if (GUILayout.Button("X", GUILayout.Width(20)))
+            {
+                selectedCharacter.AvatarVariations.RemoveAt(i);
+                MarkDirty();
+                GUIUtility.ExitGUI();
+            }
             EditorGUILayout.EndHorizontal();
             if (GUI.changed) MarkDirty();
         }

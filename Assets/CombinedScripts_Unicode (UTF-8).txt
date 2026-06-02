@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 31.05.2026 20:51:04
+// Generation Time: 02.06.2026 16:00:42
 // Encoding: Unicode (UTF-8)
 // Total Files: 257
 // =================================
@@ -4832,9 +4832,6 @@ namespace DialogueSystem.Editor
             EditorApplication.update += UpdateSelectionPanel;
         }
 
-        /// <summary>
-        /// Генерация тулбара с новыми элементами управления
-        /// </summary>
         private void GenerateToolbar()
         {
             var toolbar = new Toolbar();
@@ -4916,14 +4913,6 @@ namespace DialogueSystem.Editor
                 style = { marginLeft = 10 }
             };
             toolbar.Add(alignButton);
-
-            var searchButton = new Button(() => graphView.ShowSearchOverlay())
-            {
-                text = "🔍 Search",
-                tooltip = "Найти узлы по тексту, персонажу или типу",
-                style = { marginLeft = 10 }
-            };
-            toolbar.Add(searchButton);
 
             rootVisualElement.Add(toolbar);
         }
@@ -8720,59 +8709,58 @@ public class DialogueGraphView : GraphView
     public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
     {
         base.BuildContextualMenu(evt);
+        var selectedGroups = selection.OfType<DialogueGroup>().ToList();
+        if (selectedGroups.Count == 1)
+        {
+            var group = selectedGroups[0];
+            var screenPos = GUIUtility.GUIToScreenPoint(evt.localMousePosition);
+            evt.menu.AppendAction("Change Group Color", _ => UnityEditor.PopupWindow.Show(new Rect(screenPos, Vector2.one), new GroupColorPickerPopup(group, this)));
+        }
 
         var selectedNodes = selection.OfType<BaseNode>().ToList();
-        if (selectedNodes.Count != 2) return;
-
-        var nodeA = selectedNodes[0];
-        var nodeB = selectedNodes[1];
-
-        Edge edgeBetween = edges.FirstOrDefault(e =>
-            (e.output.node == nodeA && e.input.node == nodeB) ||
-            (e.output.node == nodeB && e.input.node == nodeA));
-
-        if (edgeBetween == null || nodeA.EntryPoint || nodeB.EntryPoint) return;
-
-        evt.menu.AppendSeparator();
-
-        Vector2 capturedLocalPos = evt.localMousePosition;
-
-        evt.menu.AppendAction("Insert Node Into Incision", (action) =>
-        {
-            if (editorWindow == null || undoManager == null) return;
-
-            Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
-
-            var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
-            searchWindow.Init(editorWindow, this);
-
-            searchWindow.ForcePosition = midPos;
-            searchWindow.OnNodeCreated = (type, pos) =>
-            {
-                var command = new InsertNodeInBetweenCommand(this, edgeBetween, type, pos);
-                undoManager.ExecuteCommand(command);
-            };
-
-            Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
-            SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
-        });
-
-        evt.menu.AppendAction("Swap places", a =>
-        {
-            var command = new SwapNodesCommand(this, nodeA, nodeB);
-            undoManager.ExecuteCommand(command);
-        });
-
+        if (selectedNodes.Count < 2) return;
+        bool hasEntryPoint = selectedNodes.Any(n => n.EntryPoint);
         evt.menu.AppendAction("Create Group", (action) =>
         {
-            var selectedNodes = selection.OfType<BaseNode>().ToList();
             Vector2 center = selectedNodes.Count > 0
                 ? selectedNodes.Aggregate(Vector2.zero, (acc, node) => acc + node.GetPosition().center) / selectedNodes.Count
                 : contentViewContainer.WorldToLocal(new Vector2(500, 500));
-
             var command = new CreateGroupCommand(this, "New Group", center - new Vector2(150, 100), selectedNodes);
             undoManager.ExecuteCommand(command);
         });
+        if (selectedNodes.Count == 2 && !hasEntryPoint)
+        {
+            var nodeA = selectedNodes[0];
+            var nodeB = selectedNodes[1];
+            Edge edgeBetween = edges.FirstOrDefault(e =>
+                (e.output.node == nodeA && e.input.node == nodeB) ||
+                (e.output.node == nodeB && e.input.node == nodeA));
+            if (edgeBetween != null)
+            {
+                evt.menu.AppendSeparator();
+                Vector2 capturedLocalPos = evt.localMousePosition;
+                evt.menu.AppendAction("Insert Node Into Incision", (action) =>
+                {
+                    if (editorWindow == null || undoManager == null) return;
+                    Vector2 midPos = (nodeA.GetPosition().center + nodeB.GetPosition().center) / 2f;
+                    var searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
+                    searchWindow.Init(editorWindow, this);
+                    searchWindow.ForcePosition = midPos;
+                    searchWindow.OnNodeCreated = (type, pos) =>
+                    {
+                        var command = new InsertNodeInBetweenCommand(this, edgeBetween, type, pos);
+                        undoManager.ExecuteCommand(command);
+                    };
+                    Vector2 screenPos = GUIUtility.GUIToScreenPoint(capturedLocalPos);
+                    SearchWindow.Open(new SearchWindowContext(screenPos), searchWindow);
+                });
+                evt.menu.AppendAction("Swap places", a =>
+                {
+                    var command = new SwapNodesCommand(this, nodeA, nodeB);
+                    undoManager.ExecuteCommand(command);
+                });
+            }
+        }
     }
 
     private List<(Type Type, string Name)> GetInsertableNodeTypes()
@@ -8806,6 +8794,30 @@ public class DialogueGraphView : GraphView
         list.Add((typeof(DebugErrorNode), "Debug Error"));
 
         return list;
+    }
+
+    private class GroupColorPickerPopup : PopupWindowContent
+    {
+        private readonly DialogueGroup _group;
+        private readonly DialogueGraphView _graphView;
+
+        public GroupColorPickerPopup(DialogueGroup group, DialogueGraphView graphView)
+        {
+            _group = group;
+            _graphView = graphView;
+        }
+
+        public override Vector2 GetWindowSize() => new Vector2(200, 40);
+
+        public override void OnGUI(Rect rect)
+        {
+            var newColor = EditorGUI.ColorField(rect, string.Empty, _group.BackgroundColor);
+            if (newColor != _group.BackgroundColor)
+            {
+                _group.SetBackgroundColor(newColor);
+                _graphView.MarkUnsavedChangeWithoutFile();
+            }
+        }
     }
 }
 
@@ -12733,27 +12745,29 @@ public class EventNodeHelperSO : ScriptableObject { public UnityEvent Event = ne
 //==== File 56 of 257: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Editor\DialogueGraph\Groups\DialogueGroup.cs ====
 namespace DialogueSystem.Editor
 {
-    /// <summary>
-    /// ���������� ������� ������ ��� ����������� ����� � �����.
-    /// </summary>
     public class DialogueGroup : Group
     {
         public string GroupGuid { get; set; }
+        public Color BackgroundColor { get; private set; }
         private DialogueGraphView _parentGraphView;
 
         public DialogueGroup(string title, string guid, Vector2 position, DialogueGraphView graphView)
         {
             GroupGuid = guid;
             _parentGraphView = graphView;
-
             SetPosition(new Rect(position, new Vector2(300, 200)));
-
-            style.backgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.5f);
-
+            BackgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.5f);
+            style.backgroundColor = BackgroundColor;
             style.paddingTop = 20;
             style.paddingLeft = 10;
             style.paddingRight = 10;
             style.paddingBottom = 10;
+        }
+
+        public void SetBackgroundColor(Color color)
+        {
+            BackgroundColor = color;
+            style.backgroundColor = color;
         }
     }
 }
@@ -16960,6 +16974,7 @@ public class GraphSaveUtility
         foreach (var groupData in containerCache.GroupDatas)
         {
             var group = new DialogueGroup(groupData.Title, groupData.Guid, groupData.Position, targetGraphView);
+            group.SetBackgroundColor(groupData.BackgroundColor);
             targetGraphView.AddElement(group);
 
             foreach (var nodeGuid in groupData.NodeGuids)
@@ -16982,7 +16997,6 @@ public class GraphSaveUtility
     private void SaveGroups(DialogueContainer container)
     {
         container.GroupDatas.Clear();
-
         var groups = targetGraphView.graphElements.OfType<DialogueGroup>().ToList();
         foreach (var group in groups)
         {
@@ -16990,7 +17004,8 @@ public class GraphSaveUtility
             {
                 Guid = group.GroupGuid,
                 Title = group.title,
-                Position = group.GetPosition().position
+                Position = group.GetPosition().position,
+                BackgroundColor = group.BackgroundColor
             };
 
             foreach (var element in group.containedElements)
@@ -17000,6 +17015,7 @@ public class GraphSaveUtility
             container.GroupDatas.Add(groupData);
         }
     }
+
 
     /// <summary>
     /// Сохраняет граф в существующий DialogueContainer (Batched)
@@ -18021,6 +18037,9 @@ namespace DialogueSystem
 
         private bool _isClosingPhoneViaScript = false;
 
+        private bool _isWaitingForPhoneClose = false;
+        private string _pendingPhoneCloseNodeGuid = string.Empty;
+
         private bool GetRequireButtonPress()
         {
             try {
@@ -18445,34 +18464,62 @@ namespace DialogueSystem
         private void ProcessPhoneControlNode(PhoneControlNodeData node)
         {
             var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
-
             if (phoneController == null)
             {
                 CUL.LogError($"[PhoneControlNode] PhoneController не найден! Node {node.Guid}");
                 GoToNextNode(node.Guid);
                 return;
             }
+
             switch (node.Action)
             {
                 case PhoneAction.Open:
                     if (!_isPhoneOverlayActive)
                     {
-                        phoneController.OpenPhone();
-                        CUL.Log($"[PhoneControlNode] Телефон открыт (Node {node.Guid})");
+                        StartCoroutine(WaitForPhoneOpenRoutine(phoneController, node.Guid));
                     }
-                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
+                    else
+                    {
+                        CUL.LogWarning($"[PhoneControlNode] Телефон уже открыт, пропуск (Node {node.Guid})");
+                        GoToNextNode(node.Guid);
+                    }
                     break;
+
                 case PhoneAction.Close:
                     if (_isPhoneOverlayActive)
                     {
-                        _isClosingPhoneViaScript = true;
-                        phoneController.ClosePhone();
-                        CUL.Log($"[PhoneControlNode] Телефон закрыт (Node {node.Guid})");
+                        _isWaitingForPhoneClose = true;
+                        _pendingPhoneCloseNodeGuid = node.Guid;
+                        _isAdvanceInputBlocking = true;
+                        _advanceInputReceived = false;
+
+                        chatUIController?.SetAdvanceInputEnabled(true);
+                        novellUIController?.SetAdvanceInputEnabled(true);
+
+                        CUL.Log($"[PhoneControlNode] Ожидание клика для закрытия телефона (Node {node.Guid})");
                     }
-                    else CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
+                    else
+                    {
+                        CUL.LogWarning($"[PhoneControlNode] Телефон уже закрыт, пропуск (Node {node.Guid})");
+                        GoToNextNode(node.Guid);
+                    }
                     break;
             }
-            GoToNextNode(node.Guid);
+        }
+
+        private IEnumerator WaitForPhoneOpenRoutine(Systems.UI.Messenger.PhoneController phoneController, string nodeGuid)
+        {
+            phoneController.OpenPhone();
+            Debug.Log($"[PhoneControlNode] Телефон открыт (Node {nodeGuid})");
+
+            yield return new WaitUntil(() => _isPhoneOverlayActive);
+            yield return null;
+
+            _isAdvanceInputBlocking = true;
+            _advanceInputReceived = false;
+            chatUIController?.SetAdvanceInputEnabled(true);
+
+            GoToNextNode(nodeGuid);
         }
 
 
@@ -18688,7 +18735,6 @@ namespace DialogueSystem
         private void ProcessSpeechMessageNode(SpeechMessageNodeData node)
         {
             CharacterData speaker = GetCharacterByName(node.SpeakerName);
-
             if (speaker == null)
             {
                 Debug.LogError($"Speaker not found for MessageNode {node.Guid}");
@@ -18698,14 +18744,23 @@ namespace DialogueSystem
 
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
             string displayName = SanitizeSpeakerName(speaker.FirstName);
-            int delayMs = CalculateMessageDelay(messageText);
 
             if (_isPhoneOverlayActive)
             {
-                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
-                StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, delayMs));
+                _isAdvanceInputBlocking = true;
+                _advanceInputReceived = false;
+                _skipMessageWait = false;
+
+                chatUIController?.SetAdvanceInputEnabled(true);
+                novellUIController?.SetAdvanceInputEnabled(false);
+
+                int phoneDelayMs = 0;
+                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, phoneDelayMs);
+                StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, phoneDelayMs));
                 return;
             }
+
+            int delayMs = CalculateMessageDelay(messageText);
 
             if (currentChatIndex != 0)
             {
@@ -18716,6 +18771,7 @@ namespace DialogueSystem
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
+
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
@@ -19843,7 +19899,10 @@ namespace DialogueSystem
             isWaitingForInput = false;
             _advanceInputReceived = false;
             _skipMessageWait = false;
+            _isWaitingForPhoneClose = false;
+            _pendingPhoneCloseNodeGuid = string.Empty;
             endDialogueEvent?.Invoke();
+
             if (chatUIController != null)
                 chatUIController.ClearAllMessages();
         }
@@ -20036,8 +20095,26 @@ namespace DialogueSystem
 
         private void HandleDialogueAdvanceInput()
         {
-            if (isWaitingForInput)
+            if (isWaitingForInput) return;
+
+            if (_isWaitingForPhoneClose)
+            {
+                _isWaitingForPhoneClose = false;
+                _isAdvanceInputBlocking = false;
+                _isClosingPhoneViaScript = true;
+
+                var phoneController = FindAnyObjectByType<Systems.UI.Messenger.PhoneController>();
+                if (phoneController != null)
+                {
+                    phoneController.ClosePhone();
+                }
+
+                chatUIController?.SetAdvanceInputEnabled(false);
+                novellUIController?.SetAdvanceInputEnabled(false);
+
+                GoToNextNode(_pendingPhoneCloseNodeGuid);
                 return;
+            }
 
             if (_isAdvanceInputBlocking)
                 _advanceInputReceived = true;
@@ -20359,6 +20436,7 @@ namespace DialogueSystem
         public string Guid;
         public string Title;
         public Vector2 Position;
+        public Color BackgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.5f);
         public List<string> NodeGuids = new List<string>();
     }
 }
@@ -28633,8 +28711,24 @@ namespace Systems.ResourceLoading
         private void StartGameFlow()
         {
             CUL.Log("Запуск игрового процесса...");
-            _uiManager.SwitchScreen(GameScreen.Chat); // Или Novell, в зависимости от твоей логики
-            _dialogueManager.BeginDialogue();
+
+            // Если RDS подключен (стандартный игровой процесс)
+            if (_dialogueManager != null)
+            {
+                // Отдаем команду RDS начать диалог.
+                // RDS сам считает первый узел и вызовет _uiManager.SwitchScreen() с нужным экраном.
+                _dialogueManager.BeginDialogue();
+            }
+            else
+            {
+                // Фолбэк для тестовых сцен: если DialogueManager отключен/удален со сцены,
+                // принудительно открываем нужный экран, чтобы игра не зависла в главном меню.
+                CUL.LogWarning("DialogueManager не назначен! Запускаем резервный тестовый режим.");
+                
+                // Здесь вы можете указать GameScreen.Chat или GameScreen.Novell в зависимости от того, 
+                // какой UI вы сейчас верстаете/тестируете
+                _uiManager.SwitchScreen(GameScreen.Novell); 
+            }
         }
 
         private void OnDestroy()
@@ -30502,8 +30596,6 @@ namespace Systems.UI.Core
         protected override void UnbindUI()
         {
             if (_continueButton != null) _continueButton.clicked -= _uiManager.CloseCurrentOverlay;
-            // Отписываться от лямбд сложнее, но т.к. эти кнопки живут вечно, это не критично. 
-            // Если хочешь идеальной чистоты - вынеси лямбды в отдельные методы, как в MainMenu.
         }
     }
 }
@@ -30901,8 +30993,6 @@ public class UIManager : MonoBehaviour
             _overlayLayer.pickingMode = PickingMode.Ignore;
 
             if (config.PauseGame) SetGamePause(false);
-
-            OnScreenChanged?.Invoke(_currentScreen, _screens[_currentScreen]);
         }
         else
         {
@@ -31104,6 +31194,7 @@ public class UIManager : MonoBehaviour
     {
         if (!_screens.TryGetValue(screen, out VisualElement screenElement)) return;
         if (!_screenConfigs.TryGetValue(screen, out ScreenMapping config)) return;
+        if (_overlayStack.Count > 0 && _overlayStack.Peek() == screen) return; // ЭТО ГОВНО СРАБОТАЛО
 
         _overlayLayer.pickingMode = PickingMode.Position;
         _overlayStack.Push(screen);
@@ -31368,12 +31459,12 @@ namespace Systems.UI.Messenger
 
             if (enabled)
             {
-                _root.AddToClassList("blured");
+                _root.AddToClassList("ChatUI-blured");
                 CUL.SLog("[SetBlur] Блюр включён.");
             }
             else
             {
-                _root.RemoveFromClassList("blured");
+                _root.RemoveFromClassList("ChatUI-blured");
                 CUL.SLog("[SetBlur] Блюр выключен.");
             }
         }
@@ -31385,7 +31476,7 @@ namespace Systems.UI.Messenger
                 SetBlur(false);
                 return;
             }
-            SetBlur(!_root.ClassListContains("blured"));
+            SetBlur(!_root.ClassListContains("ChatUI-blured"));
         }
 
         public void Unregister()
@@ -31401,9 +31492,9 @@ namespace Systems.UI.Messenger
             _isBottomBarHidden = !_isBottomBarHidden;
 
             if (_isBottomBarHidden)
-                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _bottomBar.AddToClassList("ChatUI-BottomBarSizesHidden");
             else
-                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _bottomBar.RemoveFromClassList("ChatUI-BottomBarSizesHidden");
         }
     }
 }
@@ -31712,7 +31803,7 @@ namespace Systems.UI.Messenger
 
         public void HideOptionsPanel()
         {
-            _contentContainer?.RemoveFromClassList("UserMessageSelect");
+            _contentContainer?.RemoveFromClassList("ChatUI-UserMessageSelect");
         }
 
         public void ClearAllOptions()
@@ -31747,7 +31838,7 @@ namespace Systems.UI.Messenger
                 });
             }
 
-            _contentContainer?.AddToClassList("UserMessageSelect");
+            _contentContainer?.AddToClassList("ChatUI-UserMessageSelect");
             OnOptionsShown?.Invoke();
             yield break;
         }
@@ -31771,7 +31862,7 @@ namespace Systems.UI.Messenger
                     {
                         text = buttonText
                     };
-                    button.AddToClassList("OptionButtonStyle");
+                    button.AddToClassList("ChatUI-OptionButtonStyle");
                 }
 
                 button.style.marginBottom = 12f;
@@ -33367,39 +33458,31 @@ namespace Systems.UI.Messenger
             var phoneElement = _uiManager.GetScreenElement(GameScreen.Phone);
             if (phoneElement != null) OnPhoneOverlayOpened(phoneElement);
         }
-
         public void OnPhoneOverlayOpened(VisualElement phoneRoot)
         {
             if (_chatUI != null && phoneRoot != null)
             {
                 _chatUI.InitializeUI(phoneRoot);
-                _chatUI.ClearAllMessages();
                 CUL.Log("ChatUI инициализирован для Phone-оверлея");
             }
-
-            var closeButton = phoneRoot.Q<Button>("ClosePhoneButton");
-            if (closeButton != null)
-            {
-                closeButton.clicked -= ClosePhone;
-                closeButton.clicked += ClosePhone;
-                 
-                CUL.Log("Кнопка ClosePhoneButton найдена и подписана программно.");
-            }
-            else CUL.LogError("Кнопка ClosePhoneButton не найдена в UXML. Проверьте атрибут name.");
         }
+
 
         public void ClosePhone()
         {
             if (_uiManager == null) return;
 
-            CUL.Log("[TRACE] ClosePhone вызван");
+            Debug.Log("[TRACE] ClosePhone вызван");
 
             if (!_uiManager.HasAnyOverlayOpen)
             {
-                CUL.LogWarning("PhoneController: Нет открытых оверлеев. Игнорирую вызов ClosePhone.");
+                Debug.LogWarning("PhoneController: Нет открытых оверлеев. Игнорирую вызов ClosePhone.");
                 return;
             }
-            CUL.Log("Закрытие телефона");
+
+            Debug.Log("Закрытие телефона");
+
+            _chatUI?.ClearAllMessages();
             _uiManager.CloseCurrentOverlay();
         }
     }
@@ -33509,7 +33592,7 @@ namespace Systems.UI.NavigationPanel
 
         private void OnSettingsClicked()
         {
-            _uiManager?.SwitchScreen(GameScreen.Settings);
+            _uiManager?.SwitchScreen(GameScreen.PauseMenu);
         }
 
         private void OnStatsClicked()
@@ -33620,16 +33703,16 @@ namespace Systems.UI.Novel
         private IEnumerator FadeOverlayIn()
         {
             if (_backgroundOverlay == null) yield break;
-            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOff");
-            _backgroundOverlay.AddToClassList("BackscreenBackgroundOn");
+            _backgroundOverlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOff");
+            _backgroundOverlay.AddToClassList("NovellScreen-BackscreenBackgroundOn");
             yield return new WaitForSeconds(0.5f);
         }
 
         private IEnumerator FadeOverlayOut()
         {
             if (_backgroundOverlay == null) yield break;
-            _backgroundOverlay.RemoveFromClassList("BackscreenBackgroundOn");
-            _backgroundOverlay.AddToClassList("BackscreenBackgroundOff");
+            _backgroundOverlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
+            _backgroundOverlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
             yield return new WaitForSeconds(0.5f);
         }
     }
@@ -33719,14 +33802,14 @@ namespace Systems.UI.Novel
             _soloSlotSprite = sprite;
             ApplyFlip(_soloSlot, flipped);
 
-            _soloSlot.RemoveFromClassList("CharInactive");
-            _soloSlot.AddToClassList("CharActive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharInactive");
+            _soloSlot.AddToClassList("NovellScreen-CharActive");
             _soloSlotActive = true;
 
             if (instant || !isNewCharacter)
             {
-                _soloSlot.RemoveFromClassList("imageTransitionAnimation");
-                _soloSlot.RemoveFromClassList("CharHidden");
+                _soloSlot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+                _soloSlot.RemoveFromClassList("NovellScreen-CharHidden");
             }
             else
             {
@@ -33767,10 +33850,10 @@ namespace Systems.UI.Novel
             if (_soloSlot == null) return;
 
             _soloSlot.style.backgroundImage = StyleKeyword.Null;
-            _soloSlot.RemoveFromClassList("CharActive");
-            _soloSlot.RemoveFromClassList("CharInactive");
-            _soloSlot.RemoveFromClassList("CharHidden");
-            _soloSlot.RemoveFromClassList("imageTransitionAnimation");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharActive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharInactive");
+            _soloSlot.RemoveFromClassList("NovellScreen-CharHidden");
+            _soloSlot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
             
             if (_soloSlotContainer != null)
                 _soloSlotContainer.style.paddingTop = 0;
@@ -33801,15 +33884,15 @@ namespace Systems.UI.Novel
             slot.style.backgroundImage = Background.FromSprite(sprite);
             _characterSprites[slotIndex] = sprite;
 
-            slot.RemoveFromClassList("CharInactive");
-            slot.AddToClassList("CharActive");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.AddToClassList("NovellScreen-CharActive");
             ApplyFlip(slot, flipped);
             _characterActive[slotIndex] = true;
 
             if (instant || !isNewCharacter)
             {
-                slot.RemoveFromClassList("imageTransitionAnimation");
-                slot.RemoveFromClassList("CharHidden");
+                slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+                slot.RemoveFromClassList("NovellScreen-CharHidden");
             }
             else
             {
@@ -33852,9 +33935,9 @@ namespace Systems.UI.Novel
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
 
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharInactive");
-            slot.AddToClassList("CharActive");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.AddToClassList("NovellScreen-CharActive");
 
             _characterActive[slotIndex] = true;
         }
@@ -33864,9 +33947,9 @@ namespace Systems.UI.Novel
             if (!IsValidSlot(slotIndex) || _characterSlots[slotIndex] == null) return;
             var slot = _characterSlots[slotIndex];
 
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharActive");
-            slot.AddToClassList("CharInactive");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharActive");
+            slot.AddToClassList("NovellScreen-CharInactive");
         }
 
         public void FocusOnCharacter(int activeSlotIndex)
@@ -34017,11 +34100,11 @@ namespace Systems.UI.Novel
             if (slot == null) return;
 
             slot.style.backgroundImage = StyleKeyword.Null;
-            slot.RemoveFromClassList("CharActive");
-            slot.RemoveFromClassList("CharInactive");
-            slot.RemoveFromClassList("CharFlipped");
-            slot.RemoveFromClassList("CharHidden");
-            slot.RemoveFromClassList("imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharActive");
+            slot.RemoveFromClassList("NovellScreen-CharInactive");
+            slot.RemoveFromClassList("NovellScreen-CharFlipped");
+            slot.RemoveFromClassList("NovellScreen-CharHidden");
+            slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
             
             
             if (_slotContainers[slotIndex] != null)
@@ -34033,26 +34116,26 @@ namespace Systems.UI.Novel
 
         private IEnumerator FadeInRoutine(VisualElement slot)
         {
-            slot.RemoveFromClassList("imageTransitionAnimation");
-            slot.AddToClassList("CharHidden");
+            slot.RemoveFromClassList("NovellScreen-imageTransitionAnimation");
+            slot.AddToClassList("NovellScreen-CharHidden");
             yield return null;
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.RemoveFromClassList("CharHidden");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.RemoveFromClassList("NovellScreen-CharHidden");
             yield return new WaitForSeconds(FADE_DURATION_SEC);
         }
 
         private IEnumerator FadeOutRoutine(VisualElement slot, Action onComplete)
         {
-            slot.AddToClassList("imageTransitionAnimation");
-            slot.AddToClassList("CharHidden");
+            slot.AddToClassList("NovellScreen-imageTransitionAnimation");
+            slot.AddToClassList("NovellScreen-CharHidden");
             yield return new WaitForSeconds(FADE_DURATION_SEC);
             onComplete?.Invoke();
         }
 
         private void ApplyFlip(VisualElement slot, bool flipped)
         {
-            if (flipped) slot.AddToClassList("CharFlipped");
-            else slot.RemoveFromClassList("CharFlipped");
+            if (flipped) slot.AddToClassList("NovellScreen-CharFlipped");
+            else slot.RemoveFromClassList("NovellScreen-CharFlipped");
         }
         
         private void StartMove(int slotIndex, VisualElement element, VisualElement container, float fromOffset, float toOffset)
@@ -34169,12 +34252,12 @@ namespace Systems.UI.Novel
 
             if (enabled)
             {
-                _root.AddToClassList("blured");
+                _root.AddToClassList("NovellScreen-blured");
                 CUL.SLog("[SetBlur] Блюр включён.");
             }
             else
             {
-                _root.RemoveFromClassList("blured");
+                _root.RemoveFromClassList("NovellScreen-blured");
                 CUL.SLog("[SetBlur] Блюр выключен.");
             }
         }
@@ -34186,7 +34269,7 @@ namespace Systems.UI.Novel
                 SetBlur(false);
                 return;
             }
-            SetBlur(!_root.ClassListContains("blured"));
+            SetBlur(!_root.ClassListContains("NovellScreen-blured"));
         }
 
         public void Unregister()
@@ -34203,11 +34286,11 @@ namespace Systems.UI.Novel
 
             if (_isBottomBarHidden)
             {
-                _bottomBar.AddToClassList("BottomBarSizesHidden");
+                _bottomBar.AddToClassList("NovellScreen-BottomBarSizesHidden");
             }
             else
             {
-                _bottomBar.RemoveFromClassList("BottomBarSizesHidden");
+                _bottomBar.RemoveFromClassList("NovellScreen-BottomBarSizesHidden");
             }
         }
     }
@@ -34302,8 +34385,8 @@ namespace Systems.UI.Novel
         {
             if (_optionContainer != null)
             {
-                _optionContainer.RemoveFromClassList("OptionBarVisible");
-                _optionContainer.AddToClassList("OptionBarHidden");
+                _optionContainer.RemoveFromClassList("NovellScreen-OptionBarVisible");
+                _optionContainer.AddToClassList("NovellScreen-OptionBarHidden");
             }
             _onHidePanel?.Invoke();
         }
@@ -34354,14 +34437,14 @@ namespace Systems.UI.Novel
                     text = buttonText
                 };
                 
-                button.AddToClassList("OptionButtonStyle");
+                button.AddToClassList("NovellScreen-OptionButtonStyle");
 
                 _optionContainer.Add(button);
                 return button;
             }
             catch (Exception ex)
             {
-                CUL.LogError("[OptionsManager] CreateOptionButton EXCEPTION: " + ex.Message);
+                CUL.LogError("CreateOptionButton EXCEPTION: " + ex.Message);
                 return null;
             }
         }
@@ -34371,8 +34454,8 @@ namespace Systems.UI.Novel
             if (_optionContainer != null)
             {
                 _optionContainer.style.flexDirection = FlexDirection.Column;
-                _optionContainer.RemoveFromClassList("OptionBarHidden");
-                _optionContainer.AddToClassList("OptionBarVisible");
+                _optionContainer.RemoveFromClassList("NovellScreen-OptionBarHidden");
+                _optionContainer.AddToClassList("NovellScreen-OptionBarVisible");
             }
             _onShowPanel?.Invoke();
         }
@@ -34428,11 +34511,11 @@ namespace Systems.UI.Novel
 
             if (string.IsNullOrEmpty(name))
             {
-                _nameLabel.AddToClassList("NameHidden");
+                _nameLabel.AddToClassList("NovellScreen-NameHidden");
             }
             else
             {
-                _nameLabel.RemoveFromClassList("NameHidden");
+                _nameLabel.RemoveFromClassList("NovellScreen-NameHidden");
                 _nameLabel.text = name;
             }
         }
@@ -34440,19 +34523,19 @@ namespace Systems.UI.Novel
         public void ClearSpeakerName()
         {
             if (_nameLabel == null) return;
-            _nameLabel.AddToClassList("NameHidden");
+            _nameLabel.AddToClassList("NovellScreen-NameHidden");
         }
 
         public void HideText()
         {
             if (_textLabel != null)
-                _textLabel.AddToClassList("TextHidden");
+                _textLabel.AddToClassList("NovellScreen-TextHidden");
         }
 
         public void ShowText()
         {
             if (_textLabel != null)
-                _textLabel.RemoveFromClassList("TextHidden");
+                _textLabel.RemoveFromClassList("NovellScreen-TextHidden");
         }
 
         private IEnumerator TypeTextRoutine(string text)
@@ -34714,14 +34797,14 @@ namespace Systems.UI.Novel
             {
                 var slotContainer = _root.Q<VisualElement>("Slot" + (i + 1));
                 if (slotContainer != null)
-                    characterSlots[i] = slotContainer.Q<VisualElement>(className: "image");
+                    characterSlots[i] = slotContainer.Q<VisualElement>(className: "NovellScreen-image");
 
                 if (characterSlots[i] == null)
                     CUL.LogWarning("Элемент с классом 'image' внутри Slot" + (i + 1) + " не найден.");
             }
 
             var soloSlotContainer = _root.Q<VisualElement>("SoloSlot");
-            var soloSlot = soloSlotContainer?.Q<VisualElement>(className: "image");
+            var soloSlot = soloSlotContainer?.Q<VisualElement>(className: "NovellScreen-image");
 
             _bgManager = new NovellBackgroundManager(this, backgroundImage, bgOverlay, backgroundOverlay);
             _textManager = new NovellTextManager(this, nameLabel, textLabel, _typingSpeed, _startDelay);
@@ -34756,7 +34839,7 @@ namespace Systems.UI.Novel
             if (_root.Q<VisualElement>("BGOverlay") == null)
                 CUL.LogWarning("Элемент BGOverlay не найден в UXML.");
 
-            if (_root.Q<VisualElement>("SoloSlot")?.Q<VisualElement>(className: "image") == null)
+            if (_root.Q<VisualElement>("SoloSlot")?.Q<VisualElement>(className: "NovellScreen-image") == null)
                 CUL.LogWarning("SoloSlot не найден в UXML.");
         }
 
@@ -34764,8 +34847,8 @@ namespace Systems.UI.Novel
         {
             var overlay = _root.Q<VisualElement>("BackgroundOverlay");
             if (overlay == null) return;
-            overlay.AddToClassList("BackscreenBackgroundOff");
-            overlay.RemoveFromClassList("BackscreenBackgroundOn");
+            overlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
+            overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
         }
 
         private void ProcessPendingCommands()
@@ -34818,8 +34901,8 @@ namespace Systems.UI.Novel
             var overlay = _root?.Q<VisualElement>("BackgroundOverlay");
             if (overlay != null)
             {
-                overlay.AddToClassList("BackscreenBackgroundOn");
-                overlay.RemoveFromClassList("BackscreenBackgroundOff");
+                overlay.AddToClassList("NovellScreen-BackscreenBackgroundOn");
+                overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOff");
             }
 
             // Ждём fade out
@@ -34855,8 +34938,8 @@ namespace Systems.UI.Novel
 
             if (overlay != null)
             {
-                overlay.AddToClassList("BackscreenBackgroundOff");
-                overlay.RemoveFromClassList("BackscreenBackgroundOn");
+                overlay.AddToClassList("NovellScreen-BackscreenBackgroundOff");
+                overlay.RemoveFromClassList("NovellScreen-BackscreenBackgroundOn");
             }
 
             await Task.Delay((int)(fadeDuration * 1000));
@@ -35803,9 +35886,9 @@ public class Notyfy : MonoBehaviour
 
 // ============ Statistics =============
 // Total Files: 257
-// Total Size: 1375,35 KB
-// Total Lines: 36088
-// Classes: 356
-// Methods: 2450
-// Comments (Blocks): 2524
+// Total Size: 1379,92 KB
+// Total Lines: 36170
+// Classes: 357
+// Methods: 2456
+// Comments (Blocks): 2523
 // =====================================

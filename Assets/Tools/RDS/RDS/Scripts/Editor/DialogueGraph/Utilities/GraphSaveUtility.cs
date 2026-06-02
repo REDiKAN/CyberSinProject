@@ -487,7 +487,8 @@ public class GraphSaveUtility
                     Position = node.GetPosition().position,
                     AudioClipGuid = msgNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(msgNode.AudioClip)) : "",
                     SpeakerGuid = msgNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(msgNode.Speaker) : "",
-                    SpeakerName = msgNode.Speaker ? msgNode.Speaker.name : ""
+                    SpeakerName = msgNode.Speaker ? msgNode.Speaker.name : "",
+                    SelectedAvatarName = msgNode.SelectedAvatarName
                 });
             }
             else if (node is SpeechNovellNode novNode)
@@ -1285,6 +1286,8 @@ public class GraphSaveUtility
                     var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
                     msgNode.SetSpeaker(speaker);
                 }
+                msgNode.SelectedAvatarName = nodeData.SelectedAvatarName;
+                msgNode.UpdateAvatarDropdown();
             }
             targetGraphView.AddElement(tempNode);
         }

@@ -1,4 +1,5 @@
 using DialogueSystem;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,16 +10,13 @@ public class CharacterData : ScriptableObject
     public string FirstName = "New";
     public string LastName = "Character";
     public Sprite Icon;
-
     [TextArea(3, 10)] public string Description = "";
     public Color NameColor = Color.white;
 
     [Header("Addressables Configuration")]
-    [Tooltip(" орневой путь в Addressables, где хран€тс€ спрайты персонажа (например: 'Characters/Alise/Sprites').")]
     public string SpritesAddressPath = string.Empty;
 
     [Header("Novel UI Behavior")]
-    [Tooltip("≈сли true, узлы Speech Novell будут автоматически включать 'Focus on speaker' при выборе этого персонажа.")]
     public bool FocusOnSpeakerByDefault = true;
 
     [Header("Variables")]
@@ -28,6 +26,9 @@ public class CharacterData : ScriptableObject
     public GameObject SpeechTextMessagePrefab;
     public GameObject SpeechImageMessagePrefab;
     public GameObject SpeechAudioMessagePrefab;
+
+    [Header("Avatar Variations")]
+    public List<AvatarVariation> AvatarVariations = new List<AvatarVariation>();
 
     public void AddVariable(string variableName = "NewVariable", int initialValue = 0) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, string initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
@@ -41,7 +42,14 @@ public class CharacterData : ScriptableObject
     }
 }
 
-[System.Serializable]
+[Serializable]
+public class AvatarVariation
+{
+    public string Name = "New Avatar";
+    public Sprite Image;
+}
+
+[Serializable]
 public class CharacterVariable
 {
     public string VariableName = "NewVariable";

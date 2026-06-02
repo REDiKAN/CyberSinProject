@@ -777,23 +777,30 @@ namespace DialogueSystem
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
             string displayName = SanitizeSpeakerName(speaker.FirstName);
 
+            Sprite avatarToUse = speaker.Icon;
+            if (!string.IsNullOrEmpty(node.SelectedAvatarName) && speaker.AvatarVariations != null)
+            {
+                var variation = speaker.AvatarVariations.Find(v => v.Name == node.SelectedAvatarName && v.Image != null);
+                if (variation != null)
+                {
+                    avatarToUse = variation.Image;
+                }
+            }
+
             if (_isPhoneOverlayActive)
             {
                 _isAdvanceInputBlocking = true;
                 _advanceInputReceived = false;
                 _skipMessageWait = false;
-
                 chatUIController?.SetAdvanceInputEnabled(true);
                 novellUIController?.SetAdvanceInputEnabled(false);
-
                 int phoneDelayMs = 0;
-                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, phoneDelayMs);
+                chatUIController?.SendIncomeMessage(messageText, displayName, avatarToUse, phoneDelayMs);
                 StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, phoneDelayMs));
                 return;
             }
 
             int delayMs = CalculateMessageDelay(messageText);
-
             if (currentChatIndex != 0)
             {
                 GoToNextNode(node.Guid);
@@ -803,12 +810,11 @@ namespace DialogueSystem
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
-
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
             int finalDelayMs = _isAdvanceInputBlocking ? 0 : (1000 + delayMs);
-            chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, finalDelayMs);
+            chatUIController.SendIncomeMessage(messageText, displayName, avatarToUse, finalDelayMs);
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, finalDelayMs));
         }
 
