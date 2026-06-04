@@ -699,12 +699,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e287944c9514f1f45821912ba05132d0
-    m_Address: Content/Characters/Alise/Avatars/01
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e2ab4cac032f3934c9e33b057b6f6454
     m_Address: RDS/RandomBranchNode
     m_ReadOnly: 0
