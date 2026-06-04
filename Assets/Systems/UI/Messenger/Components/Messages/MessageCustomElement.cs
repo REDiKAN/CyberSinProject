@@ -3,7 +3,7 @@ using CustomLogger;
 using Systems.Core.Addressables;
 using UnityEngine;
 using UnityEngine.UIElements;
-using AvatarCustomElement = Systems.UI.Messenger.Components.Avatar.AvatarCustomElement;
+using AvatarCustomElement = Systems.UI.Messenger.AvatarCustomElement;
 
 namespace Systems.UI.Messenger.Components.Messages
 {

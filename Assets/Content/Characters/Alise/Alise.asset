@@ -25,7 +25,5 @@ MonoBehaviour:
   SpeechImageMessagePrefab: {fileID: 3713886175979679301, guid: e2e2077b0c1a3ab4383bbd0eadbb41ce, type: 3}
   SpeechAudioMessagePrefab: {fileID: 0}
   AvatarVariations:
-  - Name: New Avatar
-    Image: {fileID: -1233743179151291929, guid: f93f2fe8cc3ea7147a5fdbb06a0f530f, type: 3}
-  - Name: New Avatar
-    Image: {fileID: 0}
+  - Name: AliceAvatarBace
+    Image: {fileID: -1763323542, guid: fe1eb71257cda6146999946ecbbc992b, type: 3}

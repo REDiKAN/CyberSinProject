@@ -321,10 +321,6 @@ MonoBehaviour:
     Address: Content/Characters/Alise/Alise
     AssetType: CharacterData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
-  - Guid: e287944c9514f1f45821912ba05132d0
-    Address: Content/Characters/Alise/Avatars/01
-    AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
   - Guid: f93f2fe8cc3ea7147a5fdbb06a0f530f
     Address: Content/Characters/Alise/Overlays/Shower1
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,

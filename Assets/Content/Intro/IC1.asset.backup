@@ -398,6 +398,14 @@ MonoBehaviour:
     TargetPortName: Input
   - BaseNodeGuid: ffad4e50-9461-43ef-ac54-bf9e21721b90
     PortName: Next
+    TargetNodeGuid: b2c0c080-c3fd-479e-b1a0-c4b00d415c09
+    TargetPortName: Input
+  - BaseNodeGuid: b2c0c080-c3fd-479e-b1a0-c4b00d415c09
+    PortName: Next
+    TargetNodeGuid: 047e600d-6331-4e1a-922d-d457d4532dbd
+    TargetPortName: Input
+  - BaseNodeGuid: 047e600d-6331-4e1a-922d-d457d4532dbd
+    PortName: Next
     TargetNodeGuid: 6c8210ae-6619-44eb-b799-52344b2712d6
     TargetPortName: Input
   SpeechNodeDatas: []
@@ -448,8 +456,14 @@ MonoBehaviour:
   - Guid: 62b7ac49-6d2d-4926-82bd-77b0cbb93a25
     Position: {x: 430, y: 100}
     TargetUIModeIndex: 1
-  ChangeChatIconNodeDatas: []
-  ChangeChatNameNodeDatas: []
+  ChangeChatIconNodeDatas:
+  - Guid: 047e600d-6331-4e1a-922d-d457d4532dbd
+    Position: {x: 2804, y: 415}
+    IconSpritePath: 
+  ChangeChatNameNodeDatas:
+  - Guid: b2c0c080-c3fd-479e-b1a0-c4b00d415c09
+    Position: {x: 2550, y: 415}
+    NewChatName: "\u0410\u043B\u0438\u0441\u0430"
   SubDialogueNodeDatas: []
   ShowSpriteInSlotNodeDatas:
   - Guid: 8d27e2b9-f609-4fc9-af08-b4fb443fc54b
@@ -570,6 +584,7 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
+    SelectedAvatarName: AliceAvatarBace
   - Guid: 6c8210ae-6619-44eb-b799-52344b2712d6
     Position: {x: 2740, y: 100}
     DialogueText: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0439 \u0434\u0432\u0435\u0440\u044C,
@@ -583,6 +598,7 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     SpeakerName: Alise
+    SelectedAvatarName: AliceAvatarBace
   SpeechNovellNodeDatas:
   - Guid: 70069994-e89c-43d1-a52f-0ff82520696e
     Position: {x: 9340, y: 100}

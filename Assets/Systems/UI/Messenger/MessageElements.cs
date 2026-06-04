@@ -27,7 +27,9 @@ namespace Systems.UI.Messenger
             template.CloneTree(this);
             _messageLabel = this.Q<Label>("MessageText");
             _nameLabel = this.Q<Label>("Name");
-            _avatarElement = this.Q("Avatar");
+            _avatarElement = this.Q<AvatarCustomElement>();
+            if (_avatarElement == null)
+                _avatarElement = this.Q("Avatar");
             _isTemplateLoaded = true;
         }
 
@@ -67,24 +69,21 @@ namespace Systems.UI.Messenger
 
         public Sprite AvatarSprite
         {
-            get
-            {
-                var img = _avatarElement as Image;
-                return img?.sprite;
-            }
             set
             {
-                if (_avatarElement is Image img)
+                if (_avatarElement is AvatarCustomElement custom)
+                {
+                    custom.AvatarSprite = value;
+                }
+                else if (_avatarElement is Image img)
                 {
                     img.sprite = value;
-                    img.visible = value != null;
                 }
                 else if (_avatarElement != null)
                 {
-                    _avatarElement.style.backgroundImage = value != null
-                        ? new StyleBackground(value)
+                    _avatarElement.style.backgroundImage = value != null 
+                        ? new StyleBackground(value) 
                         : new StyleBackground(StyleKeyword.Null);
-                    _avatarElement.visible = value != null;
                 }
             }
         }

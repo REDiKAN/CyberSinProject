@@ -49,8 +49,14 @@ namespace Systems.UI.Messenger
 
         private void OnRootPointerUp(PointerUpEvent evt)
         {
-            if (evt.target is Button || evt.target is TextField || evt.target is Slider)
-                return;
+            // Проверяем всю цепочку родителей: если кликнули в кнопку или её содержимое
+            var target = evt.target as VisualElement;
+            while (target != null)
+            {
+                if (target is Button || target is TextField)
+                    return;
+                target = target.parent;
+            }
 
             if (_isAdvanceInputEnabled)
                 OnUserAdvanceInput?.Invoke();

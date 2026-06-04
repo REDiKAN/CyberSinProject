@@ -1,67 +1,64 @@
-using CustomLogger;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Systems.UI.Messenger.Components.Avatar
+namespace Systems.UI.Messenger
 {
-    /// <summary>
-    /// Кастомный элемент для отображения аватарки.
-    /// Упрощённая версия: не загружает UXML самостоятельно, принимает Sprite извне.
-    /// Оставлен как UxmlElement для использования в UXML-инспекторе.
-    /// </summary>
     [UxmlElement]
     public partial class AvatarCustomElement : VisualElement
     {
-        private Image _avatarImage;
+        private VisualElement _avatarImage;
         private Sprite _cachedSprite;
+        private VisualTreeAsset _uxmlFile;
 
-        public AvatarCustomElement()
+        [UxmlAttribute("uxml-file")]
+        public VisualTreeAsset UxmlFile
         {
-            _avatarImage = new Image();
-            _avatarImage.name = "Avatar";
-            _avatarImage.style.flexGrow = 1;
-            Add(_avatarImage);
+            get => _uxmlFile;
+            set
+            {
+                _uxmlFile = value;
+                if (_uxmlFile != null)
+                {
+                    Clear();
+                    _uxmlFile.CloneTree(this);
+                    _avatarImage = this.Q<VisualElement>("Avatar");
+                    UpdateAvatarImage();
+                }
+            }
         }
 
-        /// <summary>
-        /// Sprite аватарки. Установи из кода или через инспектор.
-        /// Если null — аватарка не отображается.
-        /// </summary>
+        public AvatarCustomElement() { }
+
         [UxmlAttribute]
         public Sprite AvatarSprite
         {
             get => _cachedSprite;
-            set
-            {
-                _cachedSprite = value;
-                UpdateAvatarImage();
-            }
-        }
-
-        /// <summary>
-        /// Очищает аватарку.
-        /// </summary>
-        public void ClearAvatar()
-        {
-            AvatarSprite = null;
-        }
-
-        /// <summary>
-        /// Проверяет, установлена ли аватарка.
-        /// </summary>
-        public bool HasAvatar()
-        {
-            return _cachedSprite != null;
+            set { _cachedSprite = value; UpdateAvatarImage(); }
         }
 
         private void UpdateAvatarImage()
         {
-            if (_avatarImage == null) return;
+            // Ищем внутренний элемент, куда будем вешать фон
+            if (_avatarImage == null) _avatarImage = this.Q<VisualElement>("Avatar");
 
-            _avatarImage.style.backgroundImage = _cachedSprite != null
-                ? new StyleBackground(_cachedSprite)
-                : new StyleBackground(StyleKeyword.Null);
-            _avatarImage.visible = _cachedSprite != null;
+            if (_avatarImage != null)
+            {
+                if (_cachedSprite != null)
+                {
+                    _avatarImage.style.backgroundImage = new StyleBackground(_cachedSprite);
+                    _avatarImage.style.display = DisplayStyle.Flex;
+                }
+                else
+                {
+                    _avatarImage.style.backgroundImage = StyleKeyword.Null;
+                    _avatarImage.style.display = DisplayStyle.None;
+                }
+        
+                // ВАЖНО: Обнуляем фон на самом AvatarCustomElement, 
+                // чтобы не было дублирования (большой картинки под маленькой)
+                this.style.backgroundImage = StyleKeyword.Null;
+                this.style.backgroundColor = Color.clear;
+            }
         }
     }
 }
