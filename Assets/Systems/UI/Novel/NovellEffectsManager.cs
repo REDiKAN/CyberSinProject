@@ -9,7 +9,7 @@ namespace Systems.UI.Novel
         private readonly VisualElement _bottomBar;
         private readonly Button _hideBottomBarButton;
         private readonly Label _nameLabel;
-        private bool _isBottomBarHidden = true;
+        private bool _isBottomBarHidden = false;
 
         public NovellEffectsManager(VisualElement root, VisualElement bottomBar, Button hideBottomBarButton, Label nameLabel)
         {
