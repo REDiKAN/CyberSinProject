@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,16 +11,18 @@ using DialogueSystem;
 
 namespace DialogueSystem.Editor
 {
-    public class CharacterStringConditionNode : BaseConditionNode
+    public class CharacterStringConditionNode : BaseConditionNode, ICharacterVariableNode
     {
-        public CharacterData CharacterAsset;
-        public string SelectedVariable = "";
+        public CharacterData CharacterAsset { get; set; }
+        public string SelectedVariable { get; set; } = "";
         public StringComparisonType Comparison;
         public string CompareValue = "";
+
         private ObjectField characterField;
         private DropdownField variableDropdown;
         private DropdownField comparisonDropdown;
         private TextField valueField;
+        private Label _warningIcon;
 
         public override void Initialize(Vector2 position)
         {
@@ -32,11 +34,16 @@ namespace DialogueSystem.Editor
             {
                 CharacterAsset = evt.newValue as CharacterData;
                 RefreshVariableDropdown();
+                UpdateValidationState();
             });
             mainContainer.Add(characterField);
 
             variableDropdown = new DropdownField("Variable") { choices = new List<string>() };
-            variableDropdown.RegisterValueChangedCallback(evt => SelectedVariable = evt.newValue);
+            variableDropdown.RegisterValueChangedCallback(evt =>
+            {
+                SelectedVariable = evt.newValue;
+                UpdateValidationState();
+            });
             mainContainer.Add(variableDropdown);
 
             var choices = System.Enum.GetNames(typeof(StringComparisonType));
@@ -50,8 +57,16 @@ namespace DialogueSystem.Editor
             valueField.RegisterValueChangedCallback(evt => CompareValue = evt.newValue);
             mainContainer.Add(valueField);
 
+            _warningIcon = new Label("⚠️")
+            {
+                tooltip = "Missing Character or Variable assignment",
+                style = { color = new Color(1f, 0.666f, 0f), fontSize = 14f, position = Position.Absolute, right = 30f, top = 2f }
+            };
+            titleContainer.Add(_warningIcon);
+
             RefreshExpandedState();
             RefreshPorts();
+            UpdateValidationState();
         }
 
         private void RefreshVariableDropdown()
@@ -107,6 +122,21 @@ namespace DialogueSystem.Editor
             Comparison = (StringComparisonType)Enum.Parse(typeof(StringComparisonType), data.Comparison);
             CompareValue = data.CompareValue;
             UpdateUIFromData();
+            UpdateValidationState();
+        }
+
+        private void UpdateValidationState()
+        {
+            if (CharacterAsset == null || string.IsNullOrEmpty(SelectedVariable))
+            {
+                AddToClassList("node-missing-character-var");
+                if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                RemoveFromClassList("node-missing-character-var");
+                if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.None;
+            }
         }
     }
 }
