@@ -39,7 +39,6 @@ namespace DialogueSystem.Editor
             ConstructGraphView();
             GenerateToolbar();
             rootVisualElement.RegisterCallback<KeyDownEvent>(OnKeyDownEvent);
-
             if (graphView != null)
             {
                 graphView.graphViewChanged += (changes) =>
@@ -50,30 +49,46 @@ namespace DialogueSystem.Editor
                 };
                 graphView.UpdateGraphBackgroundInternal();
             }
+            CharacterChangeNotifier.OnCharacterChanged += OnCharacterChangedHandler;
+            CharacterChangeNotifier.OnCharacterDeleted += OnCharacterDeletedHandler;
         }
 
         private void OnDisable()
         {
+            CharacterChangeNotifier.OnCharacterChanged -= OnCharacterChangedHandler;
+            CharacterChangeNotifier.OnCharacterDeleted -= OnCharacterDeletedHandler;
+
             if (_isClosingWithUnsavedChanges)
                 return;
-
             if (AutoSaveHandler.TrySaveOnWindowClose(this))
             {
                 CleanupResources();
                 return;
             }
-
             if (HasUnsavedChanges())
             {
                 _isClosingWithUnsavedChanges = true;
-
                 EditorApplication.delayCall += () =>
-                    { EditorApplication.delayCall += ShowSaveDialogOnClose; };
+                { EditorApplication.delayCall += ShowSaveDialogOnClose; };
                 return;
             }
-
             CleanupResources();
         }
+
+        private void OnCharacterChangedHandler(CharacterData character)
+        {
+            var container = GetCurrentLoadedContainer();
+            if (container != null) LoadDialogueFromFile(container);
+        }
+
+        private void OnCharacterDeletedHandler(string characterName)
+        {
+            Debug.LogWarning($"[DialogueGraph] Character '{characterName}' was deleted. Dialogue reloaded — some nodes may have missing references.");
+
+            var container = GetCurrentLoadedContainer();
+            if (container != null) LoadDialogueFromFile(container);
+        }
+
 
         private void OnKeyDownEvent(KeyDownEvent evt)
         {

@@ -1,5 +1,5 @@
 ﻿// ===== Combined Scripts Header =====
-// Generation Time: 02.06.2026 16:00:42
+// Generation Time: 04.06.2026 16:13:41
 // Encoding: Unicode (UTF-8)
 // Total Files: 257
 // =================================
@@ -6158,7 +6158,6 @@ public class CharacterEditorWindow : EditorWindow
     private void OnDisable() => SaveOnExit();
     private void SaveOnExit()
     {
-        // Если были изменения и персонаж выбран
         if (_isCharacterDirty && selectedCharacter != null)
         {
             try
@@ -6169,10 +6168,7 @@ public class CharacterEditorWindow : EditorWindow
 
                 _isCharacterDirty = false;
             }
-            catch (Exception e)
-            {
-                Debug.LogError($"Error saving character on exit: {e.Message}");
-            }
+            catch (Exception e) { Debug.LogError($"Error saving character on exit: {e.Message}"); }
         }
     }
 
@@ -6189,7 +6185,7 @@ public class CharacterEditorWindow : EditorWindow
             selectedCharacter.RemoveVariable(variableToRemove);
             MarkDirty();
             variableToRemove = -1;
-            GUIUtility.ExitGUI(); // Выходим из текущего GUI цикла
+            GUIUtility.ExitGUI();
         }
     }
 
@@ -6351,14 +6347,11 @@ public class CharacterEditorWindow : EditorWindow
             if (GUILayout.Toggle(isSelected, character.name, EditorStyles.toolbarButton) && !isSelected)
             {
                 selectedCharacter = character;
+
                 if (selectedCharacter != null)
-                {
-                    // Создаем копию состояния (это тоже может быть тяжело, если персонаж огромный, но это делается редко)
                     _lastSavedCharacterState = Instantiate(selectedCharacter);
-                }
                 MarkDirty();
 
-                // Сбрасываем фокус с поля поиска
                 GUI.FocusControl(null);
             }
         }
@@ -6433,6 +6426,28 @@ public class CharacterEditorWindow : EditorWindow
                 case VariableType.Bool: selectedCharacter.Variables[i].BoolValue = EditorGUILayout.Toggle(GUIContent.none, selectedCharacter.Variables[i].BoolValue, GUILayout.Width(60)); break;
             }
             if (GUILayout.Button("X", GUILayout.Width(20))) { variableToRemove = i; MarkDirty(); }
+            EditorGUILayout.EndHorizontal();
+            if (GUI.changed) MarkDirty();
+        }
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Avatar Variations", EditorStyles.boldLabel);
+        if (GUILayout.Button("Add Avatar Variation"))
+        {
+            selectedCharacter.AvatarVariations.Add(new AvatarVariation { Name = "New Avatar" });
+            MarkDirty();
+        }
+
+        for (int i = 0; i < selectedCharacter.AvatarVariations.Count; i++)
+        {
+            EditorGUILayout.BeginHorizontal();
+            selectedCharacter.AvatarVariations[i].Name = EditorGUILayout.TextField("Name", selectedCharacter.AvatarVariations[i].Name);
+            selectedCharacter.AvatarVariations[i].Image = (Sprite)EditorGUILayout.ObjectField(selectedCharacter.AvatarVariations[i].Image, typeof(Sprite), false, GUILayout.Width(60));
+            if (GUILayout.Button("X", GUILayout.Width(20)))
+            {
+                selectedCharacter.AvatarVariations.RemoveAt(i);
+                MarkDirty();
+                GUIUtility.ExitGUI();
+            }
             EditorGUILayout.EndHorizontal();
             if (GUI.changed) MarkDirty();
         }
@@ -12313,16 +12328,13 @@ public class CharacterData : ScriptableObject
     public string FirstName = "New";
     public string LastName = "Character";
     public Sprite Icon;
-
     [TextArea(3, 10)] public string Description = "";
     public Color NameColor = Color.white;
 
     [Header("Addressables Configuration")]
-    [Tooltip("�������� ���� � Addressables, ��� �������� ������� ��������� (��������: 'Characters/Alise/Sprites').")]
     public string SpritesAddressPath = string.Empty;
 
     [Header("Novel UI Behavior")]
-    [Tooltip("���� true, ���� Speech Novell ����� ������������� �������� 'Focus on speaker' ��� ������ ����� ���������.")]
     public bool FocusOnSpeakerByDefault = true;
 
     [Header("Variables")]
@@ -12332,6 +12344,9 @@ public class CharacterData : ScriptableObject
     public GameObject SpeechTextMessagePrefab;
     public GameObject SpeechImageMessagePrefab;
     public GameObject SpeechAudioMessagePrefab;
+
+    [Header("Avatar Variations")]
+    public List<AvatarVariation> AvatarVariations = new List<AvatarVariation>();
 
     public void AddVariable(string variableName = "NewVariable", int initialValue = 0) => Variables.Add(new CharacterVariable(variableName, initialValue));
     public void AddVariable(string variableName, string initialValue) => Variables.Add(new CharacterVariable(variableName, initialValue));
@@ -12345,7 +12360,14 @@ public class CharacterData : ScriptableObject
     }
 }
 
-[System.Serializable]
+[Serializable]
+public class AvatarVariation
+{
+    public string Name = "New Avatar";
+    public Sprite Image;
+}
+
+[Serializable]
 public class CharacterVariable
 {
     public string VariableName = "NewVariable";
@@ -15857,7 +15879,8 @@ public class GraphSaveUtility
                     Position = node.GetPosition().position,
                     AudioClipGuid = msgNode.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(msgNode.AudioClip)) : "",
                     SpeakerGuid = msgNode.Speaker ? AssetDatabaseHelper.GetAssetGuid(msgNode.Speaker) : "",
-                    SpeakerName = msgNode.Speaker ? msgNode.Speaker.name : ""
+                    SpeakerName = msgNode.Speaker ? msgNode.Speaker.name : "",
+                    SelectedAvatarName = msgNode.SelectedAvatarName
                 });
             }
             else if (node is SpeechNovellNode novNode)
@@ -16655,6 +16678,8 @@ public class GraphSaveUtility
                     var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
                     msgNode.SetSpeaker(speaker);
                 }
+                msgNode.SelectedAvatarName = nodeData.SelectedAvatarName;
+                msgNode.UpdateAvatarDropdown();
             }
             targetGraphView.AddElement(tempNode);
         }
@@ -18745,23 +18770,30 @@ namespace DialogueSystem
             string messageText = DialogueVariableProcessor.ProcessText(node.DialogueText, speaker, CurrentContext);
             string displayName = SanitizeSpeakerName(speaker.FirstName);
 
+            Sprite avatarToUse = speaker.Icon;
+            if (!string.IsNullOrEmpty(node.SelectedAvatarName) && speaker.AvatarVariations != null)
+            {
+                var variation = speaker.AvatarVariations.Find(v => v.Name == node.SelectedAvatarName && v.Image != null);
+                if (variation != null)
+                {
+                    avatarToUse = variation.Image;
+                }
+            }
+
             if (_isPhoneOverlayActive)
             {
                 _isAdvanceInputBlocking = true;
                 _advanceInputReceived = false;
                 _skipMessageWait = false;
-
                 chatUIController?.SetAdvanceInputEnabled(true);
                 novellUIController?.SetAdvanceInputEnabled(false);
-
                 int phoneDelayMs = 0;
-                chatUIController?.SendIncomeMessage(messageText, displayName, speaker.Icon, phoneDelayMs);
+                chatUIController?.SendIncomeMessage(messageText, displayName, avatarToUse, phoneDelayMs);
                 StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, phoneDelayMs));
                 return;
             }
 
             int delayMs = CalculateMessageDelay(messageText);
-
             if (currentChatIndex != 0)
             {
                 GoToNextNode(node.Guid);
@@ -18771,12 +18803,11 @@ namespace DialogueSystem
             _isAdvanceInputBlocking = DialogueGlobalSettings.Instance.RequireButtonPress;
             _advanceInputReceived = false;
             _skipMessageWait = false;
-
             chatUIController?.SetAdvanceInputEnabled(true);
             novellUIController?.SetAdvanceInputEnabled(false);
 
             int finalDelayMs = _isAdvanceInputBlocking ? 0 : (1000 + delayMs);
-            chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, finalDelayMs);
+            chatUIController.SendIncomeMessage(messageText, displayName, avatarToUse, finalDelayMs);
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(node, finalDelayMs));
         }
 
@@ -24095,14 +24126,18 @@ public class StringConditionNode : BaseConditionNode, IPropertyNode
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
+using System.Collections.Generic;
 using DialogueSystem;
 
 namespace DialogueSystem.Editor
 {
     public class SpeechMessageNode : SpeechNode
     {
+        public string SelectedAvatarName = string.Empty;
+
         private Label _previewLabel;
         private Button _editButton;
+        private DropdownField _avatarDropdown;
         private float _lastHeight = -1f;
         private int _resizeFrameId = -1;
 
@@ -24135,21 +24170,19 @@ namespace DialogueSystem.Editor
             _previewLabel = new Label(DialogueText)
             {
                 style =
-    {
-        whiteSpace = WhiteSpace.Normal,
-        overflow = Overflow.Visible,
-        flexGrow = 1,
-        flexShrink = 0,
-        alignSelf = Align.Stretch
-    }
+                {
+                    whiteSpace = WhiteSpace.Normal,
+                    overflow = Overflow.Visible,
+                    flexGrow = 1,
+                    flexShrink = 0,
+                    alignSelf = Align.Stretch
+                }
             };
 
-            // Если настройка включена (True) — применяем исправление ширины
             if (limitWidth)
             {
                 _previewLabel.style.maxWidth = 230f;
             }
-
             _previewLabel.AddToClassList("speech-text-preview");
 
             _editButton = new Button(OpenTextEditor) { text = "✎" };
@@ -24160,35 +24193,35 @@ namespace DialogueSystem.Editor
             _editButton.style.height = 20;
             _editButton.style.fontSize = 10;
 
+            _avatarDropdown = new DropdownField("Avatar Variation");
+            _avatarDropdown.RegisterValueChangedCallback(evt => SelectedAvatarName = evt.newValue);
+
             mainContainer.Add(_previewLabel);
             titleContainer.Add(_editButton);
+            mainContainer.Add(_avatarDropdown);
 
-            // === ФИКС: Программное применение стилей вместо Resources.Load ===
-            // Базовый стиль узла (если требуется наследование от DefNode)
-            // styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode")); 
-
-            // Фиолетовый контур (Purple Outline)
-            // Цвет: #8A2BE2 -> RGB(0.54, 0.17, 0.89)
             mainContainer.style.borderTopWidth = 1.5f;
             mainContainer.style.borderTopColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderBottomWidth = 1.5f;
             mainContainer.style.borderBottomColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderLeftWidth = 1.5f;
             mainContainer.style.borderLeftColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderRightWidth = 1.5f;
             mainContainer.style.borderRightColor = new StyleColor(new Color(0.54f, 0.17f, 0.89f));
-
             mainContainer.style.borderTopLeftRadius = 4f;
             mainContainer.style.borderTopRightRadius = 4f;
             mainContainer.style.borderBottomLeftRadius = 4f;
             mainContainer.style.borderBottomRightRadius = 4f;
 
-            // Register callbacks for auto-resize and double-click
             _previewLabel.RegisterCallback<GeometryChangedEvent>(OnPreviewLabelResized);
             SetupDoubleClickHandler();
+
+            speakerField.RegisterValueChangedCallback(evt =>
+            {
+                Speaker = evt.newValue as CharacterData;
+                UpdateSpeakerHighlight();
+                UpdateAvatarDropdown();
+            });
         }
 
         private void SetupDoubleClickHandler()
@@ -24233,7 +24266,6 @@ namespace DialogueSystem.Editor
             var minHeight = 80f;
             var newHeight = Mathf.Max(minHeight, contentHeight + 60);
             if (Mathf.Approximately(_lastHeight, newHeight)) return;
-
             _lastHeight = newHeight;
             int currentFrame = Time.frameCount;
             if (_resizeFrameId != currentFrame)
@@ -24256,6 +24288,31 @@ namespace DialogueSystem.Editor
             });
         }
 
+        public void UpdateAvatarDropdown()
+        {
+            var choices = new List<string> { "Default (System Fallback)" };
+            if (Speaker != null && Speaker.AvatarVariations != null)
+            {
+                foreach (var variation in Speaker.AvatarVariations)
+                {
+                    if (!string.IsNullOrEmpty(variation.Name))
+                    {
+                        choices.Add(variation.Name);
+                    }
+                }
+            }
+            _avatarDropdown.choices = choices;
+            if (!string.IsNullOrEmpty(SelectedAvatarName) && choices.Contains(SelectedAvatarName))
+            {
+                _avatarDropdown.value = SelectedAvatarName;
+            }
+            else
+            {
+                _avatarDropdown.value = choices[0];
+                SelectedAvatarName = string.Empty;
+            }
+        }
+
         public override void SetDialogueText(string text)
         {
             DialogueText = text ?? "";
@@ -24268,7 +24325,12 @@ namespace DialogueSystem.Editor
             if (Speaker != null)
                 speakerGuid = AssetDatabaseHelper.GetAssetGuid(Speaker);
 
-            var data = new SerializedMessageData { DialogueText = DialogueText, SpeakerGuid = speakerGuid };
+            var data = new SerializedMessageData
+            {
+                DialogueText = DialogueText,
+                SpeakerGuid = speakerGuid,
+                SelectedAvatarName = SelectedAvatarName
+            };
             return JsonUtility.ToJson(data);
         }
 
@@ -24276,12 +24338,13 @@ namespace DialogueSystem.Editor
         {
             var data = JsonUtility.FromJson<SerializedMessageData>(jsonData);
             DialogueText = data.DialogueText;
-
+            SelectedAvatarName = data.SelectedAvatarName;
             if (!string.IsNullOrEmpty(data.SpeakerGuid))
                 Speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.SpeakerGuid);
 
             if (_previewLabel != null) _previewLabel.text = DialogueText;
             if (speakerField != null) speakerField.SetValueWithoutNotify(Speaker);
+            UpdateAvatarDropdown();
         }
 
         [System.Serializable]
@@ -24289,6 +24352,7 @@ namespace DialogueSystem.Editor
         {
             public string DialogueText;
             public string SpeakerGuid;
+            public string SelectedAvatarName;
         }
     }
 }
@@ -28279,13 +28343,14 @@ namespace DialogueSystem
 //==== File 195 of 257: F:/Main Repositories Progject/CyberSinProject/CyberSinProject/Assets\Tools\RDS\RDS\Scripts\Runtime\DialogueSystem\Data\Node Data\SpeechMessageNodeData.cs ====
 namespace DialogueSystem
 {
-    [Serializable]
+    [System.Serializable]
     public class SpeechMessageNodeData : BaseNodeData
     {
         [TextArea] public string DialogueText;
         public string AudioClipGuid;
         public string SpeakerGuid;
         public string SpeakerName;
+        public string SelectedAvatarName = string.Empty;
     }
 }
 
@@ -35886,9 +35951,9 @@ public class Notyfy : MonoBehaviour
 
 // ============ Statistics =============
 // Total Files: 257
-// Total Size: 1379,92 KB
-// Total Lines: 36170
-// Classes: 357
-// Methods: 2456
-// Comments (Blocks): 2523
+// Total Size: 1382,33 KB
+// Total Lines: 36235
+// Classes: 358
+// Methods: 2462
+// Comments (Blocks): 2513
 // =====================================

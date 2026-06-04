@@ -1,4 +1,5 @@
 ﻿using DialogueSystem;
+using DialogueSystem.Editor;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,8 +45,8 @@ public class CharacterEditorWindow : EditorWindow
             {
                 EditorUtility.SetDirty(selectedCharacter);
                 AssetDatabase.SaveAssets();
+                CharacterChangeNotifier.NotifySaved(selectedCharacter);
                 Debug.Log($"Character {selectedCharacter.name} saved on window close.");
-
                 _isCharacterDirty = false;
             }
             catch (Exception e) { Debug.LogError($"Error saving character on exit: {e.Message}"); }
@@ -87,25 +88,17 @@ public class CharacterEditorWindow : EditorWindow
 
     private IEnumerator SaveCharacterAsync()
     {
-        // Показываем прогресс-бар
         var progressDialog = ProgressDialog.Show("Auto-saving character", "Saving character data...");
         yield return null;
-
         try
         {
             EditorUtility.SetDirty(selectedCharacter);
             AssetDatabase.SaveAssets();
-
+            CharacterChangeNotifier.NotifySaved(selectedCharacter);
             Debug.Log($"Character {selectedCharacter.name} auto-saved");
             _isCharacterDirty = false;
-
-            // if (progressDialog != null) progressDialog.UpdateProgress(1.0f, "Done");
         }
-        catch (Exception e)
-        {
-            Debug.LogError($"Error auto-saving character: {e.Message}");
-        }
-
+        catch (Exception e) { Debug.LogError($"Error auto-saving character: {e.Message}"); }
         progressDialog.CloseWhenDone();
     }
 
@@ -371,6 +364,9 @@ public class CharacterEditorWindow : EditorWindow
 
     private void CreateNewCharacter()
     {
+        EditorGUI.FocusTextInControl(null);
+        EditorGUIUtility.editingTextField = false;
+
         var newCharacter = CreateInstance<CharacterData>();
         newCharacter.name = "NewCharacter";
         var path = EditorUtility.SaveFilePanelInProject(
@@ -382,9 +378,9 @@ public class CharacterEditorWindow : EditorWindow
         {
             AssetDatabase.CreateAsset(newCharacter, path);
             AssetDatabase.SaveAssets();
+            CharacterChangeNotifier.NotifySaved(newCharacter);
             RefreshCharacterList();
             selectedCharacter = newCharacter;
-            // Инициализируем состояние для автосохранения
             _lastSavedCharacterState = Instantiate(selectedCharacter);
             MarkDirty();
         }
@@ -396,9 +392,10 @@ public class CharacterEditorWindow : EditorWindow
 
         EditorUtility.SetDirty(selectedCharacter);
         AssetDatabase.SaveAssets();
+        CharacterChangeNotifier.NotifySaved(selectedCharacter);
 
-        // Обновляем состояние последнего сохраненного персонажа
         _lastSavedCharacterState = Instantiate(selectedCharacter);
+
         Debug.Log($"Character {selectedCharacter.name} saved successfully");
     }
 
@@ -411,10 +408,12 @@ public class CharacterEditorWindow : EditorWindow
             "Cancel"))
         {
             var path = AssetDatabase.GetAssetPath(selectedCharacter);
+            string charName = selectedCharacter.name;
             AssetDatabase.DeleteAsset(path);
+            CharacterChangeNotifier.NotifyDeleted(charName);
             RefreshCharacterList();
             selectedCharacter = null;
-            _lastSavedCharacterState = null; // Очищаем состояние
+            _lastSavedCharacterState = null;
         }
     }
 
