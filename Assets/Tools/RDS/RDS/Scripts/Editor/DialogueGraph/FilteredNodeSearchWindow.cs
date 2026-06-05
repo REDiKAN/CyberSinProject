@@ -54,7 +54,8 @@
             {"SpeechMessageNode", "Speech Message (Text)"},
             {"SpeechNovellNode", "Speech Novell (Text)"},
             {"PreviewDialogueNode", "Preview Dialogue" },
-            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}
+            {"RemoveSpriteFromSlot", "Remove Sprite From Slot"},
+            {"SetChatHeaderNode", "Set Chat Header"}
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView, BaseNode sourceNode, Action<Type> onSelect)
@@ -140,7 +141,7 @@
 
                 // UI & Environment
                 typeof(SwitchUIModeNode),
-                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode), typeof(PhoneControlNode),
+                typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode), typeof(PhoneControlNode), typeof(SetChatHeaderNode),
 
                 // Debug
                 typeof(DebugLogNode), typeof(DebugWarningNode), typeof(DebugErrorNode)

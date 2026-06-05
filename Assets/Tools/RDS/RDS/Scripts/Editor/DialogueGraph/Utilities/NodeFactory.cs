@@ -98,12 +98,17 @@ public static class NodeFactory
             return CreateTranslateCharacterSpriteNode(position);
         else if (nodeType == typeof(PhoneControlNode))
             return CreatePhoneControlNode(position);
+        else if (nodeType == typeof(SetChatHeaderNode))
+            return CreateSetChatHeaderNode(position);
         else
         {
             Debug.LogError($"NodeFactory: Unknown node type {nodeType}");
             return null;
         }
     }
+
+    public static SetChatHeaderNode CreateSetChatHeaderNode(Vector2 position)
+    { var node = new SetChatHeaderNode(); node.Initialize(position); return node; }
     public static PhoneControlNode CreatePhoneControlNode(Vector2 position)
     { var node = new PhoneControlNode(); node.Initialize(position); return node; }
     public static TranslateCharacterSpriteNode CreateTranslateCharacterSpriteNode(Vector2 position)

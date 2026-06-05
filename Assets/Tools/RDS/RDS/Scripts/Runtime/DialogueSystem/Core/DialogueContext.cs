@@ -91,6 +91,8 @@ namespace DialogueSystem
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.PhoneControlNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            foreach (var node in Container.SetChatHeaderNodeDatas)
+                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
         }
 
         public object GetNodeByGuid(string guid)

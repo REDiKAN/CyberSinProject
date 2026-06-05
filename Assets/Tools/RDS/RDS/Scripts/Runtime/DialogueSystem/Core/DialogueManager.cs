@@ -480,11 +480,81 @@ namespace DialogueSystem
                 case PhoneControlNodeData phoneControl:
                     ProcessPhoneControlNode(phoneControl);
                     break;
+                case SetChatHeaderNodeData chatHeaderNode:
+                    ProcessSetChatHeaderNode(chatHeaderNode);
+                    break;
                 default:
                     Debug.LogWarning($"Неизвестный тип узла: {context.CurrentNode?.GetType().Name}");
                     context.CurrentNode = null;
                     break;
             }
+        }
+
+        private void ProcessSetChatHeaderNode(SetChatHeaderNodeData nodeData)
+        {
+            if (_isPhoneOverlayActive == false && (uiManager == null || uiManager.CurrentScreen != GameScreen.Chat))
+            {
+                CUL.LogWarning("[SetChatHeader] Вызвана не в мессенджер-режиме! Изменения хедера могут быть не видны.");
+            }
+
+            if (chatUIController == null)
+            {
+                CUL.LogError("[SetChatHeader] ChatUIController не назначен!");
+                GoToNextNode(nodeData.Guid);
+                return;
+            }
+
+            string name = nodeData.HeaderName?.Trim();
+            if (!string.IsNullOrEmpty(name))
+            {
+                chatUIController.SetHeaderName(name);
+                Debug.Log($"[SetChatHeader] Имя обновлено: \"{name}\"");
+            }
+
+            string avatarAddress = nodeData.AvatarSpriteAddress?.Trim();
+            if (!string.IsNullOrEmpty(avatarAddress))
+            {
+                StartCoroutine(LoadAndSetHeaderIconAsync(nodeData));
+                return;
+            }
+
+            GoToNextNode(nodeData.Guid);
+        }
+
+        private IEnumerator LoadAndSetHeaderIconAsync(SetChatHeaderNodeData nodeData)
+        {
+            string address = nodeData.AvatarSpriteAddress?.Trim();
+
+            if (_resourceProvider == null || !_resourceProvider.IsInitialized)
+            {
+                CUL.LogWarning("[SetChatHeader] ResourceProvider не инициализирован. Пропуск загрузки аватарки.");
+                GoToNextNode(nodeData.Guid);
+                yield break;
+            }
+
+            var loadTask = _resourceProvider.LoadSpriteByPathAsync(address);
+            while (!loadTask.IsCompleted)
+                yield return null;
+
+            if (loadTask.IsFaulted)
+            {
+                CUL.LogError($"[SetChatHeader] Ошибка загрузки аватарки: {loadTask.Exception?.InnerException?.Message}");
+            }
+            else
+            {
+                Sprite sprite = loadTask.Result;
+                if (sprite != null)
+                {
+                    chatUIController.SetHeaderIcon(sprite);
+                    Debug.Log($"[SetChatHeader] Аватарка обновлена: {address}");
+                }
+                else
+                {
+                    CUL.LogWarning($"[SetChatHeader] Спрайт не загружен по адресу: {address}");
+                }
+            }
+
+            GoToNextNode(nodeData.Guid);
         }
 
         private void ProcessPhoneControlNode(PhoneControlNodeData node)

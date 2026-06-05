@@ -543,6 +543,16 @@ public class GraphSaveUtility
                     Action = phoneNode.Action
                 });
             }
+            else if (node is SetChatHeaderNode chatHeaderNode)
+            {
+                dialogueContainer.SetChatHeaderNodeDatas.Add(new SetChatHeaderNodeData
+                {
+                    Guid = chatHeaderNode.GUID,
+                    Position = node.GetPosition().position,
+                    HeaderName = chatHeaderNode.HeaderName ?? string.Empty,
+                    AvatarSpriteAddress = chatHeaderNode.AvatarSpriteAddress ?? string.Empty
+                });
+            }
         }
     }
 
@@ -1317,6 +1327,19 @@ public class GraphSaveUtility
             tempNode.UpdateUIFromData();
             targetGraphView.AddElement(tempNode);
         }
+
+        foreach (var nodeData in containerCache.SetChatHeaderNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateSetChatHeaderNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is SetChatHeaderNode chatNode)
+            {
+                chatNode.HeaderName = nodeData.HeaderName;
+                chatNode.AvatarSpriteAddress = nodeData.AvatarSpriteAddress;
+                chatNode.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
     }
 
     private void ConnectNodes()
@@ -1636,6 +1659,7 @@ public class GraphSaveUtility
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
             existingContainer.TranslateCharacterSpriteNodeDatas.Clear();
             existingContainer.PhoneControlNodeDatas.Clear();
+            existingContainer.SetChatHeaderNodeDatas.Clear();
 
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);

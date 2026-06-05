@@ -37,7 +37,7 @@ namespace DialogueSystem.Editor
             {"NoteNode", "Note Node"}, {"RequestNode", "Request / Advance Mode"}, {"SetBgOverlayNode", "Set BG Overlay"},
             {"RemoveSpriteFromSlot", "Remove Sprite From Slot"},
             {"TranslateCharacterSpriteNode", "Translate Character"},
-            {"PhoneControlNode", "Phone Control"}
+            {"PhoneControlNode", "Phone Control"}, {"SetChatHeaderNode", "Set Chat Header"}
         };
 
         private static readonly (string CategoryName, string[] NodeClasses)[] Categories =
@@ -55,7 +55,7 @@ namespace DialogueSystem.Editor
                 "CharacterBoolConditionNode", "CharacterModifyBoolNode"
             }),
             ("UI & Chat Control", new[] { "SwitchUIModeNode", "SetBackgroundNode",
-                "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode" }),
+                "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode", "SetChatHeaderNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })
         };

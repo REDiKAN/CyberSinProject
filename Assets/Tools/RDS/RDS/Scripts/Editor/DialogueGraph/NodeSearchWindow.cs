@@ -40,7 +40,7 @@ namespace DialogueSystem.Editor
             {"CharacterModifyBoolNode", "Character Modify Bool"},
             {"SpeechMessageNode", "Speech Message (Text)"}, {"SpeechNovellNode", "Speech Novell (Text)"},
             {"PreviewDialogueNode", "Preview Dialogue" }, {"SetBgOverlayNode", "Set BG Overlay"},
-            {"RequestNode", "Request / Advance Mode"}, {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}
+            {"RequestNode", "Request / Advance Mode"}, {"RemoveSpriteFromSlot", "Remove Sprite From Slot"}, {"SetChatHeaderNode", "Set Chat Header"}
         };
 
         public void Init(EditorWindow editorWindow, DialogueGraphView graphView)

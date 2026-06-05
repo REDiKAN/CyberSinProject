@@ -1,21 +1,21 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:mp="Systems.UI.Messenger" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="MobilePhoneBGPattern" src="project://database/Assets/Systems/UI/Messenger/Components/MessagerUI/MobilePhoneBGPattern.uxml?fileID=9197481963319205126&amp;guid=f6d0585d92354e9489549f2232801648&amp;type=3#MobilePhoneBGPattern"/>
     <ui:Template name="OptionButton" src="project://database/Assets/Systems/UI/Messenger/Components/Buttons/ReplyButton.uxml?fileID=9197481963319205126&amp;guid=1dbeaa513c43ff44591ba5498dcb1b1e&amp;type=3#ReplyButton"/>
-    <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/Options/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#SettingsPanel"/>
-    <Style src="project://database/Assets/Systems/UI/Messenger/Components/Buttons/ButtonOptions.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ButtonOptions"/>
+    <ui:Template name="SettingsPanel" src="project://database/Assets/Systems/UI/NavigationPanel/NavigationPanel.uxml?fileID=9197481963319205126&amp;guid=0167421e0d668ca4e942456dad9b1048&amp;type=3#NavigationPanel"/>
+    <Style src="project://database/Assets/Systems/UI/Messenger/ChatUiStyle.uss?fileID=7433441132597879392&amp;guid=45136d1c7466c954ab46d9556bebbba0&amp;type=3#ChatUiStyle"/>
     <ui:Image name="EmptyBackgroud" class="ChatUI-EmptyBackgroud">
         <ui:Image name="VideoBG" source="project://database/Assets/Systems/UI/Messenger/Assets/BGHex.renderTexture?fileID=8400000&amp;guid=d2b5fb0312b36ae4b9e85e14875afbb0&amp;type=2#BGHex" scale-mode="ScaleAndCrop" uv="0,0,1,1" class="ChatUI-VideoBG"/>
         <ui:VisualElement name="ContentContainer" class="ChatUI-ContentContainer" style="height: 100%;">
             <ui:VisualElement name="Header" class="ChatUI-Header">
                 <ui:VisualElement name="HeaderBar" class="ChatUI-HeaderBar">
-                    <mp:AvatarCustomElement name="AvatarCustomElement" uxml-file="project://database/Assets/Systems/UI/Messenger/Components/Avatar/Avatar.uxml?fileID=9197481963319205126&amp;guid=f70e3a8084ffbd94b9d7096eb7ec5468&amp;type=3#Avatar" avatar-sprite="project://database/Assets/Content/LegacyResources/MobilePhoneMessager/Avatars/DefaultAvatar.jpg?fileID=9207449248486277787&amp;guid=425a2a9b0fffd894dbd95e5c34af7a54&amp;type=3#Avatar"/>
+                    <mp:AvatarCustomElement name="HeaderAvatarImage" uxml-file="project://database/Assets/Systems/UI/Messenger/Components/Avatar/Avatar.uxml?fileID=9197481963319205126&amp;guid=f70e3a8084ffbd94b9d7096eb7ec5468&amp;type=3#Avatar" avatar-sprite="project://database/Assets/Content/Characters/Alise/Sprites/10.png?fileID=-1763323542&amp;guid=fe1eb71257cda6146999946ecbbc992b&amp;type=3#Alice Avatar Bace"/>
                     <ui:VisualElement name="ChapterAndNameHolder" style="flex-grow: 1; justify-content: flex-end;">
                         <ui:Label text="Глава 1.1" name="Label" style="white-space: nowrap; -unity-text-align: lower-right; color: rgb(134, 44, 41); font-size: 20%; flex-shrink: 0; width: 100%; height: auto; flex-direction: column; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 17px; padding-bottom: 3px; padding-left: 0;"/>
-                        <ui:Label text="Сосочек" name="Label" style="white-space: nowrap; -unity-text-align: middle-right; color: rgb(134, 44, 41); font-size: 34px; height: initial; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0%; padding-right: 2%; padding-bottom: 2%; padding-left: 0%; width: 100%;"/>
+                        <ui:Label text="Сосочек" name="HeaderNameLabel" style="white-space: nowrap; -unity-text-align: middle-right; color: rgb(134, 44, 41); font-size: 34px; height: initial; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0%; padding-right: 2%; padding-bottom: 2%; padding-left: 0%; width: 100%;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="SettingsPanel" template="SettingsPanel" style="flex-grow: 1; flex-direction: row-reverse; align-self: center; padding-top: 24px;">
-                    <Style src="project://database/Assets/Systems/UI/Options/SettingsPanel.uss?fileID=7433441132597879392&amp;guid=eb054ae1d414d9847b3deee25d533693&amp;type=3#SettingsPanel"/>
+                    <Style src="project://database/Assets/Systems/UI/NavigationPanel/NavigationPanel.uss?fileID=7433441132597879392&amp;guid=eb054ae1d414d9847b3deee25d533693&amp;type=3#NavigationPanel"/>
                     <ui:Instance template="SettingsPanel"/>
                 </ui:VisualElement>
             </ui:VisualElement>

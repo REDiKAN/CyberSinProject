@@ -564,6 +564,7 @@ namespace DialogueSystem.Editor
             AddNodesToDictionary(dialogue.SwitchUIModeNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.NoteNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.RandomBranchNodeDatas, allNodes);
+            AddNodesToDictionary(dialogue.SetChatHeaderNodeDatas, allNodes);
 
             float startX = 100;
             float startY = 200;

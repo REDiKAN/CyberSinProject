@@ -60,7 +60,7 @@ namespace Systems.UI.Messenger
         private Action _testerFinishedHandler;
 
         private Label _headerNameLabel;
-        private Image _headerAvatarImage;
+        private AvatarCustomElement _headerAvatarImage;
 
         public void Construct(IResourceLoader resourceLoader)
         {
@@ -163,6 +163,7 @@ namespace Systems.UI.Messenger
             }
         }
 
+
         private void HandleOverlayClosed(GameScreen screen)
         {
             if (screen == GameScreen.Phone)
@@ -226,7 +227,7 @@ namespace Systems.UI.Messenger
             var hideBottomBarButton = _rootVisualElement.Q<Button>("HideBottomBarButton");
 
             _headerNameLabel = _rootVisualElement.Q<Label>("HeaderNameLabel");
-            _headerAvatarImage = _rootVisualElement.Q<Image>("HeaderAvatarImage");
+            _headerAvatarImage = _rootVisualElement.Q<AvatarCustomElement>("HeaderAvatarImage");
 
             CUL.Log($"[ChatUIController] FindUIElements: MessageHandler={(messageHandler == null ? "NULL!!!" : "OK")}, " +
                     $"OptionContainer={(optionContainer == null ? "NULL" : "OK")}, " +
@@ -304,7 +305,7 @@ namespace Systems.UI.Messenger
         {
             if (_headerAvatarImage != null && sprite != null)
             {
-                _headerAvatarImage.style.backgroundImage = new StyleBackground(sprite);
+                _headerAvatarImage.AvatarSprite = sprite;
             }
         }
 
