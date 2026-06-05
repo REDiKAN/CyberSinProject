@@ -2,9 +2,6 @@ using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
 
-/// <summary>
-/// ����������� ���������� ����, ������������ ��� ���������� ����������
-/// </summary>
 public class ChatHandler : MonoBehaviour
 {
     [Header("������ �� ���������� ����")]

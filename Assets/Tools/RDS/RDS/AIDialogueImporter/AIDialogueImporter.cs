@@ -562,11 +562,8 @@ namespace DialogueSystem.Editor
             AddNodesToDictionary(dialogue.WireNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.CharacterButtonPressNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.SwitchUIModeNodeDatas, allNodes);
-            AddNodesToDictionary(dialogue.ChangeChatIconNodeDatas, allNodes);
-            AddNodesToDictionary(dialogue.ChangeChatNameNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.NoteNodeDatas, allNodes);
             AddNodesToDictionary(dialogue.RandomBranchNodeDatas, allNodes);
-            AddNodesToDictionary(dialogue.ChangeChatNameNodeDatas, allNodes);
 
             float startX = 100;
             float startY = 200;

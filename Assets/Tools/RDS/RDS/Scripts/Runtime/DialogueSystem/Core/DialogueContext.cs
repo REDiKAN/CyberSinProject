@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using CustomLogger;
-using UnityEngine;
 
 namespace DialogueSystem
 {
@@ -26,10 +25,8 @@ namespace DialogueSystem
         public void BuildNodeCache()
         {
             NodeCache.Clear();
-
             if (Container.EntryNodeData != null && !string.IsNullOrEmpty(Container.EntryNodeData.Guid))
                 NodeCache[Container.EntryNodeData.Guid] = Container.EntryNodeData;
-
             foreach (var node in Container.SpeechNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.SpeechNodeImageDatas)
@@ -74,10 +71,6 @@ namespace DialogueSystem
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.SwitchUIModeNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.ChangeChatIconNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.ChangeChatNameNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.SubDialogueNodeDatas)
                 if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
             foreach (var node in Container.ShowSpriteInSlotNodeDatas)
@@ -103,7 +96,7 @@ namespace DialogueSystem
         public object GetNodeByGuid(string guid)
         {
             if (string.IsNullOrEmpty(guid)) return null;
-            if (NodeCache.TryGetValue(guid, out var node)) return node; 
+            if (NodeCache.TryGetValue(guid, out var node)) return node;
             CUL.LogError("Node not found: " + guid);
             return null;
         }

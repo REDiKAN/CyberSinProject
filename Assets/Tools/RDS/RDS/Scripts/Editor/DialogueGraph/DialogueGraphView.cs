@@ -1616,8 +1616,6 @@ public class DialogueGraphView : GraphView
         list.Add((typeof(ModifyIntNode), "Modify Int"));
         list.Add((typeof(CharacterModifyIntNode), "Modify Character Int"));
 
-        list.Add((typeof(ChangeChatNameNode), "Change Chat Name"));
-        list.Add((typeof(ChangeChatIconNode), "Change Chat Icon"));
         list.Add((typeof(SetBackgroundNode), "Set Background"));
         list.Add((typeof(ClearBackgroundNode), "Clear Background"));
 

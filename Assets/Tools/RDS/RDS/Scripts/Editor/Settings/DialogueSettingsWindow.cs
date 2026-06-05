@@ -178,8 +178,8 @@ public class DialogueSettingsWindow : EditorWindow
         "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode"
     });
         AddNodeCategoryToPanel(scrollView, "UI & Chat Control", new[] {
-        "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode"
-    });
+    "SwitchUIModeNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode"
+});
         AddNodeCategoryToPanel(scrollView, "System & Events", new[] {
         "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode"
     });
@@ -189,40 +189,37 @@ public class DialogueSettingsWindow : EditorWindow
 
     private string GetDisplayNameForNodeType(string nodeType)
     {
-        // Сопоставление имен классов с отображаемыми названиями
         Dictionary<string, string> displayNames = new Dictionary<string, string>
-    {
-        {"SpeechNodeText", "Speech Node"},
-        {"SpeechNodeImage", "Speech Image Node"},
-        {"SpeechNodeRandText", "Speech Random Node"},
-        {"OptionNodeText", "Option Node"},
-        {"OptionNodeImage", "Option Image Node"},
-        {"IntConditionNode", "Int Condition Node"},
-        {"StringConditionNode", "String Condition Node"},
-        {"EntryNode", "Entry Node"},
-        {"EndNode", "End Node"},
-        {"WireNode", "Wire Node"},
-        {"RandomBranchNode", "Random Branch Node"},
-        {"PauseNode", "Pause Node"},
-        {"ModifyIntNode", "Modify Int Node"},
-        {"CharacterIntConditionNode", "Character Int Condition Node"},
-        {"CharacterModifyIntNode", "Character Modify Int Node"},
-        {"CharacterButtonPressNode", "Character Button Press Node"},
-        {"SwitchUIModeNode", "Switch UI Mode"},
-        {"ChangeChatNameNode", "Change Chat Name Node"},
-        {"ChangeChatIconNode", "Change Chat Icon Node"},
-        {"EventNode", "Event Node"},
-        {"DebugLogNode", "Debug Log Node"},
-        {"DebugWarningNode", "Debug Warning Node"},
-        {"DebugErrorNode", "Debug Error Node"},
-        {"TimerNode", "Timer Node"},
-        {"CharacterStringConditionNode", "Character String Condition"},
-        {"CharacterModifyStringNode", "Character Modify String"},
-        {"CharacterFloatConditionNode", "Character Float Condition"},
-        {"CharacterModifyFloatNode", "Character Modify Float"},
-        {"CharacterBoolConditionNode", "Character Bool Condition"},
-        {"CharacterModifyBoolNode", "Character Modify Bool"}
-    };
+        {
+            {"SpeechNodeText", "Speech Node"},
+            {"SpeechNodeImage", "Speech Image Node"},
+            {"SpeechNodeRandText", "Speech Random Node"},
+            {"OptionNodeText", "Option Node"},
+            {"OptionNodeImage", "Option Image Node"},
+            {"IntConditionNode", "Int Condition Node"},
+            {"StringConditionNode", "String Condition Node"},
+            {"EntryNode", "Entry Node"},
+            {"EndNode", "End Node"},
+            {"WireNode", "Wire Node"},
+            {"RandomBranchNode", "Random Branch Node"},
+            {"PauseNode", "Pause Node"},
+            {"ModifyIntNode", "Modify Int Node"},
+            {"CharacterIntConditionNode", "Character Int Condition Node"},
+            {"CharacterModifyIntNode", "Character Modify Int Node"},
+            {"CharacterButtonPressNode", "Character Button Press Node"},
+            {"SwitchUIModeNode", "Switch UI Mode"},
+            {"EventNode", "Event Node"},
+            {"DebugLogNode", "Debug Log Node"},
+            {"DebugWarningNode", "Debug Warning Node"},
+            {"DebugErrorNode", "Debug Error Node"},
+            {"TimerNode", "Timer Node"},
+            {"CharacterStringConditionNode", "Character String Condition"},
+            {"CharacterModifyStringNode", "Character Modify String"},
+            {"CharacterFloatConditionNode", "Character Float Condition"},
+            {"CharacterModifyFloatNode", "Character Modify Float"},
+            {"CharacterBoolConditionNode", "Character Bool Condition"},
+            {"CharacterModifyBoolNode", "Character Modify Bool"}
+        };
         return displayNames.TryGetValue(nodeType, out string displayName) ? displayName : nodeType;
     }
 

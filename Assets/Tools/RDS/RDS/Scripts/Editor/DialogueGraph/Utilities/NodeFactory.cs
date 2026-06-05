@@ -62,10 +62,6 @@ public static class NodeFactory
             return CreateCharacterButtonPressNode(position);
         else if (nodeType == typeof(SwitchUIModeNode))
             return CreateSwitchUIModeNode(position);
-        else if (nodeType == typeof(ChangeChatIconNode))
-            return CreateChangeChatIconNode(position);
-        else if (nodeType == typeof(ChangeChatNameNode))
-            return CreateChangeChatNameNode(position);
         else if (nodeType == typeof(SubDialogueNode))
             return CreateSubDialogueNode(position);
         else if (nodeType == typeof(ShowSpriteInSlot))
@@ -151,21 +147,6 @@ public static class NodeFactory
         node.Initialize(position);
         return node;
     }
-
-    public static BaseNode CreateChangeChatIconNode(Vector2 position)
-    {
-        var node = new ChangeChatIconNode();
-        node.Initialize(position);
-        return node;
-    }
-
-    public static BaseNode CreateChangeChatNameNode(Vector2 position)
-    {
-        var node = new ChangeChatNameNode();
-        node.Initialize(position);
-        return node;
-    }
-
     public static SwitchUIModeNode CreateSwitchUIModeNode(Vector2 position)
     {
         var node = new SwitchUIModeNode();

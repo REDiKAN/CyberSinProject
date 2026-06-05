@@ -331,24 +331,6 @@ public class GraphSaveUtility
                     TargetUIModeIndex = uiSwitchNode.GetTargetUIModeIndex()
                 });
             }
-            else if (node is ChangeChatIconNode changeChatIconNode)
-            {
-                dialogueContainer.ChangeChatIconNodeDatas.Add(new ChangeChatIconNodeData
-                {
-                    Guid = changeChatIconNode.GUID,
-                    Position = node.GetPosition().position,
-                    IconSpritePath = changeChatIconNode.ChatIconSprite ? GetResourcePath(changeChatIconNode.ChatIconSprite) : ""
-                });
-            }
-            else if (node is ChangeChatNameNode changeChatNameNode)
-            {
-                dialogueContainer.ChangeChatNameNodeDatas.Add(new ChangeChatNameNodeData
-                {
-                    Guid = changeChatNameNode.GUID,
-                    Position = node.GetPosition().position,
-                    NewChatName = changeChatNameNode.NewChatName
-                });
-            }
             else if (node is DialogueSystem.Editor.SubDialogueNode subDialogueNode)
             {
                 dialogueContainer.SubDialogueNodeDatas.Add(new SubDialogueNodeData
@@ -1066,60 +1048,6 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        foreach (var nodeData in containerCache.ChangeChatIconNodeDatas)
-        {
-            var tempNode = new ChangeChatIconNode();
-
-            tempNode.Initialize(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-
-            if (!string.IsNullOrEmpty(nodeData.IconSpritePath))
-            {
-                string resourcePath = nodeData.IconSpritePath;
-
-                if (resourcePath.EndsWith(".sprite"))
-                    resourcePath = resourcePath.Substring(0, resourcePath.Length - 7);
-
-                var sprite = RdsEditorAssetLoader.LoadSprite(resourcePath);
-
-                if (sprite == null)
-                {
-                    string fullPath = $"Assets/Resources/{resourcePath}";
-                    sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
-
-                    if (sprite == null)
-                    {
-                        string[] extensions = { ".png", ".jpg", ".jpeg", ".tga", ".bmp" };
-                        foreach (var ext in extensions)
-                        {
-                            sprite = AssetDatabase.LoadAssetAtPath<Sprite>(fullPath + ext);
-                            if (sprite != null) break;
-                        }
-                    }
-                }
-                if (tempNode is ChangeChatIconNode iconNode)
-                {
-                    iconNode.ChatIconSprite = sprite;
-                    iconNode.UpdateUI();
-                }
-                if (sprite == null)
-                    Debug.LogWarning($"Sprite not found at path: {resourcePath}");
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-
-        foreach (var nodeData in containerCache.ChangeChatNameNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateChangeChatNameNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is ChangeChatNameNode nameNode)
-            {
-                nameNode.NewChatName = string.IsNullOrEmpty(nodeData.NewChatName) ? "New Chat Name" : nodeData.NewChatName;
-                nameNode.UpdateUI();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-
         foreach (var nodeData in containerCache.SubDialogueNodeDatas)
         {
             var tempNode = NodeFactory.CreateSubDialogueNode(nodeData.Position);
@@ -1687,8 +1615,6 @@ public class GraphSaveUtility
             existingContainer.PauseNodeDatas.Clear();
             existingContainer.WireNodeDatas.Clear();
             existingContainer.SwitchUIModeNodeDatas.Clear();
-            existingContainer.ChangeChatIconNodeDatas.Clear();
-            existingContainer.ChangeChatNameNodeDatas.Clear();
             existingContainer.SubDialogueNodeDatas.Clear();
             existingContainer.ShowSpriteInSlotNodeDatas.Clear();
             existingContainer.IntExposedProperties.Clear();

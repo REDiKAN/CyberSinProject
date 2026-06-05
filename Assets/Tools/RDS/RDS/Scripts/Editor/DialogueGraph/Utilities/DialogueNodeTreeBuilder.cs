@@ -30,8 +30,7 @@ namespace DialogueSystem.Editor
             {"CharacterModifyFloatNode", "Character Modify Float"},
             {"CharacterBoolConditionNode", "Character Bool Condition"},
             {"CharacterModifyBoolNode", "Character Modify Bool"},
-            {"SwitchUIModeNode", "Switch UI Mode"}, {"ChangeChatNameNode", "Change Chat Name Node"},
-            {"ChangeChatIconNode", "Change Chat Icon Node"}, {"SetBackgroundNode", "Set Background"},
+            {"SwitchUIModeNode", "Switch UI Mode"}, {"SetBackgroundNode", "Set Background"},
             {"ClearBackgroundNode", "Clear Background"},
             {"EventNode", "Event Node"}, {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"}, {"DebugErrorNode", "Debug Error Node"},
@@ -55,7 +54,7 @@ namespace DialogueSystem.Editor
                 "CharacterFloatConditionNode", "CharacterModifyFloatNode",
                 "CharacterBoolConditionNode", "CharacterModifyBoolNode"
             }),
-            ("UI & Chat Control", new[] { "SwitchUIModeNode", "ChangeChatNameNode", "ChangeChatIconNode", "SetBackgroundNode",
+            ("UI & Chat Control", new[] { "SwitchUIModeNode", "SetBackgroundNode",
                 "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode" }),
             ("System & Events", new[] { "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode" }),
             ("Utility", new[] { "NoteNode" })

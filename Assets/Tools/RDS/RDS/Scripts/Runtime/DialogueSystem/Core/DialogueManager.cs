@@ -441,12 +441,6 @@ namespace DialogueSystem
                 case SwitchUIModeNodeData switchUINode:
                     StartCoroutine(DelayedUISwitch(switchUINode));
                     break;
-                case ChangeChatIconNodeData changeChatIconNode:
-                    ProcessChangeChatIconNode(changeChatIconNode);
-                    break;
-                case ChangeChatNameNodeData changeChatNameNode:
-                    ProcessChangeChatNameNode(changeChatNameNode);
-                    break;
                 case SubDialogueNodeData subDialogueNode:
                     ProcessSubDialogueNode(subDialogueNode);
                     break;
@@ -2073,46 +2067,6 @@ namespace DialogueSystem
                 uiManager.ShowChatUI();
             else if (targetChatIndex == 1)
                 uiManager.ShowNovellUI();
-        }
-
-        private void ProcessChangeChatIconNode(ChangeChatIconNodeData nodeData)
-        {
-            if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-            {
-                var chatConfig = chatConfigurations[currentChatIndex];
-                if (chatConfig?.chatHandler != null)
-                {
-                    var chatHandler = chatConfig.chatHandler;
-                    if (chatHandler.useIconPanel && chatHandler.iconChatPanel != null && !string.IsNullOrEmpty(nodeData.IconSpritePath))
-                    {
-                        string cleanPath = nodeData.IconSpritePath;
-
-                        if (cleanPath.EndsWith(".sprite"))
-                            cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-
-                        var sprite = ProjectAssetCache.Instance.GetAsset<Sprite>(cleanPath);
-
-                        if (sprite != null)
-                            chatHandler.iconChatPanel.sprite = sprite;
-                    }
-                }
-            }
-            GoToNextNode(nodeData.Guid);
-        }
-
-        private void ProcessChangeChatNameNode(ChangeChatNameNodeData nodeData)
-        {
-            if (currentChatIndex >= 0 && currentChatIndex < chatConfigurations.Count)
-            {
-                var chatConfig = chatConfigurations[currentChatIndex];
-                if (chatConfig?.chatHandler != null)
-                {
-                    var chatHandler = chatConfig.chatHandler;
-                    if (chatHandler.useNamePanel && chatHandler.nameChatPanel != null)
-                        chatHandler.nameChatPanel.text = nodeData.NewChatName;
-                }
-            }
-            GoToNextNode(nodeData.Guid);
         }
 
         private int CalculateMessageDelay(string messageText)

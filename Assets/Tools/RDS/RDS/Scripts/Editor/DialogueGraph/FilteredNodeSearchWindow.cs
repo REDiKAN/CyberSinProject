@@ -35,8 +35,6 @@
             {"CharacterModifyIntNode", "Character Modify Int Node"},
             {"CharacterButtonPressNode", "Character Button Press Node"},
             {"SwitchUIModeNode", "Switch UI Mode"},
-            {"ChangeChatNameNode", "Change Chat Name Node"},
-            {"ChangeChatIconNode", "Change Chat Icon Node"},
             {"EventNode", "Event Node"},
             {"DebugLogNode", "Debug Log Node"},
             {"DebugWarningNode", "Debug Warning Node"},
@@ -141,7 +139,7 @@
                 typeof(CharacterButtonPressNode),
 
                 // UI & Environment
-                typeof(SwitchUIModeNode), typeof(ChangeChatNameNode), typeof(ChangeChatIconNode),
+                typeof(SwitchUIModeNode),
                 typeof(SetBackgroundNode), typeof(ClearBackgroundNode), typeof(ShowSpriteInSlot), typeof(PreviewDialogueNode), typeof(PhoneControlNode),
 
                 // Debug

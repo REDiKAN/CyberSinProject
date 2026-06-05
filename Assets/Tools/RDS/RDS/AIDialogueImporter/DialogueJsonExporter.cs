@@ -87,8 +87,6 @@ namespace DialogueSystem.Editor
             AddGuids(container.WireNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.CharacterButtonPressNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.SwitchUIModeNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.ChangeChatIconNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.ChangeChatNameNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.SubDialogueNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.ShowSpriteInSlotNodeDatas, allGuids, n => n.Guid);
             AddGuids(container.SetBackgroundNodeDatas, allGuids, n => n.Guid);
