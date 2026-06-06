@@ -91,12 +91,16 @@ namespace DialogueSystem.Editor
 
             string assetPath = AssetDatabase.GetAssetPath(sprite);
             string resolvedAddress = ProjectAddressablesSetup.GetLegacyAddress(assetPath);
+    
+            bool isSubAsset = AssetDatabase.IsSubAsset(sprite);
+            string subAssetSuffix = isSubAsset ? $"[{sprite.name}]" : string.Empty;
 
             if (string.IsNullOrEmpty(resolvedAddress))
             {
                 if (assetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
                 {
-                    AvatarSpriteAddress = assetPath.Substring(7);
+                    AvatarSpriteAddress = $"{assetPath.Substring(7)}{subAssetSuffix}";
+            
                     CUL.LogWarning($"[SetChatHeaderNode] Fallback address used: {AvatarSpriteAddress}");
                 }
                 else
@@ -109,7 +113,7 @@ namespace DialogueSystem.Editor
             }
             else
             {
-                AvatarSpriteAddress = resolvedAddress;
+                AvatarSpriteAddress = $"{resolvedAddress}{subAssetSuffix}";
             }
 
             UpdateAddressLabel();
