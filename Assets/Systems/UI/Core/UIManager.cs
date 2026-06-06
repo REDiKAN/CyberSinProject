@@ -71,6 +71,10 @@ public class UIManager : MonoBehaviour
     [Header("Transition Settings")]
     [Tooltip("Длительность анимации перехода (в секундах)")]
     [SerializeField] private float _transitionDuration = 0.3f;
+    
+    [Header("Overlay Settings")]
+    [Tooltip("Длительность анимации появления/исчезновения оверлеев (сек)")]
+    [SerializeField] private float _overlayFadeDuration = 0.25f;
 
     #endregion
 
@@ -105,6 +109,9 @@ public class UIManager : MonoBehaviour
     
     /// <summary>Флаг: идет ли сейчас загрузка ресурсов?</summary>
     private bool _isLoadingResources = false;
+    
+    // Для отслеживания активных анимаций оверлеев, чтобы можно было их прервать
+    private Dictionary<GameScreen, Coroutine> _activeOverlayAnimations = new Dictionary<GameScreen, Coroutine>();
 
     #endregion
 
@@ -178,28 +185,12 @@ public class UIManager : MonoBehaviour
     public void CloseOverlay()
     {
         if (_overlayStack.Count == 0) return;
-        GameScreen screenToClose = _overlayStack.Pop();
 
-        if (!_screenConfigs.TryGetValue(screenToClose, out ScreenMapping config))
-            config = new ScreenMapping { PauseGame = true };
+        GameScreen screenToClose = _overlayStack.Peek();
+        
+        if (_activeOverlayAnimations.ContainsKey(screenToClose)) return;
 
-        if (_screens.TryGetValue(screenToClose, out VisualElement screenElement))
-            screenElement.style.display = DisplayStyle.None;
-
-        if (_overlayStack.Count == 0)
-        {
-            _overlayLayer.pickingMode = PickingMode.Ignore;
-
-            if (config.PauseGame) SetGamePause(false);
-        }
-        else
-        {
-            GameScreen revealedScreen = _overlayStack.Peek();
-            if (_screens.TryGetValue(revealedScreen, out VisualElement revealedElement))
-                OnOverlayOpened?.Invoke(revealedScreen, revealedElement);
-        }
-        CUL.Log($"Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
-        OnOverlayClosed?.Invoke(screenToClose);
+        StartCoroutine(CloseOverlayCoroutine(screenToClose));
     }
 
     public VisualElement GetScreenElement(GameScreen screen)
@@ -244,6 +235,8 @@ public class UIManager : MonoBehaviour
 
         _screens = new Dictionary<GameScreen, VisualElement>();
         _screenConfigs = new Dictionary<GameScreen, ScreenMapping>();
+        
+        _activeOverlayAnimations = new Dictionary<GameScreen, Coroutine>();
 
         VisualElement root = _mainDocument.rootVisualElement;
         root.Clear();
@@ -392,20 +385,42 @@ public class UIManager : MonoBehaviour
     {
         if (!_screens.TryGetValue(screen, out VisualElement screenElement)) return;
         if (!_screenConfigs.TryGetValue(screen, out ScreenMapping config)) return;
-        if (_overlayStack.Count > 0 && _overlayStack.Peek() == screen) return; // ЭТО ГОВНО СРАБОТАЛО
+        if (_overlayStack.Count > 0 && _overlayStack.Peek() == screen) return;
+
+        // Прерываем анимацию закрытия, если она была запущена для этого экрана
+        if (_activeOverlayAnimations.TryGetValue(screen, out Coroutine existingAnim))
+        {
+            StopCoroutine(existingAnim);
+            _activeOverlayAnimations.Remove(screen);
+        }
 
         _overlayLayer.pickingMode = PickingMode.Position;
+        screenElement.BringToFront(); // <-- ДОБАВИТЬ ЭТУ СТРОКУ
         _overlayStack.Push(screen);
-        screenElement.style.display = DisplayStyle.Flex;
 
+        // ПАУЗА СТАВИТСЯ СРАЗУ, ДО АНИМАЦИИ
         if (config.PauseGame) SetGamePause(true);
 
-        CUL.Log($"Открыт оверлей {screen}. Стек: {_overlayStack.Count}");
-        OnOverlayOpened?.Invoke(screen, screenElement);
+        // Запускаем анимацию появления
+        Coroutine animCoroutine = StartCoroutine(AnimateOverlayOpacity(screenElement, 1f, _overlayFadeDuration, () =>
+        {
+            _activeOverlayAnimations.Remove(screen);
+            OnOverlayOpened?.Invoke(screen, screenElement);
+            CUL.Log($"Оверлей {screen} полностью открыт. Стек: {_overlayStack.Count}");
+        }));
+
+        _activeOverlayAnimations[screen] = animCoroutine;
     }
 
     private void CloseAllOverlaysImmediate()
     {
+        // Останавливаем все активные анимации оверлеев
+        foreach (var kvp in _activeOverlayAnimations)
+        {
+            if (kvp.Value != null) StopCoroutine(kvp.Value);
+        }
+        _activeOverlayAnimations.Clear();
+
         while (_overlayStack.Count > 0)
         {
             GameScreen screen = _overlayStack.Pop();
@@ -413,13 +428,14 @@ public class UIManager : MonoBehaviour
             if (_screens.TryGetValue(screen, out VisualElement element))
             {
                 element.style.display = DisplayStyle.None;
+                element.style.opacity = 0f; // Сбрасываем для следующего открытия
                 OnOverlayClosed?.Invoke(screen);
             }
         }
+
         _overlayLayer.pickingMode = PickingMode.Ignore;
 
         bool anyPausedGame = false;
-
         foreach (var kvp in _screenConfigs)
         {
             if (kvp.Value.IsOverlay && kvp.Value.PauseGame)
@@ -431,6 +447,74 @@ public class UIManager : MonoBehaviour
 
         if (anyPausedGame) SetGamePause(false);
     }
+    
+    private IEnumerator CloseOverlayCoroutine(GameScreen screenToClose)
+    {
+        if (!_screens.TryGetValue(screenToClose, out VisualElement screenElement)) yield break;
+        if (!_screenConfigs.TryGetValue(screenToClose, out ScreenMapping config)) yield break;
+
+        // Блокируем ввод на время анимации закрытия
+        _overlayLayer.pickingMode = PickingMode.Ignore;
+
+        // Ждем завершения анимации исчезновения
+        yield return StartCoroutine(AnimateOverlayOpacity(screenElement, 0f, _overlayFadeDuration, null));
+
+        // Только после анимации скрываем элемент
+        screenElement.style.display = DisplayStyle.None;
+
+        // Теперь можно безопасно убрать из стека
+        if (_overlayStack.Count > 0 && _overlayStack.Peek() == screenToClose)
+        {
+            _overlayStack.Pop();
+        }
+
+        _activeOverlayAnimations.Remove(screenToClose);
+        OnOverlayClosed?.Invoke(screenToClose);
+        CUL.Log($"Закрыт оверлей {screenToClose}. Осталось: {_overlayStack.Count}");
+
+        // Логика восстановления состояния
+        if (_overlayStack.Count == 0)
+        {
+            if (config.PauseGame) SetGamePause(false);
+        }
+        else
+        {
+            // Возвращаем ввод, если под ним есть другой оверлей
+            _overlayLayer.pickingMode = PickingMode.Position;
+            GameScreen revealedScreen = _overlayStack.Peek();
+            if (_screens.TryGetValue(revealedScreen, out VisualElement revealedElement)) // Если закомментировать эту часть - то проблема исчезает
+                OnOverlayOpened?.Invoke(revealedScreen, revealedElement);
+        }
+    }
+
+/// <summary>
+/// Универсальная корутина для анимации прозрачности любого VisualElement
+/// </summary>
+private IEnumerator AnimateOverlayOpacity(VisualElement element, float targetOpacity, float duration, Action onComplete)
+{
+    if (element == null) yield break;
+
+    // Если показываем - делаем видимым сразу, но прозрачным
+    if (targetOpacity > 0f && element.style.display == DisplayStyle.None)
+    {
+        element.style.display = DisplayStyle.Flex;
+        element.style.opacity = 0f;
+    }
+
+    float startOpacity = element.style.opacity.value;
+    float timer = 0f;
+
+    while (timer < duration)
+    {
+        timer += Time.unscaledDeltaTime;
+        float t = Mathf.Clamp01(timer / duration);
+        element.style.opacity = Mathf.Lerp(startOpacity, targetOpacity, t);
+        yield return null;
+    }
+
+    element.style.opacity = targetOpacity;
+    onComplete?.Invoke();
+}
 
 
     #endregion
