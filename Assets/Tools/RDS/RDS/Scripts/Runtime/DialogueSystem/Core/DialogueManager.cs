@@ -902,7 +902,7 @@ namespace DialogueSystem
             novellUIController?.SetAdvanceInputEnabled(true);
             chatUIController?.SetAdvanceInputEnabled(false);
 
-            novellUIController?.Say(messageText, displayName);
+            novellUIController?.Say(messageText, displayName, speaker.NameColor);
 
             if (node.FocusOnSpeaker && !string.IsNullOrEmpty(node.SpeakerGuid) && novellUIController != null)
             {
@@ -1410,7 +1410,7 @@ namespace DialogueSystem
             if (currentChatIndex == 0)
                 chatUIController.SendIncomeMessage(messageText, displayName, speaker.Icon, delayMs);
             else if (currentChatIndex == 1)
-                novellUIController.Say(messageText, displayName);
+                novellUIController.Say(messageText, displayName, speaker.NameColor);
 
             StartCoroutine(WaitForMessageDisplayThenProcessOptions(speechNode, delayMs));
         }
