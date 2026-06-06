@@ -91,12 +91,18 @@ namespace DialogueSystem.Editor
 
             string assetPath = AssetDatabase.GetAssetPath(sprite);
             string resolvedAddress = ProjectAddressablesSetup.GetLegacyAddress(assetPath);
+    
+            // Проверяем, является ли спрайт саб-ассетом (нарезанная текстура / Sprite Sheet)
+            bool isSubAsset = AssetDatabase.IsSubAsset(sprite);
+            string subAssetSuffix = isSubAsset ? $"[{sprite.name}]" : string.Empty;
 
             if (string.IsNullOrEmpty(resolvedAddress))
             {
                 if (assetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
                 {
-                    AvatarSpriteAddress = assetPath.Substring(7);
+                    // Добавляем суффикс и к fallback-пути
+                    AvatarSpriteAddress = $"{assetPath.Substring(7)}{subAssetSuffix}";
+            
                     CUL.LogWarning($"[SetChatHeaderNode] Fallback address used: {AvatarSpriteAddress}");
                 }
                 else
@@ -109,7 +115,8 @@ namespace DialogueSystem.Editor
             }
             else
             {
-                AvatarSpriteAddress = resolvedAddress;
+                // Добавляем суффикс к зарезолвленному адресу (без него грузится сама текстура)
+                AvatarSpriteAddress = $"{resolvedAddress}{subAssetSuffix}";
             }
 
             UpdateAddressLabel();
