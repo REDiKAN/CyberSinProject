@@ -60,6 +60,7 @@ namespace Systems.UI.Messenger
         private ChatUiTester _tester;
         private Action _testerStartedHandler;
         private Action _testerFinishedHandler;
+        private bool _isAdvanceInputEnabled = false;
 
         private Label _headerNameLabel;
         private AvatarCustomElement _headerAvatarImage;
@@ -152,13 +153,30 @@ namespace Systems.UI.Messenger
         }
 
         private void HandleScreenChanged(GameScreen screen, VisualElement screenRoot)
-        { if (screen == GameScreen.Chat) InitializeUI(screenRoot); }
+        { 
+            if (screen == GameScreen.Chat) 
+            {
+                // Если это тот же самый корень, что и сейчас - игнорируем спам от UIManager
+                if (_isUIInitialized && _rootVisualElement == screenRoot) return;
+                InitializeUI(screenRoot); 
+            } 
+        }
 
         private void HandleOverlayOpened(GameScreen screen, VisualElement element)
         {
             if (screen == GameScreen.Phone)
             {
                 _effectsManager?.SetOverlayActive(true);
+            
+                // АРХИТЕКТУРНАЯ ЗАЩИТА: Если UI уже инициализирован для этого же корня,
+                // мы НЕ должны его переинициализировать. Иначе мы убьем рантайм-состояние 
+                // (флаги ввода, сообщения, скролл).
+                if (_isUIInitialized && _rootVisualElement == element)
+                {
+                    CUL.Log("[ChatUIController] Phone revealed. UI already initialized, skipping recreation.", this);
+                    return;
+                }
+
                 if (element != null) InitializeUI(element);
             }
             else
@@ -291,6 +309,8 @@ namespace Systems.UI.Messenger
 
             _optionsManager = new ChatOptionsManager(this, optionContainer, contentContainer, _resourceManager);
             _inputManager = new ChatInputManager(_rootVisualElement);
+            
+            _inputManager.SetAdvanceInputEnabled(_isAdvanceInputEnabled);
 
             if (scrollView != null)
             {
@@ -456,6 +476,8 @@ namespace Systems.UI.Messenger
 
         public void SetAdvanceInputEnabled(bool enabled)
         {
+            _isAdvanceInputEnabled = enabled; // Сохраняем состояние на уровне контроллера
+        
             if (!_isUIInitialized)
             {
                 _pendingCommands.Enqueue(() => SetAdvanceInputEnabled(enabled));
