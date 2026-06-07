@@ -31,8 +31,6 @@ namespace Systems.UI.Messenger
             }
             CUL.Log("Открытие телефона");
             _uiManager.SwitchScreen(GameScreen.Phone);
-            var phoneElement = _uiManager.GetScreenElement(GameScreen.Phone);
-            if (phoneElement != null) OnPhoneOverlayOpened(phoneElement);
         }
         public void OnPhoneOverlayOpened(VisualElement phoneRoot)
         {

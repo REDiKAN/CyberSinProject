@@ -16,7 +16,7 @@ MonoBehaviour:
   LastName: Character
   Icon: {fileID: 0}
   Description: 
-  NameColor: {r: 1, g: 1, b: 1, a: 1}
+  NameColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
   SpritesAddressPath: 
   FocusOnSpeakerByDefault: 0
   Variables:
@@ -29,3 +29,4 @@ MonoBehaviour:
   SpeechTextMessagePrefab: {fileID: 0}
   SpeechImageMessagePrefab: {fileID: 0}
   SpeechAudioMessagePrefab: {fileID: 0}
+  AvatarVariations: []

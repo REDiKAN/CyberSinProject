@@ -103,6 +103,8 @@
     padding: 0;
     transition: opacity 500ms ease-out-cubic;
     opacity: 1;
+    padding-left: 18px;
+    -unity-font-definition: url("project://database/Assets/Systems/UI/RussoOne-Regular.ttf?fileID=12800000&guid=0ce791501e39fbf47a990ba0e3238a4f&type=3#RussoOne-Regular");
 }
 
 .NovellScreen-BottomBarSizesHidden .NovellScreen-Name {
@@ -118,6 +120,8 @@
     white-space: normal;
     text-overflow: ellipsis;
     margin: 0;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&guid=9fc0799e6bace2e4985f345ba2c356c7&type=3#NotInter-Regular");
+    padding-top: 8px;
 }
 
 .NovellScreen-BottomBarButtonStyle {

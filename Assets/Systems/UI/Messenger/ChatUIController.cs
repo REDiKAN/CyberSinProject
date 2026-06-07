@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Systems.ResourceLoading.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Systems.UI.NavigationPanel;
 
 namespace Systems.UI.Messenger
 {
@@ -55,6 +56,7 @@ namespace Systems.UI.Messenger
         private ChatInputManager _inputManager;
         private ChatScrollManager _scrollManager;
         private ChatEffectsManager _effectsManager;
+        private NavigationPanelManager _navPanelManager;
         private ChatUiTester _tester;
         private Action _testerStartedHandler;
         private Action _testerFinishedHandler;
@@ -131,6 +133,8 @@ namespace Systems.UI.Messenger
             _effectsManager?.Unregister();
             _inputManager?.Unregister();
             _scrollManager?.Unregister();
+            _navPanelManager?.Unregister();
+            
             if (_tester != null)
             {
                 _tester.OnTestStarted -= _testerStartedHandler;
@@ -214,11 +218,49 @@ namespace Systems.UI.Messenger
             CUL.Success($"UI инициализирован. Выполнено {commandsCount} отложенных команд.", this);
         }
 
-        private void FindUIElementsAndCreateManagers()
+            private void FindUIElementsAndCreateManagers()
         {
-            if (_messageManager != null)
-                _messageManager.ClearAllMessages();
+            // ==========================================
+            // 1. TEARDOWN: Очистка старого состояния
+            // ==========================================
+            
+            // Отписываем старые менеджеры от UI-элементов (кнопок, ScrollView).
+            // Это критически важно, чтобы старые объекты не генерировали дублирующие события.
+            _inputManager?.Unregister();
+            _scrollManager?.Unregister();
+            _effectsManager?.Unregister();
+            _navPanelManager?.Unregister(); 
 
+            // Отписываемся от событий старых менеджеров (используем именованные прокси-методы)
+            if (_messageManager != null)
+            {
+                _messageManager.OnIncomeMessageSent -= OnProxyIncomeMessageSent;
+                _messageManager.OnIncomeImageSent -= OnProxyIncomeImageSent;
+                _messageManager.OnUserMessageSent -= OnProxyUserMessageSent;
+                _messageManager.OnMessagesCleared -= OnProxyMessagesCleared;
+            }
+            if (_optionsManager != null)
+            {
+                _optionsManager.OnOptionsShown -= OnProxyOptionsShown;
+                _optionsManager.OnOptionSelected -= OnProxyOptionSelected;
+            }
+            if (_inputManager != null)
+            {
+                _inputManager.OnUserAdvanceInput -= OnProxyUserAdvanceInput;
+            }
+
+            // Обнуляем ссылки, чтобы сборщик мусора (GC) мог безопасно уничтожить старые менеджеры
+            _messageManager = null;
+            _optionsManager = null;
+            _inputManager = null;
+            _scrollManager = null;
+            _effectsManager = null;
+            _navPanelManager = null;
+
+
+            // ==========================================
+            // 2. ПОИСК ЭЛЕМЕНТОВ
+            // ==========================================
             var messageHandler = _rootVisualElement.Q<VisualElement>("MessageHandler");
             var optionContainer = _rootVisualElement.Q<VisualElement>("OptionContainer");
             var contentContainer = _rootVisualElement.Q<VisualElement>("ContentContainer");
@@ -239,6 +281,10 @@ namespace Systems.UI.Messenger
             else if (_resourceLoader == null)
                 CUL.LogWarning("[ChatUIController] ChatResourceManager не создан: ResourceLoader отсутствует.", this);
 
+
+            // ==========================================
+            // 3. SETUP: Создание новых менеджеров и подписка
+            // ==========================================
             _messageManager = new ChatMessageManager(
                 this, messageHandler, _resourceManager,
                 _maxMessages, _defaultIncomeSenderName, _defaultUserSenderName, _defaultAvatar);
@@ -255,14 +301,20 @@ namespace Systems.UI.Messenger
             }
 
             _effectsManager = new ChatEffectsManager(_rootVisualElement, bottomBar, hideBottomBarButton);
+            
+            // Инициализация NavigationPanelManager
+            _navPanelManager = new NavigationPanelManager(_rootVisualElement, _uiManager);
 
-            _messageManager.OnIncomeMessageSent += (text, sender) => OnIncomeMessageSent?.Invoke(text, sender);
-            _messageManager.OnIncomeImageSent += (image, sender) => OnIncomeImageSent?.Invoke(image, sender);
-            _messageManager.OnUserMessageSent += text => OnUserMessageSent?.Invoke(text);
-            _messageManager.OnMessagesCleared += () => OnMessagesCleared?.Invoke();
-            _optionsManager.OnOptionsShown += () => OnOptionsShown?.Invoke();
-            _optionsManager.OnOptionSelected += (index, text) => OnOptionSelected?.Invoke(index, text);
-            _inputManager.OnUserAdvanceInput += () => OnUserAdvanceInput?.Invoke();
+            // Подписываемся на события через именованные методы-прокси
+            _messageManager.OnIncomeMessageSent += OnProxyIncomeMessageSent;
+            _messageManager.OnIncomeImageSent += OnProxyIncomeImageSent;
+            _messageManager.OnUserMessageSent += OnProxyUserMessageSent;
+            _messageManager.OnMessagesCleared += OnProxyMessagesCleared;
+            
+            _optionsManager.OnOptionsShown += OnProxyOptionsShown;
+            _optionsManager.OnOptionSelected += OnProxyOptionSelected;
+            
+            _inputManager.OnUserAdvanceInput += OnProxyUserAdvanceInput;
         }
 
         private void ValidateEssentialElements()
@@ -451,5 +503,18 @@ namespace Systems.UI.Messenger
 
             public override bool keepWaiting => !_received;
         }
+        
+        
+#region Event Proxies (для безопасной подписки/отписки от менеджеров)
+    
+        private void OnProxyIncomeMessageSent(string text, string sender) => OnIncomeMessageSent?.Invoke(text, sender);
+        private void OnProxyIncomeImageSent(Sprite image, string sender) => OnIncomeImageSent?.Invoke(image, sender);
+        private void OnProxyUserMessageSent(string text) => OnUserMessageSent?.Invoke(text);
+        private void OnProxyMessagesCleared() => OnMessagesCleared?.Invoke();
+        private void OnProxyOptionsShown() => OnOptionsShown?.Invoke();
+        private void OnProxyOptionSelected(int index, string text) => OnOptionSelected?.Invoke(index, text);
+        private void OnProxyUserAdvanceInput() => OnUserAdvanceInput?.Invoke();
+    
+#endregion
     }
 }
