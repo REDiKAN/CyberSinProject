@@ -11,19 +11,13 @@ public class DialogueNode : BaseNode
     {
         base.Initialize(position);
         title = "Dialogue Node";
-        DialogueText = "New Dialogue";
-
-        // Добавляем входной порт
+        DialogueText = string.Empty;
         var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
         inputPort.portName = "Input";
         inputContainer.Add(inputPort);
-
-        // Добавляем выходной порт
         var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Single, typeof(float));
         outputPort.portName = "Next";
         outputContainer.Add(outputPort);
-
-        // Текстовое поле для диалога
         textField = new TextField(string.Empty);
         textField.multiline = true;
         textField.RegisterValueChangedCallback(evt =>
@@ -33,7 +27,6 @@ public class DialogueNode : BaseNode
         });
         textField.SetValueWithoutNotify(DialogueText);
         mainContainer.Add(textField);
-
         RefreshExpandedState();
         RefreshPorts();
     }

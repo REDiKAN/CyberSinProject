@@ -7,7 +7,7 @@ public class DebugLogNode : BaseNode
 {
     public Label _previewLabel;
     private Button _editButton;
-    public string MessageText { get; set; } = "";
+    public string MessageText { get; set; } = string.Empty;
 
     public override void Initialize(Vector2 position)
     {
@@ -35,11 +35,9 @@ public class DebugLogNode : BaseNode
         this.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
         this.RegisterCallback<MouseMoveEvent>(OnMouseMove, TrickleDown.TrickleDown);
 
-        // Помечаем интерактивные элементы, которые не должны реагировать на двойной клик
         if (_editButton != null)
             _editButton.AddToClassList("no-double-click");
 
-        // Помечаем порты подключения
         MarkPortsAsNonClickable();
     }
 

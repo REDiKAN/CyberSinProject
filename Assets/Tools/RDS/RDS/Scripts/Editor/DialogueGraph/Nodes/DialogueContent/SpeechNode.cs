@@ -19,16 +19,13 @@ public class SpeechNode : BaseNode
     {
         base.Initialize(position);
         title = "Speech Node";
-        DialogueText = "New Dialogue";
-
+        DialogueText = string.Empty;
         var inputPort = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, typeof(float));
         inputPort.portName = "Input";
         inputContainer.Add(inputPort);
-
         var outputPort = InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, typeof(float));
         outputPort.portName = "Next";
         outputContainer.Add(outputPort);
-
         dialogueTextField = new TextField("Dialogue Text:")
         {
             multiline = true
@@ -36,14 +33,12 @@ public class SpeechNode : BaseNode
         dialogueTextField.RegisterValueChangedCallback(evt => DialogueText = evt.newValue);
         dialogueTextField.SetValueWithoutNotify(DialogueText);
         mainContainer.Add(dialogueTextField);
-
         audioField = new ObjectField("Audio Clip")
         {
             objectType = typeof(AudioClip)
         };
         audioField.RegisterValueChangedCallback(evt => AudioClip = evt.newValue as AudioClip);
         mainContainer.Add(audioField);
-
         speakerField = new ObjectField("Speaker")
         {
             objectType = typeof(CharacterData)
@@ -54,25 +49,22 @@ public class SpeechNode : BaseNode
             UpdateValidationState();
         });
         mainContainer.Add(speakerField);
-
         _warningIcon = new Label("⚠️")
         {
             tooltip = "Missing Speaker assignment",
             style =
-            {
-                color = new Color(1f, 0.666f, 0f),
-                fontSize = 14f,
-                position = Position.Absolute,
-                right = 30f,
-                top = 2f
-            }
+        {
+            color = new Color(1f, 0.666f, 0f),
+            fontSize = 14f,
+            position = Position.Absolute,
+            right = 30f,
+            top = 2f
+        }
         };
         titleContainer.Add(_warningIcon);
-
         RefreshExpandedState();
         RefreshPorts();
         styleSheets.Add(RdsEditorAssetLoader.LoadStyleSheet("DefNode"));
-
         UpdateValidationState();
     }
 

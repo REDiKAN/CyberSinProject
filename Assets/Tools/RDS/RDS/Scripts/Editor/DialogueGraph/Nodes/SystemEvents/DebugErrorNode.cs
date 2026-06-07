@@ -6,7 +6,7 @@ public class DebugErrorNode : BaseNode
 {
     public Label _previewLabel;
     private Button _editButton;
-    public string MessageText { get; set; } = "";
+    public string MessageText { get; set; } = string.Empty;
 
     public override void Initialize(Vector2 position)
     {

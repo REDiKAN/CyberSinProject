@@ -13,10 +13,8 @@ namespace DialogueSystem.Editor
     /// </summary>
     public class NoteNode : BaseNode
     {
-        public string NoteText { get; set; } = "";
+        public string NoteText { get; set; } = string.Empty;
         public Color BackgroundColor { get; set; } = new Color(1f, 0.98f, 0.77f, 1f);
-
-        // Визуальные связи - ТОЛЬКО для отображения, НЕ создают реальные Edge в графе
         public List<string> ConnectedNodeGuids { get; set; } = new List<string>();
 
         private Label _previewLabel;
