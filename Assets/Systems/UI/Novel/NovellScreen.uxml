@@ -30,14 +30,10 @@
         <ui:VisualElement name="BottomBar" class="NovellScreen-BottomBar NovellScreen-BottomBarStyle NovellScreen-BottomBarSizes" style="border-left-width: 2px; border-right-width: 2px;">
             <ui:VisualElement name="HeaderHandler" class="NovellScreen-HeaderHandlerStyle">
                 <ui:VisualElement style="flex-direction: row;">
-                    <ui:Label name="Name" text="Пипися" class="NovellScreen-Name"/>
-                    <ui:VisualElement name="Angle"/>
+                    <ui:Label name="Name" text="Пипися" class="NovellScreen-Name" style="margin-bottom: 0;"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="VisualElement" style="flex-grow: 1; border-bottom-width: 2px; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); margin-bottom: 2px;"/>
+                <ui:VisualElement name="VisualElement" style="flex-grow: 1; border-bottom-width: 2px; border-left-color: rgb(185, 50, 39); border-right-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); margin-bottom: 0;"/>
                 <ui:VisualElement name="VisualElement" style="flex-direction: row; flex-grow: 0;">
-                    <ui:VisualElement name="AngleReversed" style="background-image: url(&quot;project://database/Assets/Systems/UI/Messenger/Components/45degLine.svg?fileID=7388822144124034973&amp;guid=35f80c0f88c20884f98decb432f586d9&amp;type=3#45degLine&quot;); height: 64px; width: 63px; scale: 1 1; background-size: 64px 64px; background-position-x: right -0.48px; background-position-y: top 0;">
-                        <ui:VisualElement style="background-color: rgb(0, 0, 0);"/>
-                    </ui:VisualElement>
                     <ui:VisualElement name="VisualElement" style="background-color: rgba(33, 33, 33, 0.95); border-right-color: rgb(185, 50, 39); border-left-color: rgb(185, 50, 39); border-top-color: rgb(185, 50, 39); border-bottom-color: rgb(185, 50, 39); border-right-width: 2px; border-top-width: 2px; display: flex; visibility: visible;">
                         <ui:Button name="HideBottomBarButton" class="NovellScreen-BottomBarButtonStyle">
                             <ui:VisualElement class="NovellScreen-BottomBarButtonHideIcon"/>
