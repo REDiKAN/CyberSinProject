@@ -13,7 +13,6 @@ public class DialogueGlobalSettings : MonoBehaviour
     private static DialogueGlobalSettings _instance;
     private static bool _isShuttingDown = false;
 
-    // Очистка статики для корректной работы при перезапусках в редакторе
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
@@ -26,17 +25,18 @@ public class DialogueGlobalSettings : MonoBehaviour
         get
         {
             if (_isShuttingDown) return null;
-            
-            if (_instance == null)
+            if (_instance != null) return _instance;
+
+            _instance = FindObjectOfType<DialogueGlobalSettings>();
+            if (_instance != null) return _instance;
+
+            if (Application.isPlaying)
             {
-                _instance = FindObjectOfType<DialogueGlobalSettings>();
-                if (_instance == null && Application.isPlaying)
-                {
-                    var go = new GameObject("[DialogueGlobalSettings]");
-                    _instance = go.AddComponent<DialogueGlobalSettings>();
-                    DontDestroyOnLoad(go);
-                }
+                var go = new GameObject("[DialogueGlobalSettings]");
+                _instance = go.AddComponent<DialogueGlobalSettings>();
+                DontDestroyOnLoad(go);
             }
+
             return _instance;
         }
     }
@@ -50,9 +50,6 @@ public class DialogueGlobalSettings : MonoBehaviour
         }
         _instance = this;
         DontDestroyOnLoad(gameObject);
-        
-        // Скрываем из иерархии, если нужно, но для отладки лучше видеть
-        // gameObject.hideFlags = HideFlags.HideAndDontSave;
         
         LoadSettings();
     }
@@ -69,8 +66,6 @@ public class DialogueGlobalSettings : MonoBehaviour
         _settingsFilePath = Path.Combine(Application.persistentDataPath, "dialogue_settings.json");
         bool loaded = false;
 
-        // 1. Попытка загрузить через ScriptableObject (наивысший приоритет)
-        // В редакторе ищем через AssetDatabase, в билде через Resources
 #if UNITY_EDITOR
         string[] guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
         if (guids.Length > 0)
@@ -88,7 +83,6 @@ public class DialogueGlobalSettings : MonoBehaviour
 
         if (!loaded)
         {
-            // Убедись, что файл настроек лежит в папке Resources и называется DialogueSettings
             var runtimeSettings = Resources.Load<DialogueSettingsData>("DialogueSettings");
             if (runtimeSettings != null)
             {
@@ -98,7 +92,6 @@ public class DialogueGlobalSettings : MonoBehaviour
             }
         }
 
-        // 2. Попытка загрузить из JSON (перекрывает настройки если файл существует)
         if (File.Exists(_settingsFilePath))
         {
             try

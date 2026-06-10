@@ -43,7 +43,7 @@ public class DebugErrorNode : BaseNode
         };
         _previewLabel.AddToClassList("debug-error-preview");
         mainContainer.Add(_previewLabel);
-        mainContainer.AddToClassList("main-container"); // ← важно для обводки
+        mainContainer.AddToClassList("main-container");
 
         _editButton = new Button(OpenTextEditor) { text = "✎" };
         _editButton.style.position = Position.Absolute;

@@ -11,17 +11,14 @@
             "id": "cce07efa8893920a",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Без названия.canvas",
-                "viewState": {
-                  "x": -905.9786202384909,
-                  "y": -2097.5727117484794,
-                  "zoom": 0.6666666666666667
-                }
+                "file": "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Без названия"
+              "icon": "lucide-file",
+              "title": "Price list для подписчиков на Boosty ; Patreon ; OnlyFans"
             }
           },
           {
@@ -211,27 +208,30 @@
       "templates:Вставить шаблон": false,
       "command-palette:Открыть палитру команд": false,
       "bases:Создать новую базу": false,
-      "obsidian-kanban:Создать новую доску": false
+      "obsidian-kanban:Create new board": false
     }
   },
   "active": "cce07efa8893920a",
   "lastOpenFiles": [
-    "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
-    "01_Management/Roadmap.md",
-    "03_Content/01_Characters/Characters.md",
-    "03_Content/Гача + новелла ЯДРО.md",
-    "03_Content/Без названия.md",
-    "Без названия.canvas",
-    "CustomLoger.md",
+    "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
     "01_Management/Загрузка моделей Stable Diffusion для SD Forge.md",
-    "01_Management/To-Do List.md",
-    "03_Content/Префиксы для промптов.md",
-    "01_Management/To-Do List Gameplay.md",
+    "03_Content/Гача + новелла ЯДРО.md",
     "03_Content/ГДЗ.md",
     "03_Content/Новелла ЯДРО.md",
-    "01_Management/Canban_Tasks/Добавить опенворлд режим юай.md",
-    "Без названия 1.md",
+    "03_Content/Префиксы для промптов.md",
     "Без названия.md",
+    "03_Content/01_Characters/Characters.md",
+    "03_Content/02_Lore/Импланты.md",
+    "03_Content/02_Lore/Амнезия.md",
+    "02_GameDesign/Персонаж.md",
+    "01_Management/Price list для подписчиков на Boosty ; Patreon ; OnlyFans.md",
+    "Без названия.canvas",
+    "01_Management/Roadmap.md",
+    "03_Content/Без названия.md",
+    "CustomLoger.md",
+    "01_Management/To-Do List.md",
+    "01_Management/To-Do List Gameplay.md",
+    "Без названия 1.md",
     "1_nobg.png",
     "03_Content/01_Characters/Без названия.md",
     "03_Content/03_Scenes/Вступление.md",
@@ -240,13 +240,10 @@
     "02_GameDesign/Система ивентов и сезонов.md",
     "02_GameDesign/Экономика.md",
     "12.png",
-    "03_Content/02_Lore/Импланты.md",
-    "03_Content/02_Lore/Амнезия.md",
     "03_Content/02_Lore/Story and Lore.md",
     "03_Content/02_Lore",
     "03_Content/01_Characters",
     "02_GameDesign/Система перков.md",
-    "02_GameDesign/Персонаж.md",
     "02_GameDesign/Визуализация игрового цикла.canvas",
     "downloader.sh",
     "Текстовый документ.txt",

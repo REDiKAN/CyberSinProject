@@ -8,9 +8,6 @@ using System.Linq;
 using UnityEditor;
 using System;
 
-/// <summary>
-/// Граф для редактирования диалогов с новой логикой соединений
-/// </summary>
 public class DialogueGraphView : GraphView
 {
     public readonly Vector2 DefaultNodeSize = new Vector2(250, 300);
@@ -41,7 +38,6 @@ public class DialogueGraphView : GraphView
     private BlackboardSection IntSection;
     private BlackboardSection StringSection;
 
-    //private NodeSearchController _searchController;
     public string BaseCharacterGuid
     {
         get => _baseCharacterGuid;
@@ -104,15 +100,18 @@ public class DialogueGraphView : GraphView
     private void OnGraphViewDetach(DetachFromPanelEvent evt)
         => _textLodController?.Cleanup();
 
-    /// <summary>
-    /// Выравнивает все узлы в графе для удобного просмотра.
-    /// </summary>
     public void Align(AlignSettings settings = null)
     {
         DialogueNodeAligner.Align(this, settings);
         MarkUnsavedChangeWithoutFile();
 
         Debug.Log("[Align] Nodes aligned successfully");
+    }
+
+    private bool IsDialogueFileLoaded()
+    {
+        var assetField = this.parent?.parent?.Q<ObjectField>("Dialogue File");
+        return assetField != null && assetField.value != null;
     }
 
 
@@ -166,10 +165,6 @@ public class DialogueGraphView : GraphView
     }
 
     #endregion
-    /// <summary>
-    /// Обновляет настройки LOD для всех активных экземпляров DialogueGraphView.
-    /// Вызывается при изменении настроек в редакторе.
-    /// </summary>
     public static void UpdateTextLODSettingsForAllInstances()
     {
         var settings = LoadDialogueSettingsStatic();
@@ -488,7 +483,14 @@ public class DialogueGraphView : GraphView
         searchWindow = ScriptableObject.CreateInstance<NodeSearchWindow>();
         searchWindow.Init(editorWindow, this);
         nodeCreationRequest = context =>
+        {
+            if (!IsDialogueFileLoaded())
+            {
+                EditorUtility.DisplayDialog("No File Selected", "Please create or load a dialogue file before adding nodes.", "OK");
+                return;
+            }
             SearchWindow.Open(new SearchWindowContext(context.screenMousePosition), searchWindow);
+        };
     }
 
     private void OnKeyDown(KeyDownEvent evt)
@@ -1306,7 +1308,6 @@ public class DialogueGraphView : GraphView
             }
         }
 
-        // Проверяем, находится ли точка отпускания на другом узле
         bool releasedOnNode = false;
         foreach (var element in graphElements)
         {
@@ -1317,17 +1318,21 @@ public class DialogueGraphView : GraphView
             }
         }
 
-        // Если порт не был отпущен на другом порту и не на другом узле - показываем окно создания
         if (!releasedOnPort && !releasedOnNode)
-        {
             ShowFilteredNodeSearchWindow();
-        }
 
         _draggedOutputPort = null;
     }
 
     private void ShowFilteredNodeSearchWindow()
     {
+        if (!IsDialogueFileLoaded())
+        {
+            EditorUtility.DisplayDialog("No File Selected", "Please create or load a dialogue file before adding nodes.", "OK");
+            _draggedOutputPort = null;
+            return;
+        }
+
         var draggedOutputPort = _draggedOutputPort;
         if (draggedOutputPort?.node is not BaseNode sourceNode)
         {
@@ -1346,6 +1351,7 @@ public class DialogueGraphView : GraphView
                 windowRect.y + rootPosition.y
             );
         }
+
         screenPosition += new Vector2(10, 10);
 
         var searchWindow = ScriptableObject.CreateInstance<FilteredNodeSearchWindow>();
@@ -1353,7 +1359,6 @@ public class DialogueGraphView : GraphView
         {
             if (nodeType != null && draggedOutputPort != null)
             {
-                // Если у порта уже есть соединения и его capacity = Single, удаляем существующие соединения
                 if (draggedOutputPort.capacity == Port.Capacity.Single)
                 {
                     foreach (var edge in draggedOutputPort.connections.ToList())
@@ -1364,7 +1369,6 @@ public class DialogueGraphView : GraphView
                     }
                 }
 
-                // Создаем команду для создания узла и соединения
                 var command = new CreateNodeAndConnectionCommand(
                     this,
                     nodeType,
@@ -1457,6 +1461,12 @@ public class DialogueGraphView : GraphView
     {
         if (string.IsNullOrEmpty(GUIUtility.systemCopyBuffer)) return;
 
+        if (!IsDialogueFileLoaded())
+        {
+            EditorUtility.DisplayDialog("No File Selected", "Please create or load a dialogue file before pasting nodes.", "OK");
+            return;
+        }
+
         var buffer = GUIUtility.systemCopyBuffer.Trim();
         if (!buffer.StartsWith("{"))
         {
@@ -1467,7 +1477,6 @@ public class DialogueGraphView : GraphView
         try
         {
             var clipboardData = JsonUtility.FromJson<ClipboardData>(buffer);
-
             if (clipboardData == null || clipboardData.nodes == null || clipboardData.nodes.Count == 0)
             {
                 Debug.LogWarning("[GraphView] Данные в буфере обмена пусты или имеют неверную структуру.");
@@ -1480,7 +1489,7 @@ public class DialogueGraphView : GraphView
         catch (Exception e)
         {
             string snippet = buffer.Length > 50 ? buffer.Substring(0, 50) + "..." : buffer;
-            Debug.LogError($"[GraphView] Ошибка парсинга JSON при вставке: {e.Message} Буфер: { snippet}");
+            Debug.LogError($"[GraphView] Ошибка парсинга JSON при вставке: {e.Message} Буфер: {snippet}");
         }
     }
     public void CreateNode(Type nodeType, Vector2 position)

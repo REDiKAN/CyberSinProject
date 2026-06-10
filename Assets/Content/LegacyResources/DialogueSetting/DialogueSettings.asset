@@ -18,7 +18,7 @@ MonoBehaviour:
     AutoScrollEnabled: 0
     EnableQuickNodeCreationOnDragDrop: 1
     EnableHotkeyUndoRedo: 0
-    AutoSaveOnUnityClose: 1
+    AutoSaveOnUnityClose: 0
     enableAutoSaveLocation: 0
     autoSaveFolderPath: 
     EnableEntryNodeMovement: 1
@@ -45,6 +45,9 @@ MonoBehaviour:
     EnableTextLOD: 1
     TextLODHideThreshold: 0.3
     TextLODShowThreshold: 0.45
+    EnableKeyboardNavigation: 1
+    KeyboardPanStep: 50
+    KeyboardPanRepeatInterval: 0.015
   Statistics:
     ReadingSpeedWordsPerMinute: 200
   _favoriteNodeTypes:
@@ -54,4 +57,7 @@ MonoBehaviour:
   - EndNode
   Testing:
     RequireButtonPress: 1
+  EnableKeyboardNavigation: 1
+  KeyboardPanStep: 50
+  KeyboardPanRepeatInterval: 0.015
   CloseTextEditorOnBackgroundClick: 1

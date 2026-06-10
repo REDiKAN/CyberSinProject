@@ -278,7 +278,6 @@ namespace DialogueSystem
                 chatUIController.OnOptionSelected -= HandleOptionSelection;
                 chatUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
             }
-
             if (novellUIController != null)
             {
                 novellUIController.OnUserAdvanceInput -= HandleDialogueAdvanceInput;
@@ -287,10 +286,13 @@ namespace DialogueSystem
 
             try
             {
-                DialogueGlobalSettings.Instance.RequireButtonPress = _originalRequireButtonPress;
+                var settings = FindObjectOfType<DialogueGlobalSettings>();
+                if (settings != null) settings.RequireButtonPress = _originalRequireButtonPress;
+
                 endDialogueEvent?.Invoke();
             }
-            catch (Exception e) { Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}"); }
+            catch (Exception e)
+            { Debug.LogWarning($"[DialogueManager] Error in OnDestroy: {e.Message}"); }
         }
 
         public void StartDialogue(DialogueContainer dialogueContainer)

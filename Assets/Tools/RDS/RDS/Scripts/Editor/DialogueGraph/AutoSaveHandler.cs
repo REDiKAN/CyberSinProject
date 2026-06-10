@@ -11,10 +11,6 @@ using UnityEngine.UIElements;
 
 namespace DialogueSystem.Editor
 {
-    /// <summary>
-    /// Advanced Auto-Save Handler for Dialogue System.
-    /// Implements periodic saves, crash recovery, backup creation, and debounce logic.
-    /// </summary>
     [InitializeOnLoad]
     public static class AutoSaveHandler
     {
@@ -188,11 +184,6 @@ namespace DialogueSystem.Editor
             finally { _isAutoSaving = false; }
         }
 
-        /// <summary>
-        /// �������� ��������� ���� ��� ��������.
-        /// ���������� true, ���� ���������� ������ ������� ��� ��������� �� ����.
-        /// ���������� false, ���� ��������� ������ (����� ������� ������ ����������).
-        /// </summary>
         public static bool TrySaveOnWindowClose(DialogueGraph window)
         {
             if (window == null) return true;
@@ -232,8 +223,14 @@ namespace DialogueSystem.Editor
             try
             {
                 var container = window.GetCurrentLoadedContainer();
-                string targetPath = null;
-                bool isScenarioA = false;
+
+                if (container == null) return false;
+
+                string targetPath = AssetDatabase.GetAssetPath(container);
+                if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath))
+                {
+                    return false;
+                }
 
                 bool isEmptyGraph = window.graphView.nodes.Cast<UnityEngine.UIElements.VisualElement>()
                     .OfType<BaseNode>()
@@ -241,25 +238,7 @@ namespace DialogueSystem.Editor
 
                 if (isEmptyGraph) return false;
 
-                if (container != null)
-                {
-                    targetPath = AssetDatabase.GetAssetPath(container);
-                    if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath))
-                    {
-                        container = null;
-                        targetPath = null;
-                    }
-                    else
-                        isScenarioA = true;
-                }
-
-                if (!isScenarioA)
-                {
-                    targetPath = GetAutoSavePathForWindow(window, settings);
-                    if (string.IsNullOrEmpty(targetPath)) return false;
-                }
-
-                if (isScenarioA && settings.General.EnableBackupBeforeOverwrite)
+                if (settings.General.EnableBackupBeforeOverwrite)
                 {
                     string backupPath = targetPath + BackupExtension;
                     try
@@ -268,22 +247,13 @@ namespace DialogueSystem.Editor
                             File.Copy(targetPath, backupPath, overwrite: true);
                     }
                     catch (Exception ex)
-                        { CUL.LogWarning($"AutoSave: Failed to create backup for {targetPath}: {ex.Message}"); }
+                    { CUL.LogWarning($"AutoSave: Failed to create backup for {targetPath}: {ex.Message}"); }
                 }
-
 
                 var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
-                if (isScenarioA && container != null)
-                    saveUtility.SaveGraphToExistingContainer(container);
-                else
-                {
-                    var tempContainer = ScriptableObject.CreateInstance<DialogueContainer>();
-                    saveUtility.SaveGraphToExistingContainer(tempContainer);
-                    AssetDatabase.CreateAsset(tempContainer, targetPath);
-                    _windowAutoSavePaths[window] = targetPath;
-                }
+                saveUtility.SaveGraphToExistingContainer(container);
 
-                if (isScenarioA && settings.General.EnableBackupBeforeOverwrite)
+                if (settings.General.EnableBackupBeforeOverwrite)
                     CleanupOldBackups(targetPath, settings.General.AutoSaveMaxBackupCount);
 
                 return true;
@@ -449,7 +419,7 @@ namespace DialogueSystem.Editor
 
         [Serializable]
         private class SessionMarkerData
-            { public string lastAutoSaveTime; }
+        { public string lastAutoSaveTime; }
     }
 }
 #endif
