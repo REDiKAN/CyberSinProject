@@ -552,7 +552,8 @@ public class GraphSaveUtility
                     Guid = chatHeaderNode.GUID,
                     Position = node.GetPosition().position,
                     HeaderName = chatHeaderNode.HeaderName ?? string.Empty,
-                    AvatarSpriteAddress = chatHeaderNode.AvatarSpriteAddress ?? string.Empty
+                    AvatarSpriteAddress = chatHeaderNode.AvatarSpriteAddress ?? string.Empty,
+                    AvatarSpriteGuid = chatHeaderNode.CurrentAvatarSprite != null ? AssetDatabaseHelper.GetAssetGuid(chatHeaderNode.CurrentAvatarSprite) : string.Empty
                 });
             }
         }
@@ -1334,9 +1335,11 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is SetChatHeaderNode chatNode)
             {
-                chatNode.HeaderName = nodeData.HeaderName;
-                chatNode.AvatarSpriteAddress = nodeData.AvatarSpriteAddress;
-                chatNode.UpdateUIFromData();
+                Sprite loadedSprite = null;
+                if (!string.IsNullOrEmpty(nodeData.AvatarSpriteGuid))
+                    loadedSprite = AssetDatabaseHelper.LoadAssetFromGuid<Sprite>(nodeData.AvatarSpriteGuid);
+
+                chatNode.ApplyLoadedData(nodeData.HeaderName, nodeData.AvatarSpriteAddress, loadedSprite);
             }
             targetGraphView.AddElement(tempNode);
         }

@@ -12,12 +12,14 @@ namespace DialogueSystem.Editor
 {
     public class SetChatHeaderNode : BaseNode
     {
+        public Sprite CurrentAvatarSprite => _spriteField?.value as Sprite;
         public string HeaderName { get; set; }
         public string AvatarSpriteAddress { get; set; }
 
         private TextField _nameField;
         private ObjectField _spriteField;
         private Label _addressLabel;
+
 
         public override void Initialize(Vector2 position)
         {
@@ -77,6 +79,30 @@ namespace DialogueSystem.Editor
             RefreshExpandedState();
             RefreshPorts();
             capabilities |= Capabilities.Deletable;
+        }
+
+        public void ApplyLoadedData(string headerName, string avatarAddress, Sprite loadedByGuidSprite)
+        {
+            HeaderName = headerName;
+            AvatarSpriteAddress = avatarAddress;
+
+            if (_nameField != null) _nameField.SetValueWithoutNotify(HeaderName);
+
+            if (loadedByGuidSprite != null)
+            {
+                if (_spriteField != null) _spriteField.SetValueWithoutNotify(loadedByGuidSprite);
+                UpdateAddressLabel();
+            }
+            else UpdateSpriteFieldFromAddress();
+        }
+
+        public void SetAvatarSpriteForEditor(Sprite sprite)
+        {
+            if (_spriteField != null)
+            {
+                _spriteField.SetValueWithoutNotify(sprite);
+                UpdateAddressLabel();
+            }
         }
 
         private void OnSpriteDropped(Sprite sprite)
