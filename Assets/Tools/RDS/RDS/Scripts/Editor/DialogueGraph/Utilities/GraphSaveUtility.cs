@@ -55,7 +55,6 @@ public class GraphSaveUtility
     private void SaveNodes(DialogueContainer dialogueContainer)
     {
         dialogueContainer.BaseCharacterGuid = targetGraphView.BaseCharacterGuid;
-
         var edgesList = targetGraphView.edges.ToList();
         var connectedPorts = edgesList.Where(x => x.input.node != null).ToArray();
 
@@ -136,7 +135,7 @@ public class GraphSaveUtility
                 dialogueContainer.OptionNodeDatas.Add(new OptionNodeData
                 {
                     Guid = optionNodeAudio.GUID,
-                    ResponseText = "", // Аудио-опции не используют текст
+                    ResponseText = "",
                     Position = node.GetPosition().position,
                     AudioClipGuid = optionNodeAudio.AudioClip ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(optionNodeAudio.AudioClip)) : "",
                     NodeType = "OptionNodeAudio"
@@ -211,6 +210,7 @@ public class GraphSaveUtility
                 {
                     Guid = charIntCond.GUID,
                     Position = node.GetPosition().position,
+                    CharacterAssetGuid = charIntCond.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(charIntCond.CharacterAsset) : "",
                     CharacterName = charIntCond.CharacterAsset ? charIntCond.CharacterAsset.name : "",
                     SelectedVariable = charIntCond.SelectedVariable,
                     Comparison = charIntCond.Comparison,
@@ -223,10 +223,88 @@ public class GraphSaveUtility
                 {
                     Guid = charModify.GUID,
                     Position = node.GetPosition().position,
+                    CharacterAssetGuid = charModify.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(charModify.CharacterAsset) : "",
                     CharacterName = charModify.CharacterAsset ? charModify.CharacterAsset.name : "",
                     SelectedVariable = charModify.SelectedVariable,
                     Operator = charModify.Operator,
                     Value = charModify.Value
+                });
+            }
+            else if (node is CharacterStringConditionNode stringCond)
+            {
+                dialogueContainer.CharacterStringConditionNodeDatas.Add(new CharacterStringConditionNodeData
+                {
+                    Guid = stringCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = stringCond.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(stringCond.CharacterAsset) : "",
+                    CharacterName = stringCond.CharacterAsset ? stringCond.CharacterAsset.name : "",
+                    SelectedVariable = stringCond.SelectedVariable,
+                    Comparison = stringCond.Comparison,
+                    CompareValue = stringCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyStringNode stringMod)
+            {
+                dialogueContainer.CharacterModifyStringNodeDatas.Add(new CharacterModifyStringNodeData
+                {
+                    Guid = stringMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = stringMod.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(stringMod.CharacterAsset) : "",
+                    CharacterName = stringMod.CharacterAsset ? stringMod.CharacterAsset.name : "",
+                    SelectedVariable = stringMod.SelectedVariable,
+                    Operator = stringMod.Operator,
+                    Value = stringMod.Value
+                });
+            }
+            else if (node is CharacterFloatConditionNode floatCond)
+            {
+                dialogueContainer.CharacterFloatConditionNodeDatas.Add(new CharacterFloatConditionNodeData
+                {
+                    Guid = floatCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = floatCond.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(floatCond.CharacterAsset) : "",
+                    CharacterName = floatCond.CharacterAsset ? floatCond.CharacterAsset.name : "",
+                    SelectedVariable = floatCond.SelectedVariable,
+                    Comparison = floatCond.Comparison,
+                    CompareValue = floatCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyFloatNode floatMod)
+            {
+                dialogueContainer.CharacterModifyFloatNodeDatas.Add(new CharacterModifyFloatNodeData
+                {
+                    Guid = floatMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = floatMod.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(floatMod.CharacterAsset) : "",
+                    CharacterName = floatMod.CharacterAsset ? floatMod.CharacterAsset.name : "",
+                    SelectedVariable = floatMod.SelectedVariable,
+                    Operator = floatMod.Operator,
+                    Value = floatMod.Value
+                });
+            }
+            else if (node is CharacterBoolConditionNode boolCond)
+            {
+                dialogueContainer.CharacterBoolConditionNodeDatas.Add(new CharacterBoolConditionNodeData
+                {
+                    Guid = boolCond.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = boolCond.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(boolCond.CharacterAsset) : "",
+                    CharacterName = boolCond.CharacterAsset ? boolCond.CharacterAsset.name : "",
+                    SelectedVariable = boolCond.SelectedVariable,
+                    Comparison = boolCond.Comparison,
+                    CompareValue = boolCond.CompareValue
+                });
+            }
+            else if (node is CharacterModifyBoolNode boolMod)
+            {
+                dialogueContainer.CharacterModifyBoolNodeDatas.Add(new CharacterModifyBoolNodeData
+                {
+                    Guid = boolMod.GUID,
+                    Position = node.GetPosition().position,
+                    CharacterAssetGuid = boolMod.CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(boolMod.CharacterAsset) : "",
+                    CharacterName = boolMod.CharacterAsset ? boolMod.CharacterAsset.name : "",
+                    SelectedVariable = boolMod.SelectedVariable,
+                    Operator = boolMod.Operator
                 });
             }
             else if (node is DebugLogNode debugLog)
@@ -337,8 +415,7 @@ public class GraphSaveUtility
                 {
                     Guid = subDialogueNode.GUID,
                     Position = node.GetPosition().position,
-                    SubDialogueGuid = subDialogueNode.SubDialogueContainer ?
-                        AssetDatabaseHelper.GetAssetGuid(subDialogueNode.SubDialogueContainer) : "",
+                    SubDialogueGuid = subDialogueNode.SubDialogueContainer ? AssetDatabaseHelper.GetAssetGuid(subDialogueNode.SubDialogueContainer) : "",
                     SubDialoguePath = GetResourcePathForContainer(subDialogueNode.SubDialogueContainer)
                 });
             }
@@ -370,7 +447,6 @@ public class GraphSaveUtility
                         spriteGuid = AssetDatabase.AssetPathToGUID(assetPath);
                     }
                 }
-
                 dialogueContainer.SetBackgroundNodeDatas.Add(new SetBackgroundNodeData
                 {
                     Guid = setBackgroundNode.GUID,
@@ -384,80 +460,6 @@ public class GraphSaveUtility
                 {
                     Guid = clearBackgroundNode.GUID,
                     Position = node.GetPosition().position
-                });
-            }
-            // String Nodes
-            else if (node is CharacterStringConditionNode stringCond)
-            {
-                dialogueContainer.CharacterStringConditionNodeDatas.Add(new CharacterStringConditionNodeData
-                {
-                    Guid = stringCond.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = stringCond.CharacterAsset ? stringCond.CharacterAsset.name : "",
-                    SelectedVariable = stringCond.SelectedVariable,
-                    Comparison = stringCond.Comparison,
-                    CompareValue = stringCond.CompareValue
-                });
-            }
-            else if (node is CharacterModifyStringNode stringMod)
-            {
-                dialogueContainer.CharacterModifyStringNodeDatas.Add(new CharacterModifyStringNodeData
-                {
-                    Guid = stringMod.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = stringMod.CharacterAsset ? stringMod.CharacterAsset.name : "",
-                    SelectedVariable = stringMod.SelectedVariable,
-                    Operator = stringMod.Operator,
-                    Value = stringMod.Value
-                });
-            }
-            // Float Nodes
-            else if (node is CharacterFloatConditionNode floatCond)
-            {
-                dialogueContainer.CharacterFloatConditionNodeDatas.Add(new CharacterFloatConditionNodeData
-                {
-                    Guid = floatCond.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = floatCond.CharacterAsset ? floatCond.CharacterAsset.name : "",
-                    SelectedVariable = floatCond.SelectedVariable,
-                    Comparison = floatCond.Comparison,
-                    CompareValue = floatCond.CompareValue
-                });
-            }
-            else if (node is CharacterModifyFloatNode floatMod)
-            {
-                dialogueContainer.CharacterModifyFloatNodeDatas.Add(new CharacterModifyFloatNodeData
-                {
-                    Guid = floatMod.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = floatMod.CharacterAsset ? floatMod.CharacterAsset.name : "",
-                    SelectedVariable = floatMod.SelectedVariable,
-                    Operator = floatMod.Operator,
-                    Value = floatMod.Value
-                });
-            }
-            // Bool Nodes
-            else if (node is CharacterBoolConditionNode boolCond)
-            {
-                dialogueContainer.CharacterBoolConditionNodeDatas.Add(new CharacterBoolConditionNodeData
-                {
-                    Guid = boolCond.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = boolCond.CharacterAsset ? boolCond.CharacterAsset.name : "",
-                    SelectedVariable = boolCond.SelectedVariable,
-                    Comparison = boolCond.Comparison,
-                    CompareValue = boolCond.CompareValue
-                });
-            }
-            else if (node is CharacterModifyBoolNode boolMod)
-            {
-                dialogueContainer.CharacterModifyBoolNodeDatas.Add(new CharacterModifyBoolNodeData
-                {
-                    Guid = boolMod.GUID,
-                    Position = node.GetPosition().position,
-                    CharacterName = boolMod.CharacterAsset ? boolMod.CharacterAsset.name : "",
-                    SelectedVariable = boolMod.SelectedVariable,
-                    Operator = boolMod.Operator
                 });
             }
             else if (node is SpeechMessageNode msgNode)
@@ -667,7 +669,6 @@ public class GraphSaveUtility
             {
                 case "SpeechNodeText":
                     tempNode = NodeFactory.CreateSpeechNodeText(nodeData.Position);
-
                     if (tempNode is SpeechNode speechNodeText)
                         speechNodeText.SetDialogueText(nodeData.DialogueText);
                     break;
@@ -676,29 +677,23 @@ public class GraphSaveUtility
                     break;
                 default:
                     tempNode = NodeFactory.CreateSpeechNode(nodeData.Position);
-
                     if (tempNode is SpeechNode speechNode)
                         speechNode.SetDialogueText(nodeData.DialogueText);
                     break;
             }
             tempNode.GUID = nodeData.Guid;
-
             if (!string.IsNullOrEmpty(nodeData.AudioClipGuid))
             {
                 var audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(nodeData.AudioClipGuid));
-
                 if (tempNode is SpeechNode speechNode)
                     speechNode.AudioClip = audioClip;
             }
-
             if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
             {
                 var speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
-
                 if (tempNode is SpeechNode speechNode)
                     speechNode.SetSpeaker(speaker);
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -706,57 +701,38 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSpeechNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SpeechNodeImage speechNodeImage)
             {
                 Sprite imageSprite = null;
-
                 if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
                 {
                     string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
-
                     if (!string.IsNullOrEmpty(assetPath))
                     {
                         imageSprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-
-                        if (imageSprite == null)
-                            Debug.LogWarning($"Failed to load sprite by GUID from path: {assetPath}");
                     }
                 }
-
                 if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
                 {
                     string cleanPath = nodeData.ImageSpritePath;
-
                     if (cleanPath.EndsWith(".sprite")) cleanPath = cleanPath.Substring(0, cleanPath.Length - 7);
-
                     imageSprite = RdsEditorAssetLoader.LoadSprite(cleanPath);
-
-                    if (imageSprite == null)
-                        Debug.LogWarning($"Failed to load sprite from Resources path: {cleanPath}");
                 }
-
                 speechNodeImage.ImageSprite = imageSprite;
-
                 if (speechNodeImage.imageField != null && imageSprite != null)
                     speechNodeImage.imageField.SetValueWithoutNotify(imageSprite);
 
                 CharacterData speaker = null;
-
                 if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
                     speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
                 else if (!string.IsNullOrEmpty(nodeData.SpeakerName))
                     speaker = CharacterManager.Instance?.GetCharacter(nodeData.SpeakerName);
 
                 speechNodeImage.SetSpeaker(speaker);
-
-                if (imageSprite == null && !string.IsNullOrEmpty(nodeData.ImageSpritePath))
-                    Debug.LogWarning($"SpeechImageNode '{nodeData.Guid}' could not load sprite from path '{nodeData.ImageSpritePath}'");
             }
             targetGraphView.AddElement(tempNode);
         }
 
-        // Создаем OptionNode
         foreach (var nodeData in containerCache.OptionNodeDatas)
         {
             BaseNode tempNode = null;
@@ -765,9 +741,7 @@ public class GraphSaveUtility
                 case "OptionNodeText":
                     tempNode = NodeFactory.CreateOptionNodeText(nodeData.Position);
                     if (tempNode is OptionNode optionNodeText)
-                    {
                         optionNodeText.SetResponseText(nodeData.ResponseText);
-                    }
                     break;
                 case "OptionNodeAudio":
                     tempNode = NodeFactory.CreateOptionNodeAudio(nodeData.Position);
@@ -775,24 +749,16 @@ public class GraphSaveUtility
                 default:
                     tempNode = NodeFactory.CreateOptionNode(nodeData.Position);
                     if (tempNode is OptionNode optionNode)
-                    {
                         optionNode.SetResponseText(nodeData.ResponseText);
-                    }
                     break;
             }
             tempNode.GUID = nodeData.Guid;
-
-            // Восстанавливаем аудио клип по GUID
             if (!string.IsNullOrEmpty(nodeData.AudioClipGuid))
             {
-                var audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                    AssetDatabase.GUIDToAssetPath(nodeData.AudioClipGuid));
+                var audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(nodeData.AudioClipGuid));
                 if (tempNode is OptionNode optionNode)
-                {
                     optionNode.AudioClip = audioClip;
-                }
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -800,7 +766,6 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateOptionNodeImage(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (!string.IsNullOrEmpty(nodeData.ImageSpriteGuid))
             {
                 string assetPath = AssetDatabase.GUIDToAssetPath(nodeData.ImageSpriteGuid);
@@ -810,16 +775,11 @@ public class GraphSaveUtility
                     if (imageSprite != null && tempNode is OptionNodeImage optionNodeImage)
                     {
                         optionNodeImage.ImageSprite = imageSprite;
-
                         if (optionNodeImage.imageField != null)
                             optionNodeImage.imageField.SetValueWithoutNotify(imageSprite);
                     }
-                    else if (imageSprite == null)
-                        Debug.LogWarning($"Failed to load sprite from GUID path: {assetPath} for OptionNodeImage '{nodeData.Guid}'");
                 }
-                else Debug.LogWarning($"Invalid asset path for sprite GUID: {nodeData.ImageSpriteGuid} in OptionNodeImage '{nodeData.Guid}'");
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -834,7 +794,6 @@ public class GraphSaveUtility
                 intConditionNode.CompareValue = nodeData.CompareValue;
             }
             targetGraphView.AddElement(tempNode);
-
             if (tempNode is IntConditionNode icn)
                 icn.UpdateUIFromData();
         }
@@ -850,7 +809,6 @@ public class GraphSaveUtility
                 stringConditionNode.CompareValue = nodeData.CompareValue;
             }
             targetGraphView.AddElement(tempNode);
-
             if (tempNode is StringConditionNode scn)
                 scn.UpdateUIFromData();
         }
@@ -878,7 +836,6 @@ public class GraphSaveUtility
                 endNodeEditor.SetNextDialogueFromPath(nodeData.NextDialogueName);
                 endNodeEditor.ShouldEndDialogue = nodeData.ShouldEndDialogue;
                 endNodeEditor.DialogueEndName = nodeData.DialogueEndName ?? "";
-
                 endNodeEditor.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
@@ -899,10 +856,15 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is CharacterIntConditionNode n)
             {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
 
                 if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
-                    n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
 
                 n.SelectedVariable = nodeData.SelectedVariable;
                 n.Comparison = nodeData.Comparison;
@@ -918,10 +880,162 @@ public class GraphSaveUtility
             tempNode.GUID = nodeData.Guid;
             if (tempNode is CharacterModifyIntNode n)
             {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
                 n.SelectedVariable = nodeData.SelectedVariable;
                 n.Operator = nodeData.Operator;
                 n.Value = nodeData.Value;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterStringConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterStringConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterStringConditionNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = n.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterModifyStringNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyStringNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyStringNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = nodeData.Operator;
+                n.Value = nodeData.Value;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterFloatConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterFloatConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterFloatConditionNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = n.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterModifyFloatNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyFloatNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyFloatNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = nodeData.Operator;
+                n.Value = nodeData.Value;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterBoolConditionNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterBoolConditionNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterBoolConditionNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Comparison = n.Comparison;
+                n.CompareValue = nodeData.CompareValue;
+                n.UpdateUIFromData();
+            }
+            targetGraphView.AddElement(tempNode);
+        }
+
+        foreach (var nodeData in containerCache.CharacterModifyBoolNodeDatas)
+        {
+            var tempNode = NodeFactory.CreateCharacterModifyBoolNode(nodeData.Position);
+            tempNode.GUID = nodeData.Guid;
+            if (tempNode is CharacterModifyBoolNode n)
+            {
+                if (!string.IsNullOrEmpty(nodeData.CharacterAssetGuid))
+                    n.CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.CharacterAssetGuid);
+
+                if (n.CharacterAsset == null && !string.IsNullOrEmpty(nodeData.CharacterName))
+                {
+                    n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
+                    if (n.CharacterAsset == null)
+                        n.CharacterAsset = RdsEditorAssetLoader.LoadCharacter($"Characters/{nodeData.CharacterName}");
+                }
+
+                n.SelectedVariable = nodeData.SelectedVariable;
+                n.Operator = n.Operator;
                 n.UpdateUIFromData();
             }
             targetGraphView.AddElement(tempNode);
@@ -961,7 +1075,6 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSpeechNodeRandText(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             CharacterData speaker = null;
             if (!string.IsNullOrEmpty(nodeData.SpeakerGuid))
                 speaker = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(nodeData.SpeakerGuid);
@@ -1025,26 +1138,20 @@ public class GraphSaveUtility
         foreach (var nodeData in containerCache.CharacterButtonPressNodeDatas)
         {
             var tempNode = NodeFactory.CreateCharacterButtonPressNode(nodeData.Position);
-
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is CharacterButtonPressNode node)
             {
                 node.RequireButtonPress = nodeData.RequireButtonPress;
-
                 if (node.buttonPressToggle != null)
                     node.buttonPressToggle.SetValueWithoutNotify(node.RequireButtonPress);
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
         foreach (var nodeData in containerCache.SwitchUIModeNodeDatas)
         {
             var tempNode = NodeFactory.CreateSwitchUIModeNode(nodeData.Position);
-
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SwitchUIModeNode uiNode)
             {
                 uiNode.TargetUIMode = (SwitchUIModeNode.UIMode)Mathf.Clamp(nodeData.TargetUIModeIndex, 0, 1);
@@ -1054,7 +1161,6 @@ public class GraphSaveUtility
                     uiNode.uiModeDropdown.SetValueWithoutNotify(options[(int)uiNode.TargetUIMode]);
                 }
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -1062,17 +1168,13 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSubDialogueNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SubDialogueNode subNode)
             {
                 if (!string.IsNullOrEmpty(nodeData.SubDialogueGuid))
                     subNode.SubDialogueContainer = AssetDatabaseHelper.LoadAssetFromGuid<DialogueContainer>(nodeData.SubDialogueGuid);
-
                 if (subNode.SubDialogueContainer == null && !string.IsNullOrEmpty(nodeData.SubDialoguePath))
                     subNode.SubDialogueContainer = RdsEditorAssetLoader.LoadDialogue(nodeData.SubDialoguePath);
-
                 subNode.UpdateOutputPorts();
-
                 if (subNode.containerField != null)
                     subNode.containerField.SetValueWithoutNotify(subNode.SubDialogueContainer);
             }
@@ -1103,7 +1205,6 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSetBackgroundNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SetBackgroundNode setBackgroundNode)
             {
                 if (!string.IsNullOrEmpty(nodeData.SpriteGuid))
@@ -1116,7 +1217,6 @@ public class GraphSaveUtility
                 }
                 setBackgroundNode.UpdateUIFromData();
             }
-
             targetGraphView.AddElement(tempNode);
         }
 
@@ -1127,91 +1227,6 @@ public class GraphSaveUtility
             targetGraphView.AddElement(tempNode);
         }
 
-        foreach (var nodeData in containerCache.CharacterStringConditionNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterStringConditionNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterStringConditionNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Comparison = nodeData.Comparison;
-                n.CompareValue = nodeData.CompareValue;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-        foreach (var nodeData in containerCache.CharacterModifyStringNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterModifyStringNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterModifyStringNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Operator = nodeData.Operator;
-                n.Value = nodeData.Value;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-
-        foreach (var nodeData in containerCache.CharacterFloatConditionNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterFloatConditionNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterFloatConditionNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Comparison = nodeData.Comparison;
-                n.CompareValue = nodeData.CompareValue;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-        foreach (var nodeData in containerCache.CharacterModifyFloatNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterModifyFloatNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterModifyFloatNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Operator = nodeData.Operator;
-                n.Value = nodeData.Value;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-
-        foreach (var nodeData in containerCache.CharacterBoolConditionNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterBoolConditionNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterBoolConditionNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Comparison = nodeData.Comparison;
-                n.CompareValue = nodeData.CompareValue;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
-        foreach (var nodeData in containerCache.CharacterModifyBoolNodeDatas)
-        {
-            var tempNode = NodeFactory.CreateCharacterModifyBoolNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            if (tempNode is CharacterModifyBoolNode n)
-            {
-                n.CharacterAsset = CharacterManager.Instance?.GetCharacter(nodeData.CharacterName);
-                n.SelectedVariable = nodeData.SelectedVariable;
-                n.Operator = nodeData.Operator;
-                n.UpdateUIFromData();
-            }
-            targetGraphView.AddElement(tempNode);
-        }
         foreach (var nodeData in containerCache.SpeechMessageNodeDatas)
         {
             var tempNode = NodeFactory.CreateSpeechMessageNode(nodeData.Position);
@@ -1229,6 +1244,7 @@ public class GraphSaveUtility
             }
             targetGraphView.AddElement(tempNode);
         }
+
         foreach (var nodeData in containerCache.SpeechNovellNodeDatas)
         {
             var tempNode = NodeFactory.CreateSpeechNovellNode(nodeData.Position);
@@ -1270,7 +1286,6 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateSetBgOverlayNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is SetBgOverlayNode overlayNode)
             {
                 overlayNode.SpriteAddress = nodeData.SpriteAddress;
@@ -1283,7 +1298,6 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateRemoveSpriteFromSlot(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             if (tempNode is RemoveSpriteFromSlot removeNode)
             {
                 removeNode.RemoveMode = nodeData.RemoveMode;
@@ -1297,30 +1311,16 @@ public class GraphSaveUtility
         {
             var tempNode = NodeFactory.CreateTranslateCharacterSpriteNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
-
             tempNode.SlotIndex = nodeData.SlotIndex;
             tempNode.Mode = nodeData.Mode;
             tempNode.Offset = nodeData.Offset;
             tempNode.Duration = nodeData.Duration;
-
             tempNode.UpdateUIFromData();
-
             targetGraphView.AddElement(tempNode);
         }
 
         foreach (var nodeData in containerCache.PhoneControlNodeDatas)
         {
-            var tempNode = NodeFactory.CreatePhoneControlNode(nodeData.Position);
-            tempNode.GUID = nodeData.Guid;
-            tempNode.Action = nodeData.Action;
-            tempNode.UpdateUIFromData();
-            targetGraphView.AddElement(tempNode);
-        }
-
-        var loadedGuids = new HashSet<string>(targetGraphView.nodes.Cast<BaseNode>().Select(n => n.GUID));
-        foreach (var nodeData in containerCache.PhoneControlNodeDatas)
-        {
-            if (loadedGuids.Contains(nodeData.Guid)) continue;
             var tempNode = NodeFactory.CreatePhoneControlNode(nodeData.Position);
             tempNode.GUID = nodeData.Guid;
             tempNode.Action = nodeData.Action;
