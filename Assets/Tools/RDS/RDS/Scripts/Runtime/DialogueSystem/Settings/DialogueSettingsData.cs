@@ -9,6 +9,11 @@ using System.IO;
 [CreateAssetMenu(fileName = "DialogueSettings", menuName = "Dialogue System/Settings Data")]
 public class DialogueSettingsData : ScriptableObject
 {
+    public bool EnableTimedBackup = true;
+
+    [Range(60f, 3600f)]
+    public float TimedBackupIntervalSeconds = 300f;
+
     public bool EnableHotkeyUndoRedo = false;
     public GeneralSettings General = new GeneralSettings();
     public UISettings UI = new UISettings();
@@ -125,29 +130,36 @@ public class DialogueSettingsData : ScriptableObject
         public bool EnableLogPrefix = true;
         public string CustomLogPrefix = "[DialogueSystem] ";
 
-        [Tooltip("�������� �������������� �������������� � ��������. �������: 30.")]
+        [Tooltip("Интервал автоматического автосохранения в секундах.")]
         public float AutoSaveIntervalSeconds = 120f;
 
-        [Tooltip("������������� ����� ��������� ����� (� debounce-���������).")]
+        [Tooltip("Включает автоматическое сохранение при изменении графа.")]
         public bool AutoSaveOnGraphChange = true;
 
-        [Tooltip("����� �������� (�������) ����� ���������� ��������� ����� ���������������.")]
+        [Tooltip("Время задержки перед сохранением после последнего изменения.")]
         public float AutoSaveDebounceSeconds = 5f;
 
-        [Tooltip("������������� ����� ��������� � Play Mode.")]
+        [Tooltip("Автоматическое сохранение при входе в Play Mode.")]
         public bool AutoSaveOnPlayMode = true;
 
-        [Tooltip("������������� ����� ��������������� �������� (Domain Reload).")]
+        [Tooltip("Автоматическое сохранение при компиляции скриптов.")]
         public bool AutoSaveOnDomainReload = true;
 
-        [Tooltip("������������ ���������� ������ ��������������. ������ ��������� �������������.")]
+        [Tooltip("Максимальное количество хранимых версий бэкапов.")]
         public int AutoSaveMaxBackupCount = 10;
 
-        [Tooltip("���������� ����������� ��� ���������� ��������������.")]
+        [Tooltip("Показывать уведомление после успешного автосохранения.")]
         public bool ShowAutoSaveNotification = true;
 
-        [Tooltip("��������� backup-����� (.backup) ����� ����������� ������������� �����.")]
+        [Tooltip("Создавать backup-файл перед перезаписью основного файла.")]
         public bool EnableBackupBeforeOverwrite = true;
+
+        [Tooltip("Включает независимый таймер резервного копирования.")]
+        public bool EnableTimedBackup = true;
+
+        [Tooltip("Интервал таймера резервного копирования в секундах.")]
+        [Range(60f, 3600f)]
+        public float TimedBackupIntervalSeconds = 300f;
     }
 
     [System.Serializable]

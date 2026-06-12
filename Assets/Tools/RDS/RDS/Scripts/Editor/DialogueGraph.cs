@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -767,48 +768,57 @@ namespace DialogueSystem.Editor
             AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
         }
 
-
-        /// <summary>
-        /// Запускает асинхронное сохранение текущего графа
-        /// </summary>
         private void SaveCurrentDialogueSync()
         {
             var container = GetCurrentLoadedContainer();
-
             if (container == null) return;
 
-            AssetDatabase.StartAssetEditing();
+            string targetPath = AssetDatabase.GetAssetPath(container);
+            if (!string.IsNullOrEmpty(targetPath) && File.Exists(targetPath))
+            {
+                var settings = LoadDialogueSettings();
+                int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
+                AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
+            }
 
+            AssetDatabase.StartAssetEditing();
             try
             {
                 var saveUtility = GraphSaveUtility.GetInstance(graphView);
                 saveUtility.SaveGraphToExistingContainer(container);
                 EditorUtility.SetDirty(container);
             }
-            finally { AssetDatabase.StopAssetEditing(); }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
 
             if (graphView != null)
             {
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
-
             Debug.Log("Диалог сохранён перед закрытием");
         }
-        /// <summary>
-        /// Корутина сохранения с прогресс-баром и очисткой памяти
-        /// </summary>
+
         private IEnumerator SaveDialogueRoutine()
         {
             var progressDialog = ProgressDialog.Show("Saving Dialogue", "Preparing...");
             float progress = 0f;
-
             var container = GetCurrentLoadedContainer();
             if (container == null)
             {
                 progressDialog.Close();
                 EditorUtility.DisplayDialog("No File", "No dialogue file is currently loaded...", "OK");
                 yield break;
+            }
+
+            string targetPath = AssetDatabase.GetAssetPath(container);
+            if (!string.IsNullOrEmpty(targetPath) && System.IO.File.Exists(targetPath))
+            {
+                var settings = LoadDialogueSettings();
+                int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
+                AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
             }
 
             progress = 0.2f;
@@ -818,26 +828,36 @@ namespace DialogueSystem.Editor
             progress = 0.5f;
             progressDialog.UpdateProgress(progress, "Serializing graph (Nodes & Edges)...");
             yield return null;
+
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
 
             progress = 0.8f;
             progressDialog.UpdateProgress(progress, "Writing to disk...");
             yield return null;
+
             EditorUtility.SetDirty(container);
             AssetDatabase.SaveAssets();
-
             DialogueGraphView.UpdateGraphBackgroundForAllInstances();
 
             progress = 0.9f;
             progressDialog.UpdateProgress(progress, "Optimizing memory...");
             yield return null;
+
             Undo.CollapseUndoOperations(0);
 
             progress = 1.0f;
             progressDialog.UpdateProgress(progress, "Finished!");
             yield return null;
+
             progressDialog.CloseWhenDone();
+
+            if (graphView != null)
+            {
+                graphView._hasUnsavedChangesWithoutFile = false;
+                graphView._unsavedChangesWarningShown = false;
+            }
+            Debug.Log("Диалог сохранён вручную");
         }
 
         /// <summary>
