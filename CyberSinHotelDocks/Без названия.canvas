@@ -1,29 +1,11 @@
 {
 	"nodes":[
-		{"id":"f4fad05fcb40c5f0","type":"group","x":-400,"y":-540,"width":290,"height":260,"label":"Группа без названия"},
-		{"id":"1ed91a1ff5e0ccdc","type":"text","text":"Бэкенд:\n**PyTorch** и **Hugging Face Diffusers**","x":20,"y":-149,"width":320,"height":120,"color":"3"},
-		{"id":"1e361a594a22ceff","type":"text","text":"vae_for_sdxl.vae","x":-380,"y":-520,"width":250,"height":60},
-		{"id":"7919e16a6617065b","type":"text","text":"Гора всякой техническое поеботы, по типу токенизаторв и прочего дерьма","x":-380,"y":-149,"width":250,"height":220},
-		{"id":"0ce0aa7c849e745d","type":"text","text":"закодированные данные","x":-380,"y":-240,"width":250,"height":60},
-		{"id":"fe35699ffbd7b1c9","type":"text","text":"токенайзер","x":-680,"y":-240,"width":250,"height":60},
-		{"id":"97dbde2a60f4c666","type":"text","text":"ПРОМПТ","x":-980,"y":-440,"width":250,"height":80,"color":"1"},
-		{"id":"1eb41e11f2d6bb0b","type":"text","text":"Модель.safetensor","x":-380,"y":-430,"width":250,"height":60,"color":"5"},
-		{"id":"5f04c1ed62bd84ff","type":"text","text":"ПРОМПТ","x":-1560,"y":-250,"width":250,"height":80,"color":"1"},
-		{"id":"e03048d875bc3b6d","type":"text","text":"llm ","x":-1260,"y":-240,"width":250,"height":60,"color":"5"},
-		{"id":"0243d8af06629fa0","type":"text","text":"Параметры генерации","x":55,"y":-660,"width":250,"height":60,"color":"1"},
-		{"id":"e64095c1c5961fad","type":"text","text":"Фронт-энд \na111 / forge neo / **invoke ai** / comfy ui","x":460,"y":-149,"width":320,"height":120,"color":"3"}
+		{"id":"0a049f54c1f37dbe","type":"text","text":"Туд лист","x":190,"y":-720,"width":250,"height":60},
+		{"id":"d5eddf32b7c40b74","type":"text","text":"![[To-Do List]]","x":-560,"y":-480,"width":1000,"height":220},
+		{"id":"213d5076add1e7f8","type":"text","text":"Кнопка создать новую таску","x":190,"y":-633,"width":250,"height":126},
+		{"id":"662f649c6fe08497","type":"text","text":"Выбор роли: \nСценарист\n            кодер\n            менеджер","x":-560,"y":-630,"width":160,"height":123},
+		{"id":"2476076957e6182d","x":-728,"y":311,"width":250,"height":60,"type":"text","text":"Код"},
+		{"id":"30404e7afe2b1f0a","x":-728,"y":540,"width":250,"height":60,"type":"text","text":"Доки"}
 	],
-	"edges":[
-		{"id":"70f2ff23b26f8223","fromNode":"1e361a594a22ceff","fromSide":"right","toNode":"1ed91a1ff5e0ccdc","toSide":"left"},
-		{"id":"be6cf252dda679ea","fromNode":"1eb41e11f2d6bb0b","fromSide":"right","toNode":"1ed91a1ff5e0ccdc","toSide":"left"},
-		{"id":"70f29eaca0b7d648","fromNode":"1ed91a1ff5e0ccdc","fromSide":"right","toNode":"e64095c1c5961fad","toSide":"left"},
-		{"id":"c7b7213edf7ce4f2","fromNode":"0243d8af06629fa0","fromSide":"right","toNode":"e64095c1c5961fad","toSide":"left"},
-		{"id":"ed1b72dda3095d61","fromNode":"1ed91a1ff5e0ccdc","fromSide":"bottom","toNode":"7919e16a6617065b","toSide":"bottom"},
-		{"id":"02464605d9e5b998","fromNode":"7919e16a6617065b","fromSide":"right","toNode":"1ed91a1ff5e0ccdc","toSide":"left"},
-		{"id":"eeec029decbad2f2","fromNode":"5f04c1ed62bd84ff","fromSide":"right","toNode":"e03048d875bc3b6d","toSide":"left"},
-		{"id":"30d10964e0c5ce17","fromNode":"0ce0aa7c849e745d","fromSide":"right","toNode":"1ed91a1ff5e0ccdc","toSide":"left"},
-		{"id":"fa0b86322a31c6cc","fromNode":"e03048d875bc3b6d","fromSide":"right","toNode":"fe35699ffbd7b1c9","toSide":"left"},
-		{"id":"f1ce803bced37652","fromNode":"fe35699ffbd7b1c9","fromSide":"right","toNode":"0ce0aa7c849e745d","toSide":"left"},
-		{"id":"9e73e5866fe16389","fromNode":"97dbde2a60f4c666","fromSide":"right","toNode":"fe35699ffbd7b1c9","toSide":"left"}
-	]
+	"edges":[]
 }

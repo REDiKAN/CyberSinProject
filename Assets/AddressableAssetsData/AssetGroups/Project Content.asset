@@ -207,6 +207,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35802802ce2d1114cb41ab18a181cb1a
+    m_Address: UI/1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3628182f6b1d6554b9c1840b03070391
     m_Address: Content/Characters/Elly/Sprites/05
     m_ReadOnly: 0
@@ -519,6 +525,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96ddf1fa0df0e4342a546823a3ae2e88
+    m_Address: Content/Intro/Razlomi
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9afee87077b400542bf0191da21c4c6b
     m_Address: Characters/Alise/Sprites/5
     m_ReadOnly: 0
@@ -569,6 +581,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8da05d50a1acb9429f7f1ed4866bf75
     m_Address: USS/DebugLogNode
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b13ab87a972d9c847b4113e4777fce16
+    m_Address: UI/2
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload

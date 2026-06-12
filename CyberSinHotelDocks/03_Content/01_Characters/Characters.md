@@ -7,7 +7,7 @@
 - **Фансервис:** Дразнящий + "случайный" (наклоны, тесные пространства, "ой, рука сама...")
 - **Отношение к ГГ:** Глубокая история, сейчас помогает ему с отелем и пытается вернуть память
 girl,bob cut dark blue gradient hair,cyan gradient hair tips,blue eyes,beautiful face,white semi-transparent blouse,navel,knee skirt,flat belly,black necktie,black,tights,belt,black tech choker with cyan glow,cybernetic neck details,futuristic,cyberpunk
-  ![[12.png]]
+  ![[AliceProfilePic.png]]
 
 ## Элли ELLI
 - **Роль:** Вебкам-модель, первый клиент отеля

@@ -425,6 +425,10 @@ MonoBehaviour:
     Address: Content/Intro/IC2
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: 96ddf1fa0df0e4342a546823a3ae2e88
+    Address: Content/Intro/Razlomi
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
   - Guid: b848cccd90c4e404db2eaac0adfa8db4
     Address: Dialogue/1
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
@@ -625,6 +629,22 @@ MonoBehaviour:
     Address: Sprites/logo
     AssetType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: 35802802ce2d1114cb41ab18a181cb1a
+    Address: UI/1
+    AssetType: UnityEngine.UIElements.VectorImage, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: 35802802ce2d1114cb41ab18a181cb1a
+    Address: UI/1
+    AssetType: UnityEngine.UIElements.VectorImage, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: b13ab87a972d9c847b4113e4777fce16
+    Address: UI/2
+    AssetType: UnityEngine.UIElements.VectorImage, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  - Guid: b13ab87a972d9c847b4113e4777fce16
+    Address: UI/2
+    AssetType: UnityEngine.UIElements.VectorImage, UnityEngine.UIElementsModule,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   - Guid: ecfc9ff9e3057f44288db1b8b0921e0a
     Address: UI/IncomeMessageImage_UXML
     AssetType: UnityEngine.UIElements.VisualTreeAsset, UnityEngine.UIElementsModule,
