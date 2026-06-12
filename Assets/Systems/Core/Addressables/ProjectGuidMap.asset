@@ -425,6 +425,10 @@ MonoBehaviour:
     Address: Content/Intro/IC2
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: 96ddf1fa0df0e4342a546823a3ae2e88
+    Address: Content/Intro/Razlomi
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
   - Guid: b848cccd90c4e404db2eaac0adfa8db4
     Address: Dialogue/1
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,

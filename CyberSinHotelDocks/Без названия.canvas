@@ -1,0 +1,11 @@
+{
+	"nodes":[
+		{"id":"0a049f54c1f37dbe","type":"text","text":"Туд лист","x":190,"y":-720,"width":250,"height":60},
+		{"id":"d5eddf32b7c40b74","type":"text","text":"![[To-Do List]]","x":-560,"y":-480,"width":1000,"height":220},
+		{"id":"213d5076add1e7f8","type":"text","text":"Кнопка создать новую таску","x":190,"y":-633,"width":250,"height":126},
+		{"id":"662f649c6fe08497","type":"text","text":"Выбор роли: \nСценарист\n            кодер\n            менеджер","x":-560,"y":-630,"width":160,"height":123},
+		{"id":"2476076957e6182d","x":-728,"y":311,"width":250,"height":60,"type":"text","text":"Код"},
+		{"id":"30404e7afe2b1f0a","x":-728,"y":540,"width":250,"height":60,"type":"text","text":"Доки"}
+	],
+	"edges":[]
+}

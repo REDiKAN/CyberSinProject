@@ -525,6 +525,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96ddf1fa0df0e4342a546823a3ae2e88
+    m_Address: Content/Intro/Razlomi
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9afee87077b400542bf0191da21c4c6b
     m_Address: Characters/Alise/Sprites/5
     m_ReadOnly: 0
