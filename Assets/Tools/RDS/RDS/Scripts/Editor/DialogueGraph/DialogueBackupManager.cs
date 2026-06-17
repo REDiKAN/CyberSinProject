@@ -254,9 +254,7 @@ namespace DialogueSystem.Editor
 
             if (overwrite && File.Exists(targetPath))
             {
-                if (!EditorUtility.DisplayDialog("Confirm Overwrite",
-                    $"File '{Path.GetFileName(targetPath)}' already exists. Overwrite it? This cannot be undone.",
-                    "Yes, Overwrite", "Cancel"))
+                if (!EditorUtility.DisplayDialog("Confirm Overwrite", $"File '{Path.GetFileName(targetPath)}' already exists. Overwrite it? This cannot be undone.", "Yes, Overwrite", "Cancel"))
                 {
                     return;
                 }
@@ -269,14 +267,38 @@ namespace DialogueSystem.Editor
 
             try
             {
+                AssetDatabase.StartAssetEditing();
+
                 File.Copy(task.FilePath, targetPath, overwrite: true);
-                AssetDatabase.Refresh();
+
+                string targetMetaPath = targetPath + ".meta";
+                if (File.Exists(targetMetaPath))
+                {
+                    File.Delete(targetMetaPath);
+                }
+
+                AssetDatabase.StopAssetEditing();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+
+                var restoredAsset = AssetDatabase.LoadAssetAtPath<DialogueContainer>(targetPath);
+                if (restoredAsset != null)
+                {
+                    string correctName = Path.GetFileNameWithoutExtension(targetPath);
+                    if (restoredAsset.name != correctName)
+                    {
+                        restoredAsset.name = correctName;
+                        EditorUtility.SetDirty(restoredAsset);
+                        AssetDatabase.SaveAssetIfDirty(restoredAsset);
+                    }
+                }
+
                 CUL.Success($"Successfully restored: {Path.GetFileName(targetPath)}");
                 _tasks.Remove(task);
                 _taskListView.RefreshItems();
             }
             catch (Exception ex)
             {
+                AssetDatabase.StopAssetEditing();
                 CUL.LogError($"Failed to restore backup: {ex.Message}");
             }
         }

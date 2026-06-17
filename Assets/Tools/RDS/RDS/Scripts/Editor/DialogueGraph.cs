@@ -710,8 +710,25 @@ namespace DialogueSystem.Editor
         {
             if (container == null) return;
 
-            graphView.BaseCharacterGuid = container.BaseCharacterGuid;
+            string assetPath = AssetDatabase.GetAssetPath(container);
+            string fileName = System.IO.Path.GetFileNameWithoutExtension(assetPath);
 
+            if (!string.IsNullOrEmpty(fileName) && container.name != fileName)
+            {
+                container.name = fileName;
+                EditorUtility.SetDirty(container);
+                AssetDatabase.SaveAssetIfDirty(container);
+            }
+
+            titleContent = new GUIContent($"Dialogue Graph: {fileName}");
+
+            var assetField = rootVisualElement.Q<ObjectField>("Dialogue File");
+            if (assetField != null)
+            {
+                assetField.SetValueWithoutNotify(container);
+            }
+
+            graphView.BaseCharacterGuid = container.BaseCharacterGuid;
             var baseCharField = rootVisualElement.Q<ObjectField>("Base Character");
             if (baseCharField != null)
             {
@@ -722,8 +739,6 @@ namespace DialogueSystem.Editor
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.LoadGraphFromContainer(container);
             graphView.TryRestoreFloatingEditor();
-
-            Debug.Log($"[BaseCharacter] Loaded from container: {container.BaseCharacterGuid}");
 
             graphView.Focus();
         }

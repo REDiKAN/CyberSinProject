@@ -421,6 +421,14 @@ MonoBehaviour:
     Address: Content/Intro/IC1
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
       PublicKeyToken=null
+  - Guid: 4dec9e06e6f77b64cbf6797062bdfb2d
+    Address: Content/Intro/IC11
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+  - Guid: 9a579154d3d889a4aadf5542aeb5fba4
+    Address: Content/Intro/IC11212
+    AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
   - Guid: 1ce417c83ee82184e9df92e4c4f85b03
     Address: Content/Intro/IC2
     AssetType: DialogueContainer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
