@@ -20,6 +20,8 @@ namespace DialogueSystem.Editor
         private ListView _taskListView;
         private List<BackupTask> _tasks = new List<BackupTask>();
 
+        private const string BackupSubfolderName = "Backups";
+
         [UnityEditor.MenuItem("Dialog System/Backup Manager")]
         public static void ShowWindow()
         {
@@ -311,14 +313,21 @@ namespace DialogueSystem.Editor
                 return;
             }
 
-            string dir = Path.GetDirectoryName(task.FilePath);
-            string baseName = Path.GetFileNameWithoutExtension(task.FilePath);
+            string originalDir = Path.GetDirectoryName(task.FilePath);
+            string backupDir = Path.Combine(originalDir, BackupSubfolderName);
 
+            if (!Directory.Exists(backupDir))
+            {
+                try { Directory.CreateDirectory(backupDir); }
+                catch (Exception ex) { CUL.LogError($"Failed to create backup directory: {ex.Message}"); return; }
+            }
+
+            string baseName = Path.GetFileNameWithoutExtension(task.FilePath);
             string backupFileName = task.TargetName.Contains(".backup")
                 ? task.TargetName
                 : $"{baseName}.backup{task.TargetName}";
 
-            string targetPath = Path.Combine(dir, backupFileName);
+            string targetPath = Path.Combine(backupDir, backupFileName);
 
             if (File.Exists(targetPath))
             {
@@ -334,7 +343,7 @@ namespace DialogueSystem.Editor
             {
                 File.Copy(task.FilePath, targetPath, overwrite: true);
                 AssetDatabase.Refresh();
-                CUL.Success($"Successfully created backup: {backupFileName}");
+                CUL.Success($"Successfully created backup: {targetPath}");
                 _tasks.Remove(task);
                 _taskListView.RefreshItems();
             }

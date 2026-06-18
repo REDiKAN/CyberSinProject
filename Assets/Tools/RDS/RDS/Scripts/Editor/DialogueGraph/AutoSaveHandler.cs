@@ -28,6 +28,7 @@ namespace DialogueSystem.Editor
         private const string MarkerFilePrefix = "AutoSave_SessionActive_";
         private const string AutoSaveFilePrefix = "AutoSave_";
         private const string BackupFilePattern = @"\.backup\d+$";
+        private const string BackupSubfolderName = "Backups";
 
         static AutoSaveHandler()
         {
@@ -299,12 +300,22 @@ namespace DialogueSystem.Editor
         {
             if (maxCount <= 0 || string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath)) return;
 
-            string dir = Path.GetDirectoryName(targetPath);
+            string originalDir = Path.GetDirectoryName(targetPath);
+            string backupDir = Path.Combine(originalDir, BackupSubfolderName);
+
+            if (!Directory.Exists(backupDir))
+            {
+                try { Directory.CreateDirectory(backupDir); }
+                catch (Exception ex) { CUL.LogError($"[AutoSave] Failed to create backup directory {backupDir}: {ex.Message}"); return; }
+            }
+
             string baseName = Path.GetFileNameWithoutExtension(targetPath);
 
-            var backupFiles = Directory.GetFiles(dir, $"{baseName}.backup*")
-                .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
-                .ToList();
+            var backupFiles = Directory.Exists(backupDir)
+                ? Directory.GetFiles(backupDir, $"{baseName}.backup*")
+                    .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
+                    .ToList()
+                : new List<string>();
 
             try
             {
@@ -329,7 +340,7 @@ namespace DialogueSystem.Editor
 
                     if (nextIndex <= maxCount)
                     {
-                        string newBackupPath = Path.Combine(dir, $"{baseName}.backup{nextIndex}");
+                        string newBackupPath = Path.Combine(backupDir, $"{baseName}.backup{nextIndex}");
                         File.Copy(targetPath, newBackupPath, overwrite: true);
                         CUL.Success($"[AutoSave] Created new backup: {newBackupPath}");
                     }
@@ -357,10 +368,13 @@ namespace DialogueSystem.Editor
         {
             if (maxCount <= 0) return;
 
-            string dir = Path.GetDirectoryName(mainFilePath);
-            string baseName = Path.GetFileNameWithoutExtension(mainFilePath);
+            string originalDir = Path.GetDirectoryName(mainFilePath);
+            string backupDir = Path.Combine(originalDir, BackupSubfolderName);
 
-            var backupFiles = Directory.GetFiles(dir, $"{baseName}.backup*")
+            if (!Directory.Exists(backupDir)) return;
+
+            string baseName = Path.GetFileNameWithoutExtension(mainFilePath);
+            var backupFiles = Directory.GetFiles(backupDir, $"{baseName}.backup*")
                 .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
                 .ToList();
 

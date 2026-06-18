@@ -285,12 +285,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - project-preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4dec9e06e6f77b64cbf6797062bdfb2d
-    m_Address: Content/Intro/IC11
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4ef59adaa1262194bbbc0b3bf97f462f
     m_Address: Sprites/image(4)
     m_ReadOnly: 0
@@ -533,12 +527,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 96ddf1fa0df0e4342a546823a3ae2e88
     m_Address: Content/Intro/Razlomi
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9a579154d3d889a4aadf5542aeb5fba4
-    m_Address: Content/Intro/IC11212
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload
