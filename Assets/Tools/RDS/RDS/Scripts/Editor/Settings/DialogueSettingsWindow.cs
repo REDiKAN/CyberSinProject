@@ -1,18 +1,22 @@
-﻿using UnityEditor;
+﻿#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using CustomLogger;
+using DialogueSystem.Editor.GitHubBackup;
+using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using System.Collections.Generic;
-using System.Linq;
+#endif
 
 public class DialogueSettingsWindow : EditorWindow
 {
     private DialogueSettingsData _settings;
     private VisualElement _root;
     private VisualElement _rightPanel;
-    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics", "Testing" };
+    private string[] _categories = { "General", "UI", "File Management", "Audio", "Favorite Nodes", "Statistics", "Testing", "GitHub Backup" };
     private int _selectedCategoryIndex = 0;
-
     private Dictionary<string, Toggle> _nodeTypeToggles = new Dictionary<string, Toggle>();
 
     [MenuItem("Dialog System/Settings")]
@@ -39,12 +43,9 @@ public class DialogueSettingsWindow : EditorWindow
         else
         {
             _settings = ScriptableObject.CreateInstance<DialogueSettingsData>();
-
             if (!AssetDatabase.IsValidFolder("Assets/Tools/RDS/RDS/Settings"))
                 AssetDatabase.CreateFolder("Assets/Tools/RDS/RDS", "Settings");
-
             string path = "Assets/Tools/RDS/RDS/Settings/DialogueSettings.asset";
-
             AssetDatabase.CreateAsset(_settings, path);
             AssetDatabase.SaveAssets();
         }
@@ -54,17 +55,13 @@ public class DialogueSettingsWindow : EditorWindow
     {
         _root = rootVisualElement;
         _root.Clear();
-
         _nodeTypeToggles.Clear();
-
         var toolbar = new Toolbar();
         var saveButton = new Button(SaveSettings) { text = "Save" };
         toolbar.Add(saveButton);
         _root.Add(toolbar);
-
         var splitView = new TwoPaneSplitView(0, 200, TwoPaneSplitViewOrientation.Horizontal);
         _root.Add(splitView);
-
         var leftPanel = new ScrollView();
         for (int i = 0; i < _categories.Length; i++)
         {
@@ -74,10 +71,8 @@ public class DialogueSettingsWindow : EditorWindow
             leftPanel.Add(button);
         }
         splitView.Add(leftPanel);
-
         _rightPanel = new VisualElement();
         splitView.Add(_rightPanel);
-
         RefreshRightPanel();
     }
 
@@ -113,13 +108,310 @@ public class DialogueSettingsWindow : EditorWindow
             case 6:
                 DrawTestingSettings();
                 break;
+            case 7:
+                DrawGitHubBackupSettings();
+                break;
+        }
+    }
+
+    private void DrawGitHubBackupSettings()
+    {
+        _rightPanel.Add(new Label("GitHub Backup Settings")
+        {
+            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 10 }
+        });
+
+        var enableToggle = new Toggle("Enable GitHub Sync")
+        {
+            value = _settings.GitHubBackup.EnableGitHubSync,
+            tooltip = "Включить автоматическую отправку бэкапов в GitHub."
+        };
+        enableToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.EnableGitHubSync = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(enableToggle);
+
+        var repoUrlField = new TextField("Repository URL")
+        {
+            value = _settings.GitHubBackup.RepositoryUrl,
+            tooltip = "URL репозитория (HTTPS). Пример: https://github.com/owner/repo.git"
+        };
+        repoUrlField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.RepositoryUrl = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(repoUrlField);
+
+        var patContainer = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 5, marginBottom = 5, alignItems = Align.Center } };
+        var patLabel = new Label("Personal Access Token") { style = { width = 200, marginRight = 5 } };
+        var patStatus = new Label(GitHubBackupCredentials.HasPAT() ? "***" : "(not set)")
+        {
+            style = { flexGrow = 1, color = Color.gray, marginRight = 5 }
+        };
+        var setPatButton = new Button(() =>
+        {
+            PATInputDialog.Show(newToken =>
+            {
+                GitHubBackupCredentials.SetPAT(newToken);
+                patStatus.text = GitHubBackupCredentials.HasPAT() ? "***" : "(not set)";
+            });
+        })
+        { text = "Set PAT", style = { width = 100 } };
+
+        patContainer.Add(patLabel);
+        patContainer.Add(patStatus);
+        patContainer.Add(setPatButton);
+        _rightPanel.Add(patContainer);
+
+        var branchField = new TextField("Backup Branch Name")
+        {
+            value = _settings.GitHubBackup.BackupBranchName,
+            tooltip = "Имя ветки для бэкапов. По умолчанию dialogue-backups."
+        };
+        branchField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.BackupBranchName = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(branchField);
+
+        var authorNameField = new TextField("Commit Author Name")
+        {
+            value = _settings.GitHubBackup.CommitAuthorName,
+            tooltip = "Имя автора коммитов."
+        };
+        authorNameField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.CommitAuthorName = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(authorNameField);
+
+        var authorEmailField = new TextField("Commit Author Email")
+        {
+            value = _settings.GitHubBackup.CommitAuthorEmail,
+            tooltip = "Email автора коммитов."
+        };
+        authorEmailField.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.CommitAuthorEmail = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(authorEmailField);
+
+        var silentToggle = new Toggle("Silent on Success")
+        {
+            value = _settings.GitHubBackup.SilentOnSuccess,
+            tooltip = "Скрывать успешные пуши из лога (только ошибки)."
+        };
+        silentToggle.RegisterValueChangedCallback(evt =>
+        {
+            _settings.GitHubBackup.SilentOnSuccess = evt.newValue;
+            EditorUtility.SetDirty(_settings);
+        });
+        _rightPanel.Add(silentToggle);
+
+        var divider = new VisualElement
+        {
+            style = { height = 1, backgroundColor = new Color(0.3f, 0.3f, 0.3f), marginTop = 15, marginBottom = 10 }
+        };
+        _rightPanel.Add(divider);
+
+        var buttonRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 5 } };
+
+        var testButton = new Button(async () =>
+        {
+            await TestGitHubConnection(patStatus);
+        })
+        { text = "Test Connection", style = { flexGrow = 1, marginRight = 5, height = 30 } };
+
+        var pushNowButton = new Button(() =>
+        {
+            GitHubBackupSyncInitializer.PushNow();
+            EditorUtility.DisplayDialog("Push Now",
+                "Запущена отправка всех pending/failed бэкапов в GitHub.\n\nСледите за прогрессом в консоли (Custom Logger).",
+                "OK");
+        })
+        { text = "Push Now", style = { flexGrow = 1, height = 30 } };
+
+        buttonRow.Add(testButton);
+        buttonRow.Add(pushNowButton);
+        _rightPanel.Add(buttonRow);
+
+        _rightPanel.Add(new HelpBox(
+            "GitHub Backup синхронизирует все созданные бэкапы в отдельную ветку GitHub.\n\n" +
+            "1. Укажите URL репозитория (HTTPS)\n" +
+            "2. Создайте Personal Access Token в GitHub (Settings → Developer settings → Personal access tokens → Tokens (classic))\n" +
+            "3. Токен должен иметь права: repo (полный доступ)\n" +
+            "4. Нажмите 'Test Connection' для проверки\n" +
+            "5. Нажмите 'Push Now' для принудительной отправки всех бэкапов\n\n" +
+            "Все бэкапы будут отправлены в ветку 'dialogue-backups' отдельными коммитами.\n" +
+            "PAT хранится в EditorPrefs и НЕ сохраняется в ScriptableObject.",
+            HelpBoxMessageType.Info
+        )
+        { style = { marginTop = 10 } });
+    }
+
+    private async Task TestGitHubConnection(Label patStatus)
+    {
+        var gitClient = new GitHubBackupGitClient();
+
+        if (string.IsNullOrEmpty(_settings.GitHubBackup.RepositoryUrl))
+        {
+            EditorUtility.DisplayDialog("Test Connection",
+                "❌ Repository URL не задан.\n\nУкажите URL репозитория в поле 'Repository URL'.",
+                "OK");
+            return;
+        }
+
+        if (!GitHubBackupCredentials.HasPAT())
+        {
+            EditorUtility.DisplayDialog("Test Connection",
+                "❌ PAT не задан.\n\nНажмите 'Set PAT' и введите ваш GitHub Personal Access Token.",
+                "OK");
+            return;
+        }
+
+        CUL.Log("[GitHubBackup] Testing connection...");
+
+        var gitAvailable = await gitClient.CheckGitAvailableAsync();
+        if (!gitAvailable)
+        {
+            EditorUtility.DisplayDialog("Test Connection",
+                "❌ Git CLI не найден.\n\nУстановите Git и добавьте его в PATH.\nПроверьте: git --version",
+                "OK");
+            return;
+        }
+
+        var remoteAccessible = await gitClient.CheckRemoteAccessibleAsync(
+            _settings.GitHubBackup.RepositoryUrl,
+            GitHubBackupCredentials.GetPAT()
+        );
+
+        if (remoteAccessible)
+        {
+            EditorUtility.DisplayDialog("Test Connection",
+                "✅ Connection successful!\n\n" +
+                "Git CLI: OK\n" +
+                "Remote: Accessible\n" +
+                "PAT: Valid\n\n" +
+                "Можете начинать работу — бэкапы будут автоматически отправляться в GitHub.",
+                "OK");
+        }
+        else
+        {
+            EditorUtility.DisplayDialog("Test Connection",
+                "❌ Connection failed.\n\n" +
+                "Git CLI: OK\n" +
+                "Remote: NOT accessible\n\n" +
+                "Проверьте:\n" +
+                "1. Правильность Repository URL\n" +
+                "2. Действительность PAT (не истёк ли)\n" +
+                "3. Права токена (должен быть 'repo')\n" +
+                "4. Доступность сети",
+                "OK");
+        }
+    }
+
+    private class PATInputDialog : EditorWindow
+    {
+        private Action<string> _onSave;
+        private TextField _tokenField;
+
+        public static void Show(Action<string> onSave)
+        {
+            var window = GetWindow<PATInputDialog>(true, "GitHub Personal Access Token");
+            window.titleContent = new GUIContent("Set GitHub PAT");
+            window.minSize = new Vector2(450, 180);
+            window.maxSize = new Vector2(450, 180);
+            window._onSave = onSave;
+            window.Initialize();
+            window.ShowModal();
+        }
+
+        private void Initialize()
+        {
+            var root = rootVisualElement;
+            //root.style.padding = 15;
+
+            var helpLabel = new Label(
+                "Введите ваш GitHub Personal Access Token.\n\n" +
+                "Токен будет сохранён в EditorPrefs и НЕ будет сохранён в ScriptableObject или логах."
+            )
+            {
+                style =
+                {
+                    fontSize = 11,
+                    whiteSpace = WhiteSpace.Normal,
+                    marginBottom = 10,
+                    color = new Color(0.8f, 0.8f, 0.8f)
+                }
+            };
+            root.Add(helpLabel);
+
+            _tokenField = new TextField("PAT")
+            {
+                isPasswordField = true,
+                maskChar = '●',
+                value = GitHubBackupCredentials.GetPAT(),
+                tooltip = "Вставьте ваш GitHub Personal Access Token"
+            };
+            _tokenField.style.marginBottom = 15;
+            root.Add(_tokenField);
+
+            var buttonRow = new VisualElement
+            {
+                style = { flexDirection = FlexDirection.Row, justifyContent = Justify.FlexEnd }
+            };
+
+            var clearButton = new Button(() =>
+            {
+                GitHubBackupCredentials.SetPAT("");
+                _onSave?.Invoke("");
+                Close();
+            })
+            { text = "Clear", style = { width = 80, marginRight = 5 } };
+
+            var cancelButton = new Button(() => Close())
+            {
+                text = "Cancel",
+                style = { width = 80, marginRight = 5 }
+            };
+
+            var saveButton = new Button(() =>
+            {
+                var token = _tokenField.value?.Trim();
+                if (string.IsNullOrEmpty(token))
+                {
+                    EditorUtility.DisplayDialog("Invalid Token",
+                        "Token cannot be empty.\n\nEnter a valid GitHub Personal Access Token or press 'Clear' to remove it.",
+                        "OK");
+                    return;
+                }
+                GitHubBackupCredentials.SetPAT(token);
+                _onSave?.Invoke(token);
+                Close();
+            })
+            { text = "Save", style = { width = 80 } };
+
+            buttonRow.Add(clearButton);
+            buttonRow.Add(cancelButton);
+            buttonRow.Add(saveButton);
+            root.Add(buttonRow);
+
+            _tokenField.Focus();
         }
     }
 
     private void DrawTestingSettings()
     {
         _rightPanel.Add(new Label("Testing Settings")
-            { style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold } });
+        {
+            style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
+        });
 
         var requireButtonPressToggle = new Toggle("Require Button Press (Testing)")
         {
@@ -127,30 +419,29 @@ public class DialogueSettingsWindow : EditorWindow
             tooltip = "Глобальное значение Require Button Press для тестирования диалогов в Editor.\n" +
                       "В runtime-сборке значение берётся из JSON-файла настроек игры (DialogueGlobalSettings)."
         };
-
         requireButtonPressToggle.RegisterValueChangedCallback(evt =>
         {
             _settings.Testing.RequireButtonPress = evt.newValue;
             EditorUtility.SetDirty(_settings);
         });
-
         _rightPanel.Add(requireButtonPressToggle);
 
         _rightPanel.Add(new HelpBox(
-    "Это значение используется только для тестирования в Editor.\n" +
-    "В runtime-сборке значение берётся из JSON-файла настроек игры (DialogueGlobalSettings).",
-    HelpBoxMessageType.Info
-));
+            "Это значение используется только для тестирования в Editor.\n" +
+            "В runtime-сборке значение берётся из JSON-файла настроек игры (DialogueGlobalSettings).",
+            HelpBoxMessageType.Info
+        ));
     }
 
     private void DrawFavoriteNodesSettings()
     {
         _rightPanel.Add(new Label("Favorite Nodes")
         {
-            style = {
-            fontSize = 14,
-            unityFontStyleAndWeight = FontStyle.Bold
-        }
+            style =
+            {
+                fontSize = 14,
+                unityFontStyleAndWeight = FontStyle.Bold
+            }
         });
 
         var scrollView = new ScrollView();
@@ -158,31 +449,38 @@ public class DialogueSettingsWindow : EditorWindow
         scrollView.style.marginBottom = 10;
 
         AddNodeCategoryToPanel(scrollView, "Flow Control", new[] {
-        "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode"
-    });
+            "EntryNode", "EndNode", "WireNode", "RandomBranchNode", "PauseNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "Dialogue Content", new[] {
-        "SpeechNodeText", "SpeechNodeImage", "SpeechNodeRandText"
-    });
+            "SpeechNodeText", "SpeechNodeImage", "SpeechNodeRandText"
+        });
+
         AddNodeCategoryToPanel(scrollView, "Player Choice", new[] {
-        "OptionNodeText", "OptionNodeImage", "TimerNode"
-    });
+            "OptionNodeText", "OptionNodeImage", "TimerNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "Conditions & Logic", new[] {
-        "IntConditionNode", "StringConditionNode"
-    });
+            "IntConditionNode", "StringConditionNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "Variables", new[] {
-        "ModifyIntNode"
-    });
+            "ModifyIntNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "Characters", new[] {
-        "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode",
-        "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode",
-        "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode"
-    });
+            "CharacterIntConditionNode", "CharacterModifyIntNode", "CharacterButtonPressNode",
+            "CharacterStringConditionNode", "CharacterModifyStringNode", "CharacterFloatConditionNode",
+            "CharacterModifyFloatNode", "CharacterBoolConditionNode", "CharacterModifyBoolNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "UI & Chat Control", new[] {
-    "SwitchUIModeNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode"
-});
+            "SwitchUIModeNode", "SetBackgroundNode", "ClearBackgroundNode", "PreviewDialogueNode", "SetBgOverlayNode", "PhoneControlNode"
+        });
+
         AddNodeCategoryToPanel(scrollView, "System & Events", new[] {
-        "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode"
-    });
+            "EventNode", "DebugLogNode", "DebugWarningNode", "DebugErrorNode"
+        });
 
         _rightPanel.Add(scrollView);
     }
@@ -225,25 +523,23 @@ public class DialogueSettingsWindow : EditorWindow
 
     private void AddNodeCategoryToPanel(VisualElement parent, string categoryName, string[] nodeTypes)
     {
-        // Заголовок категории
         var categoryLabel = new Label(categoryName)
         {
-            style = {
-            fontSize = 12,
-            unityFontStyleAndWeight = FontStyle.Bold,
-            marginTop = 10,
-            marginBottom = 5
-        }
+            style =
+            {
+                fontSize = 12,
+                unityFontStyleAndWeight = FontStyle.Bold,
+                marginTop = 10,
+                marginBottom = 5
+            }
         };
         parent.Add(categoryLabel);
 
-        // Чекбоксы для каждого типа узла
         foreach (var nodeType in nodeTypes)
         {
             bool isFavorite = _settings.FavoriteNodeTypes.Contains(nodeType);
             var toggle = new Toggle(GetDisplayNameForNodeType(nodeType)) { value = isFavorite };
             toggle.userData = nodeType;
-
             toggle.RegisterValueChangedCallback(evt =>
             {
                 var nodeTypeName = (string)toggle.userData;
@@ -256,28 +552,20 @@ public class DialogueSettingsWindow : EditorWindow
                 {
                     _settings.FavoriteNodeTypes.Remove(nodeTypeName);
                 }
-
                 EditorUtility.SetDirty(_settings);
             });
-
-            // Сохраняем ссылку на переключатель для будущего обновления
             _nodeTypeToggles[nodeType] = toggle;
-
             parent.Add(toggle);
         }
     }
 
     private void SetAllFavorites(bool isSelected)
     {
-        // Обновляем состояние всех переключателей
         foreach (var toggle in _nodeTypeToggles.Values)
         {
             toggle.SetValueWithoutNotify(isSelected);
         }
-
-        // Обновляем данные
         _settings.FavoriteNodeTypes.Clear();
-
         if (isSelected)
         {
             foreach (var nodeType in _nodeTypeToggles.Keys)
@@ -285,29 +573,26 @@ public class DialogueSettingsWindow : EditorWindow
                 _settings.FavoriteNodeTypes.Add(nodeType);
             }
         }
-
         EditorUtility.SetDirty(_settings);
     }
 
-    // Существующие методы для других вкладок (оставлены без изменений)
     private void DrawFileManagementSettings()
     {
         _rightPanel.Add(new Label("File Management")
         {
-            style = {
+            style =
+            {
                 fontSize = 14,
                 unityFontStyleAndWeight = FontStyle.Bold
             }
         });
 
-        // Контейнер для элементов с отступами
         var container = new VisualElement();
         container.style.marginTop = 10;
         container.style.marginBottom = 10;
         container.style.marginLeft = 5;
         container.style.marginRight = 5;
 
-        // Bool-переключатель
         var enableToggle = new Toggle("Enable Auto-save Location")
         {
             value = _settings.General.enableAutoSaveLocation
@@ -319,17 +604,16 @@ public class DialogueSettingsWindow : EditorWindow
         });
         container.Add(enableToggle);
 
-        // Контейнер для поля пути и кнопки
         var pathContainer = new VisualElement
         {
-            style = {
+            style =
+            {
                 flexDirection = FlexDirection.Row,
                 alignItems = Align.Center,
                 marginTop = 5
             }
         };
 
-        // Поле для отображения пути
         string displayPath = !string.IsNullOrEmpty(_settings.General.autoSaveFolderPath)
             ? _settings.General.autoSaveFolderPath
             : "Not set";
@@ -340,7 +624,6 @@ public class DialogueSettingsWindow : EditorWindow
         };
         pathField.style.flexGrow = 1;
 
-        // Кнопка выбора папки с иконкой
         var browseButton = new Button(SelectAutoSaveFolder) { text = "📁" };
         browseButton.style.width = 30;
         browseButton.style.marginLeft = 5;
@@ -348,7 +631,6 @@ public class DialogueSettingsWindow : EditorWindow
         pathContainer.Add(browseButton);
         container.Add(pathContainer);
 
-        // Отключаем элементы, если переключатель выключен
         pathContainer.SetEnabled(_settings.General.enableAutoSaveLocation);
         enableToggle.RegisterValueChangedCallback(evt =>
         {
@@ -362,7 +644,6 @@ public class DialogueSettingsWindow : EditorWindow
     private void SelectAutoSaveFolder()
     {
         string initialPath = Application.dataPath;
-        // Если уже задан путь - используем его как начальный
         if (!string.IsNullOrEmpty(_settings.General.autoSaveFolderPath))
         {
             string fullPath = _settings.GetFullPath();
@@ -379,7 +660,6 @@ public class DialogueSettingsWindow : EditorWindow
         if (string.IsNullOrEmpty(selectedPath))
             return;
 
-        // Проверяем, что путь находится внутри папки Assets
         if (selectedPath.StartsWith(Application.dataPath))
         {
             _settings.SetAutoSaveFolderPath(selectedPath);
@@ -404,7 +684,6 @@ public class DialogueSettingsWindow : EditorWindow
             style = { fontSize = 14, unityFontStyleAndWeight = FontStyle.Bold }
         });
 
-        // Настройка скорости чтения
         var readingSpeedField = new IntegerField("Reading Speed (words/min)")
         {
             value = _settings.Statistics.ReadingSpeedWordsPerMinute,
@@ -416,16 +695,15 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
 
-        // Описание
         var descriptionLabel = new Label("Стандартная скорость чтения для русского языка: 200 слов/мин")
         {
             style =
-        {
-            fontSize = 10,
-            color = new StyleColor(Color.gray),
-            marginTop = 2,
-            marginBottom = 10
-        }
+            {
+                fontSize = 10,
+                color = new StyleColor(Color.gray),
+                marginTop = 2,
+                marginBottom = 10
+            }
         };
 
         _rightPanel.Add(readingSpeedField);
@@ -468,6 +746,7 @@ public class DialogueSettingsWindow : EditorWindow
             value = _settings.General.EnableLogPrefix,
             tooltip = "Включить/выключить добавление префикса к логам"
         };
+
         var prefixField = new TextField("Custom Log Prefix")
         {
             value = _settings.General.CustomLogPrefix,
@@ -490,7 +769,6 @@ public class DialogueSettingsWindow : EditorWindow
             EditorUtility.SetDirty(_settings);
         });
         _rightPanel.Add(prefixField);
-
     }
 
     private void DrawUISettings()
@@ -663,7 +941,6 @@ public class DialogueSettingsWindow : EditorWindow
         };
         _rightPanel.Add(kbNavHeader);
 
-        // === TOGGLE: ВКЛЮЧЕНИЕ ===
         var enableKbNavToggle = new Toggle("Enable Keyboard Navigation")
         {
             value = _settings.UI.EnableKeyboardNavigation,
@@ -676,7 +953,6 @@ public class DialogueSettingsWindow : EditorWindow
         });
         _rightPanel.Add(enableKbNavToggle);
 
-        // === FLOAT: ШАГ ПАНЕЛИРОВАНИЯ ===
         var panStepField = new FloatField("Pan Step (Base Pixels)")
         {
             value = _settings.UI.KeyboardPanStep,
@@ -689,7 +965,6 @@ public class DialogueSettingsWindow : EditorWindow
         });
         _rightPanel.Add(panStepField);
 
-        // === FLOAT: ИНТЕРВАЛ ПОВТОРА ===
         var panIntervalField = new FloatField("Repeat Interval (Seconds)")
         {
             value = _settings.UI.KeyboardPanRepeatInterval,
@@ -722,7 +997,6 @@ public class DialogueSettingsWindow : EditorWindow
     {
         EditorUtility.SetDirty(_settings);
         AssetDatabase.SaveAssets();
-
         DialogueGraphView.UpdateGraphBackgroundForAllInstances();
     }
 }

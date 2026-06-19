@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db32e58191a1e764d83d67b436d879cb, type: 3}
   m_Name: DialogueSettings
   m_EditorClassIdentifier: 
+  EnableTimedBackup: 1
+  TimedBackupIntervalSeconds: 300
   EnableHotkeyUndoRedo: 0
   General:
     DefaultMessageDelay: 0.5
@@ -32,6 +34,8 @@ MonoBehaviour:
     AutoSaveMaxBackupCount: 10
     ShowAutoSaveNotification: 1
     EnableBackupBeforeOverwrite: 1
+    EnableTimedBackup: 1
+    TimedBackupIntervalSeconds: 300
   UI:
     UseCustomBackgroundColor: 0
     CustomBackgroundColor: {r: 0.014195444, g: 0.16681436, b: 0.2735849, a: 1}
@@ -50,6 +54,13 @@ MonoBehaviour:
     KeyboardPanRepeatInterval: 0.015
   Statistics:
     ReadingSpeedWordsPerMinute: 200
+  GitHubBackup:
+    EnableGitHubSync: 1
+    RepositoryUrl: https://github.com/REDiKAN/CyberSinProject.git
+    BackupBranchName: dialogue-backups
+    CommitAuthorName: Dialogue Backup Bot
+    CommitAuthorEmail: dialogue-backup-bot@local
+    SilentOnSuccess: 1
   _favoriteNodeTypes:
   - SpeechNodeText
   - OptionNodeText

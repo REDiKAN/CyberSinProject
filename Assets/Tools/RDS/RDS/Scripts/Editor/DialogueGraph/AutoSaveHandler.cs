@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using CustomLogger;
+using DialogueSystem.Editor.GitHubBackup;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -22,12 +23,11 @@ namespace DialogueSystem.Editor
         private static readonly Dictionary<DialogueGraph, string> _windowAutoSavePaths = new Dictionary<DialogueGraph, string>();
         private static readonly Dictionary<DialogueGraph, double> _windowTimedBackupStartTimes = new Dictionary<DialogueGraph, double>();
         private static DialogueSettingsData _cachedSettings;
-
         private const string MarkerSessionActive = "AutoSave_SessionActive.marker";
         private const string MarkerSessionComplete = "AutoSave_SessionComplete.marker";
         private const string MarkerFilePrefix = "AutoSave_SessionActive_";
         private const string AutoSaveFilePrefix = "AutoSave_";
-        private const string BackupFilePattern = @"\.backup\d+$";
+        private const string BackupFilePattern = @"\.backup\d+_\d{8}_\d{6}_\d{3}$";
         private const string BackupSubfolderName = "Backups";
 
         static AutoSaveHandler()
@@ -47,9 +47,7 @@ namespace DialogueSystem.Editor
             if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
             _cachedSettings ??= LoadSettings();
             if (_cachedSettings == null) return;
-
             double now = EditorApplication.timeSinceStartup;
-
             if (now - _lastAutoSaveTime >= _cachedSettings.General.AutoSaveIntervalSeconds)
                 PerformAutoSave(isForced: false, settings: _cachedSettings);
 
@@ -72,7 +70,6 @@ namespace DialogueSystem.Editor
                         windowsToSave.Add(window);
                     }
                 }
-
                 if (windowsToSave != null)
                 {
                     foreach (var window in windowsToSave)
@@ -94,7 +91,6 @@ namespace DialogueSystem.Editor
                         _windowTimedBackupStartTimes.Remove(window);
                         continue;
                     }
-
                     if (now - kvp.Value >= _cachedSettings.General.TimedBackupIntervalSeconds)
                     {
                         windowsToTimedBackup ??= new List<DialogueGraph>();
@@ -102,7 +98,6 @@ namespace DialogueSystem.Editor
                         _windowTimedBackupStartTimes.Remove(window);
                     }
                 }
-
                 if (windowsToTimedBackup != null)
                 {
                     foreach (var window in windowsToTimedBackup)
@@ -176,7 +171,6 @@ namespace DialogueSystem.Editor
                 _lastAutoSaveTime = EditorApplication.timeSinceStartup;
                 return;
             }
-
             _isAutoSaving = true;
             int savedCount = 0;
             try
@@ -186,28 +180,23 @@ namespace DialogueSystem.Editor
                     if (window == null || window.graphView == null) continue;
                     bool hasChanges = window.HasUnsavedChanges();
                     if (!hasChanges && !isForced) continue;
-
                     if (AutoSaveSingleWindow(window, settings))
                     {
                         savedCount++;
                     }
                 }
-
                 if (savedCount > 0)
                 {
                     bool isStableState = !EditorApplication.isCompiling &&
-                                         !EditorApplication.isUpdating &&
-                                         !EditorApplication.isPlaying &&
-                                         !EditorApplication.isPaused;
-
+                                        !EditorApplication.isUpdating &&
+                                        !EditorApplication.isPlaying &&
+                                        !EditorApplication.isPaused;
                     if (isStableState)
                     {
                         AssetDatabase.SaveAssets();
                     }
-
                     _lastAutoSaveTime = EditorApplication.timeSinceStartup;
                     UpdateSessionActiveMarker(settings);
-
                     if (settings.General.ShowAutoSaveNotification)
                     {
                         Debug.Log($"AutoSave: Saved {savedCount} dialogue graph(s).");
@@ -228,12 +217,10 @@ namespace DialogueSystem.Editor
         {
             if (window == null) return true;
             if (EditorApplication.isCompiling) return true;
-
             var settings = LoadSettings();
             if (settings == null) return false;
             if (!settings.General.AutoSaveOnUnityClose && !settings.General.AutoSaveOnGraphChange) return false;
             if (!window.HasUnsavedChanges()) return true;
-
             try
             {
                 bool success = AutoSaveSingleWindow(window, settings);
@@ -247,46 +234,37 @@ namespace DialogueSystem.Editor
             {
                 CUL.LogError($"AutoSave: Failed to save on window close: {e.Message}");
             }
-
             return false;
         }
 
         private static bool AutoSaveSingleWindow(DialogueGraph window, DialogueSettingsData settings, bool forceBackup = false)
         {
             if (window == null || window.graphView == null) return false;
-
             try
             {
                 var container = window.GetCurrentLoadedContainer();
                 if (container == null) return false;
-
                 string targetPath = AssetDatabase.GetAssetPath(container);
                 if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath))
                 {
                     return false;
                 }
-
                 bool isEmptyGraph = window.graphView.nodes.Cast<UnityEngine.UIElements.VisualElement>()
                     .OfType<BaseNode>()
                     .Count(n => !n.EntryPoint) == 0;
-
                 if (isEmptyGraph) return false;
-
                 bool shouldBackup = forceBackup || settings.General.EnableBackupBeforeOverwrite;
-
+                string backupPath = null;
                 if (shouldBackup)
                 {
-                    CreateVersionedBackup(targetPath, settings.General.AutoSaveMaxBackupCount);
+                    backupPath = CreateVersionedBackup(targetPath, settings.General.AutoSaveMaxBackupCount);
+                    if (!string.IsNullOrEmpty(backupPath) && settings.GitHubBackup.EnableGitHubSync)
+                    {
+                        GitHubBackupSyncInitializer.EnqueueBackup(backupPath);
+                    }
                 }
-
                 var saveUtility = GraphSaveUtility.GetInstance(window.graphView);
                 saveUtility.SaveGraphToExistingContainer(container);
-
-                if (shouldBackup)
-                {
-                    CleanupOldBackups(targetPath, settings.General.AutoSaveMaxBackupCount);
-                }
-
                 return true;
             }
             catch (Exception e)
@@ -296,94 +274,65 @@ namespace DialogueSystem.Editor
             }
         }
 
-        public static void CreateVersionedBackup(string targetPath, int maxCount)
+        public static string CreateVersionedBackup(string targetPath, int maxCount)
         {
-            if (maxCount <= 0 || string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath)) return;
-
+            if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath)) return null;
             string originalDir = Path.GetDirectoryName(targetPath);
             string backupDir = Path.Combine(originalDir, BackupSubfolderName);
-
             if (!Directory.Exists(backupDir))
             {
                 try { Directory.CreateDirectory(backupDir); }
-                catch (Exception ex) { CUL.LogError($"[AutoSave] Failed to create backup directory {backupDir}: {ex.Message}"); return; }
+                catch (Exception ex) { CUL.LogError($"[AutoSave] Failed to create backup directory {backupDir}: {ex.Message}"); return null; }
             }
-
             string baseName = Path.GetFileNameWithoutExtension(targetPath);
-
             var backupFiles = Directory.Exists(backupDir)
                 ? Directory.GetFiles(backupDir, $"{baseName}.backup*")
                     .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
                     .ToList()
                 : new List<string>();
-
             try
             {
-                if (backupFiles.Count < maxCount)
+                var existingIndices = new HashSet<int>();
+                foreach (var file in backupFiles)
                 {
-                    var existingIndices = new HashSet<int>();
-                    foreach (var file in backupFiles)
+                    string fileName = Path.GetFileName(file);
+                    var match = Regex.Match(fileName, @"\.backup(\d+)_");
+                    if (match.Success && int.TryParse(match.Groups[1].Value, out int idx))
                     {
-                        string fileName = Path.GetFileName(file);
-                        string numberStr = fileName.Substring(fileName.LastIndexOf(".backup") + 7);
-                        if (int.TryParse(numberStr, out int idx))
-                        {
-                            existingIndices.Add(idx);
-                        }
-                    }
-
-                    int nextIndex = 1;
-                    while (existingIndices.Contains(nextIndex) && nextIndex <= maxCount)
-                    {
-                        nextIndex++;
-                    }
-
-                    if (nextIndex <= maxCount)
-                    {
-                        string newBackupPath = Path.Combine(backupDir, $"{baseName}.backup{nextIndex}");
-                        File.Copy(targetPath, newBackupPath, overwrite: true);
-                        CUL.Success($"[AutoSave] Created new backup: {newBackupPath}");
+                        existingIndices.Add(idx);
                     }
                 }
-                else
-                {
-                    string oldestFile = backupFiles
-                        .OrderBy(f => File.GetLastWriteTime(f))
-                        .FirstOrDefault();
-
-                    if (oldestFile != null)
-                    {
-                        File.Copy(targetPath, oldestFile, overwrite: true);
-                        CUL.Success($"[AutoSave] Overwrote oldest backup (ring buffer): {oldestFile}");
-                    }
-                }
+                int nextIndex = existingIndices.Count > 0 ? existingIndices.Max() + 1 : 1;
+                var now = DateTime.Now;
+                string timestamp = now.ToString("yyyyMMdd_HHmmss");
+                string milliseconds = now.ToString("fff");
+                string newBackupPath = Path.Combine(backupDir, $"{baseName}.backup{nextIndex}_{timestamp}_{milliseconds}");
+                File.Copy(targetPath, newBackupPath, overwrite: false);
+                CUL.Success($"[AutoSave] Created new backup: {newBackupPath}");
+                return newBackupPath;
             }
             catch (Exception ex)
             {
                 CUL.LogError($"[AutoSave] Failed to create versioned backup for {targetPath}: {ex.Message}");
+                return null;
             }
         }
 
-        private static void CleanupOldBackups(string mainFilePath, int maxCount)
+        public static void CleanupOldBackups(string mainFilePath, int maxCount)
         {
             if (maxCount <= 0) return;
-
             string originalDir = Path.GetDirectoryName(mainFilePath);
             string backupDir = Path.Combine(originalDir, BackupSubfolderName);
-
             if (!Directory.Exists(backupDir)) return;
-
             string baseName = Path.GetFileNameWithoutExtension(mainFilePath);
             var backupFiles = Directory.GetFiles(backupDir, $"{baseName}.backup*")
                 .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
                 .ToList();
-
             while (backupFiles.Count > maxCount)
             {
                 string oldestFile = backupFiles
                     .OrderBy(f => File.GetLastWriteTime(f))
                     .FirstOrDefault();
-
                 if (oldestFile != null)
                 {
                     try
@@ -408,10 +357,8 @@ namespace DialogueSystem.Editor
         {
             if (_windowAutoSavePaths.TryGetValue(window, out string existingPath))
                 return existingPath;
-
             string folderPath = GetAutoSaveFolderPath(settings);
             if (string.IsNullOrEmpty(folderPath)) return null;
-
             string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
             string fileName = $"{AutoSaveFilePrefix}{timestamp}_w{window.GetEntityId()}.asset";
             return Path.Combine(folderPath, fileName).Replace("\\", "/");
@@ -425,7 +372,6 @@ namespace DialogueSystem.Editor
                 string fullPath = settings.GetFullPath(path);
                 if (Directory.Exists(fullPath)) return fullPath;
             }
-
             string fallback = Path.Combine(Application.dataPath, "DialogueSystem/AutoSaves");
             if (!Directory.Exists(fallback))
             {
@@ -438,7 +384,6 @@ namespace DialogueSystem.Editor
         {
             string folder = GetAutoSaveFolderPath(settings);
             if (string.IsNullOrEmpty(folder)) return;
-
             string markerPath = Path.Combine(folder, MarkerSessionActive);
             var json = JsonUtility.ToJson(new SessionMarkerData { lastAutoSaveTime = DateTime.Now.ToString("o") });
             File.WriteAllText(markerPath, json);
@@ -448,7 +393,6 @@ namespace DialogueSystem.Editor
         {
             string folder = GetAutoSaveFolderPath(settings);
             if (string.IsNullOrEmpty(folder)) return;
-
             File.WriteAllText(Path.Combine(folder, MarkerSessionComplete), "Complete");
             string activePath = Path.Combine(folder, MarkerSessionActive);
             if (File.Exists(activePath)) File.Delete(activePath);
@@ -458,15 +402,12 @@ namespace DialogueSystem.Editor
         {
             var settings = LoadSettings();
             if (settings == null) return;
-
             string folder = GetAutoSaveFolderPath(settings);
             if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return;
-
             string completeMarker = Path.Combine(folder, MarkerSessionComplete);
             string activeMarker = Path.Combine(folder, MarkerSessionActive);
             bool wasCrash = !File.Exists(completeMarker);
             bool hasAutoSaves = Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset").Length > 0;
-
             if (wasCrash && hasAutoSaves)
             {
                 int option = EditorUtility.DisplayDialogComplex(
@@ -476,21 +417,17 @@ namespace DialogueSystem.Editor
                     "Удалить всё",
                     "Отмена"
                 );
-
                 string[] autoSaveFiles = Directory.GetFiles(folder, $"{AutoSaveFilePrefix}*.asset");
-
                 if (option == 0)
                 {
                     string latestFile = autoSaveFiles
                         .OrderByDescending(f => new FileInfo(f).CreationTime)
                         .FirstOrDefault();
-
                     if (!string.IsNullOrEmpty(latestFile))
                     {
                         string recoveredName = "Recovered_" + Path.GetFileName(latestFile);
                         string recoveredPath = Path.Combine(folder, recoveredName);
                         File.Copy(latestFile, recoveredPath, overwrite: true);
-
                         var container = AssetDatabase.LoadAssetAtPath<DialogueContainer>(recoveredPath);
                         if (container != null)
                         {
@@ -499,7 +436,6 @@ namespace DialogueSystem.Editor
                             {
                                 var field = win.rootVisualElement.Q<ObjectField>("Dialogue File");
                                 if (field != null) field.value = container;
-
                                 var loadMethod = win.GetType().GetMethod(
                                     "LoadDialogueFromFile",
                                     System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance
@@ -520,7 +456,6 @@ namespace DialogueSystem.Editor
                     foreach (var f in autoSaveFiles) File.Delete(f);
                     Debug.Log("Auto-save: user declined recovery, files deleted.");
                 }
-
                 if (File.Exists(activeMarker)) File.Delete(activeMarker);
                 if (File.Exists(completeMarker)) File.Delete(completeMarker);
             }

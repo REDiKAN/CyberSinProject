@@ -1,5 +1,6 @@
 ﻿#if UNITY_EDITOR
 using CustomLogger;
+using DialogueSystem.Editor.GitHubBackup;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,12 +15,10 @@ namespace DialogueSystem.Editor
 {
     public class DialogueBackupManager : EditorWindow
     {
-        private const string BackupFilePattern = @"\.backup\d+$";
+        private const string BackupFilePattern = @"\.backup\d+_\d{8}_\d{6}_\d{3}$";
         private const string AssetExtension = ".asset";
-
         private ListView _taskListView;
         private List<BackupTask> _tasks = new List<BackupTask>();
-
         private const string BackupSubfolderName = "Backups";
 
         [UnityEditor.MenuItem("Dialog System/Backup Manager")]
@@ -38,6 +37,17 @@ namespace DialogueSystem.Editor
             rootVisualElement.style.paddingBottom = 10;
             CreateDragDropZone();
             CreateListView();
+            GitHubBackupSyncInitializer.OnSyncStateChanged += RefreshTaskList;
+        }
+
+        private void OnDestroy()
+        {
+            GitHubBackupSyncInitializer.OnSyncStateChanged -= RefreshTaskList;
+        }
+
+        private void RefreshTaskList()
+        {
+            _taskListView?.RefreshItems();
         }
 
         private void CreateDragDropZone()
@@ -56,7 +66,6 @@ namespace DialogueSystem.Editor
                     marginBottom = 15,
                 }
             };
-
             var label = new Label("Drag & Drop .asset or .backup files here")
             {
                 style = { color = Color.gray, fontSize = 14, unityTextAlign = TextAnchor.MiddleCenter }
@@ -94,43 +103,34 @@ namespace DialogueSystem.Editor
                     borderBottomRightRadius = 4
                 }
             };
-
             var leftPanel = new VisualElement { style = { flexGrow = 1, marginRight = 10 } };
             var nameLabel = new Label { name = "NameLabel", style = { fontSize = 12, unityFontStyleAndWeight = FontStyle.Bold, marginBottom = 4 } };
             var metaLabel = new Label { name = "MetaLabel", style = { fontSize = 10, color = Color.gray, marginBottom = 8 } };
-
+            var syncStatusLabel = new Label { name = "SyncStatusLabel", style = { fontSize = 10, marginBottom = 8 } };
             var fieldContainer = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center, marginBottom = 8 } };
             var fieldLabel = new Label("Target:") { name = "FieldLabel", style = { fontSize = 11, marginRight = 5, width = 100 } };
             var targetNameField = new Unity.AppUI.UI.TextField { name = "TargetField", style = { fontSize = 11, flexGrow = 1 } };
-
             fieldContainer.Add(fieldLabel);
             fieldContainer.Add(targetNameField);
-
             var buttonRow = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 4 } };
-
             var btn1 = new Unity.AppUI.UI.Button { name = "Btn1", style = { flexGrow = 1, height = 24, marginRight = 4 } };
             var btn1Label = new Label { name = "Btn1Label", style = { unityTextAlign = TextAnchor.MiddleCenter } };
             btn1.Add(btn1Label);
-
             var btn2 = new Unity.AppUI.UI.Button { name = "Btn2", style = { flexGrow = 1, height = 24 } };
             var btn2Label = new Label { name = "Btn2Label", style = { unityTextAlign = TextAnchor.MiddleCenter } };
             btn2.Add(btn2Label);
-
             buttonRow.Add(btn1);
             buttonRow.Add(btn2);
-
             leftPanel.Add(nameLabel);
             leftPanel.Add(metaLabel);
+            leftPanel.Add(syncStatusLabel);
             leftPanel.Add(fieldContainer);
             leftPanel.Add(buttonRow);
-
             var removeBtn = new Unity.AppUI.UI.Button { name = "RemoveBtn", style = { width = 24, height = 24, alignSelf = Align.FlexStart, marginLeft = 4 } };
             var removeLabel = new Label("✕") { style = { unityTextAlign = TextAnchor.MiddleCenter } };
             removeBtn.Add(removeLabel);
-
             container.Add(leftPanel);
             container.Add(removeBtn);
-
             return container;
         }
 
@@ -138,9 +138,9 @@ namespace DialogueSystem.Editor
         {
             if (index < 0 || index >= _tasks.Count) return;
             var task = _tasks[index];
-
             var nameLabel = element.Q<Label>("NameLabel");
             var metaLabel = element.Q<Label>("MetaLabel");
+            var syncStatusLabel = element.Q<Label>("SyncStatusLabel");
             var fieldLabel = element.Q<Label>("FieldLabel");
             var targetField = element.Q<Unity.AppUI.UI.TextField>("TargetField");
             var btn1 = element.Q<Unity.AppUI.UI.Button>("Btn1");
@@ -148,16 +148,57 @@ namespace DialogueSystem.Editor
             var btn2 = element.Q<Unity.AppUI.UI.Button>("Btn2");
             var btn2Label = element.Q<Label>("Btn2Label");
             var removeBtn = element.Q<Unity.AppUI.UI.Button>("RemoveBtn");
-
             if (nameLabel != null) nameLabel.text = Path.GetFileName(task.FilePath);
             if (metaLabel != null) metaLabel.text = $"Type: {(task.IsBackup ? "Backup" : "Original")} | Size: {task.SizeKB:F1} KB | Modified: {task.LastWrite:HH:mm:ss dd.MM.yyyy}";
+
+            if (syncStatusLabel != null)
+            {
+                if (task.IsBackup)
+                {
+                    var settings = LoadSettings();
+                    if (settings != null && settings.GitHubBackup.EnableGitHubSync)
+                    {
+                        var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+                        var relativePath = Path.GetRelativePath(projectRoot, task.FilePath).Replace("\\", "/");
+                        var entry = GitHubBackupSyncInitializer.GetEntryStatus(relativePath);
+
+                        if (entry == null)
+                        {
+                            syncStatusLabel.text = "➖ Not synced";
+                            syncStatusLabel.style.color = Color.gray;
+                        }
+                        else if (entry.status == "synced")
+                        {
+                            syncStatusLabel.text = "✅ Synced";
+                            syncStatusLabel.style.color = new Color(0.3f, 0.9f, 0.3f);
+                        }
+                        else if (entry.status == "pending")
+                        {
+                            syncStatusLabel.text = "⏳ Pending";
+                            syncStatusLabel.style.color = new Color(0.9f, 0.9f, 0.3f);
+                        }
+                        else if (entry.status == "failed")
+                        {
+                            syncStatusLabel.text = "⚠️ Failed";
+                            syncStatusLabel.style.color = new Color(0.9f, 0.3f, 0.3f);
+                        }
+                    }
+                    else
+                    {
+                        syncStatusLabel.text = "";
+                    }
+                }
+                else
+                {
+                    syncStatusLabel.text = "";
+                }
+            }
 
             if (targetField != null)
             {
                 targetField.value = task.TargetName;
                 targetField.RegisterValueChangedCallback(evt => task.TargetName = evt.newValue);
             }
-
             if (task.IsBackup)
             {
                 if (fieldLabel != null) fieldLabel.text = "Target .asset Name:";
@@ -185,7 +226,6 @@ namespace DialogueSystem.Editor
                 }
                 if (btn2 != null) btn2.style.display = DisplayStyle.None;
             }
-
             if (removeBtn != null)
             {
                 removeBtn.clicked += () =>
@@ -209,22 +249,17 @@ namespace DialogueSystem.Editor
         {
             DragAndDrop.AcceptDrag();
             evt.StopPropagation();
-
             foreach (var path in DragAndDrop.paths)
             {
                 if (string.IsNullOrEmpty(path) || !File.Exists(path)) continue;
-
                 string fileName = Path.GetFileName(path);
                 bool isBackup = Regex.IsMatch(fileName, BackupFilePattern);
                 bool isAsset = fileName.EndsWith(AssetExtension, StringComparison.OrdinalIgnoreCase);
-
                 if (!isBackup && !isAsset) continue;
-
                 var fileInfo = new FileInfo(path);
                 string baseName = Path.GetFileNameWithoutExtension(path);
                 string targetName = isBackup ? $"{baseName}{AssetExtension}" : "1";
                 string detectedOriginal = isBackup ? Path.Combine(Path.GetDirectoryName(path), $"{baseName}{AssetExtension}") : string.Empty;
-
                 _tasks.Add(new BackupTask
                 {
                     FilePath = path,
@@ -245,15 +280,12 @@ namespace DialogueSystem.Editor
                 CUL.LogError("Target name cannot be empty.");
                 return;
             }
-
             string dir = Path.GetDirectoryName(task.FilePath);
             string targetPath = Path.Combine(dir, task.TargetName);
-
             if (!task.TargetName.EndsWith(AssetExtension, StringComparison.OrdinalIgnoreCase))
             {
                 targetPath += AssetExtension;
             }
-
             if (overwrite && File.Exists(targetPath))
             {
                 if (!EditorUtility.DisplayDialog("Confirm Overwrite", $"File '{Path.GetFileName(targetPath)}' already exists. Overwrite it? This cannot be undone.", "Yes, Overwrite", "Cancel"))
@@ -266,22 +298,17 @@ namespace DialogueSystem.Editor
                 CUL.LogError($"Cannot save as new: '{Path.GetFileName(targetPath)}' already exists. Choose a different name.");
                 return;
             }
-
             try
             {
                 AssetDatabase.StartAssetEditing();
-
                 File.Copy(task.FilePath, targetPath, overwrite: true);
-
                 string targetMetaPath = targetPath + ".meta";
                 if (File.Exists(targetMetaPath))
                 {
                     File.Delete(targetMetaPath);
                 }
-
                 AssetDatabase.StopAssetEditing();
                 AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
-
                 var restoredAsset = AssetDatabase.LoadAssetAtPath<DialogueContainer>(targetPath);
                 if (restoredAsset != null)
                 {
@@ -293,7 +320,6 @@ namespace DialogueSystem.Editor
                         AssetDatabase.SaveAssetIfDirty(restoredAsset);
                     }
                 }
-
                 CUL.Success($"Successfully restored: {Path.GetFileName(targetPath)}");
                 _tasks.Remove(task);
                 _taskListView.RefreshItems();
@@ -312,38 +338,36 @@ namespace DialogueSystem.Editor
                 CUL.LogError("Backup name/suffix cannot be empty.");
                 return;
             }
-
             string originalDir = Path.GetDirectoryName(task.FilePath);
             string backupDir = Path.Combine(originalDir, BackupSubfolderName);
-
             if (!Directory.Exists(backupDir))
             {
                 try { Directory.CreateDirectory(backupDir); }
                 catch (Exception ex) { CUL.LogError($"Failed to create backup directory: {ex.Message}"); return; }
             }
-
             string baseName = Path.GetFileNameWithoutExtension(task.FilePath);
-            string backupFileName = task.TargetName.Contains(".backup")
-                ? task.TargetName
-                : $"{baseName}.backup{task.TargetName}";
-
+            var now = DateTime.Now;
+            string timestamp = now.ToString("yyyyMMdd_HHmmss");
+            string milliseconds = now.ToString("fff");
+            string backupFileName = $"{baseName}.backup1_{timestamp}_{milliseconds}";
             string targetPath = Path.Combine(backupDir, backupFileName);
-
             if (File.Exists(targetPath))
             {
-                if (!EditorUtility.DisplayDialog("Confirm Overwrite",
-                    $"Backup '{backupFileName}' already exists. Overwrite it?",
-                    "Yes", "Cancel"))
-                {
-                    return;
-                }
+                CUL.LogError($"Backup file already exists: {backupFileName}");
+                return;
             }
-
             try
             {
-                File.Copy(task.FilePath, targetPath, overwrite: true);
+                File.Copy(task.FilePath, targetPath, overwrite: false);
                 AssetDatabase.Refresh();
                 CUL.Success($"Successfully created backup: {targetPath}");
+
+                var settings = LoadSettings();
+                if (settings != null && settings.GitHubBackup.EnableGitHubSync)
+                {
+                    GitHubBackupSyncInitializer.EnqueueBackup(targetPath);
+                }
+
                 _tasks.Remove(task);
                 _taskListView.RefreshItems();
             }
@@ -351,6 +375,17 @@ namespace DialogueSystem.Editor
             {
                 CUL.LogError($"Failed to create backup: {ex.Message}");
             }
+        }
+
+        private DialogueSettingsData LoadSettings()
+        {
+            var guids = AssetDatabase.FindAssets("t:DialogueSettingsData");
+            if (guids.Length > 0)
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guids[0]);
+                return AssetDatabase.LoadAssetAtPath<DialogueSettingsData>(path);
+            }
+            return null;
         }
 
         private struct BackupTask
