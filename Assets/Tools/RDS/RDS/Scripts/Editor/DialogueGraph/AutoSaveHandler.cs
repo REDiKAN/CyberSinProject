@@ -27,7 +27,7 @@ namespace DialogueSystem.Editor
         private const string MarkerSessionComplete = "AutoSave_SessionComplete.marker";
         private const string MarkerFilePrefix = "AutoSave_SessionActive_";
         private const string AutoSaveFilePrefix = "AutoSave_";
-        private const string BackupFilePattern = @"\.backup\d+_\d{8}_\d{6}_\d{3}$";
+        private const string BackupFilePattern = @"\.backup_\d{2}-\d{2}-\d{2}_\d{2}\.\d{2}(_\d+)?$";
         private const string BackupSubfolderName = "Backups";
 
         static AutoSaveHandler()
@@ -277,38 +277,33 @@ namespace DialogueSystem.Editor
         public static string CreateVersionedBackup(string targetPath, int maxCount)
         {
             if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath)) return null;
+
             string originalDir = Path.GetDirectoryName(targetPath);
             string backupDir = Path.Combine(originalDir, BackupSubfolderName);
+
             if (!Directory.Exists(backupDir))
             {
                 try { Directory.CreateDirectory(backupDir); }
                 catch (Exception ex) { CUL.LogError($"[AutoSave] Failed to create backup directory {backupDir}: {ex.Message}"); return null; }
             }
+
             string baseName = Path.GetFileNameWithoutExtension(targetPath);
-            var backupFiles = Directory.Exists(backupDir)
-                ? Directory.GetFiles(backupDir, $"{baseName}.backup*")
-                    .Where(f => Regex.IsMatch(Path.GetFileName(f), BackupFilePattern))
-                    .ToList()
-                : new List<string>();
+            var now = DateTime.Now;
+            string timestamp = now.ToString("yy-MM-dd_HH.mm");
+            string newBackupPath = Path.Combine(backupDir, $"{baseName}.backup_{timestamp}");
+
+            int conflictIndex = 2;
+            while (File.Exists(newBackupPath))
+            {
+                newBackupPath = Path.Combine(backupDir, $"{baseName}.backup_{timestamp}_{conflictIndex}");
+                conflictIndex++;
+            }
+
             try
             {
-                var existingIndices = new HashSet<int>();
-                foreach (var file in backupFiles)
-                {
-                    string fileName = Path.GetFileName(file);
-                    var match = Regex.Match(fileName, @"\.backup(\d+)_");
-                    if (match.Success && int.TryParse(match.Groups[1].Value, out int idx))
-                    {
-                        existingIndices.Add(idx);
-                    }
-                }
-                int nextIndex = existingIndices.Count > 0 ? existingIndices.Max() + 1 : 1;
-                var now = DateTime.Now;
-                string timestamp = now.ToString("yyyyMMdd_HHmmss");
-                string milliseconds = now.ToString("fff");
-                string newBackupPath = Path.Combine(backupDir, $"{baseName}.backup{nextIndex}_{timestamp}_{milliseconds}");
                 File.Copy(targetPath, newBackupPath, overwrite: false);
                 CUL.Success($"[AutoSave] Created new backup: {newBackupPath}");
+                CleanupOldBackups(targetPath, maxCount);
                 return newBackupPath;
             }
             catch (Exception ex)

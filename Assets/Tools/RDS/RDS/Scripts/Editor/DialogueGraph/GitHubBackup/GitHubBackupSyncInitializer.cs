@@ -271,16 +271,8 @@ namespace DialogueSystem.Editor.GitHubBackup
 
         private static string GenerateBatchCommitMessage(List<SyncStateEntry> entries)
         {
-            var timestamp = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            if (entries.Count == 1)
-            {
-                var fileName = Path.GetFileNameWithoutExtension(entries[0].filePath);
-                return $"[auto-backup] {fileName} at {timestamp}";
-            }
-            var fileNames = entries.Select(e => Path.GetFileNameWithoutExtension(e.filePath)).Take(5).ToList();
-            var namesList = string.Join(", ", fileNames);
-            if (entries.Count > 5) namesList += $" +{entries.Count - 5} more";
-            return $"[auto-backup] Batch: {entries.Count} dialogue backups ({namesList}) at {timestamp}";
+            var timestamp = DateTimeOffset.Now.ToString("yy-MM-dd:HH:mm");
+            return timestamp;
         }
 
         private static string ExtractCommitSha(string commitOutput)

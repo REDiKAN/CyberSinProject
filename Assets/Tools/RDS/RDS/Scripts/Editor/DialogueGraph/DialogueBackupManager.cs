@@ -14,13 +14,16 @@ namespace DialogueSystem.Editor
 {
     public class DialogueBackupManager : EditorWindow
     {
-        private const string BackupFilePattern = @"\.backup\d+_\d{8}_\d{6}_\d{3}$";
+        private const string BackupFilePattern = @"\.backup_\d{2}-\d{2}-\d{2}_\d{2}\.\d{2}(_\d+)?$";
         private const string AssetExtension = ".asset";
         private ListView _taskListView;
         private List<BackupTask> _tasks = new List<BackupTask>();
         private const string BackupSubfolderName = "Backups";
         private Button _pushAllButton;
         private Button _pushSelectedButton;
+
+        // Кэш для настроек, чтобы не загружать их каждый раз
+        private DialogueSettingsData _cachedSettings;
 
         [MenuItem("Dialog System/Backup Manager")]
         public static void ShowWindow()
@@ -38,6 +41,8 @@ namespace DialogueSystem.Editor
             rootVisualElement.style.paddingBottom = 15;
             rootVisualElement.style.backgroundColor = new Color(0.13f, 0.13f, 0.13f);
 
+            _cachedSettings = LoadSettings();
+
             CreateDragDropZone();
             CreateToolbar();
             CreateListView();
@@ -53,6 +58,7 @@ namespace DialogueSystem.Editor
 
         private void RefreshTaskList()
         {
+            _cachedSettings = LoadSettings();
             _taskListView?.RefreshItems();
             UpdateToolbarState();
         }
@@ -189,29 +195,29 @@ namespace DialogueSystem.Editor
             var container = new VisualElement
             {
                 style = {
-            flexDirection = FlexDirection.Row,
-            paddingTop = 14,
-            paddingBottom = 14,
-            paddingLeft = 14,
-            paddingRight = 14,
-            backgroundColor = new Color(0.2f, 0.2f, 0.2f),
-            borderTopLeftRadius = 6,
-            borderTopRightRadius = 6,
-            borderBottomLeftRadius = 6,
-            borderBottomRightRadius = 6,
-            borderBottomWidth = 2,
-            borderBottomColor = new Color(0.13f, 0.13f, 0.13f, 1f)
-        }
+                    flexDirection = FlexDirection.Row,
+                    paddingTop = 14,
+                    paddingBottom = 14,
+                    paddingLeft = 14,
+                    paddingRight = 14,
+                    backgroundColor = new Color(0.2f, 0.2f, 0.2f),
+                    borderTopLeftRadius = 6,
+                    borderTopRightRadius = 6,
+                    borderBottomLeftRadius = 6,
+                    borderBottomRightRadius = 6,
+                    borderBottomWidth = 2,
+                    borderBottomColor = new Color(0.13f, 0.13f, 0.13f, 1f)
+                }
             };
 
             var checkbox = new Toggle
             {
                 name = "Checkbox",
                 style = {
-            alignSelf = Align.FlexStart,
-            marginRight = 12,
-            marginTop = 2
-        }
+                    alignSelf = Align.FlexStart,
+                    marginRight = 12,
+                    marginTop = 2
+                }
             };
             container.Add(checkbox);
 
@@ -233,28 +239,28 @@ namespace DialogueSystem.Editor
             {
                 name = "Btn1",
                 style = {
-            flexGrow = 1,
-            height = 28,
-            marginRight = 4,
-            fontSize = 11,
-            unityFontStyleAndWeight = FontStyle.Bold,
-            borderTopLeftRadius = 4,
-            borderTopRightRadius = 4,
-            borderBottomLeftRadius = 4,
-            borderBottomRightRadius = 4,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center
-        }
+                    flexGrow = 1,
+                    height = 28,
+                    marginRight = 4,
+                    fontSize = 11,
+                    unityFontStyleAndWeight = FontStyle.Bold,
+                    borderTopLeftRadius = 4,
+                    borderTopRightRadius = 4,
+                    borderBottomLeftRadius = 4,
+                    borderBottomRightRadius = 4,
+                    alignItems = Align.Center,
+                    justifyContent = Justify.Center
+                }
             };
             var btn1Label = new Label
             {
                 name = "Btn1Label",
                 style = {
-            unityTextAlign = TextAnchor.MiddleCenter,
-            color = Color.white,
-            alignSelf = Align.Center,
-            flexGrow = 1
-        }
+                    unityTextAlign = TextAnchor.MiddleCenter,
+                    color = Color.white,
+                    alignSelf = Align.Center,
+                    flexGrow = 1
+                }
             };
             btn1.Add(btn1Label);
 
@@ -262,28 +268,28 @@ namespace DialogueSystem.Editor
             {
                 name = "Btn2",
                 style = {
-            flexGrow = 1,
-            height = 28,
-            marginRight = 4,
-            fontSize = 11,
-            unityFontStyleAndWeight = FontStyle.Bold,
-            borderTopLeftRadius = 4,
-            borderTopRightRadius = 4,
-            borderBottomLeftRadius = 4,
-            borderBottomRightRadius = 4,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center
-        }
+                    flexGrow = 1,
+                    height = 28,
+                    marginRight = 4,
+                    fontSize = 11,
+                    unityFontStyleAndWeight = FontStyle.Bold,
+                    borderTopLeftRadius = 4,
+                    borderTopRightRadius = 4,
+                    borderBottomLeftRadius = 4,
+                    borderBottomRightRadius = 4,
+                    alignItems = Align.Center,
+                    justifyContent = Justify.Center
+                }
             };
             var btn2Label = new Label
             {
                 name = "Btn2Label",
                 style = {
-            unityTextAlign = TextAnchor.MiddleCenter,
-            color = Color.white,
-            alignSelf = Align.Center,
-            flexGrow = 1
-        }
+                    unityTextAlign = TextAnchor.MiddleCenter,
+                    color = Color.white,
+                    alignSelf = Align.Center,
+                    flexGrow = 1
+                }
             };
             btn2.Add(btn2Label);
 
@@ -291,27 +297,27 @@ namespace DialogueSystem.Editor
             {
                 name = "BtnPush",
                 style = {
-            flexGrow = 1,
-            height = 28,
-            fontSize = 11,
-            unityFontStyleAndWeight = FontStyle.Bold,
-            borderTopLeftRadius = 4,
-            borderTopRightRadius = 4,
-            borderBottomLeftRadius = 4,
-            borderBottomRightRadius = 4,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center
-        }
+                    flexGrow = 1,
+                    height = 28,
+                    fontSize = 11,
+                    unityFontStyleAndWeight = FontStyle.Bold,
+                    borderTopLeftRadius = 4,
+                    borderTopRightRadius = 4,
+                    borderBottomLeftRadius = 4,
+                    borderBottomRightRadius = 4,
+                    alignItems = Align.Center,
+                    justifyContent = Justify.Center
+                }
             };
             var btnPushLabel = new Label
             {
                 name = "BtnPushLabel",
                 style = {
-            unityTextAlign = TextAnchor.MiddleCenter,
-            color = Color.white,
-            alignSelf = Align.Center,
-            flexGrow = 1
-        }
+                    unityTextAlign = TextAnchor.MiddleCenter,
+                    color = Color.white,
+                    alignSelf = Align.Center,
+                    flexGrow = 1
+                }
             };
             btnPush.Add(btnPushLabel);
 
@@ -329,23 +335,23 @@ namespace DialogueSystem.Editor
             {
                 name = "RemoveBtn",
                 style = {
-            width = 28,
-            height = 28,
-            alignSelf = Align.FlexStart,
-            marginLeft = 8,
-            alignItems = Align.Center,
-            justifyContent = Justify.Center
-        }
+                    width = 28,
+                    height = 28,
+                    alignSelf = Align.FlexStart,
+                    marginLeft = 8,
+                    alignItems = Align.Center,
+                    justifyContent = Justify.Center
+                }
             };
             var removeLabel = new Label("✕")
             {
                 style = {
-            unityTextAlign = TextAnchor.MiddleCenter,
-            color = new Color(0.7f, 0.7f, 0.7f),
-            fontSize = 14,
-            alignSelf = Align.Center,
-            flexGrow = 1
-        }
+                    unityTextAlign = TextAnchor.MiddleCenter,
+                    color = new Color(0.7f, 0.7f, 0.7f),
+                    fontSize = 14,
+                    alignSelf = Align.Center,
+                    flexGrow = 1
+                }
             };
             removeBtn.Add(removeLabel);
 
@@ -376,10 +382,14 @@ namespace DialogueSystem.Editor
             var btnPushLabel = element.Q<Label>("BtnPushLabel");
             var removeBtn = element.Q<Unity.AppUI.UI.Button>("RemoveBtn");
 
+            // КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ: Удаляем старые обработчики перед добавлением новых
+            ClearCallbacks(element);
+
             if (checkbox != null)
             {
                 checkbox.SetValueWithoutNotify(task.IsSelected);
-                checkbox.RegisterValueChangedCallback(evt =>
+
+                EventCallback<ChangeEvent<bool>> checkboxCallback = evt =>
                 {
                     var filePath = (string)element.userData;
                     var idx = _tasks.FindIndex(t => t.FilePath == filePath);
@@ -390,7 +400,14 @@ namespace DialogueSystem.Editor
                         _tasks[idx] = t;
                     }
                     UpdateToolbarState();
-                });
+                };
+
+                checkbox.RegisterValueChangedCallback(checkboxCallback);
+                element.userData = new ElementCallbacks
+                {
+                    CheckboxCallback = checkboxCallback,
+                    FilePath = task.FilePath
+                };
             }
 
             if (nameLabel != null)
@@ -409,8 +426,7 @@ namespace DialogueSystem.Editor
             {
                 if (task.IsBackup)
                 {
-                    var settings = LoadSettings();
-                    if (settings != null && settings.GitHubBackup.EnableGitHubSync)
+                    if (_cachedSettings != null && _cachedSettings.GitHubBackup.EnableGitHubSync)
                     {
                         var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
                         var relativePath = Path.GetRelativePath(projectRoot, task.FilePath).Replace("\\", "/");
@@ -452,7 +468,8 @@ namespace DialogueSystem.Editor
             if (targetField != null)
             {
                 targetField.value = task.TargetName;
-                targetField.RegisterValueChangedCallback(evt =>
+
+                EventCallback<ChangeEvent<string>> targetFieldCallback = evt =>
                 {
                     var filePath = (string)element.userData;
                     var idx = _tasks.FindIndex(t => t.FilePath == filePath);
@@ -462,7 +479,14 @@ namespace DialogueSystem.Editor
                         t.TargetName = evt.newValue;
                         _tasks[idx] = t;
                     }
-                });
+                };
+
+                targetField.RegisterValueChangedCallback(targetFieldCallback);
+
+                if (element.userData is ElementCallbacks callbacks)
+                {
+                    callbacks.TargetFieldCallback = targetFieldCallback;
+                }
             }
 
             if (task.IsBackup)
@@ -475,7 +499,14 @@ namespace DialogueSystem.Editor
                 {
                     btn1Label.text = "💾 Save as New";
                     btn1.style.backgroundColor = new Color(0.3f, 0.5f, 0.7f);
-                    btn1.clicked += () => ExecuteRestore(task, false);
+
+                    Action btn1Action = () => ExecuteRestore(task, false);
+                    btn1.clicked += btn1Action;
+
+                    if (element.userData is ElementCallbacks callbacks)
+                    {
+                        callbacks.Btn1Action = btn1Action;
+                    }
                 }
 
                 if (btn2 != null && btn2Label != null)
@@ -483,7 +514,14 @@ namespace DialogueSystem.Editor
                     bool originalExists = File.Exists(task.DetectedOriginalPath);
                     btn2Label.text = originalExists ? "🔄 Overwrite" : "❌ Not Found";
                     btn2.style.backgroundColor = originalExists ? new Color(0.7f, 0.5f, 0.3f) : new Color(0.4f, 0.4f, 0.4f);
-                    btn2.clicked += () => ExecuteRestore(task, true);
+
+                    Action btn2Action = () => ExecuteRestore(task, true);
+                    btn2.clicked += btn2Action;
+
+                    if (element.userData is ElementCallbacks callbacks)
+                    {
+                        callbacks.Btn2Action = btn2Action;
+                    }
                 }
 
                 if (btnPush != null && btnPushLabel != null)
@@ -508,7 +546,13 @@ namespace DialogueSystem.Editor
                     else
                         btnPush.tooltip = "Send this backup to GitHub";
 
-                    btnPush.clicked += () => PushSingleToGitHub(task);
+                    Action btnPushAction = () => PushSingleToGitHub(task);
+                    btnPush.clicked += btnPushAction;
+
+                    if (element.userData is ElementCallbacks callbacks)
+                    {
+                        callbacks.BtnPushAction = btnPushAction;
+                    }
                 }
             }
             else
@@ -521,7 +565,14 @@ namespace DialogueSystem.Editor
                 {
                     btn1Label.text = "📦 Create Backup";
                     btn1.style.backgroundColor = new Color(0.4f, 0.65f, 0.4f);
-                    btn1.clicked += () => ExecuteBackup(task);
+
+                    Action btn1Action = () => ExecuteBackup(task);
+                    btn1.clicked += btn1Action;
+
+                    if (element.userData is ElementCallbacks callbacks)
+                    {
+                        callbacks.Btn1Action = btn1Action;
+                    }
                 }
 
                 if (btn2 != null) btn2.style.display = DisplayStyle.None;
@@ -530,7 +581,7 @@ namespace DialogueSystem.Editor
 
             if (removeBtn != null)
             {
-                removeBtn.clicked += () =>
+                Action removeAction = () =>
                 {
                     var filePath = (string)element.userData;
                     var idx = _tasks.FindIndex(t => t.FilePath == filePath);
@@ -538,14 +589,63 @@ namespace DialogueSystem.Editor
                     _taskListView.RefreshItems();
                     UpdateToolbarState();
                 };
+
+                removeBtn.clicked += removeAction;
+
+                if (element.userData is ElementCallbacks callbacks)
+                {
+                    callbacks.RemoveAction = removeAction;
+                }
             }
+        }
+
+        private void ClearCallbacks(VisualElement element)
+        {
+            if (element.userData is ElementCallbacks callbacks)
+            {
+                var checkbox = element.Q<Toggle>("Checkbox");
+                var targetField = element.Q<Unity.AppUI.UI.TextField>("TargetField");
+                var btn1 = element.Q<Unity.AppUI.UI.Button>("Btn1");
+                var btn2 = element.Q<Unity.AppUI.UI.Button>("Btn2");
+                var btnPush = element.Q<Unity.AppUI.UI.Button>("BtnPush");
+                var removeBtn = element.Q<Unity.AppUI.UI.Button>("RemoveBtn");
+
+                if (checkbox != null && callbacks.CheckboxCallback != null)
+                    checkbox.UnregisterValueChangedCallback(callbacks.CheckboxCallback);
+
+                if (targetField != null && callbacks.TargetFieldCallback != null)
+                    targetField.UnregisterValueChangedCallback(callbacks.TargetFieldCallback);
+
+                if (btn1 != null && callbacks.Btn1Action != null)
+                    btn1.clicked -= callbacks.Btn1Action;
+
+                if (btn2 != null && callbacks.Btn2Action != null)
+                    btn2.clicked -= callbacks.Btn2Action;
+
+                if (btnPush != null && callbacks.BtnPushAction != null)
+                    btnPush.clicked -= callbacks.BtnPushAction;
+
+                if (removeBtn != null && callbacks.RemoveAction != null)
+                    removeBtn.clicked -= callbacks.RemoveAction;
+            }
+        }
+
+        private class ElementCallbacks
+        {
+            public string FilePath;
+            public EventCallback<ChangeEvent<bool>> CheckboxCallback;
+            public EventCallback<ChangeEvent<string>> TargetFieldCallback;
+            public Action Btn1Action;
+            public Action Btn2Action;
+            public Action BtnPushAction;
+            public Action RemoveAction;
         }
 
         private void UpdateToolbarState()
         {
+            _cachedSettings = LoadSettings();
             bool githubReady = IsGitHubConfigured();
-            var settings = LoadSettings();
-            bool syncEnabled = settings != null && settings.GitHubBackup.EnableGitHubSync;
+            bool syncEnabled = _cachedSettings != null && _cachedSettings.GitHubBackup.EnableGitHubSync;
             bool hasPat = GitHubBackupCredentials.HasPAT();
 
             int unsyncedCount = GetUnsyncedBackupCount();
@@ -584,10 +684,9 @@ namespace DialogueSystem.Editor
 
         private bool IsGitHubConfigured()
         {
-            var settings = LoadSettings();
-            if (settings == null || !settings.GitHubBackup.EnableGitHubSync) return false;
+            if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync) return false;
             if (!GitHubBackupCredentials.HasPAT()) return false;
-            if (string.IsNullOrEmpty(settings.GitHubBackup.RepositoryUrl)) return false;
+            if (string.IsNullOrEmpty(_cachedSettings.GitHubBackup.RepositoryUrl)) return false;
             return true;
         }
 
@@ -808,15 +907,16 @@ namespace DialogueSystem.Editor
 
             string baseName = Path.GetFileNameWithoutExtension(task.FilePath);
             var now = DateTime.Now;
-            string timestamp = now.ToString("yyyyMMdd_HHmmss");
-            string milliseconds = now.ToString("fff");
-            string backupFileName = $"{baseName}.backup1_{timestamp}_{milliseconds}";
+            string timestamp = now.ToString("yy-MM-dd_HH.mm");
+            string backupFileName = $"{baseName}.backup_{timestamp}";
             string targetPath = Path.Combine(backupDir, backupFileName);
 
-            if (File.Exists(targetPath))
+            int conflictIndex = 2;
+            while (File.Exists(targetPath))
             {
-                CUL.LogError($"Backup file already exists: {backupFileName}");
-                return;
+                backupFileName = $"{baseName}.backup_{timestamp}_{conflictIndex}";
+                targetPath = Path.Combine(backupDir, backupFileName);
+                conflictIndex++;
             }
 
             try
@@ -825,8 +925,8 @@ namespace DialogueSystem.Editor
                 AssetDatabase.Refresh();
                 CUL.Success($"Successfully created backup: {targetPath}");
 
-                var settings = LoadSettings();
-                if (settings != null && settings.GitHubBackup.EnableGitHubSync)
+                _cachedSettings = LoadSettings();
+                if (_cachedSettings != null && _cachedSettings.GitHubBackup.EnableGitHubSync)
                     GitHubBackupSyncInitializer.EnqueueBackup(targetPath);
 
                 _tasks.Remove(task);

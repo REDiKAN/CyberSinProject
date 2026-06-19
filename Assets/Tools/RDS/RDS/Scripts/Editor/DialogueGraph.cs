@@ -837,11 +837,8 @@ namespace DialogueSystem.Editor
                 int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
                 string backupPath = AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
 
-                // === ИСПРАВЛЕНИЕ: Отправка бэкапа в GitHub ===
                 if (!string.IsNullOrEmpty(backupPath) && settings != null && settings.GitHubBackup.EnableGitHubSync)
-                {
                     GitHubBackupSyncInitializer.EnqueueBackup(backupPath);
-                }
             }
 
             progress = 0.2f;
