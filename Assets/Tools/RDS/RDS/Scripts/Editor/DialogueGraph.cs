@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using DialogueSystem.Editor.GitHubBackup;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -787,15 +788,16 @@ namespace DialogueSystem.Editor
         {
             var container = GetCurrentLoadedContainer();
             if (container == null) return;
-
             string targetPath = AssetDatabase.GetAssetPath(container);
             if (!string.IsNullOrEmpty(targetPath) && File.Exists(targetPath))
             {
                 var settings = LoadDialogueSettings();
                 int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
-                AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
-            }
+                string backupPath = AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
 
+                if (!string.IsNullOrEmpty(backupPath) && settings != null && settings.GitHubBackup.EnableGitHubSync)
+                    GitHubBackupSyncInitializer.EnqueueBackup(backupPath);
+            }
             AssetDatabase.StartAssetEditing();
             try
             {
@@ -807,7 +809,6 @@ namespace DialogueSystem.Editor
             {
                 AssetDatabase.StopAssetEditing();
             }
-
             if (graphView != null)
             {
                 graphView._hasUnsavedChangesWithoutFile = false;
@@ -820,6 +821,7 @@ namespace DialogueSystem.Editor
         {
             var progressDialog = ProgressDialog.Show("Saving Dialogue", "Preparing...");
             float progress = 0f;
+
             var container = GetCurrentLoadedContainer();
             if (container == null)
             {
@@ -833,7 +835,13 @@ namespace DialogueSystem.Editor
             {
                 var settings = LoadDialogueSettings();
                 int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
-                AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
+                string backupPath = AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
+
+                // === ИСПРАВЛЕНИЕ: Отправка бэкапа в GitHub ===
+                if (!string.IsNullOrEmpty(backupPath) && settings != null && settings.GitHubBackup.EnableGitHubSync)
+                {
+                    GitHubBackupSyncInitializer.EnqueueBackup(backupPath);
+                }
             }
 
             progress = 0.2f;
@@ -843,14 +851,12 @@ namespace DialogueSystem.Editor
             progress = 0.5f;
             progressDialog.UpdateProgress(progress, "Serializing graph (Nodes & Edges)...");
             yield return null;
-
             var saveUtility = GraphSaveUtility.GetInstance(graphView);
             saveUtility.SaveGraphToExistingContainer(container);
 
             progress = 0.8f;
             progressDialog.UpdateProgress(progress, "Writing to disk...");
             yield return null;
-
             EditorUtility.SetDirty(container);
             AssetDatabase.SaveAssets();
             DialogueGraphView.UpdateGraphBackgroundForAllInstances();
@@ -858,13 +864,11 @@ namespace DialogueSystem.Editor
             progress = 0.9f;
             progressDialog.UpdateProgress(progress, "Optimizing memory...");
             yield return null;
-
             Undo.CollapseUndoOperations(0);
 
             progress = 1.0f;
             progressDialog.UpdateProgress(progress, "Finished!");
             yield return null;
-
             progressDialog.CloseWhenDone();
 
             if (graphView != null)
@@ -872,6 +876,7 @@ namespace DialogueSystem.Editor
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
+
             Debug.Log("Диалог сохранён вручную");
         }
 

@@ -75,6 +75,26 @@ namespace DialogueSystem.Editor.GitHubBackup
             }
         }
 
+        public static void EnqueueBackup(string backupFilePath)
+        {
+            if (_cachedSettings == null)
+                _cachedSettings = LoadSettings();
+
+            if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync)
+                return;
+
+            if (_repoManager == null)
+                _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
+
+            var relativePath = _repoManager.GetRelativePathInRepo(backupFilePath);
+            var queueFilePath = _queue.EnqueueBackup(backupFilePath, relativePath);
+
+            if (queueFilePath != null)
+            {
+                var _ = ProcessQueueAsync();
+            }
+        }
+
         public static void EnqueueMultipleBackups(string[] backupFilePaths)
         {
             if (backupFilePaths == null || backupFilePaths.Length == 0)
@@ -101,26 +121,6 @@ namespace DialogueSystem.Editor.GitHubBackup
             if (enqueued > 0)
             {
                 CUL.Log($"{LOG_PREFIX} Batch enqueued {enqueued} backup(s)");
-                var _ = ProcessQueueAsync();
-            }
-        }
-
-        public static void EnqueueBackup(string backupFilePath)
-        {
-            if (_cachedSettings == null)
-                _cachedSettings = LoadSettings();
-
-            if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync)
-                return;
-
-            if (_repoManager == null)
-                _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
-
-            var relativePath = _repoManager.GetRelativePathInRepo(backupFilePath);
-            var queueFilePath = _queue.EnqueueBackup(backupFilePath, relativePath);
-
-            if (queueFilePath != null)
-            {
                 var _ = ProcessQueueAsync();
             }
         }
@@ -281,13 +281,6 @@ namespace DialogueSystem.Editor.GitHubBackup
             var namesList = string.Join(", ", fileNames);
             if (entries.Count > 5) namesList += $" +{entries.Count - 5} more";
             return $"[auto-backup] Batch: {entries.Count} dialogue backups ({namesList}) at {timestamp}";
-        }
-
-        private static string GenerateCommitMessage(string filePath, string createdAt)
-        {
-            var fileName = Path.GetFileNameWithoutExtension(filePath);
-            var timestamp = DateTimeOffset.Now.ToString("o");
-            return $"[auto-backup] {fileName} at {timestamp}";
         }
 
         private static string ExtractCommitSha(string commitOutput)
