@@ -56,7 +56,7 @@ MonoBehaviour:
     ReadingSpeedWordsPerMinute: 200
   GitHubBackup:
     EnableGitHubSync: 1
-    RepositoryUrl: https://github.com/REDiKAN/CyberSinProject.git
+    RepositoryUrl: https://github.com/REDiKAN/CyberSinProject-Backups.git
     BackupBranchName: dialogue-backups
     CommitAuthorName: Dialogue Backup Bot
     CommitAuthorEmail: dialogue-backup-bot@local

@@ -1,8 +1,10 @@
 #if UNITY_EDITOR
-using System;
-using System.IO;
-using System.Threading.Tasks;
 using CustomLogger;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,9 +15,8 @@ namespace DialogueSystem.Editor.GitHubBackup
     {
         private const string LOG_PREFIX = "[GitHubBackup]";
         private const string POSTPONE_KEY = "DialogueBackup.GitHub.PostponeRetry";
-
         private static GitHubBackupQueue _queue;
-        private static GitHubBackupWorktreeManager _worktreeManager;
+        private static GitHubBackupRepoManager _repoManager;
         private static GitHubBackupGitClient _gitClient;
         private static bool _isProcessing;
         private static DialogueSettingsData _cachedSettings;
@@ -32,17 +33,23 @@ namespace DialogueSystem.Editor.GitHubBackup
             _queue = new GitHubBackupQueue();
             _queue.OnSyncStateChanged += () => OnSyncStateChanged?.Invoke();
             _gitClient = new GitHubBackupGitClient();
-
             _cachedSettings = LoadSettings();
+
             if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync)
                 return;
 
-            _worktreeManager = new GitHubBackupWorktreeManager(_cachedSettings.GitHubBackup.BackupBranchName);
-            var initialized = await _worktreeManager.InitializeAsync();
+            var pat = GitHubBackupCredentials.GetPAT();
+            var repoUrl = _cachedSettings.GitHubBackup.RepositoryUrl;
+
+            if (string.IsNullOrEmpty(repoUrl) || string.IsNullOrEmpty(pat))
+                return;
+
+            _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
+            var initialized = await _repoManager.InitializeAsync(repoUrl, pat);
 
             if (!initialized)
             {
-                CUL.LogError($"{LOG_PREFIX} Failed to initialize worktree");
+                CUL.LogError($"{LOG_PREFIX} Failed to initialize backup repo");
                 return;
             }
 
@@ -51,7 +58,7 @@ namespace DialogueSystem.Editor.GitHubBackup
             {
                 var result = EditorUtility.DisplayDialogComplex(
                     "GitHub Backup Sync",
-                    $"У вас {pendingCount} непушнутых бэкапов. Отправить сейчас?",
+                    $"У вас {pendingCount} ожидающих бэкапов. Отправить сейчас?",
                     "Да",
                     "Нет",
                     "Позже"
@@ -68,6 +75,36 @@ namespace DialogueSystem.Editor.GitHubBackup
             }
         }
 
+        public static void EnqueueMultipleBackups(string[] backupFilePaths)
+        {
+            if (backupFilePaths == null || backupFilePaths.Length == 0)
+                return;
+
+            if (_cachedSettings == null)
+                _cachedSettings = LoadSettings();
+
+            if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync)
+                return;
+
+            if (_repoManager == null)
+                _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
+
+            int enqueued = 0;
+            foreach (var path in backupFilePaths)
+            {
+                if (string.IsNullOrEmpty(path) || !File.Exists(path)) continue;
+                var relativePath = _repoManager.GetRelativePathInRepo(path);
+                var result = _queue.EnqueueBackup(path, relativePath);
+                if (result != null) enqueued++;
+            }
+
+            if (enqueued > 0)
+            {
+                CUL.Log($"{LOG_PREFIX} Batch enqueued {enqueued} backup(s)");
+                var _ = ProcessQueueAsync();
+            }
+        }
+
         public static void EnqueueBackup(string backupFilePath)
         {
             if (_cachedSettings == null)
@@ -76,13 +113,16 @@ namespace DialogueSystem.Editor.GitHubBackup
             if (_cachedSettings == null || !_cachedSettings.GitHubBackup.EnableGitHubSync)
                 return;
 
-            if (_worktreeManager == null)
-                _worktreeManager = new GitHubBackupWorktreeManager(_cachedSettings.GitHubBackup.BackupBranchName);
+            if (_repoManager == null)
+                _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
 
-            var relativePath = _worktreeManager.GetRelativePathInRepo(backupFilePath);
+            var relativePath = _repoManager.GetRelativePathInRepo(backupFilePath);
             var queueFilePath = _queue.EnqueueBackup(backupFilePath, relativePath);
 
-            if (queueFilePath != null) { var _ = ProcessQueueAsync(); }
+            if (queueFilePath != null)
+            {
+                var _ = ProcessQueueAsync();
+            }
         }
 
         private static async Task ProcessQueueAsync()
@@ -106,17 +146,22 @@ namespace DialogueSystem.Editor.GitHubBackup
                     return;
                 }
 
-                if (_worktreeManager == null || !_worktreeManager.IsInitialized)
+                var pat = GitHubBackupCredentials.GetPAT();
+                var repoUrl = _cachedSettings.GitHubBackup.RepositoryUrl;
+
+                if (_repoManager == null || !_repoManager.IsInitialized)
                 {
-                    _worktreeManager = new GitHubBackupWorktreeManager(_cachedSettings.GitHubBackup.BackupBranchName);
-                    var initialized = await _worktreeManager.InitializeAsync();
+                    _repoManager = new GitHubBackupRepoManager(_cachedSettings.GitHubBackup.BackupBranchName);
+                    var initialized = await _repoManager.InitializeAsync(repoUrl, pat);
                     if (!initialized)
                         return;
                 }
 
                 var pendingEntries = _queue.GetPendingEntries();
-                var pat = GitHubBackupCredentials.GetPAT();
-                var repoUrl = _cachedSettings.GitHubBackup.RepositoryUrl;
+                if (pendingEntries.Count == 0)
+                    return;
+
+                var copiedEntries = new List<SyncStateEntry>();
 
                 foreach (var entry in pendingEntries)
                 {
@@ -127,62 +172,91 @@ namespace DialogueSystem.Editor.GitHubBackup
                         continue;
                     }
 
-                    var worktreeFilePath = _worktreeManager.GetWorktreeFilePath(entry.filePath);
-                    _worktreeManager.EnsureDirectoryExists(worktreeFilePath);
+                    var repoFilePath = _repoManager.GetRepoFilePath(entry.filePath);
+                    _repoManager.EnsureDirectoryExists(repoFilePath);
+                    File.Copy(queueFilePath, repoFilePath, true);
+                    copiedEntries.Add(entry);
+                }
 
-                    File.Copy(queueFilePath, worktreeFilePath, true);
+                if (copiedEntries.Count == 0)
+                    return;
 
-                    var (addSuccess, _, addError) = await _gitClient.ExecuteGitCommandAsync(
-                        _worktreeManager.WorktreePath,
-                        $"add \"{entry.filePath}\"",
-                        pat
-                    );
+                var (addSuccess, _, addError) = await _gitClient.ExecuteGitCommandAsync(
+                    _repoManager.RepoPath,
+                    "-c credential.helper= -c core.askpass= add -A",
+                    pat
+                );
 
-                    if (!addSuccess)
-                    {
+                if (!addSuccess)
+                {
+                    foreach (var entry in copiedEntries)
                         _queue.MarkAsFailed(entry.filePath, addError);
-                        continue;
-                    }
+                    return;
+                }
 
-                    var commitMessage = GenerateCommitMessage(entry.filePath, entry.createdAt);
-                    var authorName = _cachedSettings.GitHubBackup.CommitAuthorName;
-                    var authorEmail = _cachedSettings.GitHubBackup.CommitAuthorEmail;
+                var commitMessage = GenerateBatchCommitMessage(copiedEntries);
+                var authorName = _cachedSettings.GitHubBackup.CommitAuthorName;
+                var authorEmail = _cachedSettings.GitHubBackup.CommitAuthorEmail;
 
-                    var (commitSuccess, commitOutput, commitError) = await _gitClient.ExecuteGitCommandAsync(
-                        _worktreeManager.WorktreePath,
-                        $"commit -m \"{commitMessage}\" --author=\"{authorName} <{authorEmail}>\"",
-                        pat
-                    );
+                var (commitSuccess, commitOutput, commitError) = await _gitClient.ExecuteGitCommandAsync(
+                    _repoManager.RepoPath,
+                    $"-c credential.helper= -c core.askpass= commit -m \"{commitMessage}\" --author=\"{authorName} <{authorEmail}>\"",
+                    pat
+                );
 
-                    if (!commitSuccess)
+                if (!commitSuccess)
+                {
+                    if (commitError.Contains("nothing to commit") || commitError.Contains("working tree clean"))
                     {
-                        _queue.MarkAsFailed(entry.filePath, commitError);
-                        continue;
+                        foreach (var entry in copiedEntries)
+                        {
+                            _queue.MarkAsSynced(entry.filePath, "skipped");
+                            var qfp = _queue.GetQueueFilePath(entry.filePath);
+                            if (qfp != null) _queue.RemoveFromQueue(qfp);
+                        }
+                        return;
                     }
+                    foreach (var entry in copiedEntries)
+                        _queue.MarkAsFailed(entry.filePath, commitError);
+                    return;
+                }
 
-                    var commitSha = ExtractCommitSha(commitOutput);
+                var commitSha = ExtractCommitSha(commitOutput);
+                var authenticatedUrl = _gitClient.InjectPAT(repoUrl, pat);
 
-                    var authenticatedUrl = _gitClient.InjectPAT(repoUrl, pat);
-                    var (pushSuccess, _, pushError) = await _gitClient.ExecuteGitCommandAsync(
-                        _worktreeManager.WorktreePath,
-                        $"push {authenticatedUrl} {_cachedSettings.GitHubBackup.BackupBranchName}",
+                var (pushSuccess, _, pushError) = await _gitClient.ExecuteGitCommandAsync(
+                    _repoManager.RepoPath,
+                    $"-c credential.helper= -c core.askpass= push {authenticatedUrl} {_cachedSettings.GitHubBackup.BackupBranchName}",
+                    pat
+                );
+
+                if (!pushSuccess && pushError.Contains("has no upstream"))
+                {
+                    (pushSuccess, _, pushError) = await _gitClient.ExecuteGitCommandAsync(
+                        _repoManager.RepoPath,
+                        $"-c credential.helper= -c core.askpass= push -u {authenticatedUrl} {_cachedSettings.GitHubBackup.BackupBranchName}",
                         pat
                     );
+                }
 
-                    if (pushSuccess)
+                if (pushSuccess)
+                {
+                    foreach (var entry in copiedEntries)
                     {
                         _queue.MarkAsSynced(entry.filePath, commitSha);
-                        _queue.RemoveFromQueue(queueFilePath);
+                        var qfp = _queue.GetQueueFilePath(entry.filePath);
+                        if (qfp != null) _queue.RemoveFromQueue(qfp);
+                    }
 
-                        if (!_cachedSettings.GitHubBackup.SilentOnSuccess)
-                        {
-                            CUL.Success($"{LOG_PREFIX} Successfully pushed: {Path.GetFileName(entry.filePath)}");
-                        }
-                    }
-                    else
+                    if (!_cachedSettings.GitHubBackup.SilentOnSuccess)
                     {
-                        _queue.MarkAsFailed(entry.filePath, pushError);
+                        CUL.Success($"{LOG_PREFIX} Batch pushed {copiedEntries.Count} backup(s) in commit {commitSha?.Substring(0, Math.Min(7, commitSha?.Length ?? 0))}");
                     }
+                }
+                else
+                {
+                    foreach (var entry in copiedEntries)
+                        _queue.MarkAsFailed(entry.filePath, pushError);
                 }
             }
             catch (Exception ex)
@@ -195,11 +269,25 @@ namespace DialogueSystem.Editor.GitHubBackup
             }
         }
 
+        private static string GenerateBatchCommitMessage(List<SyncStateEntry> entries)
+        {
+            var timestamp = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            if (entries.Count == 1)
+            {
+                var fileName = Path.GetFileNameWithoutExtension(entries[0].filePath);
+                return $"[auto-backup] {fileName} at {timestamp}";
+            }
+            var fileNames = entries.Select(e => Path.GetFileNameWithoutExtension(e.filePath)).Take(5).ToList();
+            var namesList = string.Join(", ", fileNames);
+            if (entries.Count > 5) namesList += $" +{entries.Count - 5} more";
+            return $"[auto-backup] Batch: {entries.Count} dialogue backups ({namesList}) at {timestamp}";
+        }
+
         private static string GenerateCommitMessage(string filePath, string createdAt)
         {
             var fileName = Path.GetFileNameWithoutExtension(filePath);
             var timestamp = DateTimeOffset.Now.ToString("o");
-            return $"[auto-backup] {fileName} — {timestamp}";
+            return $"[auto-backup] {fileName} at {timestamp}";
         }
 
         private static string ExtractCommitSha(string commitOutput)
@@ -221,11 +309,27 @@ namespace DialogueSystem.Editor.GitHubBackup
                 }
             }
 
+            foreach (var line in lines)
+            {
+                if (line.Contains("master") || line.Contains("main") || line.Contains("dialogue-backups"))
+                {
+                    var parts = line.Split(' ');
+                    foreach (var part in parts)
+                    {
+                        if (part.Length >= 7 && part.Length <= 40 && System.Text.RegularExpressions.Regex.IsMatch(part, "^[a-f0-9]+$"))
+                        {
+                            return part;
+                        }
+                    }
+                }
+            }
+
             return null;
         }
 
         public static void PushNow()
         {
+            EditorPrefs.DeleteKey(POSTPONE_KEY);
             var _ = ProcessQueueAsync();
         }
 

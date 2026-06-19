@@ -32,6 +32,13 @@ namespace DialogueSystem.Editor.GitHubBackup
                     StandardErrorEncoding = Encoding.UTF8
                 };
 
+                startInfo.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0";
+                startInfo.EnvironmentVariables["GCM_INTERACTIVE"] = "never";
+                startInfo.EnvironmentVariables["GCM_MODAL_PROMPT"] = "0";
+                startInfo.EnvironmentVariables["GIT_ASKPASS"] = "";
+                startInfo.EnvironmentVariables["SSH_ASKPASS"] = "";
+                startInfo.EnvironmentVariables["GIT_CREDENTIAL_HELPER"] = "";
+
                 using (var process = new Process { StartInfo = startInfo })
                 {
                     var outputBuilder = new StringBuilder();
@@ -42,7 +49,6 @@ namespace DialogueSystem.Editor.GitHubBackup
                         if (e.Data != null)
                             outputBuilder.AppendLine(e.Data);
                     };
-
                     process.ErrorDataReceived += (sender, e) =>
                     {
                         if (e.Data != null)
@@ -102,7 +108,11 @@ namespace DialogueSystem.Editor.GitHubBackup
             var authenticatedUrl = InjectPAT(url, pat);
             var maskedUrl = MaskPAT(url);
 
-            var (success, _, _) = await ExecuteGitCommandAsync(".", $"ls-remote {authenticatedUrl}", pat);
+            var (success, _, _) = await ExecuteGitCommandAsync(
+                ".",
+                $"-c credential.helper= ls-remote {authenticatedUrl}",
+                pat
+            );
 
             if (success)
                 CUL.Log($"{LOG_PREFIX} Remote accessible: {maskedUrl}");

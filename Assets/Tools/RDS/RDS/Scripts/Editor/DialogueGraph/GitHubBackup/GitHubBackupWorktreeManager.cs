@@ -8,82 +8,91 @@ using UnityEngine;
 
 namespace DialogueSystem.Editor.GitHubBackup
 {
-    public class GitHubBackupWorktreeManager
+    public class GitHubBackupRepoManager
     {
         private const string LOG_PREFIX = "[GitHubBackup]";
-        private readonly string _worktreePath;
+        private readonly string _repoPath;
         private readonly string _branchName;
         private readonly GitHubBackupGitClient _gitClient;
         private bool _isInitialized;
 
-        public string WorktreePath => _worktreePath;
+        public string RepoPath => _repoPath;
         public bool IsInitialized => _isInitialized;
 
-        public GitHubBackupWorktreeManager(string branchName)
+        public GitHubBackupRepoManager(string branchName)
         {
             _branchName = branchName;
-            _worktreePath = Path.Combine(Application.dataPath, "..", "Library", "DialogueBackupGitHub", "worktree");
+            _repoPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", "DialogueBackupGitHub", "backups-repo"));
             _gitClient = new GitHubBackupGitClient();
         }
 
-        public async Task<bool> InitializeAsync()
+        public async Task<bool> InitializeAsync(string remoteUrl, string pat)
         {
             if (_isInitialized)
                 return true;
 
             try
             {
-                var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-
-                if (Directory.Exists(_worktreePath))
+                if (!Directory.Exists(_repoPath))
                 {
-                    try { Directory.Delete(_worktreePath, true); } catch { }
+                    Directory.CreateDirectory(_repoPath);
+                    CUL.Log($"{LOG_PREFIX} Created backup repo directory");
                 }
 
-                var (success, output, error) = await _gitClient.ExecuteGitCommandAsync(
-                    projectRoot,
-                    $"worktree list"
+                var gitDir = Path.Combine(_repoPath, ".git");
+                if (!Directory.Exists(gitDir))
+                {
+                    var (initSuccess, _, initError) = await _gitClient.ExecuteGitCommandAsync(
+                        _repoPath,
+                        "-c credential.helper= -c core.askpass= init"
+                    );
+
+                    if (!initSuccess)
+                    {
+                        CUL.LogError($"{LOG_PREFIX} Failed to init repo: {initError}");
+                        return false;
+                    }
+
+                    await _gitClient.ExecuteGitCommandAsync(
+                        _repoPath,
+                        $"-c credential.helper= -c core.askpass= checkout -b {_branchName}"
+                    );
+
+                    var authenticatedUrl = _gitClient.InjectPAT(remoteUrl, pat);
+                    await _gitClient.ExecuteGitCommandAsync(
+                        _repoPath,
+                        $"-c credential.helper= -c core.askpass= remote add origin {authenticatedUrl}"
+                    );
+
+                    CUL.Log($"{LOG_PREFIX} Backup repo initialized");
+                }
+
+                var (branchSuccess, branchOutput, _) = await _gitClient.ExecuteGitCommandAsync(
+                    _repoPath,
+                    "-c credential.helper= -c core.askpass= branch --show-current"
                 );
 
-                if (success && output.Contains(_worktreePath))
+                if (branchSuccess && !string.IsNullOrEmpty(branchOutput) && branchOutput.Trim() != _branchName)
                 {
-                    _isInitialized = true;
-                    CUL.Log($"{LOG_PREFIX} Worktree already exists");
-                    return true;
+                    await _gitClient.ExecuteGitCommandAsync(
+                        _repoPath,
+                        $"-c credential.helper= -c core.askpass= checkout {_branchName}"
+                    );
                 }
 
-                (success, output, error) = await _gitClient.ExecuteGitCommandAsync(
-                    projectRoot,
-                    $"worktree add -B {_branchName} \"{_worktreePath}\""
-                );
-
-                if (success)
-                {
-                    _isInitialized = true;
-                    CUL.Log($"{LOG_PREFIX} Worktree initialized successfully");
-                    return true;
-                }
-
-                CUL.LogError($"{LOG_PREFIX} Failed to initialize worktree: {error}");
-                return false;
+                _isInitialized = true;
+                return true;
             }
             catch (Exception ex)
             {
-                CUL.LogError($"{LOG_PREFIX} Exception during worktree initialization: {ex.Message}");
+                CUL.LogError($"{LOG_PREFIX} Exception during repo initialization: {ex.Message}");
                 return false;
             }
         }
 
-        public string GetRelativePathInRepo(string absoluteFilePath)
+        public string GetRepoFilePath(string relativePath)
         {
-            var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            var relativePath = Path.GetRelativePath(projectRoot, absoluteFilePath);
-            return relativePath.Replace("\\", "/");
-        }
-
-        public string GetWorktreeFilePath(string relativePath)
-        {
-            return Path.Combine(_worktreePath, relativePath);
+            return Path.Combine(_repoPath, relativePath);
         }
 
         public void EnsureDirectoryExists(string filePath)
@@ -93,6 +102,13 @@ namespace DialogueSystem.Editor.GitHubBackup
             {
                 Directory.CreateDirectory(directory);
             }
+        }
+
+        public string GetRelativePathInRepo(string absoluteFilePath)
+        {
+            var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            var relativePath = Path.GetRelativePath(projectRoot, absoluteFilePath);
+            return relativePath.Replace("\\", "/");
         }
     }
 }
