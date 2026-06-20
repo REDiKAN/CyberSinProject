@@ -17,7 +17,6 @@ namespace DialogueSystem.Editor
         public string SelectedVariable { get; set; } = "";
         public ComparisonType Comparison;
         public float CompareValue;
-
         private ObjectField characterField;
         private DropdownField variableDropdown;
         private DropdownField comparisonDropdown;
@@ -28,42 +27,26 @@ namespace DialogueSystem.Editor
         {
             base.Initialize(position);
             title = "Character Condition (Float)";
-
             characterField = new ObjectField("Character") { objectType = typeof(CharacterData) };
-            characterField.RegisterValueChangedCallback(evt =>
-            {
-                CharacterAsset = evt.newValue as CharacterData;
-                RefreshVariableDropdown();
-                UpdateValidationState();
-            });
+            characterField.RegisterValueChangedCallback(evt => { CharacterAsset = evt.newValue as CharacterData; RefreshVariableDropdown(); UpdateValidationState(); GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile(); });
             mainContainer.Add(characterField);
 
             variableDropdown = new DropdownField("Variable") { choices = new List<string>() };
-            variableDropdown.RegisterValueChangedCallback(evt =>
-            {
-                SelectedVariable = evt.newValue;
-                UpdateValidationState();
-            });
+            variableDropdown.RegisterValueChangedCallback(evt => { SelectedVariable = evt.newValue; UpdateValidationState(); GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile(); });
             mainContainer.Add(variableDropdown);
 
             var choices = System.Enum.GetNames(typeof(ComparisonType));
             comparisonDropdown = new DropdownField(choices.ToList(), choices[0]);
             comparisonDropdown.label = "Comparison";
-            comparisonDropdown.RegisterValueChangedCallback(evt =>
-                Comparison = (ComparisonType)System.Enum.Parse(typeof(ComparisonType), evt.newValue));
+            comparisonDropdown.RegisterValueChangedCallback(evt => { Comparison = (ComparisonType)System.Enum.Parse(typeof(ComparisonType), evt.newValue); GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile(); });
             mainContainer.Add(comparisonDropdown);
 
             valueField = new FloatField("Value");
-            valueField.RegisterValueChangedCallback(evt => CompareValue = evt.newValue);
+            valueField.RegisterValueChangedCallback(evt => { CompareValue = evt.newValue; GetFirstAncestorOfType<DialogueGraphView>()?.MarkUnsavedChangeWithoutFile(); });
             mainContainer.Add(valueField);
 
-            _warningIcon = new Label("⚠️")
-            {
-                tooltip = "Missing Character or Variable assignment",
-                style = { color = new Color(1f, 0.666f, 0f), fontSize = 14f, position = Position.Absolute, right = 30f, top = 2f }
-            };
+            _warningIcon = new Label("⚠️") { tooltip = "Missing Character or Variable assignment", style = { color = new Color(1f, 0.666f, 0f), fontSize = 14f, position = Position.Absolute, right = 30f, top = 2f } };
             titleContainer.Add(_warningIcon);
-
             RefreshExpandedState();
             RefreshPorts();
             UpdateValidationState();
@@ -72,15 +55,10 @@ namespace DialogueSystem.Editor
         private void RefreshVariableDropdown()
         {
             var choices = new List<string>();
-            if (CharacterAsset != null)
-            {
-                choices = CharacterAsset.Variables.Where(v => v.Type == VariableType.Float).Select(v => v.VariableName).ToList();
-            }
+            if (CharacterAsset != null) choices = CharacterAsset.Variables.Where(v => v.Type == VariableType.Float).Select(v => v.VariableName).ToList();
             variableDropdown.choices = choices;
-            if (!string.IsNullOrEmpty(SelectedVariable) && choices.Contains(SelectedVariable))
-                variableDropdown.value = SelectedVariable;
-            else if (choices.Count > 0)
-                variableDropdown.value = choices[0];
+            if (!string.IsNullOrEmpty(SelectedVariable) && choices.Contains(SelectedVariable)) variableDropdown.value = SelectedVariable;
+            else if (choices.Count > 0) variableDropdown.value = choices[0];
         }
 
         public void UpdateUIFromData()
@@ -90,34 +68,22 @@ namespace DialogueSystem.Editor
             variableDropdown?.SetValueWithoutNotify(SelectedVariable);
             comparisonDropdown?.SetValueWithoutNotify(Comparison.ToString());
             valueField?.SetValueWithoutNotify(CompareValue);
+            UpdateValidationState();
         }
 
         [System.Serializable]
-        private class SerializedData
-        {
-            public string CharacterAssetGuid;
-            public string SelectedVariable;
-            public string Comparison;
-            public float CompareValue;
-        }
+        private class SerializedData { public string CharacterAssetGuid; public string SelectedVariable; public string Comparison; public float CompareValue; }
 
         public override string SerializeNodeData()
         {
-            var data = new SerializedData
-            {
-                CharacterAssetGuid = CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(CharacterAsset) : "",
-                SelectedVariable = SelectedVariable,
-                Comparison = Comparison.ToString(),
-                CompareValue = CompareValue
-            };
+            var data = new SerializedData { CharacterAssetGuid = CharacterAsset ? AssetDatabaseHelper.GetAssetGuid(CharacterAsset) : "", SelectedVariable = SelectedVariable, Comparison = Comparison.ToString(), CompareValue = CompareValue };
             return JsonUtility.ToJson(data);
         }
 
         public override void DeserializeNodeData(string jsonData)
         {
             var data = JsonUtility.FromJson<SerializedData>(jsonData);
-            if (!string.IsNullOrEmpty(data.CharacterAssetGuid))
-                CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.CharacterAssetGuid);
+            if (!string.IsNullOrEmpty(data.CharacterAssetGuid)) CharacterAsset = AssetDatabaseHelper.LoadAssetFromGuid<CharacterData>(data.CharacterAssetGuid);
             SelectedVariable = data.SelectedVariable;
             Comparison = (ComparisonType)Enum.Parse(typeof(ComparisonType), data.Comparison);
             CompareValue = data.CompareValue;
@@ -127,16 +93,8 @@ namespace DialogueSystem.Editor
 
         private void UpdateValidationState()
         {
-            if (CharacterAsset == null || string.IsNullOrEmpty(SelectedVariable))
-            {
-                AddToClassList("node-missing-character-var");
-                if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.Flex;
-            }
-            else
-            {
-                RemoveFromClassList("node-missing-character-var");
-                if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.None;
-            }
+            if (CharacterAsset == null || string.IsNullOrEmpty(SelectedVariable)) { AddToClassList("node-missing-character-var"); if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.Flex; }
+            else { RemoveFromClassList("node-missing-character-var"); if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.None; }
         }
     }
 }
