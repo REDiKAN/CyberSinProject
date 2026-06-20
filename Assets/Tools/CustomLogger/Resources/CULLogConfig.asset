@@ -21,31 +21,7 @@ MonoBehaviour:
   SearchDebounceMs: 250
   MinLogLevel: 0
   SortByLevel: 0
-  SourceRules:
-  - Pattern: Addressables, GameBootstrapper, ResourceLoadingSystem, GameDirector
-    TagName: '[Data/State]'
-    Color: {r: 0.3, g: 0.7, b: 1, a: 1}
-    Priority: 10
-    IgnoreLogs: 0
-    EnableSemanticSorting: 1
-  - Pattern: UI
-    TagName: '[UI]'
-    Color: {r: 1, g: 0.3, b: 0.7, a: 1}
-    Priority: 10
-    IgnoreLogs: 0
-    EnableSemanticSorting: 1
-  - Pattern: NovellUiController
-    TagName: '[UINovell]'
-    Color: {r: 0.9056604, g: 0.6450694, b: 0.7935626, a: 1}
-    Priority: 11
-    IgnoreLogs: 0
-    EnableSemanticSorting: 1
-  - Pattern: RDS
-    TagName: '[RDS]'
-    Color: {r: 0.4245283, g: 0.05006229, b: 0.05006229, a: 1}
-    Priority: 10
-    IgnoreLogs: 0
-    EnableSemanticSorting: 1
+  SourceRules: []
   LevelRules:
   - Pattern: '\[SUCCESS\]'
     LevelType: 2
@@ -53,3 +29,11 @@ MonoBehaviour:
   - Pattern: '\[SLOG\]'
     LevelType: 0
     Color: {r: 1, g: 1, b: 1, a: 1}
+  - Pattern: '\[Init\]'
+    LevelType: 0
+    Color: {r: 0.15690637, g: 0.5001681, b: 0.8113208, a: 1}
+  TagRules:
+  - Pattern: Init
+    TagName: Init
+    IgnoreMode: 0
+    IgnoreLogs: 0

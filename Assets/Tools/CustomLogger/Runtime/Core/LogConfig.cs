@@ -38,7 +38,12 @@ namespace CustomLogger
         [Header("Rules")]
         public List<SourceRule> SourceRules = new List<SourceRule>();
         public List<LevelRule>  LevelRules  = new List<LevelRule>();
+        public List<TagRule>    TagRules    = new List<TagRule>();
 
+        
+        public static event System.Action OnConfigChanged;
+        private int _compileCount;
+        public int CompileCount => _compileCount;
         // ------------------------------------------------------------------ //
         // Singleton via Resources
         // ------------------------------------------------------------------ //
@@ -67,6 +72,7 @@ namespace CustomLogger
         /// </summary>
         public void CompileRules()
         {
+            _compileCount++;
             foreach (var rule in SourceRules)
             {
                 if (!rule.TryCompile(out string err))
@@ -78,6 +84,13 @@ namespace CustomLogger
                 if (!rule.TryCompile(out string err))
                     Debug.LogWarning($"[CUL] LevelRule '{rule.Pattern}' is invalid: {err}");
             }
+            
+            foreach (var rule in TagRules)
+            {
+                if (!rule.TryCompile(out string err))
+                    Debug.LogWarning($"[CUL] TagRule '{rule.Pattern}' is invalid: {err}");
+            }
+            OnConfigChanged?.Invoke();
         }
 
         private void OnEnable()

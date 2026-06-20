@@ -83,7 +83,7 @@
         <ui:VisualElement class="cul-details" style="width: 40%; background-color: rgb(37, 37, 37); padding: 8px; border-left-width: 1px; border-left-color: rgb(26, 26, 26); flex-direction: column;">
             <ui:Label text="[SceneLoad] [Error]  NullReferenceException: Object reference not set to an instance of an object" class="cul-detail-message"/>
             <ui:ScrollView class="cul-detail-stack-scroll" style="flex-grow: 1; background-color: rgb(26, 26, 26); border-radius: 3px; padding: 4px; margin-bottom: 8px; min-height: 60px;">
-                <ui:Label text="at GameManager.Initialize () [0x0008f] in Assets/Scripts/GameManager.cs:145 at SceneLoader.OnSceneLoaded (UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) [0x00025] in Assets/Scripts/SceneLoader.cs:67 at UnityEngine.SceneManagement.SceneManager.LoadScene (System.String sceneName, UnityEngine.SceneManagement.LoadSceneMode mode) [0x00e7b] at Main.() [0x00008] in Assets/Scripts/Main.cs:23" class="cul-detail-stack"/>
+                
             </ui:ScrollView>
             <ui:VisualElement class="cul-btn-row" style="flex-direction: row; align-items: center; flex-shrink: 0;">
                 <ui:Button name="copyStackBtn" text="Copy StackTrace" style="margin-right: 8px; height: 22px; flex-shrink: 0;"/>

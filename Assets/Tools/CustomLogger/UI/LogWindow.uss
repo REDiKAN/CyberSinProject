@@ -176,10 +176,6 @@
 .cul-details {
     background-color: rgb(37, 37, 37);
     padding: 8px;
-    border-top-width: 1px;
-    border-top-color: rgb(26, 26, 26);
-    border-top-right-radius: 3px;
-    border-top-left-radius: 3px;
     flex-direction: column;
     flex-shrink: 0;
     min-height: 140px;
@@ -221,17 +217,20 @@
     flex-shrink: 0;
 }
 
+/* Кликабельный невидимый хитбокс драглайна */
 .unity-two-pane-split-view__dragline {
-    width: auto;
-    height: 4px;
-    flex-grow: 0;
-    flex-shrink: 0;
-    cursor: resize-vertical;
-    background-color: rgb(26, 26, 26);
-    border-top-width: 1px;
-    border-top-color: rgb(58, 58, 58);
-    border-bottom-width: 1px;
-    border-bottom-color: rgb(26, 26, 26);
+    background-color: transparent;
+}
+
+/* Тонкая линия разделителя (якорь) */
+.unity-two-pane-split-view__dragline-anchor {
+    background-color: rgb(58, 58, 58);
+    height: 1px; /* Гарантируем толщину ровно в 1 пиксель без смещений */
+}
+
+/* Подсветка при наведении */
+.unity-two-pane-split-view__dragline-anchor:hover {
+    background-color: rgb(100, 150, 200);
 }
 
 .unity-collection-view__item {
@@ -245,4 +244,25 @@
 
 .cul-level-separator {
    margin-left: 0px;
+}
+
+/* Обычная строка стектрейса */
+.cul-stack-line {
+    font-size: 10px;
+    color: rgb(136, 136, 136);
+    padding: 1px 4px;
+    margin: 0;
+    white-space: normal;
+}
+
+/* Строка, содержащая ссылку на файл */
+.cul-stack-line--link {
+    color: rgb(100, 150, 200); /* Приятный сине-голубой цвет ссылки */
+    cursor: link; /* Меняет курсор на руку при наведении */
+}
+
+/* Эффект наведения курсора на ссылку */
+.cul-stack-line--link:hover {
+    color: rgb(150, 200, 255);
+    background-color: rgba(255, 255, 255, 0.05); /* Легкий подсвет фона */
 }

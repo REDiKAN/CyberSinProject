@@ -22,7 +22,7 @@ MonoBehaviour:
     TargetPortName: Input
   - BaseNodeGuid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
     PortName: Next
-    TargetNodeGuid: 7518e390-95d9-41cf-bdcb-b4a68933c32c
+    TargetNodeGuid: 2775578a-981a-4305-96c0-d9bb5f91f30b
     TargetPortName: Input
   - BaseNodeGuid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
     PortName: Next
@@ -31,6 +31,10 @@ MonoBehaviour:
   - BaseNodeGuid: 45c3349b-e979-4a42-999c-e78fad67e2b3
     PortName: Output
     TargetNodeGuid: 5d79f03c-5d66-430e-8bfd-88e2b4e6e14a
+    TargetPortName: Input
+  - BaseNodeGuid: 2775578a-981a-4305-96c0-d9bb5f91f30b
+    PortName: Output
+    TargetNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
     TargetPortName: Input
   - BaseNodeGuid: 7518e390-95d9-41cf-bdcb-b4a68933c32c
     PortName: Output
@@ -408,20 +412,41 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 6c8210ae-6619-44eb-b799-52344b2712d6
     TargetPortName: Input
+  - BaseNodeGuid: 557bd852-6dd9-46c4-8837-134eb225139b
+    PortName: Next
+    TargetNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
+    TargetPortName: Input
+  - BaseNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
+    PortName: Next
+    TargetNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
+    TargetPortName: Input
+  - BaseNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
+    PortName: Output
+    TargetNodeGuid: eda4e991-f019-47d5-9a60-b47cea7e71fd
+    TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
-  - Guid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
-    Position: {x: 26170, y: 300}
-    ResponseText: "\u0425\u043E\u0440\u043E\u0448\u043E."
-    AudioClipGuid: 
-    NodeType: OptionNodeText
   - Guid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
     Position: {x: 26162, y: -55}
     ResponseText: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0442\u0443 \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C."
     AudioClipGuid: 
     NodeType: OptionNodeText
+  - Guid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
+    Position: {x: 26170, y: 300}
+    ResponseText: "\u0425\u043E\u0440\u043E\u0448\u043E."
+    AudioClipGuid: 
+    NodeType: OptionNodeText
+  - Guid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
+    Position: {x: 26170, y: 621}
+    ResponseText: ???
+    AudioClipGuid: 
+    NodeType: OptionNodeText
   ExposedProperties: []
   IntExposedProperties:
+  - PropertyName: New Int Property
+    IntValue: 0
+    MinValue: 0
+    MaxValue: 100
   - PropertyName: New Int Property
     IntValue: 0
     MinValue: 0
@@ -469,8 +494,22 @@ MonoBehaviour:
     SelectedVariable: Love
     Operator: 1
     Value: 1
+  - Guid: 2775578a-981a-4305-96c0-d9bb5f91f30b
+    Position: {x: 26442, y: 146}
+    CharacterAssetGuid: 6707ee704b93e5345b23dbde7f36dca3
+    CharacterName: Elly
+    SelectedVariable: Love
+    Operator: 2
+    Value: 1
   - Guid: 7518e390-95d9-41cf-bdcb-b4a68933c32c
-    Position: {x: 26430, y: 300}
+    Position: {x: 26442, y: 383}
+    CharacterAssetGuid: 6707ee704b93e5345b23dbde7f36dca3
+    CharacterName: Elly
+    SelectedVariable: Love
+    Operator: 2
+    Value: 1
+  - Guid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
+    Position: {x: 26442, y: 621}
     CharacterAssetGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     CharacterName: Alise
     SelectedVariable: Love
@@ -1049,13 +1088,6 @@ MonoBehaviour:
     SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
     SpeakerName: Player
     FocusOnSpeaker: 0
-  - Guid: 1ca6b11e-8abf-4352-b776-4cd85482a894
-    Position: {x: 26743, y: 300}
-    DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
-    AudioClipGuid: 
-    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
-    SpeakerName: Player
-    FocusOnSpeaker: 0
   - Guid: 3e686078-8d58-4c56-b815-631ce59f52e2
     Position: {x: 27034, y: 300}
     DialogueText: "\u042F \u043E\u0442\u0432\u0435\u0440\u043D\u0443\u043B\u0441\u044F
@@ -1543,6 +1575,20 @@ MonoBehaviour:
     AudioClipGuid: 
     SpeakerGuid: 40abae04ede9e9248aeafdd2bbdb2371
     SpeakerName: PlayerT
+    FocusOnSpeaker: 0
+  - Guid: 1ca6b11e-8abf-4352-b776-4cd85482a894
+    Position: {x: 26743, y: 300}
+    DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
+    FocusOnSpeaker: 0
+  - Guid: eda4e991-f019-47d5-9a60-b47cea7e71fd
+    Position: {x: 26743, y: 626}
+    DialogueText: "\u0425\u043E\u0440\u043E\u0448\u043E, \u043A\u043E\u043D\u0435\u0447\u043D\u043E."
+    AudioClipGuid: 
+    SpeakerGuid: c8b7b23c754dff644b78362fc82d0095
+    SpeakerName: Player
     FocusOnSpeaker: 0
   PreviewDialogueNodeDatas: []
   RequestNodeDatas: []

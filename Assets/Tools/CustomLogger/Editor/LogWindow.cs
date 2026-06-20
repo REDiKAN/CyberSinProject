@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -38,15 +40,18 @@ namespace CustomLogger.Editor
         // UI references
         // ------------------------------------------------------------------ //
 
-        private ListView  _listView;
-        private TextField _searchField;
-        private Toggle    _collapseToggle;
-        private Toggle    _sortByLevelToggle;
-        private Toggle    _pauseToggle;
-        private Label     _detailMessage;
-        private Label     _detailStackTrace;
-        private Button    _copyStackBtn;
-        private Button    _openScriptBtn;
+        private ListView   _listView;
+        private TextField  _searchField;
+        private Toggle     _collapseToggle;
+        private Toggle     _sortByLevelToggle;
+        private Toggle     _pauseToggle;
+        private Label      _detailMessage;
+        
+        // ИСПРАВЛЕНО: Вместо Label храним ссылку непосредственно на ScrollView стектрейса
+        private ScrollView _stackTraceScroll;
+        
+        private Button     _copyStackBtn;
+        private Button     _openScriptBtn;
 
         // ------------------------------------------------------------------ //
         // State
@@ -209,10 +214,24 @@ namespace CustomLogger.Editor
                 splitViewContainer.Clear();
                 
                 // Create split view
-                var splitView = new TwoPaneSplitView(1, 120f, TwoPaneSplitViewOrientation.Vertical);
+                var splitView = new TwoPaneSplitView(1, 140f, TwoPaneSplitViewOrientation.Vertical);
                 splitView.style.flexGrow = 1;
                 splitView.style.flexShrink = 1;
                 splitView.style.minHeight = 0;
+
+                splitView.RegisterCallback<GeometryChangedEvent>(evt =>
+                {
+                    if (evt.oldRect.width == 0 && evt.newRect.width > 0)
+                    {
+                        splitView.schedule.Execute(() =>
+                        {
+                            if (splitView.fixedPane != null)
+                            {
+                                splitView.fixedPane.style.height = 140f;
+                            }
+                        }).StartingIn(30); // Задержка в 30 миллисекунд (безопасный буфер)
+                    }
+                });
 
                 // -- ListView --
                 _listView = new ListView
@@ -237,14 +256,9 @@ namespace CustomLogger.Editor
                 _detailMessage.AddToClassList("cul-detail-message");
                 _detailMessage.style.whiteSpace = WhiteSpace.Normal;
 
-                // Stack trace in a scrollable container
-                var stackTraceScroll = new ScrollView();
-                stackTraceScroll.AddToClassList("cul-detail-stack-scroll");
-                
-                _detailStackTrace = new Label();
-                _detailStackTrace.AddToClassList("cul-detail-stack");
-                _detailStackTrace.style.whiteSpace = WhiteSpace.Normal;
-                stackTraceScroll.Add(_detailStackTrace);
+                // ИСПРАВЛЕНО: Создаем контейнер прокрутки стектрейса, не вкладывая туда статический Label
+                _stackTraceScroll = new ScrollView();
+                _stackTraceScroll.AddToClassList("cul-detail-stack-scroll");
 
                 var btnRow    = new VisualElement();
                 btnRow.AddToClassList("cul-btn-row");
@@ -255,7 +269,7 @@ namespace CustomLogger.Editor
                 btnRow.Add(_openScriptBtn);
 
                 details.Add(_detailMessage);
-                details.Add(stackTraceScroll);
+                details.Add(_stackTraceScroll);
                 details.Add(btnRow);
                 splitView.Add(details);
 
@@ -588,8 +602,8 @@ namespace CustomLogger.Editor
         {
             if (entry == null)
             {
-                if (_detailMessage    != null) _detailMessage.text    = string.Empty;
-                if (_detailStackTrace != null) _detailStackTrace.text = string.Empty;
+                if (_detailMessage      != null) _detailMessage.text    = string.Empty;
+                if (_stackTraceScroll   != null) _stackTraceScroll.Clear();
                 _openScriptBtn?.SetEnabled(false);
                 return;
             }
@@ -597,11 +611,70 @@ namespace CustomLogger.Editor
             if (_detailMessage != null)
                 _detailMessage.text = $"[{entry.SourceTag}] [{entry.CustomLevel}]  {entry.Message}";
 
-            // Show stack trace
-            if (_detailStackTrace != null)
-                _detailStackTrace.text = entry.StackTrace ?? string.Empty;
+            // ИСПРАВЛЕНО: Вместо прямой записи строки вызываем наш парсер для ScrollView
+            PopulateStackTrace(_stackTraceScroll, entry.StackTrace);
 
             _openScriptBtn?.SetEnabled(!string.IsNullOrEmpty(entry.FilePath));
+        }
+
+        // НОВОЕ: Метод парсит стек построчно и создает интерактивные строки-гиперссылки
+        private void PopulateStackTrace(ScrollView scrollView, string stackTrace)
+        {
+            if (scrollView == null) return;
+            scrollView.Clear();
+
+            if (string.IsNullOrEmpty(stackTrace))
+                return;
+
+            // Регулярные выражения для поиска путей к файлам и строк в стеке
+            var fileLineParser = new Regex(@"in (.+\.cs):(\d+)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            var unityStyleParser = new Regex(@"\((Assets/.+\.cs):(\d+)\)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+            string[] lines = stackTrace.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (string line in lines)
+            {
+                var lineLabel = new Label(line.Trim());
+                lineLabel.AddToClassList("cul-stack-line");
+                lineLabel.style.whiteSpace = WhiteSpace.Normal;
+
+                string filePath = string.Empty;
+                int lineNumber = 0;
+                bool isLink = false;
+
+                var match = fileLineParser.Match(line);
+                if (match.Success)
+                {
+                    filePath = match.Groups[1].Value;
+                    int.TryParse(match.Groups[2].Value, out lineNumber);
+                    isLink = true;
+                }
+                else
+                {
+                    match = unityStyleParser.Match(line);
+                    if (match.Success)
+                    {
+                        filePath = match.Groups[1].Value;
+                        int.TryParse(match.Groups[2].Value, out lineNumber);
+                        isLink = true;
+                    }
+                }
+
+                if (isLink && !string.IsNullOrEmpty(filePath))
+                {
+                    string absolutePath = Path.GetFullPath(filePath);
+                    if (File.Exists(absolutePath))
+                    {
+                        lineLabel.AddToClassList("cul-stack-line--link");
+                        lineLabel.RegisterCallback<ClickEvent>(evt =>
+                        {
+                            UnityEditorInternal.InternalEditorUtility.OpenFileAtLineExternal(absolutePath, lineNumber);
+                        });
+                    }
+                }
+
+                scrollView.Add(lineLabel);
+            }
         }
     }
 }

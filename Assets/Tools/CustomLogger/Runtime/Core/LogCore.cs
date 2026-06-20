@@ -36,6 +36,10 @@ namespace CustomLogger
         public static void Initialize()
         {
             Application.logMessageReceivedThreaded -= OnLogMessageReceived;
+            
+            // НОВОЕ: Отписываемся и подписываемся на события изменений конфигурации
+            LogConfig.OnConfigChanged -= HandleConfigChanged;
+            LogConfig.OnConfigChanged += HandleConfigChanged;
 
             _queue = new ConcurrentQueue<LogEntry>();
             lock (RawLogs)
@@ -50,6 +54,13 @@ namespace CustomLogger
             _configCache?.CompileRules();
 
             Application.logMessageReceivedThreaded += OnLogMessageReceived;
+        }
+
+        // НОВОЕ: Обработчик изменения настроек в инспекторе
+        private static void HandleConfigChanged()
+        {
+            // Оповещаем UI-окно о необходимости перестроить логи (RebuildAndRefresh)
+            OnLogsUpdated?.Invoke();
         }
 #endif
 
@@ -89,10 +100,19 @@ namespace CustomLogger
             ProcessAndEnqueueInternal(message, stackTrace, nativeType, hash);
         }
 
-        private static void ProcessAndEnqueueInternal(string cleanMessage, string stackTrace, LogType nativeType, int hash)
+                private static void ProcessAndEnqueueInternal(string cleanMessage, string stackTrace, LogType nativeType, int hash)
         {
             var config = _configCache;
             if (config == null) return;
+
+            // Находим совпадение по правилам тегов (проверяем только текст паттерна)
+            var matchedTagRule = ResolveTagRule(cleanMessage, config);
+            if (matchedTagRule != null)
+            {
+                // ИСПРАВЛЕНО: Отбрасываем лог полностью (Hard) только если само правило включено (IgnoreLogs == true)
+                if (matchedTagRule.IgnoreLogs && matchedTagRule.IgnoreMode == TagIgnoreMode.Hard)
+                    return;
+            }
 
             var customLevel = ResolveLevel(cleanMessage, nativeType, config);
             if (customLevel < config.MinLogLevel) return;
@@ -114,12 +134,49 @@ namespace CustomLogger
                 AggregationHash = hash,
                 SourceTag       = sourceInfo.tag,
                 SourceColor     = sourceInfo.color,
-                SemanticSortEnabled = sourceInfo.semanticSortEnabled
+                SemanticSortEnabled = sourceInfo.semanticSortEnabled,
+                
+                // ИСПРАВЛЕНО: Записываем имя тега всегда. Даже если сокрытие выключено, 
+                // лог должен знать свой тег, чтобы мы могли скрыть его позже в лайве.
+                CustomTag       = matchedTagRule != null ? matchedTagRule.GetSafeTagName() : string.Empty
             };
 
             (entry.FilePath, entry.LineNumber) = ParseFileLine(stackTrace, cleanMessage);
 
             _queue.Enqueue(entry);
+        }
+
+        private static TagRule ResolveTagRule(string message, LogConfig config)
+        {
+            if (config.TagRules == null || config.TagRules.Count == 0) return null;
+
+            for (int i = 0; i < config.TagRules.Count; i++)
+            {
+                var rule = config.TagRules[i];
+                if (rule.IsMatch(message))
+                {
+                    return rule;
+                }
+            }
+
+            return null;
+        }
+
+        // НОВОЕ: Метод проверки сообщения на игнорируемые теги
+        private static bool IsTagIgnored(string message, LogConfig config)
+        {
+            if (config.TagRules == null || config.TagRules.Count == 0) return false;
+
+            for (int i = 0; i < config.TagRules.Count; i++)
+            {
+                var rule = config.TagRules[i];
+                if (rule.IgnoreLogs && rule.IsMatch(message))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // --- НОВАЯ ФУНКЦИЯ ОЧИСТКИ ОТ МУСОРА UNITY ---

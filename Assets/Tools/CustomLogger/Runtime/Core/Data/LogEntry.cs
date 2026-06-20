@@ -9,7 +9,7 @@ namespace CustomLogger
         public string    Message;          // Log text
         public string    StackTrace;       // Full stack trace (can be null)
         public LogType   NativeType;       // Unity's original LogType
-        public CustomLevel CustomLevel;   // Resolved severity
+        public CustomLevel CustomLevel;    // Resolved severity
         public string    SourceTag;        // e.g. "[UI]", "[UNITY]"
         public Color     SourceColor;      // Tint from matching SourceRule
         public int       CollapseCount;    // Aggregation repeat counter
@@ -20,5 +20,6 @@ namespace CustomLogger
         public int       AggregationHash;  // Hash of Message + cleaned StackTrace
         public long      SequenceId;       // Monotonic insertion order
         public DateTime  RawTimestamp;     // For sorting
+        public string    CustomTag;        //Тэг сообщения для мягкой фильтрации (например, "Init")
     }
 }
