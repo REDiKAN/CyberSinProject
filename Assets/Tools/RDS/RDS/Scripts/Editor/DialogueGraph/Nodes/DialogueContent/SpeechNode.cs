@@ -9,12 +9,16 @@ public class SpeechNode : BaseNode
     public string DialogueText { get; set; }
     public AudioClip AudioClip { get; set; }
     public CharacterData Speaker;
-
     protected TextField dialogueTextField;
     protected ObjectField audioField;
     public ObjectField speakerField;
     private Label _warningIcon;
 
+    public virtual void SyncFromUI()
+    {
+        Speaker = speakerField?.value as CharacterData ?? Speaker;
+        AudioClip = audioField?.value as AudioClip ?? AudioClip;
+    }
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);

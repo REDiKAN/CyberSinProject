@@ -18,6 +18,8 @@ namespace DialogueSystem.Editor
         private Label _warningLabel;
         private Button _checkPortsButton;
 
+        public void SyncFromUI() => SubDialogueContainer = containerField?.value as DialogueContainer ?? SubDialogueContainer;
+
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);

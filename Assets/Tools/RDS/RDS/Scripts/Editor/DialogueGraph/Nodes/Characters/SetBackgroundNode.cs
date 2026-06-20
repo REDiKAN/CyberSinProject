@@ -12,6 +12,8 @@ namespace DialogueSystem.Editor
         private ObjectField spriteField;
         private Image previewImage;
 
+        public void SyncFromUI() => BackgroundSprite = spriteField?.value as Sprite ?? BackgroundSprite;
+
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);

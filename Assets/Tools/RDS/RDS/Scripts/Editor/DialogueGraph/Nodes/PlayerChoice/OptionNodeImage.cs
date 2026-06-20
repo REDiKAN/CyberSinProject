@@ -8,6 +8,8 @@ public class OptionNodeImage : OptionNode
     public Sprite ImageSprite { get; set; }
     public ObjectField imageField;
 
+    public void SyncFromUI() => ImageSprite = imageField?.value as Sprite ?? ImageSprite;
+
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);

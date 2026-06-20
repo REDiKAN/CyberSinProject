@@ -20,6 +20,8 @@ namespace DialogueSystem.Editor
         private ObjectField _spriteField;
         private Label _addressLabel;
 
+        public void SyncFromUI() { if (_spriteField != null && _spriteField.value is Sprite sprite) OnSpriteDropped(sprite); }
+
 
         public override void Initialize(Vector2 position)
         {

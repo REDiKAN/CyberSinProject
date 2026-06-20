@@ -14,6 +14,7 @@ public class SpeechNodeRandText : BaseNode
 
     private Label totalWeightLabel;
 
+
     public class SpeechVariantElement
     {
         public SpeechVariant Data;
@@ -24,6 +25,8 @@ public class SpeechNodeRandText : BaseNode
         public Slider WeightSlider;
         public VisualElement controlsContainer;
     }
+
+    public void SyncFromUI() => Speaker = speakerField?.value as CharacterData ?? Speaker;
 
     public override void Initialize(Vector2 position)
     {

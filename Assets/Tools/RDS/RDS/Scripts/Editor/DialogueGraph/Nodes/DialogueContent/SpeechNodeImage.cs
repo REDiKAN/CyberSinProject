@@ -8,6 +8,12 @@ public class SpeechNodeImage : SpeechNode
     public Sprite ImageSprite { get; set; }
     public ObjectField imageField;
 
+    public override void SyncFromUI()
+    {
+        base.SyncFromUI();
+        ImageSprite = imageField?.value as Sprite ?? ImageSprite;
+    }
+
     public override void Initialize(Vector2 position)
     {
         base.Initialize(position);

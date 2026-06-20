@@ -11,7 +11,7 @@ using DialogueSystem;
 
 namespace DialogueSystem.Editor
 {
-    public class CharacterIntConditionNode : BaseConditionNode, ICharacterVariableNode
+    public class CharacterIntConditionNode : BaseConditionNode, ICharacterVariableNode, IObjectFieldSync
     {
         public CharacterData CharacterAsset { get; set; }
         public string SelectedVariable { get; set; } = "";
@@ -22,6 +22,8 @@ namespace DialogueSystem.Editor
         private DropdownField comparisonDropdown;
         private IntegerField valueField;
         private Label _warningIcon;
+
+        public void SyncFromUI() => CharacterAsset = characterField?.value as CharacterData ?? CharacterAsset;
 
         public override void Initialize(Vector2 position)
         {

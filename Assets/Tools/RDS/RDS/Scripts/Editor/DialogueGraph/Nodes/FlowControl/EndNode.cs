@@ -19,6 +19,8 @@ namespace DialogueSystem.Editor
         private TextField dialogueEndNameField;
         private Label _warningIcon;
 
+        public void SyncFromUI() => NextDialogueAsset = nextDialogueField?.value as DialogueContainer ?? NextDialogueAsset;
+
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);

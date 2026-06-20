@@ -73,6 +73,11 @@ public class GraphSaveUtility
 
         foreach (var node in GetNodes())
         {
+            if (node is IObjectFieldSync syncable)
+            {
+                syncable.SyncFromUI();
+            }
+
             if (node.EntryPoint)
             {
                 dialogueContainer.EntryNodeData = new EntryNodeData
@@ -568,15 +573,12 @@ public class GraphSaveUtility
             Debug.LogError($"Cannot get asset path for sprite '{sprite.name}'");
             return "";
         }
-        // Проверяем, что спрайт находится в папке Resources
         if (!path.StartsWith("Assets/Resources/"))
         {
             Debug.LogError($"Sprite '{sprite.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
             return "";
         }
-        // Убираем "Assets/Resources/"
         path = path.Substring("Assets/Resources/".Length);
-        // Убираем расширение файла
         int dotIndex = path.LastIndexOf('.');
         if (dotIndex > 0)
         {
@@ -594,15 +596,12 @@ public class GraphSaveUtility
             Debug.LogError($"Cannot get asset path for DialogueContainer '{container.name}'");
             return "";
         }
-        // Проверяем, что контейнер находится в папке Resources
         if (!path.StartsWith("Assets/Resources/"))
         {
             Debug.LogError($"DialogueContainer '{container.name}' must be in Assets/Resources folder to be loaded at runtime! Current path: {path}");
             return "";
         }
-        // Убираем "Assets/Resources/"
         path = path.Substring("Assets/Resources/".Length);
-        // Убираем расширение файла
         int dotIndex = path.LastIndexOf('.');
         if (dotIndex > 0)
         {

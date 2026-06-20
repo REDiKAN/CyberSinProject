@@ -52,6 +52,8 @@ namespace DialogueSystem.Editor
             public float B;
         }
 
+        public void SyncFromUI() { if (_spriteField != null && _spriteField.value is Sprite sprite) OnSpriteDropped(sprite); }
+
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);

@@ -22,6 +22,8 @@ namespace DialogueSystem.Editor
         private DropdownField comparisonDropdown;
         private Label _warningIcon;
 
+        public void SyncFromUI() => CharacterAsset = characterField?.value as CharacterData ?? CharacterAsset;
+
         public override void Initialize(Vector2 position)
         {
             base.Initialize(position);
