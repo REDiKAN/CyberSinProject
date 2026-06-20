@@ -93,4 +93,50 @@ public class DialogueContainer : ScriptableObject
     public List<PhoneControlNodeData> PhoneControlNodeDatas = new List<PhoneControlNodeData>();
     [Header("Set Chat Header Nodes")]
     public List<SetChatHeaderNodeData> SetChatHeaderNodeDatas = new List<SetChatHeaderNodeData>();
+
+    public IEnumerable<BaseNodeData> EnumerateAllNodes()
+    {
+        if (EntryNodeData != null) yield return EntryNodeData;
+        foreach (var n in SpeechNodeDatas) yield return n;
+        foreach (var n in SpeechNodeImageDatas) yield return n;
+        foreach (var n in OptionNodeDatas) yield return n;
+        foreach (var n in OptionNodeImageDatas) yield return n;
+        foreach (var n in IntConditionNodeDatas) yield return n;
+        foreach (var n in StringConditionNodeDatas) yield return n;
+        foreach (var n in ModifyIntNodeDatas) yield return n;
+        foreach (var n in EndNodeDatas) yield return n;
+        foreach (var n in EventNodeDatas) yield return n;
+        foreach (var n in CharacterIntConditionNodeDatas) yield return n;
+        foreach (var n in CharacterModifyIntNodeDatas) yield return n;
+        foreach (var n in DebugLogNodeDatas) yield return n;
+        foreach (var n in DebugWarningNodeDatas) yield return n;
+        foreach (var n in DebugErrorNodeDatas) yield return n;
+        foreach (var n in SpeechRandNodeDatas) yield return n;
+        foreach (var n in RandomBranchNodeDatas) yield return n;
+        foreach (var n in NoteNodeDatas) yield return n;
+        foreach (var n in TimerNodeDatas) yield return n;
+        foreach (var n in PauseNodeDatas) yield return n;
+        foreach (var n in WireNodeDatas) yield return n;
+        foreach (var n in CharacterButtonPressNodeDatas) yield return n;
+        foreach (var n in SwitchUIModeNodeDatas) yield return n;
+        foreach (var n in SubDialogueNodeDatas) yield return n;
+        foreach (var n in ShowSpriteInSlotNodeDatas) yield return n;
+        foreach (var n in SetBackgroundNodeDatas) yield return n;
+        foreach (var n in ClearBackgroundNodeDatas) yield return n;
+        foreach (var n in CharacterStringConditionNodeDatas) yield return n;
+        foreach (var n in CharacterModifyStringNodeDatas) yield return n;
+        foreach (var n in CharacterFloatConditionNodeDatas) yield return n;
+        foreach (var n in CharacterModifyFloatNodeDatas) yield return n;
+        foreach (var n in CharacterBoolConditionNodeDatas) yield return n;
+        foreach (var n in CharacterModifyBoolNodeDatas) yield return n;
+        foreach (var n in SpeechMessageNodeDatas) yield return n;
+        foreach (var n in SpeechNovellNodeDatas) yield return n;
+        foreach (var n in PreviewDialogueNodeDatas) yield return n;
+        foreach (var n in RequestNodeDatas) yield return n;
+        foreach (var n in SetBgOverlayNodeDatas) yield return n;
+        foreach (var n in RemoveSpriteFromSlotNodeDatas) yield return n;
+        foreach (var n in TranslateCharacterSpriteNodeDatas) yield return n;
+        foreach (var n in PhoneControlNodeDatas) yield return n;
+        foreach (var n in SetChatHeaderNodeDatas) yield return n;
+    }
 }

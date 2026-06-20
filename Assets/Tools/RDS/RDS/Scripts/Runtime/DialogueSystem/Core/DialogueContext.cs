@@ -25,74 +25,10 @@ namespace DialogueSystem
         public void BuildNodeCache()
         {
             NodeCache.Clear();
-            if (Container.EntryNodeData != null && !string.IsNullOrEmpty(Container.EntryNodeData.Guid))
-                NodeCache[Container.EntryNodeData.Guid] = Container.EntryNodeData;
-            foreach (var node in Container.SpeechNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SpeechNodeImageDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.OptionNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.OptionNodeImageDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.IntConditionNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.StringConditionNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.ModifyIntNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.EndNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.EventNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.CharacterIntConditionNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.CharacterModifyIntNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.DebugLogNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.DebugWarningNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.DebugErrorNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SpeechRandNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.RandomBranchNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.NoteNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.TimerNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.PauseNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.WireNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.CharacterButtonPressNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SwitchUIModeNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SubDialogueNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.ShowSpriteInSlotNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SetBackgroundNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.ClearBackgroundNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SetBgOverlayNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SpeechMessageNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SpeechNovellNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.RequestNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.RemoveSpriteFromSlotNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.PhoneControlNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
-            foreach (var node in Container.SetChatHeaderNodeDatas)
-                if (!string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
+            if (Container == null) return;
+
+            foreach (var node in Container.EnumerateAllNodes())
+                if (node != null && !string.IsNullOrEmpty(node.Guid)) NodeCache[node.Guid] = node;
         }
 
         public object GetNodeByGuid(string guid)

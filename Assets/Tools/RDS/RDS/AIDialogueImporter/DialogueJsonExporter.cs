@@ -45,15 +45,9 @@ namespace DialogueSystem.Editor
 
         #region Validation
 
-        /// <summary>
-        /// ��������� ����������� ����� ����� ���������.
-        /// ����������: ���������� �������� GUID ������ ���������� ������������ �� BaseNodeData,
-        /// ��� ��� IntConditionNodeData � ������� ����������� �� ��������� BaseNodeData.
-        /// </summary>
         public static bool ValidateGraphIntegrity(DialogueContainer container, out string errorMessage)
         {
             errorMessage = string.Empty;
-
             if (container.EntryNodeData == null || string.IsNullOrEmpty(container.EntryNodeData.Guid))
             {
                 errorMessage = "Missing EntryNodeData or empty GUID.";
@@ -61,46 +55,8 @@ namespace DialogueSystem.Editor
             }
 
             var allGuids = new HashSet<string>(capacity: 512);
-            AddGuid(container.EntryNodeData, allGuids, n => n.Guid);
-
-            AddGuids(container.SpeechNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SpeechNodeImageDatas, allGuids, n => n.Guid);
-            AddGuids(container.SpeechRandNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SpeechMessageNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SpeechNovellNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.OptionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.OptionNodeImageDatas, allGuids, n => n.Guid);
-            AddGuids(container.IntConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.StringConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.ModifyIntNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.EndNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.EventNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterIntConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterModifyIntNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.DebugLogNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.DebugWarningNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.DebugErrorNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.RandomBranchNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.NoteNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.TimerNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.PauseNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.WireNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterButtonPressNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SwitchUIModeNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SubDialogueNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.ShowSpriteInSlotNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SetBackgroundNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.ClearBackgroundNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterStringConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterModifyStringNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterFloatConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterModifyFloatNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterBoolConditionNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.CharacterModifyBoolNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.PreviewDialogueNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.RemoveSpriteFromSlotNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.PhoneControlNodeDatas, allGuids, n => n.Guid);
-            AddGuids(container.SetChatHeaderNodeDatas, allGuids, n => n.Guid);
+            foreach (var node in container.EnumerateAllNodes())
+                if (node != null && !string.IsNullOrEmpty(node.Guid)) allGuids.Add(node.Guid);
 
             var invalidLink = container.NodeLinks.FirstOrDefault(l =>
                 string.IsNullOrEmpty(l.TargetNodeGuid) || !allGuids.Contains(l.TargetNodeGuid));
@@ -110,14 +66,8 @@ namespace DialogueSystem.Editor
                 errorMessage = $"Dangling link detected: '{invalidLink.BaseNodeGuid}' -> '{invalidLink.TargetNodeGuid}'";
                 return false;
             }
-
             return true;
         }
-
-        /// <summary>
-        /// ��������� ��������� GUID ������ ���� � �����, ��������� �������-��������.
-        /// �������� ����������� ������������ � ������������ ������� ���������.
-        /// </summary>
         private static void AddGuid<T>(T node, HashSet<string> set, Func<T, string> guidSelector)
         {
             if (node == null) return;

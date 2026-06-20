@@ -23,6 +23,24 @@ MonoBehaviour:
   Variables:
   - VariableName: Love
     Type: 0
+    IntValue: -2
+    StringValue: 
+    FloatValue: 0
+    BoolValue: 0
+  - VariableName: NewVariable
+    Type: 1
+    IntValue: 0
+    StringValue: 
+    FloatValue: 0
+    BoolValue: 0
+  - VariableName: NewVariable
+    Type: 3
+    IntValue: 0
+    StringValue: 
+    FloatValue: 0
+    BoolValue: 0
+  - VariableName: NewVariable
+    Type: 2
     IntValue: 0
     StringValue: 
     FloatValue: 0

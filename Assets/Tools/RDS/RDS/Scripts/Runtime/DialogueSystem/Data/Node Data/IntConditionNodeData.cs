@@ -3,10 +3,8 @@ using UnityEngine;
 using System;
 
 [Serializable]
-public class IntConditionNodeData
+public class IntConditionNodeData : BaseNodeData
 {
-    public string Guid;
-    public Vector2 Position;
     public string SelectedProperty;
     public ComparisonType Comparison;
     public int CompareValue;

@@ -476,6 +476,9 @@ namespace DialogueSystem
                 case RemoveSpriteFromSlotNodeData removeSprite:
                     ProcessRemoveSpriteFromSlot(removeSprite);
                     break;
+                case PreviewDialogueNodeData previewNode:
+                    GoToNextNode(previewNode.Guid);
+                    break;
                 case TranslateCharacterSpriteNodeData transNode:
                     ProcessTranslateCharacterSpriteNode(transNode);
                     break;
@@ -949,9 +952,15 @@ namespace DialogueSystem
 
         private void ProcessCharacterStringCondition(CharacterStringConditionNodeData cond)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
-            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(cond.CharacterName, cond.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             bool result = cond.Comparison switch
             {
                 StringComparisonType.Equal => v.StringValue == cond.CompareValue,
@@ -959,14 +968,21 @@ namespace DialogueSystem
                 StringComparisonType.IsNullOrEmpty => string.IsNullOrEmpty(v.StringValue),
                 _ => false
             };
+
             NavigateToConditionResult(context, cond.Guid, result);
         }
 
         private void ProcessCharacterModifyString(CharacterModifyStringNodeData mod)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
-            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(mod.CharacterName, mod.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             switch (mod.Operator)
             {
                 case StringOperatorType.Set: v.StringValue = mod.Value; break;
@@ -974,14 +990,21 @@ namespace DialogueSystem
                 case StringOperatorType.Prepend: v.StringValue = mod.Value + v.StringValue; break;
                 case StringOperatorType.Clear: v.StringValue = ""; break;
             }
+
             GoToNextNode(mod.Guid);
         }
 
         private void ProcessCharacterFloatCondition(CharacterFloatConditionNodeData cond)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
-            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(cond.CharacterName, cond.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             bool result = cond.Comparison switch
             {
                 ComparisonType.Equal => Math.Abs(v.FloatValue - cond.CompareValue) < 0.0001f,
@@ -992,14 +1015,21 @@ namespace DialogueSystem
                 ComparisonType.LessOrEqual => v.FloatValue <= cond.CompareValue,
                 _ => false
             };
+
             NavigateToConditionResult(context, cond.Guid, result);
         }
 
         private void ProcessCharacterModifyFloat(CharacterModifyFloatNodeData mod)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
-            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(mod.CharacterName, mod.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             switch (mod.Operator)
             {
                 case FloatOperatorType.Set: v.FloatValue = mod.Value; break;
@@ -1008,29 +1038,44 @@ namespace DialogueSystem
                 case FloatOperatorType.Multiply: v.FloatValue *= mod.Value; break;
                 case FloatOperatorType.Divide: if (mod.Value != 0) v.FloatValue /= mod.Value; break;
             }
+
             GoToNextNode(mod.Guid);
         }
 
+
         private void ProcessCharacterBoolCondition(CharacterBoolConditionNodeData cond)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(cond.CharacterName);
-            if (character == null || !character.TryGetVariable(cond.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(cond.CharacterName, cond.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             bool result = cond.Comparison == BoolComparisonType.IsTrue ? v.BoolValue : !v.BoolValue;
             NavigateToConditionResult(context, cond.Guid, result);
         }
 
         private void ProcessCharacterModifyBool(CharacterModifyBoolNodeData mod)
         {
-            var context = CurrentContext; if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(mod.CharacterName);
-            if (character == null || !character.TryGetVariable(mod.SelectedVariable, out var v)) { context.CurrentNode = null; return; }
+            var context = CurrentContext;
+            if (context == null) return;
+
+            if (!TryGetCharacterAndVariable(mod.CharacterName, mod.SelectedVariable, out var character, out var v))
+            {
+                context.CurrentNode = null;
+                return;
+            }
+
             switch (mod.Operator)
             {
                 case BoolOperatorType.SetTrue: v.BoolValue = true; break;
                 case BoolOperatorType.SetFalse: v.BoolValue = false; break;
                 case BoolOperatorType.Toggle: v.BoolValue = !v.BoolValue; break;
             }
+
             GoToNextNode(mod.Guid);
         }
 
@@ -2036,19 +2081,13 @@ namespace DialogueSystem
         {
             var context = CurrentContext;
             if (context == null) return;
-            var character = CharacterManager.Instance.GetCharacter(condition.CharacterName);
-            if (character == null)
+
+            if (!TryGetCharacterAndVariable(condition.CharacterName, condition.SelectedVariable, out var character, out var variable))
             {
-                Debug.LogError($"Character '{condition.CharacterName}' not found");
                 context.CurrentNode = null;
                 return;
             }
-            if (!character.TryGetVariable(condition.SelectedVariable, out var variable))
-            {
-                Debug.LogError($"Variable '{condition.SelectedVariable}' not found");
-                context.CurrentNode = null;
-                return;
-            }
+
             bool result = false;
             switch (condition.Comparison)
             {
@@ -2059,6 +2098,7 @@ namespace DialogueSystem
                 case ComparisonType.GreaterOrEqual: result = variable.Value >= condition.CompareValue; break;
                 case ComparisonType.LessOrEqual: result = variable.Value <= condition.CompareValue; break;
             }
+
             var nextLinks = context.Container.NodeLinks.Where(l => l.BaseNodeGuid == condition.Guid).ToList();
             foreach (var link in nextLinks)
             {
@@ -2069,6 +2109,7 @@ namespace DialogueSystem
                     return;
                 }
             }
+
             Debug.LogWarning($"No matching output for CharacterIntConditionNode {condition.Guid}");
             context.CurrentNode = null;
         }
@@ -2076,23 +2117,14 @@ namespace DialogueSystem
         private void ProcessCharacterModifyInt(CharacterModifyIntNodeData modify)
         {
             var context = CurrentContext;
-
             if (context == null) return;
 
-            var character = CharacterManager.Instance.GetCharacter(modify.CharacterName);
+            if (!TryGetCharacterAndVariable(modify.CharacterName, modify.SelectedVariable, out var character, out var variable))
+            {
+                context.CurrentNode = null;
+                return;
+            }
 
-            if (character == null)
-            {
-                Debug.LogError($"Character '{modify.CharacterName}' not found");
-                context.CurrentNode = null;
-                return;
-            }
-            if (!character.TryGetVariable(modify.SelectedVariable, out var variable))
-            {
-                Debug.LogError($"Variable '{modify.SelectedVariable}' not found");
-                context.CurrentNode = null;
-                return;
-            }
             switch (modify.Operator)
             {
                 case OperatorType.Set: variable.Value = modify.Value; break;
@@ -2101,22 +2133,57 @@ namespace DialogueSystem
                 case OperatorType.Multiply: variable.Value *= modify.Value; break;
                 case OperatorType.Divide:
                     if (modify.Value != 0) variable.Value /= modify.Value;
-                    else Debug.LogWarning("Division by zero");
+                    else Debug.LogWarning("[DialogueManager] Division by zero.");
                     break;
                 case OperatorType.Increment: variable.Value++; break;
                 case OperatorType.Decrement: variable.Value--; break;
             }
 
             var nextLink = context.Container.NodeLinks.FirstOrDefault(l => l.BaseNodeGuid == modify.Guid);
-
             if (nextLink != null)
             {
                 context.CurrentNode = context.GetNodeByGuid(nextLink.TargetNodeGuid);
                 ProcessNextNode();
             }
             else
+            {
                 context.CurrentNode = null;
+            }
         }
+
+        private bool TryGetCharacterAndVariable(string characterName, string variableName, out CharacterData character, out CharacterVariable variable)
+        {
+            character = null;
+            variable = null;
+
+            if (CharacterManager.Instance == null)
+            {
+                Debug.LogError("[DialogueManager] CharacterManager.Instance is NULL.");
+                return false;
+            }
+
+            character = CharacterManager.Instance.GetCharacter(characterName);
+            if (character == null)
+            {
+                Debug.LogError($"[DialogueManager] Character '{characterName}' not found.");
+                return false;
+            }
+
+            if (character.Variables == null)
+            {
+                Debug.LogError($"[DialogueManager] Character '{characterName}' has a NULL Variables list.");
+                return false;
+            }
+
+            if (!character.TryGetVariable(variableName, out variable))
+            {
+                Debug.LogError($"[DialogueManager] Variable '{variableName}' not found on character '{characterName}'.");
+                return false;
+            }
+
+            return true;
+        }
+
 
         private void SwitchChat(int targetChatIndex)
         {
