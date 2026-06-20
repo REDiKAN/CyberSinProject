@@ -97,24 +97,17 @@ public class SpeechNode : BaseNode
 
     protected void UpdateSpeakerHighlight()
         => UpdateValidationState();
-
-    protected void UpdateValidationState()
+    public void UpdateValidationState()
     {
         if (Speaker == null)
         {
             AddToClassList("node-missing-speaker");
-            if (_warningIcon != null)
-            {
-                _warningIcon.style.display = DisplayStyle.Flex;
-            }
+            if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.Flex;
         }
         else
         {
             RemoveFromClassList("node-missing-speaker");
-            if (_warningIcon != null)
-            {
-                _warningIcon.style.display = DisplayStyle.None;
-            }
+            if (_warningIcon != null) _warningIcon.style.display = DisplayStyle.None;
         }
     }
 }

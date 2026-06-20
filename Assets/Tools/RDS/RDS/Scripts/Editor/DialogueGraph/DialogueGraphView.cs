@@ -1087,21 +1087,24 @@ public class DialogueGraphView : GraphView
 
     private void ClearGraph()
     {
+        var groupsToRemove = this.graphElements.OfType<DialogueGroup>().ToList();
+
+        foreach (var group in groupsToRemove) RemoveElement(group);
+
         var nodesToRemove = this.nodes.ToList().Where(node => !(node is EntryNode)).ToList();
         foreach (var node in nodesToRemove)
         {
             var edgesToRemove = this.edges
                 .Where(e => e.input.node == node || e.output.node == node)
                 .ToList();
+
             foreach (var edge in edgesToRemove)
                 RemoveElement(edge);
+
             RemoveElement(node);
         }
-
         ClearBlackBoardAndExposedProperties();
         BaseCharacterGuid = string.Empty;
-
-        //_searchController?.Close();
     }
 
     public void MarkUnsavedChangeWithoutFile()

@@ -79,11 +79,9 @@ public class CharacterEditorWindow : EditorWindow
     private void AutoSaveCharacter()
     {
         if (selectedCharacter == null) return;
-        if (Time.realtimeSinceStartup - _lastChangeTime < DEBOUNCE_DELAY)
-            return;
+        if (Time.realtimeSinceStartup - _lastChangeTime < DEBOUNCE_DELAY) return;
         if (!_isCharacterDirty) return;
-
-        AsyncOperationManager.GetInstance(this).StartCoroutine(SaveCharacterAsync());
+        SaveCharacter();
     }
 
     private IEnumerator SaveCharacterAsync()
@@ -395,8 +393,7 @@ public class CharacterEditorWindow : EditorWindow
         CharacterChangeNotifier.NotifySaved(selectedCharacter);
 
         _lastSavedCharacterState = Instantiate(selectedCharacter);
-
-        Debug.Log($"Character {selectedCharacter.name} saved successfully");
+        _isCharacterDirty = false;
     }
 
     private void DeleteCharacter()

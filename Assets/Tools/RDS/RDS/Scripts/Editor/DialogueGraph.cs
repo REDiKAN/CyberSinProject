@@ -9,10 +9,6 @@ using UnityEngine.UIElements;
 
 namespace DialogueSystem.Editor
 {
-    /// <summary>
-    /// Главное окно редактора диалоговых графов
-    /// Содержит тулбар и область для редактирования графа
-    /// </summary>
     public class DialogueGraph : EditorWindow
     {
         public DialogueGraphView graphView;
@@ -23,9 +19,6 @@ namespace DialogueSystem.Editor
         private VisualElement _clickMask;
         private SelectionInfoPanel _selectionPanel;
 
-        /// <summary>
-        /// Открывает окно редактора диалоговых графов
-        /// </summary>
         [MenuItem("Dialog System/Open Graph Editor")]
         public static void OpenDialogueGraphWindow()
         {
@@ -33,9 +26,6 @@ namespace DialogueSystem.Editor
             window.titleContent = new GUIContent("Dialogue Graph");
         }
 
-        /// <summary>
-        /// Инициализация окна редактора
-        /// </summary>
         private void OnEnable()
         {
             ConstructGraphView();
@@ -79,8 +69,49 @@ namespace DialogueSystem.Editor
 
         private void OnCharacterChangedHandler(CharacterData character)
         {
-            var container = GetCurrentLoadedContainer();
-            if (container != null) LoadDialogueFromFile(container);
+            if (graphView == null || character == null) return;
+            bool affected = false;
+            foreach (var node in graphView.nodes)
+            {
+                if (node is SpeechNode speechNode && speechNode.Speaker == character)
+                {
+                    speechNode.UpdateValidationState();
+                    affected = true;
+                }
+                else if (node is CharacterIntConditionNode cInt && cInt.CharacterAsset == character)
+                {
+                    cInt.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterModifyIntNode cModInt && cModInt.CharacterAsset == character)
+                {
+                    cModInt.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterStringConditionNode cStr && cStr.CharacterAsset == character)
+                {
+                    cStr.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterModifyStringNode cModStr && cModStr.CharacterAsset == character)
+                {
+                    cModStr.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterFloatConditionNode cFlt && cFlt.CharacterAsset == character)
+                {
+                    cFlt.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterModifyFloatNode cModFlt && cModFlt.CharacterAsset == character)
+                {
+                    cModFlt.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterBoolConditionNode cBool && cBool.CharacterAsset == character)
+                {
+                    cBool.UpdateUIFromData(); affected = true;
+                }
+                else if (node is CharacterModifyBoolNode cModBool && cModBool.CharacterAsset == character)
+                {
+                    cModBool.UpdateUIFromData(); affected = true;
+                }
+            }
+            if (affected) graphView.MarkUnsavedChangeWithoutFile();
         }
 
         private void OnCharacterDeletedHandler(string characterName)
@@ -402,7 +433,7 @@ namespace DialogueSystem.Editor
 
             toolbar.Add(new Button(CreateNewDialogue) { text = "Create New..." });
 
-            toolbar.Add(new Button(() => SaveCurrentDialogueAsync()) { text = "Save" });
+            toolbar.Add(new Button(() => SaveCurrentDialogueSync()) { text = "Save" });
 
             var baseCharacterField = new ObjectField("Base Character")
             {
@@ -784,17 +815,20 @@ namespace DialogueSystem.Editor
             AsyncOperationManager.GetInstance(this).StartCoroutine(SaveDialogueRoutine());
         }
 
-        private void SaveCurrentDialogueSync()
+        public void SaveCurrentDialogueSync()
         {
             var container = GetCurrentLoadedContainer();
-            if (container == null) return;
+            if (container == null)
+            {
+                EditorUtility.DisplayDialog("No File", "No dialogue file is currently loaded.", "OK");
+                return;
+            }
             string targetPath = AssetDatabase.GetAssetPath(container);
             if (!string.IsNullOrEmpty(targetPath) && File.Exists(targetPath))
             {
                 var settings = LoadDialogueSettings();
                 int maxCount = settings?.General.AutoSaveMaxBackupCount ?? 10;
                 string backupPath = AutoSaveHandler.CreateVersionedBackup(targetPath, maxCount);
-
                 if (!string.IsNullOrEmpty(backupPath) && settings != null && settings.GitHubBackup.EnableGitHubSync)
                     GitHubBackupSyncInitializer.EnqueueBackup(backupPath);
             }
@@ -804,6 +838,8 @@ namespace DialogueSystem.Editor
                 var saveUtility = GraphSaveUtility.GetInstance(graphView);
                 saveUtility.SaveGraphToExistingContainer(container);
                 EditorUtility.SetDirty(container);
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
             }
             finally
             {
@@ -814,7 +850,6 @@ namespace DialogueSystem.Editor
                 graphView._hasUnsavedChangesWithoutFile = false;
                 graphView._unsavedChangesWarningShown = false;
             }
-            Debug.Log("Диалог сохранён перед закрытием");
         }
 
         private IEnumerator SaveDialogueRoutine()

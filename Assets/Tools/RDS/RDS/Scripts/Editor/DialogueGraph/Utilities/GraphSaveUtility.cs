@@ -1513,12 +1513,15 @@ public class GraphSaveUtility
     /// </summary>
     private void ClearGraph()
     {
+        var groupsToRemove = targetGraphView.graphElements.OfType<DialogueGroup>().ToList();
+
+        foreach (var group in groupsToRemove) targetGraphView.RemoveElement(group);
+
         foreach (var node in GetNodes().Where(node => !node.EntryPoint).ToList())
         {
             var edgesToRemove = GetEdges().Where(x => x.input.node == node || x.output.node == node).ToList();
 
-            foreach (var edge in edgesToRemove)
-                targetGraphView.RemoveElement(edge);
+            foreach (var edge in edgesToRemove) targetGraphView.RemoveElement(edge);
 
             targetGraphView.RemoveElement(node);
         }
@@ -1602,11 +1605,6 @@ public class GraphSaveUtility
             container.GroupDatas.Add(groupData);
         }
     }
-
-
-    /// <summary>
-    /// Сохраняет граф в существующий DialogueContainer (Batched)
-    /// </summary>
     public void SaveGraphToExistingContainer(DialogueContainer existingContainer)
     {
         if (existingContainer == null)
@@ -1614,7 +1612,12 @@ public class GraphSaveUtility
             Debug.LogError("Cannot save to null container");
             return;
         }
-
+        int actualNodeCount = targetGraphView.nodes.ToList().Count(n => n is BaseNode bn && !bn.EntryPoint);
+        if (actualNodeCount == 0)
+        {
+            Debug.LogError("[GraphSaveUtility] Save aborted: GraphView is empty. Preventing data wipe.");
+            return;
+        }
         AssetDatabase.StartAssetEditing();
         try
         {
@@ -1659,18 +1662,14 @@ public class GraphSaveUtility
             existingContainer.RequestNodeDatas.Clear();
             existingContainer.SetBgOverlayNodeDatas.Clear();
             existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
-            existingContainer.RemoveSpriteFromSlotNodeDatas.Clear();
             existingContainer.TranslateCharacterSpriteNodeDatas.Clear();
             existingContainer.PhoneControlNodeDatas.Clear();
             existingContainer.SetChatHeaderNodeDatas.Clear();
-
             targetGraphView.ClearUndoRedoStacks();
             SaveNodes(existingContainer);
             SaveExposedProperties(existingContainer);
-
             EditorUtility.SetDirty(existingContainer);
             AssetDatabase.SaveAssetIfDirty(existingContainer);
-
             SaveGroups(existingContainer);
         }
         finally { AssetDatabase.StopAssetEditing(); }
