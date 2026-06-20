@@ -1,0 +1,44 @@
+{
+  "scene_id": "Test1",
+  "metadata": {
+    "title": "Тестовая сцена для импортера",
+    "tags": [
+      "Tests"
+    ],
+    "mode": "novel"
+  },
+  "anchors": {},
+  "nodes": [
+    {
+      "type": "SpeechNovellNode",
+      "character": "Алиса",
+      "text": "Вот так пишутся реплики в моей системе",
+      "focus_on_speaker": true
+    },
+    {
+      "type": "SpeechNovellNode",
+      "character": "Алиса",
+      "text": "Вторая реплика",
+      "focus_on_speaker": true
+    },
+    {
+      "type": "SpeechNovellNode",
+      "character": "Игрок",
+      "text": "Реплика игрока",
+      "focus_on_speaker": true
+    },
+    {
+      "type": "OptionNodeText",
+      "options": [
+        {
+          "text": "Работа с переменными",
+          "target_scene": "Тест 2"
+        },
+        {
+          "text": "Перейти к тестированию условий",
+          "target_scene": "Тест 3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "build_id": "export_2026-06-20_18-28-23",
+  "generated_at": "2026-06-20T18:28:23.234Z",
+  "entry_scene": "Тест 1",
+  "total_scenes": 1,
+  "scenes": [
+    {
+      "scene_id": "Test1",
+      "file_name": "Test1.json",
+      "hash": "74ba038d680208bcaafcf4905ebc463486c2bb8ddabf0d52523a758ac8cb2566",
+      "size_bytes": 1046,
+      "links": []
+    }
+  ]
+}

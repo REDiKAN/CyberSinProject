@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-06-20T18:28:01.993Z",
+  "entry_scene": "Тест 1",
+  "total_scenes": 1,
+  "scenes": [
+    {
+      "scene_id": "Test1",
+      "metadata": {
+        "title": "Тестовая сцена для импортера",
+        "tags": [
+          "Tests"
+        ]
+      },
+      "anchors": {},
+      "nodes": [
+        {
+          "type": "Dialog",
+          "character": "Алиса",
+          "text": "Вот так пишутся реплики в моей системе"
+        },
+        {
+          "type": "Dialog",
+          "character": "Алиса",
+          "text": "Вторая реплика"
+        },
+        {
+          "type": "Dialog",
+          "character": "Игрок",
+          "text": "Реплика игрока"
+        },
+        {
+          "type": "Choice",
+          "options": [
+            {
+              "text": "Работа с переменными",
+              "target_scene": "Тест 2"
+            },
+            {
+              "text": "Перейти к тестированию условий",
+              "target_scene": "Тест 3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

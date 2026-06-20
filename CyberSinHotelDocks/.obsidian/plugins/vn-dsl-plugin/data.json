@@ -1,0 +1,110 @@
+{
+  "accentColor": "#569cd6",
+  "characterColor": "#569cd6",
+  "commandColor": "#c792ea",
+  "variableColor": "#a0a0a0",
+  "operatorColor": "#ff9f43",
+  "transitionColor": "#4fc1ff",
+  "exportToRDS": true,
+  "multiFileExport": true,
+  "characters": [
+    "Алиса",
+    "Игрок",
+    "Саша"
+  ],
+  "variables": {
+    "Алиса.Любовь": "int",
+    "Игрок.Здоровье": "var"
+  },
+  "commands": {
+    "Реплика": {
+      "description": "Показывает реплику персонажа",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "character",
+          "type": "character"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ]
+    },
+    "Спрайт": {
+      "description": "Отображает спрайт",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "position",
+          "type": "number"
+        },
+        {
+          "name": "image",
+          "type": "wikilink-image"
+        }
+      ]
+    },
+    "Фон": {
+      "description": "Устанавливает фон",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "image",
+          "type": "wikilink-image"
+        }
+      ]
+    },
+    "Звук": {
+      "description": "Проигрывает звук",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "file",
+          "type": "media-file"
+        }
+      ]
+    },
+    "Если": {
+      "description": "Условный переход",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "condition",
+          "type": "expression"
+        },
+        {
+          "name": "target",
+          "type": "wikilink",
+          "optional": true
+        }
+      ]
+    },
+    "Иначе Если": {
+      "description": "Ветка для ложного условия",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "condition",
+          "type": "expression"
+        },
+        {
+          "name": "target",
+          "type": "wikilink",
+          "optional": true
+        }
+      ]
+    },
+    "Выбор": {
+      "description": "Меню выбора",
+      "category": "builtin",
+      "args": [
+        {
+          "name": "options",
+          "type": "choice-option",
+          "variadic": true
+        }
+      ]
+    }
+  }
+}
