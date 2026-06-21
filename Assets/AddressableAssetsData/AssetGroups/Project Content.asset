@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Project Content
   m_GUID: 63eddcc802558434ab7bbb36040e5885
   m_SerializeEntries:
+  - m_GUID: 00413aeca7c64304caceffde2d2f4592
+    m_Address: Content/Intro/IC2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - project-preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 02435e6d46542114c804789d2785229a
     m_Address: Content/Backgrounds/Club
     m_ReadOnly: 0
@@ -113,12 +119,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c3310bcb03b6524c9e63738a6f8e694
     m_Address: Characters/Alise/Sprites/12
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - project-preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1ce417c83ee82184e9df92e4c4f85b03
-    m_Address: Content/Intro/IC2
     m_ReadOnly: 0
     m_SerializedLabels:
     - project-preload

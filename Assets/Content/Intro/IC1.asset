@@ -20,13 +20,17 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 62b7ac49-6d2d-4926-82bd-77b0cbb93a25
     TargetPortName: Input
+  - BaseNodeGuid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
+    PortName: Next
+    TargetNodeGuid: 45c3349b-e979-4a42-999c-e78fad67e2b3
+    TargetPortName: Input
   - BaseNodeGuid: 533f15c4-b8a3-45eb-93ae-b2a17c6f2609
     PortName: Next
     TargetNodeGuid: 2775578a-981a-4305-96c0-d9bb5f91f30b
     TargetPortName: Input
-  - BaseNodeGuid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
+  - BaseNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
     PortName: Next
-    TargetNodeGuid: 45c3349b-e979-4a42-999c-e78fad67e2b3
+    TargetNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
     TargetPortName: Input
   - BaseNodeGuid: 45c3349b-e979-4a42-999c-e78fad67e2b3
     PortName: Output
@@ -39,6 +43,10 @@ MonoBehaviour:
   - BaseNodeGuid: 7518e390-95d9-41cf-bdcb-b4a68933c32c
     PortName: Output
     TargetNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
+    TargetPortName: Input
+  - BaseNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
+    PortName: Output
+    TargetNodeGuid: eda4e991-f019-47d5-9a60-b47cea7e71fd
     TargetPortName: Input
   - BaseNodeGuid: 62b7ac49-6d2d-4926-82bd-77b0cbb93a25
     PortName: Output
@@ -224,6 +232,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: 22ede4be-6c2a-4beb-9f39-58e81fe88797
     TargetPortName: Input
+  - BaseNodeGuid: 557bd852-6dd9-46c4-8837-134eb225139b
+    PortName: Next
+    TargetNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
+    TargetPortName: Input
   - BaseNodeGuid: 8e715df8-9a1b-453f-a4a5-46da84cd983e
     PortName: Next
     TargetNodeGuid: 16a3ded3-d405-496e-84c0-669f06824c3a
@@ -239,10 +251,6 @@ MonoBehaviour:
   - BaseNodeGuid: 5d79f03c-5d66-430e-8bfd-88e2b4e6e14a
     PortName: Next
     TargetNodeGuid: 8e715df8-9a1b-453f-a4a5-46da84cd983e
-    TargetPortName: Input
-  - BaseNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
-    PortName: Next
-    TargetNodeGuid: 3e686078-8d58-4c56-b815-631ce59f52e2
     TargetPortName: Input
   - BaseNodeGuid: 3e686078-8d58-4c56-b815-631ce59f52e2
     PortName: Next
@@ -388,6 +396,10 @@ MonoBehaviour:
     PortName: Next
     TargetNodeGuid: ffad4e50-9461-43ef-ac54-bf9e21721b90
     TargetPortName: Input
+  - BaseNodeGuid: 1ca6b11e-8abf-4352-b776-4cd85482a894
+    PortName: Next
+    TargetNodeGuid: 3e686078-8d58-4c56-b815-631ce59f52e2
+    TargetPortName: Input
   - BaseNodeGuid: 17679861-26ec-4a83-adae-ec61a1332388
     PortName: Next
     TargetNodeGuid: cdfacedf-bff8-4beb-bbaa-afdf6bad6241
@@ -411,18 +423,6 @@ MonoBehaviour:
   - BaseNodeGuid: c299f1bf-89bc-4441-b2f8-d1684d7af05f
     PortName: Next
     TargetNodeGuid: 6c8210ae-6619-44eb-b799-52344b2712d6
-    TargetPortName: Input
-  - BaseNodeGuid: 557bd852-6dd9-46c4-8837-134eb225139b
-    PortName: Next
-    TargetNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
-    TargetPortName: Input
-  - BaseNodeGuid: 452ccb43-b04b-4593-9ae4-e5a25fb42dbc
-    PortName: Next
-    TargetNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
-    TargetPortName: Input
-  - BaseNodeGuid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
-    PortName: Output
-    TargetNodeGuid: eda4e991-f019-47d5-9a60-b47cea7e71fd
     TargetPortName: Input
   SpeechNodeDatas: []
   OptionNodeDatas:
@@ -494,22 +494,22 @@ MonoBehaviour:
     SelectedVariable: Love
     Operator: 1
     Value: 1
-  - Guid: 2775578a-981a-4305-96c0-d9bb5f91f30b
-    Position: {x: 26442, y: 146}
-    CharacterAssetGuid: 6707ee704b93e5345b23dbde7f36dca3
-    CharacterName: Elly
-    SelectedVariable: Love
-    Operator: 2
-    Value: 1
   - Guid: 7518e390-95d9-41cf-bdcb-b4a68933c32c
     Position: {x: 26442, y: 383}
-    CharacterAssetGuid: 6707ee704b93e5345b23dbde7f36dca3
-    CharacterName: Elly
+    CharacterAssetGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    CharacterName: Alise
     SelectedVariable: Love
     Operator: 2
     Value: 1
   - Guid: b83d14fa-f9a7-4b44-a62b-d0fbc0379ebe
     Position: {x: 26442, y: 621}
+    CharacterAssetGuid: edf39d3fe9e88e14b863f1b5d1b2443e
+    CharacterName: Alise
+    SelectedVariable: Love
+    Operator: 2
+    Value: 1
+  - Guid: 2775578a-981a-4305-96c0-d9bb5f91f30b
+    Position: {x: 26442, y: 146}
     CharacterAssetGuid: edf39d3fe9e88e14b863f1b5d1b2443e
     CharacterName: Alise
     SelectedVariable: Love

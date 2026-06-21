@@ -60,8 +60,18 @@ namespace DialogueSystem.Editor
             var choices = new List<string>();
             if (CharacterAsset != null) choices = CharacterAsset.Variables.Where(v => v.Type == VariableType.Bool).Select(v => v.VariableName).ToList();
             variableDropdown.choices = choices;
-            if (!string.IsNullOrEmpty(SelectedVariable) && choices.Contains(SelectedVariable)) variableDropdown.value = SelectedVariable;
-            else if (choices.Count > 0) variableDropdown.value = choices[0];
+
+            if (choices.Contains(SelectedVariable)) variableDropdown.SetValueWithoutNotify(SelectedVariable);
+            else if (choices.Count > 0)
+            {
+                SelectedVariable = choices[0];
+                variableDropdown.SetValueWithoutNotify(SelectedVariable);
+            }
+            else
+            {
+                SelectedVariable = string.Empty;
+                variableDropdown.SetValueWithoutNotify(string.Empty);
+            }
         }
 
         public void UpdateUIFromData()
